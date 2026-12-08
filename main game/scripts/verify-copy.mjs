@@ -70,7 +70,7 @@ try {
     await page.keyboard.press("Escape");
     await chaptersRegion(page).getByRole("button", { name: "Back", exact: true }).click();
   }
-  await writeFile("artifacts/copy-fit-verification.json", JSON.stringify({ passed: true, domOnly, scope: "Online Duel and Chapter One previews at desktop and landscape. Settings, Match Replays and Chapters have dedicated screen verification. DOM-only model=none probe; actual GLB menu renders verified separately.", results }, null, 2) + "\n");
+  await writeFile("artifacts/copy-fit-verification.json", JSON.stringify({ passed: true, domOnly, scope: "Online Duel and Chapter One previews at desktop and landscape. Settings and Chapters have dedicated screen verification. DOM-only model=none probe; actual GLB menu renders verified separately.", results }, null, 2) + "\n");
   console.log(`PASS ${results.length} modal copy states: no horizontal overflow or clipped text; truthful preview copy; desktop and landscape.`);
 } finally {
   await browser.close();

@@ -12,11 +12,7 @@ import * as THREE from 'three';
 import { createBattlefieldLook } from './battlefield-look';
 import { LOOK_SETTINGS } from './arena-look-settings';
 import { claimantOf, type ArenaSorcerer } from './arena-sorcerer';
-import { captureCompletedMatch } from "../../../shared/play/replay";
 import type { Chronicle } from "../../../shared/play/chronicle";
-import type { ReplayEntry } from "../../../shared/showcase/types";
-import { localId } from "../../../shared/showcase/records";
-import { saveMatchReplay } from "../showcase/match-replays";
 import { subscribeMatchAudioPreferences } from "./match-audio-settings";
 import { applyVoiceLine, stepCaptions, type Caption } from "./match-subtitles";
 import { DEFAULT_VIOLENCE_INTENSITY, type ViolenceIntensity } from "../../../shared/menu/violence";
@@ -30,9 +26,6 @@ import { queuedAnnouncement, tapAnnouncement } from "./match-hud-model";
 import LessonOverlay from "./tutorial/LessonOverlay";
 import type { LessonRuntime, LessonSnapshot } from "./tutorial/LessonRuntime";
 import { lessonMemoryKey, writeLessonMemory } from "../../../shared/play/tutorial/support";
-import { Chess } from "chess.js";
-import { knightGambitPgn } from "../../../shared/play/tutorial/knights";
-import { replayEntryFromPGN } from "../../../shared/showcase/records";
 const lessonStorage = (): Storage | null => { try { return window.localStorage; } catch { return null; } };
 // [vr-online] An online duel's link (moves to and from the opponent) and its part of the HUD.
 import type { OnlineMatchLink } from "./online/online-link";
@@ -42,11 +35,6 @@ const OnlineMatchPanel = lazy(() => import("./online/OnlineMatchPanel"));
 const VIEW_KEY_TURN = Math.PI / 12, VIEW_KEY_TILT = 0.07, VIEW_KEY_PULL = 0.1;
 const time = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
-export interface SpectatorControls {
-  pause(): void;
-  speed(value: number): void;
-  camera(value: "cinematic" | "top" | "black"): void;
-}
 /** The opening to play before this match, or null: none was asked for, motion is reduced, or a script is driving
  * the browser (the game's checks start their matches at once; `?opening=match` plays it regardless). */
 function matchOpeningFor(config: MatchConfig, cut: MatchOpeningCut | "none", reducedMotion: boolean): MatchOpeningPlan | null {
@@ -75,7 +63,7 @@ const steadyFrames = (limit: number) => new Promise<void>((resolve) => {
   idle = window.setTimeout(finish, 4000);
   frame = requestAnimationFrame(tick);
 });
-export default function MatchExperience({ config, quality, automaticGraphics = false, renderScale = 100, reducedMotion, frameLimit = 0, onBack, onSetup, onRetry, onLowerGraphics, onWatchReplay, embedded = false, onSnapshot, onSpectatorReady, onReplayReady, opening: openingCut = "none", round: rematchRound = 0, online }: {
+export default function MatchExperience({ config, quality, automaticGraphics = false, renderScale = 100, reducedMotion, frameLimit = 0, onBack, onSetup, onRetry, onLowerGraphics, opening: openingCut = "none", online }: {
   /** [vr-online] An online duel: the other side is the remote player's (main game/src/play/online/online-link.ts). */
   online?: OnlineMatchLink;
   /** The opening played before the first move: the whole of it, the short one of a rematch, or none (the default). */
@@ -86,14 +74,8 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   onRetry(): void;
   /** Applies one step lower graphics and reloads the match (after the graphics card stopped it). */
   onLowerGraphics?(next: MatchGraphicsSettings): void;
-  /** A change asks for a rematch in place (the Showcase's "New exhibition"); the HUD's "Play again" asks for it itself. */
-  round?: number;
-  config: MatchConfig; automaticGraphics?: boolean; quality: "low" | "medium" | "high" | "ultra"; renderScale?: number; reducedMotion: boolean; onBack(): void; onSetup(): void; onWatchReplay?(entry: ReplayEntry): void;
+  config: MatchConfig; automaticGraphics?: boolean; quality: "low" | "medium" | "high" | "ultra"; renderScale?: number; reducedMotion: boolean; onBack(): void; onSetup(): void;
   frameLimit?: number;
-  embedded?: boolean;
-  onSnapshot?(snapshot: GameSnapshot): void;
-  onSpectatorReady?(controls: SpectatorControls): void;
-  onReplayReady?(entry: ReplayEntry): void;
 }) {
   const { t, locale } = useMenuLocale();
   // [vr-tutorial] The lesson playing on this match, and what its card shows; null once it is over (or for a normal match).
@@ -107,30 +89,15 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     lessonRef.current = null; runtime.dispose(); setLesson(null);
     writeLessonMemory(lessonStorage(), outcome, new Date(), lessonMemoryKey(config.lesson));
   };
-  /** [vr-tutorial] The Knight's Harrow ends on its whole Gambit, as an exact replay. */
-  const watchKnightGambit = (): boolean => {
-    if (config.lesson !== "knights" || !onWatchReplay) return false;
-    onWatchReplay(replayEntryFromPGN(knightGambitPgn(Chess), { id: "knights-harrow", source: "match", createdAt: new Date().toISOString(), title: "The Knight's Harrow" }));
-    return true;
-  };
-  const events = useRef({ onSnapshot, onSpectatorReady, onReplayReady });
   const onlineLink = useRef(online); onlineLink.current = online; // [vr-online]
   // Each side is called by the kingdom whose army it fields (Classic: you are always Aethelgard).
   const armies = matchArmies(config);
   const nameOf = (side: "w" | "b") => ARMY_KINGDOMS[armies[side]];
   const sideNames = useRef(nameOf); sideNames.current = nameOf;
-  events.current = { onSnapshot, onSpectatorReady, onReplayReady };
-  // Made once per match, and without crypto.randomUUID, which a plain-http LAN address does not have (M-14).
-  const [initialMatchId] = useState(() => localId("match"));
-  const matchId = useRef(initialMatchId);
   /** The games played on this battlefield: each rematch played in place is the next (the HUD starts afresh with it). */
   const [gameNumber, setGameNumber] = useState(0);
   /** Set by the load once the battlefield is up: begins another game on it (A-01). Null while loading or lost. */
   const rematchInPlace = useRef<((cut: MatchOpeningCut | "none") => boolean) | null>(null);
-  const completed = useRef<ReplayEntry | null>(null);
-  const [replay, setReplay] = useState<ReplayEntry | null>(null);
-  const [replayNotice, setReplayNotice] = useState("");
-  const [savingReplay, setSavingReplay] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const controller = useRef<GameController | null>(null);
   const engine = useRef<SceneEngine | null>(null);
@@ -260,7 +227,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     let heard = false;
     const hear = () => { if (heard) return; heard = true; audio.setMuted(false); audio.setScene("battle"); };
     const stale = (at: number) => cancelled || contextLost || at !== gameRound;
-    let capturing = false;
     // The bar (A-07): the figures and the arena load side by side, each its share by bytes (the armies about a third,
     // the arena the rest); the last few percent are the first frames being drawn under it.
     const shares = { figures: 0, arena: 0 };
@@ -334,7 +300,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
         match.start(lessonRef.current?.startOptions() ?? { ...matchOptions(config), ...onlineLink.current?.startOptions() }, { held: !!onlineLink.current }); // [vr-tutorial]
         onlineLink.current?.fieldReady();
       }
-      events.current.onSpectatorReady?.({ pause: () => game?.togglePaused(), speed: value => game?.setDemoSpeed(value), camera: value => active?.setCameraPreset(value) });
       setStaged(true); setReady(true);
       canvas.current?.focus();
     };
@@ -349,30 +314,9 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
         // The opening's sounds are fetched while the battlefield loads, so they are in hand when it starts.
         if (matchOpeningFor(config, openingWanted.current, motion.current)) audio.preloadOpening();
         game.on("state", snapshot => {
-          setSnapshot(snapshot); events.current.onSnapshot?.(snapshot);
+          setSnapshot(snapshot);
           const square = snapshot.lastMove ? lastSquare.copy(squareToWorld(snapshot.lastMove.to)) : null;
           sorcerer?.watch(square);
-        });
-        game.on("gameover", () => {
-          if (completed.current || capturing || lessonRef.current) return; // [vr-tutorial] a lesson's mate is not kept
-          capturing = true;
-          const at = gameRound;
-          // The replay replays the whole game twice (tens of milliseconds by move 100): it is built once the end
-          // scene's first frames are out, not inside the frame that starts it (M-19).
-          const capture = () => {
-            if (at !== gameRound) return;
-            capturing = false;
-            if (cancelled || completed.current || !game) return;
-            try {
-              // [vr-online] An online game is saved as both players agreed it (online-link.ts replaySnapshot).
-              const final = onlineLink.current ? onlineLink.current.replaySnapshot(game.getSnapshot()) : game.getSnapshot();
-              completed.current = captureCompletedMatch(final, config, matchId.current, new Date().toISOString());
-              setReplay(completed.current);
-              events.current.onReplayReady?.(completed.current);
-            } catch (cause) { setReplayNotice(cause instanceof Error ? cause.message : "The replay could not be prepared."); }
-          };
-          const idle = (window as Window & { requestIdleCallback?: (run: () => void, options?: { timeout: number }) => number }).requestIdleCallback;
-          if (idle) idle(capture, { timeout: 1000 }); else window.setTimeout(capture, 0);
         });
         active = new Engine(canvas.current, game, {
           onLoadProgress: (n) => { shares.figures = n; showProgress(); },
@@ -461,7 +405,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
         rematchInPlace.current = (rematchCut) => {
           if (cancelled || contextLost || !active || !game) return false;
           const at = ++gameRound;
-          capturing = false;
           // An opening still on stage (a rematch asked for twice) ends now; the new game's own begins below.
           active.skipMatchOpening();
           audio.stopOpening(0);
@@ -476,7 +419,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
           if (cancelled || contextLost) return;
           lessonRef.current = new Runtime({ game, engine: active, locale: localeRef.current, lesson: config.lesson,
             onChange: snapshot => { if (!cancelled) setLesson(snapshot); },
-            onFinish: outcome => { if (!cancelled) { endLesson(outcome); if (!(outcome === "completed" && watchKnightGambit())) rematchRef.current(); } } });
+            onFinish: outcome => { if (!cancelled) { endLesson(outcome); rematchRef.current(); } } });
           setLesson(lessonRef.current.snapshot());
         }
         await begin(gameRound, cut);
@@ -503,8 +446,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   /**
    * Another game on the battlefield that is up (A-01): the engine, the arena's look and its world stay, the game is
    * begun again (with the short opening where the match had one), and everything that belonged to the last game is
-   * cleared: its replay, its notices, its ending, its chronicle and its id. It used to mount a new match, which loaded
-   * the whole battlefield again (some 80 files and a new graphics context). Retry after a failure still loads afresh.
+   * cleared, including its ending and chronicle. Retry after a failure still loads afresh.
    */
   const rematch = () => {
     if (lessonRef.current) endLesson("skipped"); // [vr-tutorial] another game ends the lesson: a real battle follows
@@ -516,8 +458,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     pauseHeld.current = false;
     setConfirm(null); setReady(false); setOpening(null);
     setConclusion(false); setChronicle(null); setFighting(false); setQueued(null); setPromotion(false);
-    completed.current = null; setReplay(null); setReplayNotice(""); setSavingReplay(false);
-    matchId.current = localId("match");
     setAnnouncement("Arrow keys explore squares. Enter selects a piece or a destination.");
     setGameNumber((n) => n + 1);
     again(openingCut === "none" ? "none" : "short");
@@ -526,15 +466,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   // [vr-online] A rematch both online players agreed to begins the next game here, as Play again does.
   const rematchNow = useRef(rematch); rematchNow.current = rematch;
   useEffect(() => { if (!online) return; online.onNewGame(() => rematchNow.current()); return () => online.onNewGame(null); }, [online]);
-  // The parent's own "New exhibition" (the Showcase): the same rematch, asked for from outside.
-  const askedRound = useRef(rematchRound);
-  useEffect(() => {
-    if (askedRound.current === rematchRound) return;
-    askedRound.current = rematchRound;
-    rematch();
-    // Only a change of round asks; rematch itself reads the render it is called from.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rematchRound]);
   const keyDown = (event: KeyboardEvent<HTMLCanvasElement>) => {
     const view = engine.current, game = controller.current;
     if (!ready || !view || !game || confirm || pauseOpen) return;
@@ -608,14 +539,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     movePromotionFocus: (step) => engine.current?.movePromotionFocus(step),
     confirmPromotion: () => engine.current?.confirmPromotion(),
     cancelPromotion: () => { engine.current?.cancelPromotion(); setAnnouncement("Promotion cancelled. The Pawn is selected again."); },
-    watchReplay: onWatchReplay && replay ? () => onWatchReplay(replay) : undefined,
-    saveReplay: async () => {
-      if (!replay) return;
-      setSavingReplay(true);
-      // A rematch begun meanwhile has its own replay: the notice of the one saved is not put over it.
-      const entry = replay, current = () => completed.current === entry;
-      try { const saved = await saveMatchReplay(entry); if (current()) setReplayNotice(saved.message); } catch { if (current()) setReplayNotice("Replay could not be saved. Try again."); } finally { if (current()) setSavingReplay(false); }
-    },
     playAgain: () => { if (online) online.offerRematch(); else rematch(); }, // [vr-online] both must agree
     changeBattlefield: onSetup,
     focusBoard: () => canvas.current?.focus({ preventScroll: true }),
@@ -629,10 +552,10 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     <canvas ref={canvas} tabIndex={ready ? 0 : -1} onKeyDown={keyDown} role="application" aria-label="Crownfall chessboard" aria-describedby="match-keys" />
     <p id="match-keys" className="match-sr">{t('Use arrow keys to explore squares. Enter or Space selects a piece and a destination. Escape clears selection. For promotion press Q, R, B or N, or Escape to take the Pawn back in hand.')} {t('While a move is being played or the computer is thinking, Enter on one of your pieces and then on a square queues that move for when the board is free, and Enter anywhere else hurries a piece that is walking.')} {t('U takes a move back, F flips the board, M turns the sound on or off.')} {t('Shift with the arrow keys turns and tilts the view, plus and minus bring it closer and farther, and R puts it back.')} {t('With nothing selected, Escape opens the pause menu.')}</p>
     <div aria-live="polite" className="match-sr">{announcement}</div>
-    {!staged || error ? <LoadingScreen progress={error ? null : progress} status={error ?? loading} ready={false} leaving={false} reducedMotion={reducedMotion} degraded={!!error} onRetry={error ? onRetry : undefined} onLowerGraphics={error && recovery?.next && onLowerGraphics ? () => onLowerGraphics(recovery.next!) : undefined} lowerGraphicsLabel={recovery?.action ?? undefined} onBack={embedded ? undefined : onSetup} progressLabel="Preparing battlefield" /> : opening ? <><MatchOpening plan={opening.plan} beat={opening.beat} onSkip={() => engine.current?.skipMatchOpening()} />{subtitleLog}</> : !ready ? null : !embedded ? <div className="match-overlay">
+    {!staged || error ? <LoadingScreen progress={error ? null : progress} status={error ?? loading} ready={false} leaving={false} reducedMotion={reducedMotion} degraded={!!error} onRetry={error ? onRetry : undefined} onLowerGraphics={error && recovery?.next && onLowerGraphics ? () => onLowerGraphics(recovery.next!) : undefined} lowerGraphicsLabel={recovery?.action ?? undefined} onBack={onSetup} progressLabel="Preparing battlefield" /> : opening ? <><MatchOpening plan={opening.plan} beat={opening.beat} onSkip={() => engine.current?.skipMatchOpening()} />{subtitleLog}</> : !ready ? null : <div className="match-overlay">
       <MatchHud key={gameNumber} config={config} armies={armies} snapshot={snapshot} clocks={snapshot?.clock.enabled ? { w: time(snapshot.clock.whiteMs), b: time(snapshot.clock.blackMs) } : null}
         reducedMotion={reducedMotion} conclusion={conclusion} fighting={fighting} promotion={promotion} promotionFocus={promotionFocus} muted={muted} brightness={brightness}
-        replayReady={!!replay} savingReplay={savingReplay} replayNotice={replayNotice} chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}
+        chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}
         confirm={confirm} onConfirmCancel={() => setConfirm(null)} onConfirmAccept={() => { const action = confirm; setConfirm(null); if (action === "leave") onBack(); else if (action === "restart") { if (online) online.offerRematch(); else rematch(); } else if (online) online.resign(); else controller.current?.resign(); }}>
         <small hidden aria-hidden="true" data-battlefield-stats data-board-model={graphicsStats.board === true ? "baked" : "procedural"} data-gpu={String(graphicsStats.gpu ?? "")} data-quality={automaticGraphics ? 'auto' : quality} data-fps={String(graphicsStats.fps ?? '')} data-render-scale={String(graphicsStats.renderScale ?? '')}>{String(graphicsStats.features ?? '')} {String(graphicsStats.pixels ?? '')}</small>
       </MatchHud>
@@ -640,6 +563,6 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
       {online && <Suspense fallback={null}><OnlineMatchPanel link={online} armies={armies} busy={!!snapshot?.busy} /></Suspense>}
       {subtitleLog}
       {lesson && <LessonOverlay lesson={lesson} actions={{ skipStep: () => lessonRef.current?.skipStep(), skipLesson: () => lessonRef.current?.skipLesson(), begin: () => lessonRef.current?.begin(), repeat: () => lessonRef.current?.repeat() }} /> /* [vr-tutorial] */}
-    </div> : null}
+    </div>}
   </section>;
 }

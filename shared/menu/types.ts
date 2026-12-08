@@ -1,7 +1,7 @@
 // Shared menu contracts contain no browser, renderer, or framework dependencies.
 export type Direction = "left" | "right" | "up" | "down";
 export type MenuTab = "play" | "settings";
-export type MenuScreen = MenuTab | "chapters" | "chronicles" | "replays";
+export type MenuScreen = MenuTab | "chapters";
 export type PlayCardId = "classic" | "local-duel" | "chapters" | "online-duel";
 export type MenuPanel = Exclude<PlayCardId, "chapters"> | "chapter-preview" | null;
 export type SettingsCategory = "general" | "controls" | "input" | "video" | "audio" | "credits";

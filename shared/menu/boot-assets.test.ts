@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BOOT_ARTWORK, DEFERRED_ARTWORK } from './boot-assets';
-import { CHRONICLES_MAP } from '../chronicles/content';
 import { PLAY_CARDS } from './content';
 import { MENU_ASSETS } from './theme';
 import {
@@ -15,9 +14,8 @@ test('boot waits only for the art of the first screen (Play)', () => {
   for (const [url] of BOOT_ARTWORK) assert.match(url, /-1600\.webp$/, 'boot loads the Play-sized copies');
 });
 
-test('Chronicles and the illustrated sorcerer load behind the menu, not before it', () => {
-  assert.ok(DEFERRED_ARTWORK.includes(CHRONICLES_MAP.src));
-  assert.ok(DEFERRED_ARTWORK.includes(MENU_ASSETS.illustration));
+test('the illustrated sorcerer fallback loads behind the menu', () => {
+  assert.deepEqual(DEFERRED_ARTWORK, [MENU_ASSETS.illustration]);
   for (const source of DEFERRED_ARTWORK) assert.ok(!BOOT_ARTWORK.some(([url]) => url === source));
 });
 

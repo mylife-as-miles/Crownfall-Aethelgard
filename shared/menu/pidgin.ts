@@ -117,7 +117,7 @@ The browser did not allow fullscreen. Try the on-screen button.|Browser no allow
 Switch between the browser window and fullscreen. Browser permissions and a direct button press may be required.|Change between browser window and full screen. Browser fit need permission and make you press the button yourself.
 Fullscreen is unavailable in this browser. The menu follows the browser window.|Full screen no dey available for this browser. Menu go follow the browser window size.
 Resolution Scale|Resolution scale
-Adjust internal 3D resolution in menus, matches and replays. Lower values can improve performance. Menu text and artwork stay sharp.|Adjust 3D resolution for menus, matches and replay. Lower am if you want smoother performance. Menu writing and artwork go still clear.
+Adjust internal 3D resolution in menus and matches. Lower values can improve performance. Menu text and artwork stay sharp.|Adjust 3D resolution for menus and matches. Lower am if you want smoother performance. Menu writing and artwork go still clear.
 Frame Rate Limit|Frame rate limit
 Limit scene updates to reduce rendering work. The actual frame rate also depends on your device and browser.|Set limit for how often scene dey update to reduce work. Your device and browser still determine the frame rate.
 Overall Quality|Overall quality

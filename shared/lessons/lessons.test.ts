@@ -94,8 +94,8 @@ test("a lesson or a step for something missing here is hidden", () => {
   assert.equal(lessonForArea("online", desktop()), null);
   assert.equal(lessonForArea("online", desktop("online"))?.id, "online-duel");
   // The Lessons list: what this build and device offer.
-  assert.deepEqual(listedLessonIds(desktop()), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "settings"]);
-  assert.deepEqual(listedLessonIds(desktop("ealdholt")), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "settings"]);
+  assert.deepEqual(listedLessonIds(desktop()), ["first", "welcome", "play-setup", "match", "chapters", "settings"]);
+  assert.deepEqual(listedLessonIds(desktop("ealdholt")), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "settings"]);
 });
 
 test("the step machine opens a step only on its own signal, and Skip step and Skip lesson always work", () => {

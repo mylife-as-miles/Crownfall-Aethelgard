@@ -11,7 +11,6 @@ import useBootLoading from "./useBootLoading";
 import MenuTransition from "./MenuTransition";
 import MenuDialog from "./MenuDialog";
 import ScreenBoundary from "./ScreenBoundary";
-import Chronicles, { type ChroniclesHandle } from "./Chronicles";
 import { SettingsGrid, SETTINGS_CATEGORIES } from "./SettingsGrid";
 import SettingsDetail from "./SettingsDetail";
 import { MatchSettingsContext, type MatchSettings } from "./play/match-settings";
@@ -37,9 +36,6 @@ import type { LessonId } from "../../shared/lessons/registry";
 import "./styles.css";
 // The motion shared by every screen: light on a selection, panels swinging in, a press sinking (see that file).
 import "./ui-motion.css";
-import type { ReplayEntry } from "../../shared/showcase/types";
-import type { EncyclopediaReplayId } from "../../shared/chronicles/encyclopedia/replays";
-import { encyclopediaReplayEntry } from "./chronicles/replays";
 import type { PlayMode } from "../../shared/play/match";
 import { ONLINE, ONLINE_CARD } from "./play/online/availability"; // [vr-online]
 import { withoutLessonClaims } from "./lessons/card/pad-claim"; // [lessons-ui]
@@ -47,17 +43,11 @@ import { TutorialsMount } from "./lessons/codex/TutorialsMount"; import { codexH
 
 type Panel = MenuPanel | "settings-reset";
 type Screen = MenuScreen | "match";
-const PLAY_LINKS = [
-  { id: "chronicles", label: "Chronicles" },
-  { id: "replays", label: "Match Replays" },
-] as const;
-const optionCount = cards.length + PLAY_LINKS.length;
 
-// A slider sends a change per tick; preferences are written once they settle (and before the page goes away).
+// Write settled preference changes and clear film notices after a short delay.
 const PREFERENCES_WRITE_DELAY_MS = 250;
-// A film that fails closes at once; its notice stays on the menu this long.
 const FILM_NOTICE_MS = 6000;
-const ReplayScreen = lazy(() => import("./ReplayScreen"));
+
 const PlayRoute = lazy(() => import("./play/PlayRoute"));
 const LessonEntry = lazy(() => import("./play/tutorial/LessonEntry")); // [vr-tutorial] the First Lesson
 // [game-lessons] The lessons for every area (lessons/LessonHost.tsx), and their list in Settings.
@@ -123,24 +113,11 @@ export default function App() {
       window.removeEventListener('pointerdown', keyboard, true);
     };
   }, []);
-  const [replayToOpen, setReplayToOpen] = useState<ReplayEntry | null>(null);
-  const [chroniclesReturn, setChroniclesReturn] = useState<string | null>(null);
-  const openReplays = useCallback((entry: ReplayEntry | null, articleId: string | null = null) => {
-    setChroniclesReturn(articleId);
-    setTransitionDirection(1);
-    setReplayToOpen(entry);
-    setScreen("replays");
-  }, []);
-  const watchArticleReplay = (replay: EncyclopediaReplayId, articleId: string) => {
-    void encyclopediaReplayEntry(replay).then(entry => openReplays(entry, articleId),
-      error => console.error("[Chronicles] The game could not be opened.", error));
-  };
   const [playMode, setPlayMode] = useState<PlayMode | "online-duel">("classic"); // [vr-online]
   const [lessonWanted, setLessonWanted] = useState<false | "first" | "knights">(false); // [vr-tutorial] a lesson opens the match on its board
   const [lessonReplay, setLessonReplay] = useState<LessonReplay | null>(null); // [game-lessons] a lesson asked for in Settings
   const [lessonsRevision, setLessonsRevision] = useState(0);
   const [selected, setSelected] = useState<number>(1);
-  const [selectedCard, setSelectedCard] = useState(1);
   const [screen, setScreen] = useState<Screen>("play");
   const activeTab: MenuTab = screen === "settings" ? "settings" : "play";
   const [storyProgress, setStoryProgress] = useState(() => readStoryProgress(menuStorage()));
@@ -177,21 +154,17 @@ export default function App() {
   const boot = useBootLoading(reducedMotion);
   const continueBoot = boot.continueToMenu;
   const retryBoot = boot.retry;
-  const audioBlocked = !openingOpen && (boot.blocking || screen === "match" || screen === "replays");
+  const audioBlocked = !openingOpen && (boot.blocking || screen === "match");
   const audio = useMenuAudio(preferences, audioBlocked);
   const rememberWindowed = useCallback(() => setPreferences(current => ({ ...current, fullscreen: false })), []);
   usePreferredFullscreen(preferences.fullscreen, rememberWindowed);
   // Matches and AI battles mix their own sound; they follow the same Master, Music and Effects settings.
   useEffect(() => { publishMatchAudioPreferences(preferences); }, [preferences]);
-  // The article to reopen is kept only while its game and Chronicles are what is shown.
-  useEffect(() => { if (screen !== "chronicles" && screen !== "replays") setChroniclesReturn(null); }, [screen]);
   const bootKeys = useRef(new Set<string>());
   const bootPadBlocked = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const lastPanel = useRef<Panel>(null);
-  const replayRef = useRef<SettingsPageHandle>(null);
   const chaptersRef = useRef<SettingsPageHandle>(null);
-  const chroniclesRef = useRef<ChroniclesHandle>(null);
   const playRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const settingsRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const detailRef = useRef<SettingsPageHandle>(null);
@@ -214,27 +187,14 @@ export default function App() {
     setPanel(null);
     setChapterJustUnlocked(false);
   }, []);
-  const choosePlayOption = useCallback((index: number) => {
-    setSelected(index);
-    if (index < cards.length) setSelectedCard(index);
-  }, []);
   const selectPlayOption = useCallback((index: number) => {
-    const next = Math.max(0, Math.min(index, optionCount - 1));
-    choosePlayOption(next);
-    playRefs.current[next]?.focus({ preventScroll: true });
-  }, [choosePlayOption]);
+    setSelected(index);
+    playRefs.current[index]?.focus({ preventScroll: true });
+  }, []);
   const movePlay = useCallback((direction: Direction) => {
-    const inCards = selected < cards.length;
-    if (direction === "up") {
-      if (inCards) selectPlayOption(cards.length + Math.min(selected, PLAY_LINKS.length - 1));
-    } else if (direction === "down") {
-      if (!inCards) selectPlayOption(selected - cards.length);
-    } else {
-      const start = inCards ? 0 : cards.length;
-      const count = inCards ? cards.length : PLAY_LINKS.length;
-      const step = direction === "right" ? 1 : -1;
-      selectPlayOption(start + (selected - start + step + count) % count);
-    }
+    if (direction !== "left" && direction !== "right") return;
+    const step = direction === "right" ? 1 : -1;
+    selectPlayOption((selected + step + cards.length) % cards.length);
   }, [selected, selectPlayOption]);
   const selectSettings = useCallback((index: number) => {
     const next = Math.max(0, Math.min(5, index));
@@ -289,12 +249,11 @@ export default function App() {
     else confirmPanel();
   }, [panel, closePanel, confirmPanel]);
   const changeTab = useCallback((direction: number) => {
-    if (screen === "replays" && replayRef.current?.cancel()) return;
     openTab(activeTab === "play" ? "settings" : "play", direction);
-  }, [activeTab, openTab, screen]);
+  }, [activeTab, openTab]);
   const activate = useCallback((index: number) => {
     if (boot.blocking) return;
-    choosePlayOption(index);
+    setSelected(index);
     if (cards[index].id === "classic" || cards[index].id === "local-duel") {
       setPlayMode(cards[index].id as PlayMode);
       setPanel(null);
@@ -309,7 +268,7 @@ export default function App() {
       setPanel(null);
       setScreen("chapters");
     } else setPanel(cards[index].id);
-  }, [boot.blocking, choosePlayOption]);
+  }, [boot.blocking]);
   const previewChapter = useCallback((chapter: ChapterItem) => {
     if (boot.blocking) return;
     // The Prologue entry plays the prologue film (this press is its gesture) and returns here.
@@ -325,20 +284,9 @@ export default function App() {
     if (id === "welcome") openTab("play", -1);
     else if (id === "play-setup" || id === "match") { setPlayMode("classic"); setScreen("match"); }
     else if (id === "chapters") { setTransitionDirection(1); setScreen("chapters"); }
-    else if (id === "chronicles") { setTransitionDirection(1); setScreen("chronicles"); }
     else if (id === "settings") setSettingsCategory(null);
     setLessonReplay({ id, nonce: Date.now(), ...(step ? { step } : {}) });
   }, [boot.blocking, openTab]);
-  const openPlayLink = useCallback((index: number) => {
-    if (boot.blocking) return;
-    const link = PLAY_LINKS[index];
-    if (!link) return;
-    setSelected(cards.length + index);
-    if (link.id === "chronicles") {
-      setTransitionDirection(1);
-      setScreen("chronicles");
-    } else openReplays(null);
-  }, [boot.blocking, openReplays]);
   const back = useCallback(() => {
     // Back skips the opening: to the menu at startup, to the Credits page on a replay.
     if (openingOpen) { openingEvent({ type: "skip" }); return; }
@@ -348,32 +296,18 @@ export default function App() {
     if (panel) { closePanel(); return; }
     setTransitionDirection(-1);
     if (screen === "chapters") { openTab("play", -1); return; }
-    if (screen === "chronicles") {
-      if (!chroniclesRef.current?.cancel()) openTab("play", -1);
-      return;
-    }
-    if (screen === "replays") {
-      if (replayRef.current?.cancel()) return;
-      setReplayToOpen(null);
-      if (chroniclesReturn) setScreen("chronicles");
-      else openTab("play", -1);
-      return;
-    }
     if (screen === "settings" && settingsCategory && detailRef.current?.cancel()) return;
     if (screen === "settings" && settingsCategory) setSettingsCategory(null);
     else if (screen === "settings") openTab("play");
-  }, [panel, screen, settingsCategory, chroniclesReturn, closePanel, openTab, boot.blocking, filmOpen, filmEvent, openingOpen, openingEvent]);
+  }, [panel, screen, settingsCategory, closePanel, openTab, boot.blocking, filmOpen, filmEvent, openingOpen, openingEvent]);
   const activateSelected = useCallback(() => {
     if (boot.blocking) return;
-    if (screen === "replays") replayRef.current?.activate();
-    else if (screen === "chronicles") chroniclesRef.current?.activate();
-    else if (screen === "chapters") chaptersRef.current?.activate();
+    if (screen === "chapters") chaptersRef.current?.activate();
     else if (screen === "settings") {
       if (settingsCategory) detailRef.current?.activate();
       else activateSettings(settingsSelected);
-    } else if (selected < cards.length) activate(selected);
-    else openPlayLink(selected - cards.length);
-  }, [screen, settingsCategory, settingsSelected, selected, activateSettings, activate, boot.blocking, openPlayLink]);
+    } else activate(selected);
+  }, [screen, settingsCategory, settingsSelected, selected, activateSettings, activate, boot.blocking]);
 
   // The film belongs to the Credits page: leaving it by any route closes the film.
   useEffect(() => {
@@ -460,8 +394,6 @@ export default function App() {
     // The film holds focus while it plays; closing it returns focus to the Credits page.
     if (filmOpen) { filmRef.current?.focus(); return; }
     if (panel) return;
-    if (screen === "replays") { replayRef.current?.focus(); return; }
-    if (screen === "chronicles") { chroniclesRef.current?.focus(); return; }
     if (screen === "chapters") { chaptersRef.current?.focus(); return; }
     if (screen === "settings" && settingsCategory) { detailRef.current?.focus(); return; }
     const target = screen === "settings" ? settingsRefs.current[settingsSelected] : playRefs.current[selected];
@@ -563,16 +495,13 @@ export default function App() {
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return;
       if (action === "previousTab" || action === "nextTab") {
         event.preventDefault();
-        if (screen === "chronicles") chroniclesRef.current?.cycle(action === "nextTab" ? 1 : -1);
-        else changeTab(action === "nextTab" ? 1 : -1);
+        changeTab(action === "nextTab" ? 1 : -1);
         return;
       }
       const direction = action && ["left", "right", "up", "down"].includes(action) ? action as Direction : undefined;
       if (direction) {
         event.preventDefault();
-        if (screen === "replays") replayRef.current?.move(direction);
-        else if (screen === "chronicles") chroniclesRef.current?.move(direction);
-        else if (screen === "chapters") chaptersRef.current?.move(direction);
+        if (screen === "chapters") chaptersRef.current?.move(direction);
         else if (screen === "settings") {
           if (settingsCategory) detailRef.current?.move(direction);
           else moveSettings(direction);
@@ -584,15 +513,8 @@ export default function App() {
         const first = action === "first";
         if (screen === "settings" && !settingsCategory) selectSettings(first ? 0 : 5);
         else if (screen === "settings") detailRef.current?.edge?.(!first);
-        else if (screen === "replays") replayRef.current?.edge?.(!first);
-        else if (screen === "chronicles") chroniclesRef.current?.edge?.(!first);
         else if (screen === "chapters") chaptersRef.current?.edge?.(!first);
-        else if (screen === "play") {
-          const inCards = selected < cards.length;
-          const start = inCards ? 0 : cards.length;
-          const end = inCards ? cards.length - 1 : optionCount - 1;
-          selectPlayOption(first ? start : end);
-        }
+        else if (screen === "play") selectPlayOption(first ? 0 : cards.length - 1);
       }
       if (action === "select" && !((event.code === "Enter" || event.code === "Space") && event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
@@ -701,9 +623,7 @@ export default function App() {
             gamepadInputAt.current = time + 350;
           }
         } else if (direction) {
-          if (screen === "replays") replayRef.current?.move(direction);
-          else if (screen === "chronicles") chroniclesRef.current?.move(direction);
-          else if (screen === "chapters") chaptersRef.current?.move(direction);
+          if (screen === "chapters") chaptersRef.current?.move(direction);
           else if (screen === "settings") {
             if (settingsCategory) detailRef.current?.move(direction);
             else moveSettings(direction);
@@ -724,8 +644,7 @@ export default function App() {
         } else if ((pad.buttons[4]?.pressed || pad.buttons[5]?.pressed) && !gamepadShoulderHeld.current) {
           // One tab per press: holding a shoulder button must not lap the tabs every 250 ms.
           gamepadShoulderHeld.current = true;
-          if (screen === "chronicles") chroniclesRef.current?.cycle(pad.buttons[5]?.pressed ? 1 : -1);
-          else changeTab(pad.buttons[5]?.pressed ? 1 : -1);
+          changeTab(pad.buttons[5]?.pressed ? 1 : -1);
           gamepadInputAt.current = time + 250;
         }
       }
@@ -733,7 +652,7 @@ export default function App() {
     };
     frame = requestAnimationFrame(poll);
     return () => cancelAnimationFrame(frame);
-  }, [gamepadConnected, panel, screen, settingsCategory, selected, activateSelected, back, changeTab, movePlay, moveSettings, selectPlayOption, moveDialogFocus, activateDialogSelection, closePanel, boot.blocking, boot.canContinue, boot.degraded, continueBoot, retryBoot, audio.play, audio.unlock, filmOpen, filmEvent, openingOpen, openingEvent]);
+  }, [gamepadConnected, panel, screen, settingsCategory, selected, activateSelected, back, changeTab, movePlay, moveSettings, moveDialogFocus, activateDialogSelection, closePanel, boot.blocking, boot.canContinue, boot.degraded, continueBoot, retryBoot, audio.play, audio.unlock, filmOpen, filmEvent, openingOpen, openingEvent]);
 
   const lessonsPlatform = "desktop" as const;
   const lessonsInput = inputDevice === "keyboard" ? "mouse" as const : "gamepad" as const;
@@ -752,9 +671,9 @@ export default function App() {
   const displayedPanel = panel || lastPanel.current;
   const modalContent = displayedPanel === "settings-reset" ? SETTINGS_RESET_COPY : getModalContent(displayedPanel, chapterPreview);
   const viewKey = screen === "settings" ? `settings:${settingsCategory || "grid"}` : screen;
-  // Chronicles and a match draw their own full stage: the sorcerer and the motes
+  // A match draws its own full stage. The sorcerer and the motes
   // pause and hide beneath them, keeping their renderers for the return.
-  const stageResting = screen === "chronicles" || screen === "match" || screen === "replays";
+  const stageResting = screen === "match";
   const stageSuspended = stageResting || anyFilmOpen;
   // Behind the loading screen, a dialog or a blurred detail page the stage holds
   // its last frame: no WebGL frames and no CSS animation under the blur.
@@ -843,18 +762,9 @@ export default function App() {
 
         <MenuTransition viewKey={viewKey} reducedMotion={reducedMotion} direction={transitionDirection}>
         {screen === "match" ? (
-          <MatchSettingsContext.Provider value={matchSettings}><ScreenBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab("play", -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onWatchReplay={openReplays} onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => openTab("play", -1)} /></Suspense></ScreenBoundary></MatchSettingsContext.Provider>
+          <MatchSettingsContext.Provider value={matchSettings}><ScreenBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab("play", -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => openTab("play", -1)} /></Suspense></ScreenBoundary></MatchSettingsContext.Provider>
         ) : screen === "chapters" ? (
           <Chapters ref={chaptersRef} chapters={chapters} newlyUnlocked={chapterJustUnlocked} selected={chapterSelected} onSelect={setChapterSelected} onPreview={previewChapter} onBack={back} reducedMotion={reducedMotion} />
-        ) : screen === "replays" ? (
-          <ScreenBoundary key="replays" title="Match replays could not be opened" message="Reload to try the replay viewer again." onBack={back}>
-            <Suspense fallback={<div className="replay-loading" role="status">{t("Opening replay…")}</div>}>
-              <ReplayScreen entry={replayToOpen} ref={replayRef} onBack={back} reducedMotion={reducedMotion} quality={threeLevelQuality(preferences.quality)}
-                automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} />
-            </Suspense>
-          </ScreenBoundary>
-        ) : screen === "chronicles" ? (
-          <Chronicles ref={chroniclesRef} onBack={back} reducedMotion={reducedMotion} quality={threeLevelQuality(preferences.quality)} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} bindings={preferences.bindings} prologueWatched={hasWatchedPrologue(storyProgress)} onWatchReplay={watchArticleReplay} reopenArticle={chroniclesReturn} effectsOutput={audio.effectsOutput} />
         ) : screen === "settings" ? (
           settingsCategory ? <SettingsDetail
             ref={detailRef}
@@ -881,15 +791,6 @@ export default function App() {
           />
         ) : (<>
         {screen === "play" && !panel && !boot.blocking && <Suspense fallback={null}><LessonEntry onStart={(lesson) => { setPlayMode("classic"); setLessonWanted(lesson); setPanel(null); setScreen("match"); }} /></Suspense> /* [vr-tutorial] */}
-        <div className="play-links" role="group" aria-label={t("More play options")}>
-          {PLAY_LINKS.map((link, index) => {
-            const option = cards.length + index;
-            return <button key={link.id} type="button" data-play-link={link.id} className={selected === option ? "is-selected" : ""}
-              ref={element => { playRefs.current[option] = element; }} onFocus={() => setSelected(option)} onClick={() => openPlayLink(index)}>
-              {t(link.label)}
-            </button>;
-          })}
-        </div>
         <section className="game-cards" aria-label="Play options">
           {cards.map((card, index) => (
             <button
@@ -898,7 +799,7 @@ export default function App() {
                 playRefs.current[index] = element;
               }}
               type="button"
-              tabIndex={selectedCard === index ? 0 : -1}
+              tabIndex={selected === index ? 0 : -1}
               className={`game-card card-${card.artwork} ${selected === index ? "is-selected" : ""}`}
               aria-label={t(card.label)}
               aria-pressed={selected === index}
@@ -906,9 +807,9 @@ export default function App() {
                 if (
                   event.pointerType === "mouse" &&
                   (event.movementX !== 0 || event.movementY !== 0)
-                ) choosePlayOption(index);
+                ) setSelected(index);
               }}
-              onFocus={() => choosePlayOption(index)}
+              onFocus={() => setSelected(index)}
               onClick={() => activate(index)}
             >
               <span className="card-art" aria-hidden="true" />

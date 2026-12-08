@@ -46,7 +46,7 @@ test("every binding is read by a probe the host knows, through selectors the pag
 
 test("desktop offers the active lessons and omits House Ealdholt", () => {
   const ids = (has: Parameters<typeof lessonsListRows>[0]) => lessonsListRows(has, "en").map(row => row.id);
-  assert.deepEqual(ids([]), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "settings"]);
+  assert.deepEqual(ids([]), ["first", "welcome", "play-setup", "match", "chapters", "settings"]);
   reportLessonCapability("ealdholt", true);
   try { assert.ok(!ids(lessonsPlace()).includes("ealdholt")); }
   finally { reportLessonCapability("ealdholt", false); }

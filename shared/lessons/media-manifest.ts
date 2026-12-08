@@ -39,9 +39,6 @@ export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.f
   "chapters.prologue": clip("chapters-browse", "The pointer moves along the chapters.", [0.5, 0.5]),
   "chapters.back": clip("chapters-back", "The pointer presses Back to leave Chapters.", [0.1, 0.1]),
 
-  "chronicles.eras": clip("chronicles-eras", "The pointer turns Chronicles to another era, The Interregnum.", [0.4, 0.15]),
-  "chronicles.record": clip("chronicles-record", "On the era's timeline, the pointer opens a record.", [0.3, 0.85]),
-  "chronicles.back": clip("chronicles-back", "The pointer presses Back to leave Chronicles.", [0.1, 0.1]),
 
 
   "settings.general": clip("settings-general", "The pointer presses the General tile in Settings.", [0.3, 0.45]),

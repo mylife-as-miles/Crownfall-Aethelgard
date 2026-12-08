@@ -264,8 +264,6 @@
 .hud .match-chronicle { width: 100%; margin: 16px 0 0; padding: 12px 4px 4px; border-block: 1px solid color-mix(in srgb, var(--army-tint, #b5b2ac) 34%, transparent); text-align: left; }
 .hud .match-chronicle h3 { margin: 0 0 8px; font-family: var(--hud-condensed); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--army-tint, #b5b2ac) 55%, #d8cfbd); }
 .hud .match-chronicle p { margin: 0 0 8px; color: var(--hud-text); font-size: 14px; font-weight: 300; line-height: 1.45; }
-.hud .hud-result-notice { margin: 10px 0 0; color: var(--hud-heading); font-size: 13px; }
-.hud .hud-result-notice:empty { margin: 0; }
 .hud .hud-result-actions { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-top: 16px; }
 .match-experience .hud .hud-result-actions button.hud-tile { flex: 1 1 auto; justify-content: center; }
 .match-experience .hud .hud-result-actions button.hud-cta { flex: 1 0 100%; margin-top: 4px; }

@@ -25,6 +25,7 @@ const VILLAGE_FILES: readonly PublicBuildRule[] = [
 export function publicBuildRules(context: PublicBuildContext): readonly PublicBuildRule[] {
   const village = context.shipsVillage ? [] : VILLAGE_FILES;
   return [
+    { prefix: 'assets/chronicles/', reason: 'art and scenery for the retired Chronicles screen' },
     { prefix: 'derived-assets.json', reason: 'build-time record of the generated copies (read by check:sync only)' },
     ...village,
     ...(context.shipsVillage ? [] : [{ prefix: 'assets/legacy/ealdholt-loading.webp', reason: 'village loading screen art (AethelgardPreview only)' }]),
@@ -34,7 +35,8 @@ export function publicBuildRules(context: PublicBuildContext): readonly PublicBu
 
 export function excludedFromBuild(path: string, rules: readonly PublicBuildRule[]): PublicBuildRule | undefined {
   const normalized = path.split(sep).join('/').replace(/^\/+/u, '');
-  return rules.find((rule) => (rule.prefix !== undefined && (normalized === rule.prefix || (rule.prefix.endsWith('/') && normalized.startsWith(rule.prefix))))
+  return rules.find((rule) => (rule.prefix !== undefined && (normalized === rule.prefix
+    || (rule.prefix.endsWith('/') && (normalized === rule.prefix.slice(0, -1) || normalized.startsWith(rule.prefix)))))
     || (rule.pattern !== undefined && rule.pattern.test(normalized)));
 }
 

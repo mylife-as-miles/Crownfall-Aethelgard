@@ -49,13 +49,7 @@ Asset failures show Retry/Continue controls. A failed model can retry without ch
 
 ## Play navigation
 
-Chronicles and Match Replays open from the links above the four Play cards. Arrow keys and the controller D-pad move between choices. Up and Down move between the links and cards. Home and End jump to the first or last item in the current row. Enter opens the selected item. Escape returns from Settings or a Play destination. Q and E switch between Play and Settings.
-
-## Chronicles recovery
-
-If the 3D view cannot load, the flat painting keeps the same approved records and Back controls. A shared notice explains the failure and asks the viewer to return to Play and reopen Chronicles to retry. The broader archive hall and later collections are still in progress; see [the current checkpoint](../docs/chronicles/WORK_STATUS.md).
-
-The focused production check is `CROWNFALL_TEST_URL=http://localhost:5196 node scripts/verify-chronicles-fallback.mjs` with the built app served on that URL. It disables WebGL only in its browser session and verifies the visible notice, record content, layout and Back at 1280×720 and 844×390. Fresh results and captures are in [artifacts/chronicles/recovery-2026-10-30/](artifacts/chronicles/recovery-2026-10-30/).
+Left and Right on the keyboard or controller move between the four Play modes. Home and End select the first or last card. Enter opens the selection. Escape returns from Settings or a Play destination. Q and E switch between Play and Settings.
 
 ## Chapters
 
@@ -65,13 +59,11 @@ The slots are numbered Chapter 01–14 because final campaign titles and dedicat
 
 `src/chapters-content.ts` configures the slots and spatial navigation. `artifacts/chapters/` contains actual-GLB selector screenshots at 1280×720, 1920×1080 and 844×390, selected-lock states and navigation verification. Its earlier preview images and flow recording predate the shared modal treatment; use `artifacts/modals/` for current chapter preview and dialog-flow visuals. The reference image remains outside the repository. The earlier full-menu recording in `artifacts/motion/` predates this selector and the common modal; its selector and dialog steps are historical. The Chapters recording shows selector navigation, while the latest modal recording shows current dialogs. Capture performance settings are disclosed in `captures.json`.
 
-## Match Replays
-
-Open Match Replays from Play to view the local archive. It holds up to twelve completed matches or imported PGN and JSON records. You can play, seek, export and delete recordings on this device. Classic and Local Duel results offer Watch Replay and Save Replay. Back returns to Play or to the Chronicles article that opened the replay. The replay rules and 3D stage load on entry. See [the replay contract](../docs/PLAY_REPLAYS.md).
+## Menu transitions
 
 Screen changes use a short fade and directional glide, with restrained card staggering. The exit view is a noninteractive DOM snapshot, keeping incoming refs and state live without duplicate React trees. Interrupted changes settle on the latest request, with no queued tour of skipped screens. The nav highlight moves between fixed tab bounds. Selection/press feedback, changing descriptions, arena-image crossfades, background defocus and native dialog enter/exit complete the motion. Both the OS reduced-motion preference and the in-app switch remove this choreography immediately. Scrollbars use recessed bronze rails and amber thumbs while retaining native scrolling.
 
-`artifacts/showcase-functional/` contains current exhibition, arena and replay captures and browser verification at desktop and landscape sizes. `artifacts/showcase/` records the earlier preview-only implementation. `artifacts/motion/menu-transitions.webm` records the menu sequence; its renderer settings and preparation trim are disclosed in `recording.json`. Browser motion checks do not establish physical-device GPU performance. Visual review uses the user's subjective 9/10 target.
+`artifacts/motion/menu-transitions.webm` records the menu sequence; its renderer settings and preparation trim are disclosed in `recording.json`. Browser motion checks do not establish physical-device GPU performance. Visual review uses the user's subjective 9/10 target.
 
 ## Shared modals
 

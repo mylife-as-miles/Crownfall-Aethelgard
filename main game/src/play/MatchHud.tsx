@@ -78,9 +78,6 @@ export interface MatchHudActions {
   confirmPromotion(): void;
   /** Back out of the promotion picker: nothing is played, and the Pawn is in hand again. */
   cancelPromotion(): void;
-  /** Absent where a replay cannot be watched from here. */
-  watchReplay?(): void;
-  saveReplay(): void;
   playAgain(): void;
   changeBattlefield(): void;
   /** Hand the keyboard back to the board. */
@@ -107,10 +104,6 @@ export interface MatchHudProps {
   promotionFocus?: PromotionKind;
   muted: boolean;
   brightness: number;
-  /** A finished match's replay is ready to watch or save; `saving` while it is being written; what came of saving. */
-  replayReady: boolean;
-  savingReplay: boolean;
-  replayNotice: string;
   /** What the battle meant (shared/play/chronicle.ts), written by the ending, shown under the result. */
   chronicle?: Chronicle | null;
   /** The question being asked, if any, and its two answers. */
@@ -205,7 +198,7 @@ function Plate({ side, army, foe, role, state, lit, clock, low, snapshot }: {
 
 export default function MatchHud({
   config, armies, snapshot, clocks, reducedMotion, conclusion, fighting, promotion, promotionFocus = "q", muted, brightness,
-  replayReady, savingReplay, replayNotice, chronicle, confirm, onConfirmCancel, onConfirmAccept, actions, pauseOpen, queued, viewFound, children,
+  chronicle, confirm, onConfirmCancel, onConfirmAccept, actions, pauseOpen, queued, viewFound, children,
 }: MatchHudProps) {
   const { t, locale } = useMenuLocale();
   const prompts = useInputPrompts();
@@ -464,12 +457,7 @@ export default function MatchHud({
             <span className="hud-stat"><b>{formatClock(snapshot?.elapsed.totalMs ?? 0)}</b><i>{t("min")}</i></span>
           </div>
           {chronicle && <section className="match-chronicle" aria-label="Chronicle of the battle"><h3>{chronicle.title}</h3>{chronicle.lines.map((line, index) => <p key={index}>{line}</p>)}</section>}
-          <p className="hud-result-notice" aria-live="polite">{replayNotice}</p>
           <div className="hud-result-actions">
-            {replayReady && <>
-              <button type="button" className="hud-tile" disabled={!actions.watchReplay} onClick={() => actions.watchReplay?.()}><Glyph name="watch" /><span className="hud-label">{t("Watch Replay")}</span></button>
-              <button type="button" className="hud-tile" disabled={savingReplay} onClick={actions.saveReplay}><Glyph name="save" /><span className="hud-label">{t("Save Replay")}</span></button>
-            </>}
             <button type="button" className="hud-tile" onClick={actions.changeBattlefield}><Glyph name="field" /><span className="hud-label">{t("Change battlefield")}</span></button>
             <button type="button" className="hud-cta" data-hud-primary="" onClick={actions.playAgain}><span>{t("Play again")}</span><Arrow /></button>
           </div>

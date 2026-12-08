@@ -192,29 +192,6 @@ a {
 .hide-control-hints .settings-prompt,
 .hide-control-hints .settings-footer-key,
 .hide-control-hints .settings-footer-hint { display: none; }
-.play-links {
-  position: absolute;
-  z-index: 3;
-  top: 20.6cqh;
-  left: 10.86cqw;
-  display: flex;
-  align-items: center;
-  gap: 0.6cqw;
-}
-.play-links button {
-  padding: 0.6cqh 0.9cqw;
-  min-height: 3.8cqh;
-  border: 1px solid #9b784f77;
-  background: #1b130cdb;
-  color: #ded2bd;
-  font: inherit;
-  font-size: max(0.94cqw, 12px);
-  cursor: pointer;
-}
-.play-links button:is(:hover, :focus-visible, .is-selected) {
-  border-color: #d99c50;
-  color: #f4ce95;
-}
 .game-cards {
   position: absolute;
   z-index: 2;

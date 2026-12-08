@@ -42,7 +42,6 @@ export const DESKTOP_AREAS: readonly { readonly area: LessonArea; readonly probe
   { area: "play-setup", probe: { present: ".match-setup" } },
   { area: "legacy-ealdholt", probe: { present: ".legacy-layer.is-active .ealdholt-preview[data-ealdholt-mode='inherited'][data-ealdholt-step='village'][data-ealdholt-world='ready']" } },
   { area: "chapters", probe: { present: ".chapters-screen" } },
-  { area: "chronicles", probe: { present: ".chronicles-screen[data-load='ready'], .chronicles-screen:not([data-load])" } },
   // Welcome starts on Play and finishes on the General settings page.
   { area: "menu", probe: { present: ".game-cards, .settings-grid, .settings-detail--general" } },
   { area: "settings", probe: { present: ".settings-grid" } },
@@ -82,12 +81,9 @@ export const DESKTOP_SIGNALS: Readonly<Record<string, Probe>> = {
   "match.moved": { grows: ".match-ledger .hud-ply" },
   "match.flip": { any: [{ click: ".hud-tile[aria-keyshortcuts='F']" }, { key: ["KeyF"] }] },
   "match.paused": { present: ".match-pause" },
-  // Chapters, Chronicles, Settings
+  // Chapters and Settings
   "chapters.browse": { changed: ".chapter-tile.is-selected", attr: "data-chapter-id" },
   "chapters.left": { any: [{ absent: ".chapters-screen" }, { present: "main.menu-shell:not([data-opening-film='closed'])" }] },
-  "chronicles.browse": { changed: ".chronicles-screen", attr: "data-focus" },
-  "chronicles.record": { present: ".chronicles-record" },
-  "chronicles.left": { absent: ".chronicles-screen" },
   "settings.general": { present: ".settings-detail--general" },
   "settings.language": { any: [{ present: ".settings-row.is-selected[data-setting='language']" }, { click: "[data-setting='language']" }] },
   "settings.left": { absent: ".settings-detail" },
@@ -117,9 +113,6 @@ export const DESKTOP_TARGETS: Readonly<Record<string, readonly string[]>> = {
   "match.pause": [".hud-tile--pause"],
   "chapters.grid": [".chapters-grid"],
   "chapters.back": [".chapters-back"],
-  "chronicles.timeline": [".chronicles-timeline", ".chronicles-tabs"],
-  "chronicles.records": [".chronicles-articles", ".chronicles-record-slot"],
-  "chronicles.back": [".chronicles-footer-button[aria-label='Back']", ".chronicles-footer"],
   "settings.general": [".settings-tile:first-child"],
   "settings.language": ["[data-setting='language']"],
   "settings.back": [".settings-detail-footer .settings-footer-button:first-child", ".settings-detail-footer"],

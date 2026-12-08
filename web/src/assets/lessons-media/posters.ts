@@ -5,9 +5,6 @@
 export const LESSON_MEDIA_POSTERS: Readonly<Record<string, string>> = {
   "chapters-back": new URL("./chapters-back.webp", import.meta.url).href,
   "chapters-browse": new URL("./chapters-browse.webp", import.meta.url).href,
-  "chronicles-back": new URL("./chronicles-back.webp", import.meta.url).href,
-  "chronicles-eras": new URL("./chronicles-eras.webp", import.meta.url).href,
-  "chronicles-record": new URL("./chronicles-record.webp", import.meta.url).href,
   "match-flip": new URL("./match-flip.webp", import.meta.url).href,
   "match-move": new URL("./match-move.webp", import.meta.url).href,
   "match-pause": new URL("./match-pause.webp", import.meta.url).href,

@@ -7,9 +7,6 @@ export interface LessonMediaFiles { readonly video?: string; readonly poster: st
 export const LESSON_MEDIA_FILES: Readonly<Record<string, LessonMediaFiles>> = {
   "chapters-back": { video: new URL("./chapters-back.webm", import.meta.url).href, poster: new URL("./chapters-back.webp", import.meta.url).href },
   "chapters-browse": { video: new URL("./chapters-browse.webm", import.meta.url).href, poster: new URL("./chapters-browse.webp", import.meta.url).href },
-  "chronicles-back": { video: new URL("./chronicles-back.webm", import.meta.url).href, poster: new URL("./chronicles-back.webp", import.meta.url).href },
-  "chronicles-eras": { video: new URL("./chronicles-eras.webm", import.meta.url).href, poster: new URL("./chronicles-eras.webp", import.meta.url).href },
-  "chronicles-record": { video: new URL("./chronicles-record.webm", import.meta.url).href, poster: new URL("./chronicles-record.webp", import.meta.url).href },
   "match-flip": { video: new URL("./match-flip.webm", import.meta.url).href, poster: new URL("./match-flip.webp", import.meta.url).href },
   "match-move": { video: new URL("./match-move.webm", import.meta.url).href, poster: new URL("./match-move.webp", import.meta.url).href },
   "match-pause": { video: new URL("./match-pause.webm", import.meta.url).href, poster: new URL("./match-pause.webp", import.meta.url).href },

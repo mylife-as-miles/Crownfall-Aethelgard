@@ -16,6 +16,7 @@ test('desktop builds keep runtime assets and omit developer records', () => {
   for (const path of ['models/crownfall-sorcerer.glb', 'models/crownfall-sorcerer-menu.glb', 'fonts/7cHpv4kjgoGqM7EPCw.woff2', 'fonts/7cHpv4kjgoGqM7EPCw.ttf',
     'assets/environments/card-new-1600.webp', 'assets/environments/card-new.webp', 'assets/play/kingdoms/korvenia.webp', 'assets/legacy/environment/textures/stone.png',
     CREDITS_FILM.src, ...Object.values(OPENING_FILMS).filter((film) => film !== OPENING_FILMS.ealdholt).map((film) => film.src), 'gameport/scene-01/arena.glb']) assert.ok(kept(desktop, path), path);
+  assert.ok(!kept(desktop, 'assets/chronicles/chronicles-map.webp'));
   assert.ok(!kept(desktop, 'assets/legacy/ealdholt-loading.webp'));
   assert.ok(!kept(desktop, OPENING_FILMS.ealdholt.src));
 });
@@ -31,6 +32,8 @@ test('the village files ship only with the release village', () => {
 
 test('prefix rules match whole path segments only', () => {
   assert.ok(kept(desktop, 'derived-assets.json.bak'));
+  assert.ok(kept(desktop, 'assets/chronicles-backup/map.webp'));
+  assert.ok(!kept(desktop, 'assets/chronicles'));
 });
 
 test('no app source names a file its build leaves out', async () => {
@@ -56,7 +59,7 @@ test('no app source names a file its build leaves out', async () => {
   };
   // Village files are named by code that only runs on the village route, which builds without the village drop
   // (VILLAGE_ROUTE_BUILT); so this check uses the rules of a build that ships the village.
-  const ignore = /\/derived-assets\.ts$|credits-film\.ts$/u;
+  const ignore = /\/(?:derived-assets|credits-film)\.ts$|^main game\/src\/chronicles\//u;
   await check(['main game/src', 'shared/menu', 'shared/play', 'shared/legacy'], publicBuildRules({ shipsVillage: true }), ignore);
 });
 

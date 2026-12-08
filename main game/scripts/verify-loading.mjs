@@ -61,18 +61,17 @@ try {
     return state;
   };
 
-  // Hold a Home image that is not on the initial Play screen, plus every font.
-  // The gate must preload the full first-use menu, rather than only visible art.
+  // Hold a Play card and the menu fonts to check the initial loading gate.
   {
     const page = await createPage({ reducedMotion: "no-preference" });
     const imageGate = deferred(), fontGate = deferred(), imageStarted = deferred(), fontStarted = deferred();
     const images = new Set();
     page.on("response", (response) => { const path = new URL(response.url()).pathname; if (/\/assets\/(home|environments|chronicles)\//.test(path) && response.ok()) images.add(path); });
-    await page.route((address) => address.pathname === "/assets/home/my-legacy.webp", async (route) => { imageStarted.resolve(); await imageGate.promise; await route.continue(); });
-    await page.route((address) => /\/fonts\/.*\.ttf$/.test(address.pathname), async (route) => { fontStarted.resolve(); await fontGate.promise; await route.continue(); });
+    await page.route((address) => address.pathname === "/assets/environments/card-browse-1600.webp", async (route) => { imageStarted.resolve(); await imageGate.promise; await route.continue(); });
+    await page.route((address) => /\/fonts\/.*\.(woff2|ttf)$/.test(address.pathname), async (route) => { fontStarted.resolve(); await fontGate.promise; await route.continue(); });
     await page.goto(url("none"), { waitUntil: "domcontentloaded" });
     await bounded(Promise.all([imageStarted.promise, fontStarted.promise]), "initial image/font requests");
-    await stillLoading(page, "delayed Home artwork and fonts");
+    await stillLoading(page, "delayed Play artwork and fonts");
     for (const key of ["q", "ArrowRight", "Enter", "e"]) await page.keyboard.press(key);
     await page.evaluate(() => { window.__loadingPadButtons = [5]; });
     await page.waitForTimeout(400);
@@ -99,7 +98,7 @@ try {
         if (loader) window.__loadingExitStates.push({ state: loader.dataset.loadingState, menuInert: !!document.querySelector(".main-nav")?.closest("[inert]") });
       }).observe(document.querySelector(".loading-screen"), { attributes: true, attributeFilter: ["data-loading-state"] });
     });
-    // Boot waits for the Play cards' art only (U-05): nothing from Home or Chronicles has been fetched yet.
+    // The four card images gate the initial screen.
     const bootCards = ["/assets/environments/card-new-1600.webp", "/assets/environments/card-resume-1600.webp", "/assets/environments/card-load-1600.webp", "/assets/environments/card-browse-1600.webp"];
     assert.deepEqual([...images].filter((path) => !path.includes("card-host")).sort(), [...bootCards].sort());
     fontGate.resolve();
@@ -107,15 +106,12 @@ try {
     const exits = await page.evaluate(() => window.__loadingExitStates);
     assert.ok(exits.some((state) => state.state === "leaving" && state.menuInert), "normal completion must coordinate its visual exit while retaining the interaction gate");
     states.push({ label: "normal coordinated loading exit", exits });
-    // Home and Chronicles art follows behind the open menu.
-    const deferred = ["/assets/home/my-legacy.webp", "/assets/chronicles/chronicles-map.webp", "/assets/home/herald-board.webp"];
-    for (let tries = 0; tries < 100 && !deferred.every((path) => images.has(path)); tries++) await page.waitForTimeout(100);
-    assert.deepEqual([...images].filter((path) => !path.includes("card-host")).sort(), [...bootCards, ...deferred].sort());
+    assert.deepEqual([...images].filter(path => !path.includes("card-host")).sort(), [...bootCards].sort());
     assert.equal(await page.getByRole("tab", { name: "Play", exact: true }).getAttribute("aria-selected"), "true");
     await page.keyboard.press("ArrowRight");
     assert.equal(await page.getByRole("button", { name: "Chapters", exact: true }).getAttribute("aria-pressed"), "true");
     await page.close();
-    record("The four Play card images and the fonts gate the full menu (Home and Chronicles art follows behind it); loading blocks keyboard/gamepad actions, fits desktop/landscape and enables navigation only after readiness");
+    record("The four Play card images and the fonts gate the full menu; loading blocks keyboard/gamepad actions, fits desktop/landscape and enables navigation only after readiness");
   }
 
   {
@@ -232,7 +228,7 @@ try {
   for (const kind of ["image", "font"]) {
     const page = await createPage({ expectedFailure: true });
     const attempted = deferred();
-    await page.route((address) => kind === "image" ? address.pathname === "/assets/chronicles/chronicles-map.webp" : /\/fonts\/.*\.ttf$/.test(address.pathname), async (route) => { attempted.resolve(); await route.abort("failed"); });
+    await page.route((address) => kind === "image" ? address.pathname === "/assets/chronicles/chronicles-map.webp" : /\/fonts\/.*\.(woff2|ttf)$/.test(address.pathname), async (route) => { attempted.resolve(); await route.abort("failed"); });
     await page.goto(url("none"), { waitUntil: "domcontentloaded" });
     await bounded(attempted.promise, `failed ${kind}`);
     await waitForBootReady(page, { continueOnFailure: true, timeout: 30000 });

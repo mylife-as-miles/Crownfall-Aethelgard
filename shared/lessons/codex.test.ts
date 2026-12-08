@@ -15,7 +15,7 @@ class RefusingStorage { getItem(): string | null { throw new Error("denied"); } 
 
 const ids = (place: ReturnType<typeof placeOf>) => codexCategories(place).map(category => category.id);
 
-test("desktop without the village: Basics, The Battle, Chronicles and Story; no My Legacy, Headset or Online", () => {
+test("desktop without the village offers Basics, The Battle, and Chapters", () => {
   assert.deepEqual(ids(placeOf("desktop", [])), ["basics", "battle", "story"]);
 });
 
@@ -67,8 +67,8 @@ test("an entry's title, line, how-to line and voice key", () => {
 
 test("findCodexEntry: the step's entry, else the lesson's first, else null", () => {
   const place = placeOf("desktop", []);
-  assert.equal(findCodexEntry(place, "chronicles", "record")?.id, "chronicles.record");
-  assert.equal(findCodexEntry(place, "chronicles")?.id, "chronicles.eras");
+  assert.equal(findCodexEntry(place, "chapters", "back")?.id, "chapters.back");
+  assert.equal(findCodexEntry(place, "chapters")?.id, "chapters.prologue");
   assert.equal(findCodexEntry(place, "first")?.id, "first");
   assert.equal(findCodexEntry(place, "ealdholt"), null);
 });
@@ -93,11 +93,11 @@ test("a lesson taken to the end has no new entries; a tab counts its new ones", 
   forgetCodexVisit();
   const storage = new MemoryStorage();
   const story = codexCategories(placeOf("desktop", [])).find(category => category.id === "story")!;
-  assert.equal(newCount(story, storage), 5);
-  writeLessonsRecord(storage, "chapters", "completed");
-  assert.equal(newCount(story, storage), 3);
-  markCodexSeen(story.entries.find(entry => entry.lesson === "chronicles")!, storage);
   assert.equal(newCount(story, storage), 2);
+  markCodexSeen(story.entries[0]!, storage);
+  assert.equal(newCount(story, storage), 1);
+  writeLessonsRecord(storage, "chapters", "completed");
+  assert.equal(newCount(story, storage), 0);
 });
 
 test("without storage, or with refused storage, the codex works and remembers for this visit", () => {

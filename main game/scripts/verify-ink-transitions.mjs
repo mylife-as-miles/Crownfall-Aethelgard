@@ -59,10 +59,7 @@ try {
   await page.locator('dialog[open]').waitFor();
   await pose(page, '[data-story-introduction]', 'chapter-one');
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Chronicles', exact: true }).click();
-  await pose(page, '.menu-transition-live', 'chronicles');
-  // Interrupt a reveal and navigate away: no invisible layer may block the menu.
-  await page.keyboard.press('Escape'); await page.getByRole('tab', { name: 'Play', exact: true }).click();
+  // Interrupt a Chapters reveal and check that the Play menu remains reachable.
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page.keyboard.press('Escape');
   await page.getByRole('region', { name: 'Play options', exact: true }).waitFor();

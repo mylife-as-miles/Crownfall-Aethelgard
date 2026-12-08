@@ -1,6 +1,6 @@
 /**
  * The Tutorials codex: every lesson, looked up at any time (main game/src/lessons/codex). The lessons are grouped in
- * tabs (Basics, The Battle, My Legacy, Chronicles and Story, Online); a tab holds one entry per lesson step,
+ * tabs (Basics, The Battle, My Legacy, Chapters, Online); a tab holds one entry per lesson step,
  * with the step's title (here, in the six languages) and George's line for it (lines.ts). What the codex shows here is
  * what the lessons offer here: the same capability checks as the Lessons list (plan.ts `listedLessons`), so a build
  * without the village has no My Legacy tab.
@@ -29,7 +29,7 @@ export const CODEX_CATEGORIES: readonly { readonly id: CodexCategoryId; readonly
   { id: "basics", sources: [{ lesson: "welcome" }, { lesson: "settings" }] },
   { id: "battle", sources: [{ lesson: "play-setup" }, { lesson: "match" }, { lesson: "first" }] },
   { id: "legacy", sources: [{ lesson: "ealdholt" }] },
-  { id: "story", sources: [{ lesson: "chapters" }, { lesson: "chronicles" }] },
+  { id: "story", sources: [{ lesson: "chapters" }] },
   { id: "online", sources: [{ lesson: "online-duel" }] },
 ]);
 
@@ -95,7 +95,7 @@ export const CODEX_CATEGORY_NAMES: Readonly<Record<CodexCategoryId, Six>> = {
   basics: ["Basics", "Lo básico", "Les bases", "基础", "基本", "Di basics"],
   battle: ["The Battle", "La batalla", "La bataille", "战斗", "戦い", "Di battle"],
   legacy: ["My Legacy", "Mi legado", "Mon héritage", "我的传承", "我が遺産", "My Legacy"],
-  story: ["Chronicles and Story", "Crónicas e historia", "Chroniques et histoire", "编年史与故事", "年代記と物語", "Chronicles and Story"],
+  story: ["Chapters", "Capítulos", "Chapitres", "章节", "チャプター", "Chapters"],
   online: ["Online", "En línea", "En ligne", "在线", "オンライン", "Online"],
 };
 
@@ -151,9 +151,6 @@ export const CODEX_STEP_TITLES: Readonly<Record<string, Six>> = {
   "match.pause": ["The pause menu", "El menú de pausa", "Le menu pause", "暂停菜单", "一時停止メニュー", "Di pause menu"],
   "chapters.prologue": ["The chapters", "Los capítulos", "Les chapitres", "章节", "チャプター", "Di chapters"],
   "chapters.back": ["Leaving Chapters", "Salir de Capítulos", "Quitter les Chapitres", "离开章节", "チャプターを出る", "Comot from Chapters"],
-  "chronicles.eras": ["The eras", "Las eras", "Les époques", "时代", "時代", "Di eras"],
-  "chronicles.record": ["A record", "Un registro", "Un récit", "一则记录", "記録", "One record"],
-  "chronicles.back": ["Leaving Chronicles", "Salir de Crónicas", "Quitter les Chroniques", "离开编年史", "年代記を出る", "Comot from Chronicles"],
   "settings.general": ["General", "General", "Général", "常规", "一般", "General"],
   "settings.language": ["Language", "Idioma", "Langue", "语言", "言語", "Language"],
   "settings.back": ["Leaving Settings", "Salir de Ajustes", "Quitter les Paramètres", "离开设置", "設定を出る", "Comot from Settings"],

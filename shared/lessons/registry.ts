@@ -14,12 +14,12 @@
  */
 
 export type LessonId =
-  | "first" | "welcome" | "ealdholt" | "play-setup" | "match" | "chapters" | "chronicles" | "settings"
+  | "first" | "welcome" | "ealdholt" | "play-setup" | "match" | "chapters" | "settings"
   | "online-duel";
 
 /** Where in the game a lesson is offered. */
 export type LessonArea =
-  | "menu" | "legacy-ealdholt" | "play-setup" | "match" | "match-board" | "chapters" | "chronicles" | "settings"
+  | "menu" | "legacy-ealdholt" | "play-setup" | "match" | "match-board" | "chapters" | "settings"
   | "online";
 
 export type LessonPlatform = "desktop";
@@ -129,13 +129,6 @@ export const LESSONS: readonly LessonDef[] = Object.freeze([
     id: "chapters", area: "chapters", milestone: 1, platforms: ["desktop"], runtime: "steps", steps: [
       step("prologue", "chapters.browse", "chapters.grid", hover),
       step("back", "chapters.left", "chapters.back", press),
-    ],
-  },
-  {
-    id: "chronicles", area: "chronicles", milestone: 1, platforms: ["desktop"], runtime: "steps", steps: [
-      step("eras", "chronicles.browse", "chronicles.timeline", press),
-      step("record", "chronicles.record", "chronicles.records", press),
-      step("back", "chronicles.left", "chronicles.back", press),
     ],
   },
   {

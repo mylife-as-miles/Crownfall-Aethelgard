@@ -169,7 +169,7 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "いつでも一時停止できます。設定、やり直し、あるいは退出も。",
     "Pause anytime you need: settings, fresh start, or di way out.",
   ],
-  // Chapters, Chronicles, Settings
+  // Chapters and Settings
   "chapters.prologue": [
     "The story is told in chapters. It begins with the *Prologue*.",
     "La historia se cuenta en capítulos. Empieza con el *prólogo*.",
@@ -185,30 +185,6 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "看完它，下一章便会开启。随时回来。",
     "見終えれば次のチャプターが開きます。いつでも戻ってきてください。",
     "Watch am, and di next chapter go open. Come back anytime you like.",
-  ],
-  "chronicles.eras": [
-    "The *Chronicles* keep this land's history. Move along the eras.",
-    "Las *Crónicas* guardan la historia de esta tierra. Recorre las eras.",
-    "Les *Chroniques* gardent l’histoire de ces terres. Parcourez les époques.",
-    "*编年史*记载着这片土地的历史。沿着各个时代前行。",
-    "*年代記*はこの地の歴史を記しています。時代をたどってください。",
-    "Di *Chronicles* hold di history of dis land. Move along di eras.",
-  ],
-  "chronicles.record": [
-    "Open a record, to read what happened there.",
-    "Abre un registro para leer lo que ocurrió allí.",
-    "Ouvrez un récit, pour lire ce qui s’y est passé.",
-    "打开一则记录，读一读那里发生的事。",
-    "記録を開いて、そこで起きたことを読んでください。",
-    "Open one record, make you read wetin happen there.",
-  ],
-  "chronicles.back": [
-    "Leave when you wish. The history will wait for you.",
-    "Sal cuando quieras. La historia te esperará.",
-    "Partez quand vous voulez. L’histoire vous attendra.",
-    "想离开时就离开，历史会等着你。",
-    "いつでも戻れます。歴史はあなたを待っています。",
-    "Comot anytime you like. Di history go wait for you.",
   ],
   "settings.general": [
     "Open *General*: your language and every lesson are there.",
@@ -269,7 +245,6 @@ export const LESSONS_TITLES: Readonly<Record<LessonId, Six>> = {
   "play-setup": ["Setting up a battle", "Preparar una batalla", "Préparer une bataille", "布置一场战斗", "戦いの準備", "How to set battle"],
   match: ["In the battle", "En la batalla", "Dans la bataille", "战斗之中", "戦いの中で", "Inside di battle"],
   chapters: ["Chapters", "Capítulos", "Chapitres", "章节", "チャプター", "Chapters"],
-  chronicles: ["Chronicles", "Crónicas", "Chroniques", "编年史", "年代記", "Chronicles"],
   settings: ["Settings", "Ajustes", "Paramètres", "设置", "設定", "Settings"],
   "online-duel": ["Online Duel", "Duelo en línea", "Duel en ligne", "在线对战", "オンライン対戦", "Online Duel"],
 };
@@ -308,12 +283,12 @@ export const LESSONS_SUMMARIES: Readonly<Record<LessonId, Six>> = {
     "Di battlefield, di clock, computer or friend, and di start.",
   ],
   match: [
-    "The view, your moves, the pause menu and your replays.",
-    "La vista, tus jugadas, el menú de pausa y tus repeticiones.",
-    "La vue, vos coups, le menu pause et vos rediffusions.",
-    "视角、走棋、暂停菜单与回放。",
-    "視点、指し手、一時停止メニュー、リプレイ。",
-    "Di view, your moves, di pause menu and your replays.",
+    "The view, your moves and the pause menu.",
+    "La vista, tus jugadas y el menú de pausa.",
+    "La vue, vos coups et le menu pause.",
+    "视角、走棋与暂停菜单。",
+    "視点、指し手、一時停止メニュー。",
+    "Di view, your moves and di pause menu.",
   ],
   chapters: [
     "Where the story is told, chapter by chapter.",
@@ -322,14 +297,6 @@ export const LESSONS_SUMMARIES: Readonly<Record<LessonId, Six>> = {
     "故事在此逐章展开。",
     "物語がチャプターごとに語られる場所。",
     "Where dem dey tell di story, chapter by chapter.",
-  ],
-  chronicles: [
-    "The history of this land, era by era.",
-    "La historia de esta tierra, era a era.",
-    "L’histoire de ces terres, époque par époque.",
-    "这片土地的历史，一个时代接一个时代。",
-    "この地の歴史を、時代ごとに。",
-    "Di history of dis land, era by era.",
   ],
   settings: [
     "Language, comfort, sound, and every lesson.",
@@ -418,7 +385,7 @@ export const CONTROL_NAMES: Readonly<Record<string, string>> = {
   "ealdholt.eagle": "Eagle", "ealdholt.map": "Map", "ealdholt.views": "Views", "ealdholt.quest.tray": "Views", "ealdholt.quest.eagle": "Eagle",
   "ealdholt.quest.walk": "Walk",
   "setup.start": "Start match", "match.flip": "Flip board", "match.pause": "Pause", "match.resume": "Resume",
-  "chapters.back": "Back", "chronicles.back": "Back", "settings.general": "General", "settings.language": "Language", "settings.back": "Back",
+  "chapters.back": "Back", "settings.general": "General", "settings.language": "Language", "settings.back": "Back",
   "mr.enter": "Mixed Reality", "online.create": "Create room", "online.join": "Join room",
 };
 
@@ -449,8 +416,6 @@ export const LESSONS_HOW: Readonly<Record<string, Readonly<Partial<Record<Lesson
   },
   "match.move": { any: ["Play any move on the board.", "Haz cualquier jugada en el tablero.", "Jouez n’importe quel coup sur l’échiquier.", "在棋盘上走任意一步。", "盤上で好きな一手を指してください。", "Play any move for di board."] },
   "chapters.prologue": { any: ["Move along the chapters.", "Recorre los capítulos.", "Parcourez les chapitres.", "浏览各个章节。", "チャプターを見てまわってください。", "Move along di chapters."] },
-  "chronicles.eras": { any: ["Choose another era on the timeline.", "Elige otra era en la línea del tiempo.", "Choisissez une autre époque sur la frise.", "在时间轴上选择另一个时代。", "年表で別の時代を選んでください。", "Choose another era for di timeline."] },
-  "chronicles.record": { any: ["Choose a record.", "Elige un registro.", "Choisissez un récit.", "选择一则记录。", "記録を選んでください。", "Choose one record."] },
   "online-duel.share": { any: ["Read the code to your friend.", "Lee el código a tu amigo.", "Lisez le code à votre ami.", "把代码念给朋友。", "コードを友人に伝えてください。", "Read di code give your friend."] },
 };
 

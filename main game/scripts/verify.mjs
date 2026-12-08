@@ -53,26 +53,20 @@ try {
 
   assert.deepEqual(await page.getByRole("tab").evaluateAll((elements) => elements.map((element) => element.getAttribute("aria-label"))), ["Play", "Settings"]);
   assert.equal(await page.locator(".nav-notification").count(), 0);
-  const playLinks = page.getByRole("group", { name: "More play options", exact: true });
-  assert.deepEqual(await playLinks.getByRole("button").allTextContents(), ["Chronicles", "Match Replays"]);
-  await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
-  await page.keyboard.press("ArrowUp");
-  assert.equal(await playLinks.getByRole("button", { name: "Match Replays", exact: true }).evaluate((button) => button === document.activeElement), true);
-  await page.keyboard.press("ArrowLeft");
-  assert.equal(await playLinks.getByRole("button", { name: "Chronicles", exact: true }).evaluate((button) => button === document.activeElement), true);
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  assert.equal(await page.getByRole("button", { name: "Local Duel", exact: true }).evaluate((button) => button === document.activeElement), true);
+  const playOptions = page.getByRole("region", { name: "Play options", exact: true });
+  assert.deepEqual(await playOptions.getByRole("button").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label"))), modes);
+  assert.equal(await page.locator("[data-play-link]").count(), 0);
+  assert.equal(await page.getByRole("button", { name: /^(Chronicles|Match Replays)$/ }).count(), 0);
   await page.keyboard.press("q");
   await grid(page).waitFor();
   await page.keyboard.press("e");
-  await playLinks.waitFor();
+  await playOptions.waitFor();
   await page.getByRole("tab", { name: "Settings", exact: true }).click();
   await grid(page).waitFor();
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await page.getByRole("region", { name: "Play options", exact: true }).waitFor();
   assert.equal(await page.locator("dialog").evaluate((dialog) => dialog.open), false);
-  record("Play and Settings navigation, Play links, tab shortcuts and Back");
+  record("Play and Settings navigation, four chess modes, tab shortcuts and Back");
 
   const cardBounds = await page.locator(".game-card").evaluateAll((elements) => elements.map((element) => {
     const { x, y, width, height } = element.getBoundingClientRect();
