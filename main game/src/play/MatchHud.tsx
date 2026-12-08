@@ -341,8 +341,8 @@ export default function MatchHud({
   const matchActions = <>
     {config.mode === "ai-battle" && <button type="button" className="hud-tile" onClick={press(actions.togglePause)}><Glyph name={snapshot?.paused ? "play" : "pause"} /><span className="hud-label">{t(snapshot?.paused ? "Resume battle" : "Pause battle")}</span></button>}
     {!config.daily && <button type="button" className="hud-tile" disabled={!canResign} onClick={ask("resign")}><Glyph name="flag" /><span className="hud-label">{t("Resign")}</span></button>}
-    <button type="button" className="hud-tile" onClick={ask("restart")}><Glyph name="again" /><span className="hud-label">{t(config.daily ? "Restart puzzle" : "Rematch")}</span></button>
-    <button type="button" className="hud-tile" onClick={ask("leave")}><Glyph name="leave" /><span className="hud-label">{t("Back to Play")}</span></button>
+    {!config.friend && <button type="button" className="hud-tile" onClick={ask("restart")}><Glyph name="again" /><span className="hud-label">{t(config.daily ? "Restart puzzle" : "Rematch")}</span></button>}
+    <button type="button" className="hud-tile" onClick={ask("leave")}><Glyph name="leave" /><span className="hud-label">{t(config.friend ? "Back to duels" : "Back to Play")}</span></button>
   </>;
 
   // The board's own picker stands its four figures over the far side of the board. A wide stage has room for this one
@@ -363,7 +363,7 @@ export default function MatchHud({
           the plates say the same to the eye. */}
       <div className="hud-left" inert={pauseOpen || undefined}>
         <header className="match-hud hud-panel hud-sides">
-          <p className="hud-heading"><Glyph name="duel" /><span>{t(config.mode === "ai-battle" ? "AI Battle · spectating" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel")}</span>{battlefield && <em>{t(battlefield.subtitle)}</em>}</p>
+          <p className="hud-heading"><Glyph name="duel" /><span>{t(config.friend ? 'Play a Friend' : config.mode === "ai-battle" ? "AI Battle · spectating" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel")}</span>{battlefield && <em>{t(battlefield.subtitle)}</em>}</p>
           <strong className="match-sr" role="status">{t(status.headline)}{status.note ? ` · ${t(status.note)}` : ""}</strong>
           <ul className="hud-plates">
             {(["w", "b"] as const).map((side) => <Plate key={side} side={side} army={armies[side]} foe={armies[side === "w" ? "b" : "w"]} role={sideRole(config, side)} state={sideState(snapshot, side)} lit={lit === side}
@@ -463,8 +463,8 @@ export default function MatchHud({
           </div>
           {chronicle && <section className="match-chronicle" aria-label="Chronicle of the battle"><h3>{chronicle.title}</h3>{chronicle.lines.map((line, index) => <p key={index}>{line}</p>)}</section>}
           <div className="hud-result-actions">
-            <button type="button" className="hud-tile" onClick={actions.changeBattlefield}><Glyph name="field" /><span className="hud-label">{t("Change battlefield")}</span></button>
-            <button type="button" className="hud-cta" data-hud-primary="" onClick={actions.playAgain}><span>{t("Play again")}</span><Arrow /></button>
+            {!config.friend && <button type="button" className="hud-tile" onClick={actions.changeBattlefield}><Glyph name="field" /><span className="hud-label">{t("Change battlefield")}</span></button>}
+            <button type="button" className="hud-cta" data-hud-primary="" onClick={actions.playAgain}><span>{t(config.friend ? "Back to duels" : "Play again")}</span><Arrow /></button>
           </div>
         </div>
       </div>}
@@ -474,7 +474,7 @@ export default function MatchHud({
       {pauseOpen && pauseLayer(<MatchPause ref={pauseMenu} config={config} armies={armies} snapshot={snapshot} reducedMotion={reducedMotion} tier={tier}
         backKey={backKey} viewHints={touch ? null : viewHints(device)} blocked={!!confirm} onResume={actions.resume} onExit={() => actions.ask("leave")} onTestSound={actions.testSound} />)}
 
-      {confirm && <MatchConfirm copy={{ ...CONFIRM[confirm], heading: t(confirm === "resign" ? "Resign" : confirm === "restart" ? "Rematch" : "Back to Play") }} backKey={backKey} onCancel={onConfirmCancel} onConfirm={onConfirmAccept} />}
+      {confirm && <MatchConfirm copy={{ ...(config.friend && confirm === 'leave' ? SAVED_DUEL_EXIT : CONFIRM[confirm]), heading: t(confirm === "resign" ? "Resign" : confirm === "restart" ? "Rematch" : config.friend ? "Back to duels" : "Back to Play") }} backKey={backKey} onCancel={onConfirmCancel} onConfirm={onConfirmAccept} />}
     </div>
   </InputPromptContext.Provider>;
 }
@@ -484,4 +484,9 @@ const CONFIRM: Record<MatchConfirmAction, Omit<ConfirmCopy, "heading">> = {
   leave: { glyph: "leave", title: "Leave this match?", body: "The current match will end.", cancel: "Keep playing", confirm: "Confirm" },
   restart: { glyph: "again", title: "Start a new match?", body: "The current match will end.", cancel: "Keep playing", confirm: "Confirm" },
   resign: { glyph: "flag", title: "Resign this match?", body: "Your opponent wins this match.", cancel: "Keep playing", confirm: "Confirm" },
+};
+
+const SAVED_DUEL_EXIT: Omit<ConfirmCopy, 'heading'> = {
+  glyph: 'leave', title: 'Leave this duel?', body: 'Your duel is saved. Return from Saved matches to continue.',
+  cancel: 'Keep playing', confirm: 'Leave duel',
 };

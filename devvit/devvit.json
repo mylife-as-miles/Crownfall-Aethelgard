@@ -6,11 +6,12 @@
     "entrypoints": {
       "default": { "entry": "splash.html", "height": "regular" },
       "game": { "entry": "game.html" },
-      "daily": { "entry": "daily.html" }
+      "daily": { "entry": "daily.html" },
+      "friend": { "entry": "friend.html" }
     }
   },
   "server": { "dir": "dist/server", "entry": "index.cjs" },
-  "permissions": { "reddit": true },
+  "permissions": { "reddit": true, "redis": true, "realtime": true },
   "menu": {
     "items": [
       {

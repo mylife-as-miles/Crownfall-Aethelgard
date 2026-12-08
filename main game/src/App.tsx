@@ -51,6 +51,7 @@ type Screen = MenuScreen | "match";
 const PREFERENCES_WRITE_DELAY_MS = 250;
 const FILM_NOTICE_MS = 6000;
 const dailyIndex = cards.length;
+const redditBuild = import.meta.env.MODE === 'devvit';
 
 const PlayRoute = lazy(() => import("./play/PlayRoute"));
 const LessonEntry = lazy(() => import("./play/tutorial/LessonEntry")); // [vr-tutorial] the First Lesson
@@ -117,12 +118,12 @@ export default function App() {
       window.removeEventListener('pointerdown', keyboard, true);
     };
   }, []);
-  const [playMode, setPlayMode] = useState<PlayMode | "online-duel">("classic"); // [vr-online]
+  const [playMode, setPlayMode] = useState<PlayMode | "online-duel" | "friend-duel">("classic");
   const [lessonWanted, setLessonWanted] = useState<false | "first" | "knights">(false); // [vr-tutorial] a lesson opens the match on its board
   const [dailyWanted, setDailyWanted] = useState<DailyGambit | null>(null);
   const gambitDay = useGambitDay();
   const todaysGambit = dailyGambit(gambitDay);
-  const launchGambit = useRef(import.meta.env.MODE === 'devvit' && document.documentElement.dataset.crownfallEntry === 'daily');
+  const launchEntry = useRef(redditBuild ? document.documentElement.dataset.crownfallEntry : undefined);
   const [lessonReplay, setLessonReplay] = useState<LessonReplay | null>(null); // [game-lessons] a lesson asked for in Settings
   const [lessonsRevision, setLessonsRevision] = useState(0);
   const [selected, setSelected] = useState<number>(1);
@@ -268,11 +269,19 @@ export default function App() {
     setPanel(null);
     setScreen('match');
   }, [boot.blocking]);
+  const startFriend = useCallback(() => {
+    setDailyWanted(null);
+    setPlayMode('friend-duel');
+    setPanel(null);
+    setScreen('match');
+  }, []);
   useEffect(() => {
-    if (!launchGambit.current || boot.blocking) return;
-    launchGambit.current = false;
-    startDaily();
-  }, [boot.blocking, startDaily]);
+    if (boot.blocking || !launchEntry.current) return;
+    const entry = launchEntry.current;
+    launchEntry.current = undefined;
+    if (entry === 'daily') startDaily();
+    if (entry === 'friend') startFriend();
+  }, [boot.blocking, startDaily, startFriend]);
   const activate = useCallback((index: number) => {
     if (boot.blocking) return;
     if (index === dailyIndex) { startDaily(); return; }
@@ -281,6 +290,8 @@ export default function App() {
       setPlayMode(cards[index].id as PlayMode);
       setPanel(null);
       setScreen("match");
+    } else if (cards[index].id === "online-duel" && redditBuild) {
+      startFriend();
     } else if (cards[index].id === "online-duel" && ONLINE.config) {
       // [vr-online] Online Duel opens its lobby where this build offers online play; elsewhere its card says it is unavailable.
       setPlayMode("online-duel");
@@ -291,7 +302,7 @@ export default function App() {
       setPanel(null);
       setScreen("chapters");
     } else setPanel(cards[index].id);
-  }, [boot.blocking, startDaily]);
+  }, [boot.blocking, startDaily, startFriend]);
   const previewChapter = useCallback((chapter: ChapterItem) => {
     if (boot.blocking) return;
     // The Prologue entry plays the prologue film (this press is its gesture) and returns here.
@@ -810,7 +821,7 @@ export default function App() {
               type="button"
               tabIndex={selected === index ? 0 : -1}
               className={`game-card card-${card.artwork} ${selected === index ? "is-selected" : ""}`}
-              aria-label={t(card.label)}
+              aria-label={t(redditBuild && card.id === 'online-duel' ? 'Play a Friend' : card.label)}
               aria-pressed={selected === index}
               onPointerMove={(event) => {
                 if (
@@ -824,10 +835,10 @@ export default function App() {
               <span className="card-art" aria-hidden="true" />
               <span className="card-shade" aria-hidden="true" />
               <span className="card-heading">
-                <span className="card-title">{t(card.title)}</span>
-                <span className="card-subtitle">{t(card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.subtitle : card.subtitle)}</span>
+                <span className="card-title">{t(redditBuild && card.id === 'online-duel' ? 'Play a Friend' : card.title)}</span>
+                <span className="card-subtitle">{t(card.id === "online-duel" && redditBuild ? 'Reddit duel' : card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.subtitle : card.subtitle)}</span>
               </span>
-              <span className="card-description">{t(card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.description : card.description)}</span>
+              <span className="card-description">{t(card.id === "online-duel" && redditBuild ? 'Invite a friend or resume a saved match.' : card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.description : card.description)}</span>
             </button>
           ))}
         </section></>

@@ -30,6 +30,7 @@ export function packageDesktopPost(): Plugin {
         hostScript = scripts.join('\n');
         delete bundle['game.html'];
         delete bundle['daily.html'];
+        delete bundle['friend.html'];
       },
     },
     async writeBundle(options, bundle) {
@@ -50,15 +51,17 @@ export function packageDesktopPost(): Plugin {
       const clientDist = resolve(options.dir);
       const gameHtml = html.replace('</head>', `  ${hostScript}\n  </head>`);
       const dailyHtml = gameHtml.replace('<html ', '<html data-crownfall-entry="daily" ');
+      const friendHtml = gameHtml.replace('<html ', '<html data-crownfall-entry="friend" ');
       const publicDir = this.environment.config.publicDir;
       const launcherFiles = [...Object.keys(bundle), ...(publicDir ? await filesIn(publicDir) : [])];
       const desktopFiles = (await filesIn(desktopDist)).map(source => ({
         source: join(desktopDist, source),
         destination: source === 'index.html' ? 'game.html' : source,
       }));
-      if (launcherFiles.includes('daily.html')) throw new Error('Crownfall’s daily entry conflicts with the Devvit launcher.');
-      const outputFiles = new Set([...launcherFiles, 'daily.html']);
-      let bytes = Buffer.byteLength(gameHtml) + Buffer.byteLength(dailyHtml);
+      const additionalEntries = ['daily.html', 'friend.html'];
+      if (additionalEntries.some(entry => launcherFiles.includes(entry))) throw new Error('A Crownfall game entry conflicts with the Devvit launcher.');
+      const outputFiles = new Set([...launcherFiles, ...additionalEntries]);
+      let bytes = Buffer.byteLength(gameHtml) + Buffer.byteLength(dailyHtml) + Buffer.byteLength(friendHtml);
       for (const file of launcherFiles) bytes += (await stat(join(clientDist, file))).size;
       for (const file of desktopFiles) {
         if (outputFiles.has(file.destination)) {
@@ -81,6 +84,7 @@ export function packageDesktopPost(): Plugin {
       await Promise.all([
         writeFile(join(clientDist, 'game.html'), gameHtml),
         writeFile(join(clientDist, 'daily.html'), dailyHtml),
+        writeFile(join(clientDist, 'friend.html'), friendHtml),
       ]);
       this.environment.logger.info(`Crownfall 3D post: ${(bytes / 1024 ** 2).toFixed(1)} MiB of client assets`);
     },

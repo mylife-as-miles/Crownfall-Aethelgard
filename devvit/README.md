@@ -1,10 +1,16 @@
 # Crownfall Aethelgard on Devvit Web
 
-**Play Today’s Gambit** opens the dated puzzle directly in Crownfall’s expanded 3D webview. **Other chess modes** opens the desktop Play menu. Devvit serves the desktop build and its models, arenas, animations and audio from the same origin. The server handles the moderator menu action that creates a playable post.
+**Play Today’s Gambit** opens the dated puzzle directly in Crownfall’s expanded 3D webview. **Play a Friend** opens the Reddit duel lobby. **Other chess modes** opens the desktop Play menu. Devvit serves the desktop build and its models, arenas, animations and audio from the same origin. The server handles the moderator menu action that creates a playable post.
 
 The desktop and Reddit builds use the same UTC puzzle schedule. The initial bank contains 30 verified positions. Attempts and streaks are stored in the browser. The solved card in Reddit links back to the current post for discussion.
 
-Classic, the local two-player modes, First Lesson and Settings run in the webview. Online Duel remains visible as unavailable because the desktop transport requires external Supabase connections.
+Classic, the local two-player modes, First Lesson and Settings run in the webview.
+
+## Friend duels
+
+Sign in to Reddit, open **Play a Friend**, and choose **Create invite**. Copy the link and send it to one friend. The link opens the existing Crownfall post with the invitation filled in. The first other signed-in player to accept takes the second seat.
+
+Duels are untimed and take place on Eclipse. Return to **Play a Friend → Saved matches** from a Crownfall post in the same subreddit to continue. The server checks each move and saves it in Redis. Realtime notifications update open boards, and reopening a match reads the latest position from Redis.
 
 ## Build and inspect locally
 
@@ -21,6 +27,7 @@ The look installer uses the pinned GitHub release. If you already have its archi
 
 ```sh
 npm run build --prefix devvit
+npm test --prefix devvit
 npm run preview --prefix devvit
 ```
 

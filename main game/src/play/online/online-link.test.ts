@@ -53,6 +53,34 @@ function beginMatch(side: ReturnType<typeof pair>["host"]) {
 
 const record = (controller: GameController) => controller.getSnapshot().moves.map(m => `${m.from}${m.to}${m.promotion ?? ""}`);
 
+test('a saved friend duel animates a move only after the server accepts it', async () => {
+  const controller = new GameController();
+  const animated: string[] = [];
+  controller.setAnimator(async move => { animated.push(`${move.from}${move.to}`); });
+  controller.setRemoteOpponent(true);
+  controller.start({ mode: 'ai', difficulty: 'medium', playerColor: 'w', clockMinutes: null });
+  try {
+    let rejectMove!: (accepted: boolean) => void;
+    const rejected = new Promise<boolean>(resolve => { rejectMove = resolve; });
+    controller.setRemoteMoveAuthorizer(move => {
+      assert.deepEqual(move, { from: 'd2', to: 'd4', promotion: undefined, ply: 0 });
+      return rejected;
+    });
+    const pending = controller.tryMove('d2', 'd4');
+    assert.equal(await controller.tryMove('e2', 'e4'), false);
+    assert.deepEqual(animated, []);
+    rejectMove(false);
+    assert.equal(await pending, false);
+    assert.deepEqual(record(controller), []);
+
+    controller.setRemoteMoveAuthorizer(async () => true);
+    assert.equal(await controller.tryMove('e2', 'e4'), true);
+    assert.deepEqual(animated, ['e2e4']);
+    assert.equal(await controller.playRemote('e7', 'e5'), true);
+    assert.deepEqual(record(controller), ['e2e4', 'e7e5']);
+  } finally { controller.dispose(); }
+});
+
 test("an online duel maps to the controller's single-player mode with the online seed and side", () => {
   const config: MatchConfig = { mode: "online-duel", setting: "scene-02", difficulty: "medium", playerColor: "b", clockMinutes: 10, armies: { w: "empire", b: "kwind" } };
   assert.deepEqual(matchOptions(config), { mode: "ai", difficulty: "medium", playerColor: "b", clockMinutes: 10 });

@@ -169,10 +169,14 @@ export class GameController extends Emitter<ControllerEvents> {
   // through play(), the same path as every other move, never by the computer; no Undo; its end by time, resignation,
   // agreement or forfeit is decided online and handed in with concludeOnline.
   private remote = false;
+  private authorizeRemoteMove: ((move: { from: SquareId; to: SquareId; promotion?: PieceKind; ply: number }) => Promise<boolean>) | null = null;
+  private awaitingRemoteMove = false;
   private snapshot: GameSnapshot = this.buildSnapshot();
 
   // [vr-online] The online duel's entry points (main game/src/play/online/online-link.ts calls them).
   setRemoteOpponent(remote: boolean): void { this.remote = remote; }
+  setRemoteMoveAuthorizer(authorize: typeof this.authorizeRemoteMove): void { this.authorizeRemoteMove = authorize; }
+  get isAwaitingRemoteMove(): boolean { return this.awaitingRemoteMove; }
   /** The opponent's move, played as any move is (its duel included); false when it cannot be played now. */
   async playRemote(from: SquareId, to: SquareId, promotion?: PieceKind): Promise<boolean> {
     if (!this.remote || this.replay || this.chess.turn() === this.options.playerColor) return false;
@@ -296,7 +300,7 @@ export class GameController extends Emitter<ControllerEvents> {
   }
 
   isHumanTurn(): boolean {
-    if (this.status !== "playing" || this.busy || this.paused || this.replay) return false;
+    if (this.status !== "playing" || this.busy || this.paused || this.replay || this.awaitingRemoteMove) return false;
     if (this.options.mode === "attract" || this.options.mode === "demo") return false;
     if (this.options.mode === "hotseat") return true;
     return this.chess.turn() === this.options.playerColor;
@@ -596,7 +600,18 @@ export class GameController extends Emitter<ControllerEvents> {
   async tryMove(from: SquareId, to: SquareId, promotion?: PieceKind): Promise<boolean> {
     if (!this.isHumanTurn()) return false;
     if (this.options.lesson && !this.options.lesson.allows(from, to, promotion)) return false; // [vr-tutorial] off-script, refused
-    return this.play(from, to, promotion);
+    const authorize = this.remote ? this.authorizeRemoteMove : null;
+    if (!authorize) return this.play(from, to, promotion);
+
+    const generation = this.generation;
+    this.awaitingRemoteMove = true;
+    try {
+      const accepted = await authorize({ from, to, promotion, ply: this.snapshot.moves.length });
+      return accepted && generation === this.generation && this.remote && await this.play(from, to, promotion);
+    } finally {
+      this.awaitingRemoteMove = false;
+      if (!this.disposed) this.publish();
+    }
   }
 
   private async play(from: SquareId, to: SquareId, promotion?: PieceKind): Promise<boolean> {
