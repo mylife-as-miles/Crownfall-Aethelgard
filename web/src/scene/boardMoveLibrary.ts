@@ -1,6 +1,7 @@
 import type * as THREE from "three";
 import type { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { LOCAL_MODEL_ROOT } from "../assets/local-model-root";
+import { RORK_MODEL_ROOT } from "../assets/rork-asset-root";
 import { rootTravelOf, validateCombatTracks, type CombatClipMetadata, type CombatVariant } from "./combatAnimationLibrary";
 
 /**
@@ -27,7 +28,6 @@ export interface BoardMoveMetadata extends CombatClipMetadata {
 export interface BoardMoveVariant extends CombatVariant { metadata: BoardMoveMetadata }
 export type BoardMoveLibrary = ReadonlyMap<string, BoardMoveVariant>;
 
-const RORK = "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd";
 const IVORY: Record<string, string> = {
   k: "704a772c-4a50-4619-b5ad-6e2bbf9703b8", q: "13928f19-23a3-46ba-9879-aacca58f2886", b: "6c99342a-e9a5-4959-a59b-c207e15a5c72",
   n: "43f08150-5463-4112-9949-2e1a9a9a6bd2", r: "211b0ba5-2c7f-44ff-8143-b625bca41df1", p: "36d8c7d4-2f42-4672-8908-e9298fce9b69",
@@ -41,7 +41,7 @@ export const BOARD_MOVE_ARMIES: Record<string, string> = { ivory: "w", sun: "b",
 function sourceRig(figure: string): string | undefined {
   const army = figure[0], kind = figure[1];
   if (!(KINDS as readonly string[]).includes(kind)) return undefined;
-  if (army === "w") return `${RORK}/${IVORY[kind]}-rigged.glb`;
+  if (army === "w") return `${RORK_MODEL_ROOT}/${IVORY[kind]}-rigged.glb`;
   return LOCAL[army] ? `${LOCAL_MODEL_ROOT}/${LOCAL[army]}/${kind}-rigged.glb` : undefined;
 }
 export function supportsBoardMoveSource(figure: string, riggedUrl: string | undefined): boolean {

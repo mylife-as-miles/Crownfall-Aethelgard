@@ -3,6 +3,7 @@ import type { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { COMBAT_LIBRARY_VERSION } from "../../../shared/play/combat-sequences";
 import { installCombatEvents, type CombatEventName } from "./animationContacts";
 import { LOCAL_MODEL_ROOT } from '../assets/local-model-root';
+import { RORK_MODEL_ROOT } from '../assets/rork-asset-root';
 
 export interface AnimationMarker { name: string; frame: number; time: number; }
 export interface CombatClipMetadata {
@@ -79,14 +80,14 @@ const SOURCES: Record<string, readonly { url: string; version: string }[]> = {
 /** These clips are authored against these exact source rigs. A new kingdom's
  * Pawn needs its own qualified/retargeted library, even if bone names match. */
 const SOURCE_RIGS: Record<string, string> = {
-  wp: "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/36d8c7d4-2f42-4672-8908-e9298fce9b69-rigged.glb",
+  wp: `${RORK_MODEL_ROOT}/36d8c7d4-2f42-4672-8908-e9298fce9b69-rigged.glb`,
   // Solforiz's Ash Legionnaire (10 November 2026); bp was rebaked from this rig, in both libraries.
   bp: `${LOCAL_MODEL_ROOT}/solforiz/p-rigged.glb`,
   ep: `${LOCAL_MODEL_ROOT}/korvenia/p-rigged.glb`,
   kp: `${LOCAL_MODEL_ROOT}/kwind09/p-rigged.glb`,
-  wn: "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-rigged.glb",
-  wr: "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-rigged.glb",
-  wk: "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-rigged.glb",
+  wn: `${RORK_MODEL_ROOT}/43f08150-5463-4112-9949-2e1a9a9a6bd2-rigged.glb`,
+  wr: `${RORK_MODEL_ROOT}/211b0ba5-2c7f-44ff-8143-b625bca41df1-rigged.glb`,
+  wk: `${RORK_MODEL_ROOT}/704a772c-4a50-4619-b5ad-6e2bbf9703b8-rigged.glb`,
   bn: `${LOCAL_MODEL_ROOT}/solforiz/n-rigged.glb`,
   br: `${LOCAL_MODEL_ROOT}/solforiz/r-rigged.glb`,
   bk: `${LOCAL_MODEL_ROOT}/solforiz/k-rigged.glb`,

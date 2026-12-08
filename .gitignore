@@ -16,6 +16,9 @@ main game/public/gameport/
 # Installed look-port runtime scenery; see shared/play/look-assets.json.
 main game/public/gameport-look/
 
+# Original Rork models and audio mirrored for Devvit by scripts/prepare-devvit-desktop.mjs.
+main game/public/rork/
+
 # Review evidence (screenshots, films, archives) is kept out of Git: see docs/EVIDENCE_ARCHIVE.md.
 # The small JSON and text records beside it are still tracked.
 /artifacts/**/*.png

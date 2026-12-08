@@ -13,6 +13,7 @@ export interface PublicBuildRule { readonly prefix?: string; readonly pattern?: 
 export interface PublicBuildContext {
   /** True when this build ships the licensed release village (scripts/release-village-build.ts). */
   readonly shipsVillage: boolean;
+  readonly shipsRorkMirror?: boolean;
 }
 
 /** The village's own public files: reached only through the village route, which a build without the release
@@ -27,6 +28,7 @@ export function publicBuildRules(context: PublicBuildContext): readonly PublicBu
   return [
     { prefix: 'assets/chronicles/', reason: 'art and scenery for the retired Chronicles screen' },
     { prefix: 'derived-assets.json', reason: 'build-time record of the generated copies (read by check:sync only)' },
+    ...(context.shipsRorkMirror ? [] : [{ prefix: 'rork/', reason: 'same-origin asset mirror for the Devvit WebView' }]),
     ...village,
     ...(context.shipsVillage ? [] : [{ prefix: 'assets/legacy/ealdholt-loading.webp', reason: 'village loading screen art (AethelgardPreview only)' }]),
   ];
@@ -48,7 +50,7 @@ async function measure(path: string): Promise<{ files: number; bytes: number }> 
   return { files, bytes };
 }
 
-interface ResolvedConfig { command: 'build' | 'serve'; publicDir: string; root: string; build: { outDir: string }; plugins: readonly { name: string; api?: unknown }[] }
+interface ResolvedConfig { command: 'build' | 'serve'; mode?: string; publicDir: string; root: string; build: { outDir: string }; plugins: readonly { name: string; api?: unknown }[] }
 
 /** The desktop asset filter. */
 export function publicBuildFilter(log: (line: string) => void = (line) => console.log(line)) {
@@ -61,7 +63,7 @@ export function publicBuildFilter(log: (line: string) => void = (line) => consol
     async writeBundle(output: { dir?: string }) {
       if (!config?.publicDir) return;
       const village = config.plugins.find((plugin) => plugin.name === 'crownfall-release-village')?.api as { shipsVillage?: () => boolean } | undefined;
-      const rules = publicBuildRules({ shipsVillage: village?.shipsVillage?.() ?? false });
+      const rules = publicBuildRules({ shipsVillage: village?.shipsVillage?.() ?? false, shipsRorkMirror: config.mode === 'devvit' });
       const source = config.publicDir, destination = output.dir ?? resolve(config.root, config.build.outDir);
       const left = new Map<PublicBuildRule, { files: number; bytes: number }>();
       await cp(source, destination, {

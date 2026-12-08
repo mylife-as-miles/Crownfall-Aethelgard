@@ -10,8 +10,7 @@ import type { ArmSculptSource } from "../scene/armoury";
 import type { ShotModelSource } from "../scene/gunfire";
 import type { WeaponId } from "../scene/weapons";
 import { LOCAL_MODEL_ROOT } from './local-model-root';
-
-const MODEL_BASE = "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd";
+import { RORK_MODEL_ROOT as MODEL_BASE, RORK_AUDIO_ROOT as CRY_BASE } from './rork-asset-root';
 /**
  * Kwind-09 is served with the game rather than from the generator: `main game/public/models/kwind09`, made from
  * ChatGPT references, Meshy models, rigs and library clips (see that folder's README). The legacy web shell does
@@ -391,7 +390,6 @@ export const PIECE_MODEL_ORIENTATION = {
 } as const;
 
 // Match audio is bundled with the game: web/src/audio/gambit-assets.ts (made from web/sound-design/gambit).
-const CRY_BASE = "https://r2-pub.rork.com/generated-audio/g9111r67kl6tq85g540sd";
 
 /**
  * One death cry per figure per army. They are voiced in character — the ivory

@@ -1,15 +1,33 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { stripPrivatePreviewBuildInputs } from "../scripts/private-preview-build-env";
 import { publicBuildFilter } from "../scripts/public-build-filter";
 
+function devvitDesktopBuild(): Plugin {
+  return {
+    name: "crownfall-devvit-desktop",
+    apply: "build",
+    buildStart() {
+      const prepare = fileURLToPath(new URL("../scripts/prepare-devvit-desktop.mjs", import.meta.url));
+      execFileSync(process.execPath, [prepare, "--verify-only"], { stdio: "inherit" });
+    },
+    transformIndexHtml() {
+      return [{ tag: "meta", attrs: { name: "crownfall-target", content: "devvit" }, injectTo: "head" }];
+    },
+  };
+}
+
 export default defineConfig(({ command, mode }) => {
   const privateInputs = loadEnv(mode, fileURLToPath(new URL(".", import.meta.url)), "VITE_ELDERBLOOM_");
   stripPrivatePreviewBuildInputs(command, process.env, privateInputs);
+  const devvit = mode === "devvit";
   return {
   // The build copies only the public files the desktop app requests (scripts/public-build-filter.ts).
-  plugins: [react(), publicBuildFilter()],
+  plugins: [react(), publicBuildFilter(), ...(devvit ? [devvitDesktopBuild()] : [])],
+  // Devvit's WebView restricts network requests to the app itself. Desktop's optional Supabase configuration stays local.
+  ...(devvit ? { envPrefix: [] } : {}),
   base: "./",
   // Prewarm the lazy rules dependency so first entry cannot trigger a dev-page reload. The match's post-processing
   // (web/src/scene/postfx.ts, the arena look's glare) is pmndrs postprocessing; the three.js passes left are the
