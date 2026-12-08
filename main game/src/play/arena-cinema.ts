@@ -38,7 +38,7 @@ vec3 cfView(vec2 at) {
   float d = texture2D(tDepth, sceneUv(at)).r;
   vec4 ray = uProjInv * vec4(at * 2.0 - 1.0, 1.0, 1.0);
   vec3 v = ray.xyz / ray.w;
-  return v * (viewZ(d) * uZScale / max(-v.z, 1e-4));
+  return v * (viewZ(d) / max(-v.z, 1e-4));
 }
 uniform vec4 uCfRays;       // x: strength per metre, y: steps, z: beams per metre across the light, w: radius they stand within (m)
 uniform vec4 uCfRayShape;   // x, y: the share of the dust that is beam (noise thresholds), z: drift (m/s), w: how much brighter toward the light
@@ -67,7 +67,7 @@ if (uCfFocus.w > 0.5 && !sky) {
       float cfA = float(i) * 2.39996323, cfD = sqrt((float(i) + 0.5) / float(cfTaps));
       vec2 cfUv = uv + vec2(cos(cfA) / uAspect, sin(cfA)) * (cfD * cfR);
       float cfSd = texture2D(tDepth, sceneUv(cfUv)).r;
-      float cfSz = cfSd >= 0.999999 ? 1.0e4 : viewZ(cfSd) * 2.3 * uZScale;
+      float cfSz = cfSd >= 0.999999 ? 1.0e4 : viewZ(cfSd) * 2.3;
       float cfSw = max(cfBlur(cfSz, cfFocusZ), 0.02);
       cfSum += sceneLight(cfUv) * cfSw; cfW += cfSw;
     }
