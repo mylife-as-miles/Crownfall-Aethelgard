@@ -10986,7 +10986,7 @@ export class SceneEngine {
   /** Solves an authored shot for the live viewport. */
   private framingFor(shot: CameraShot): Framing {
     const base = this.tactical ? TACTICAL_FOV : DEFAULT_FOV;
-    const compactBoard = this.view.handheld && this.view.aspect < 1.1
+    const compactBoard = this.view.handheld && this.view.aspect < 1.4
       && (shot === CAMERA_SHOTS.white || shot === CAMERA_SHOTS.black);
     const view = compactBoard ? { ...this.view, portrait: true } : this.view;
     return frameShot(shot.position, shot.target, view, {

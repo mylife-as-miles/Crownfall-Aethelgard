@@ -1,0 +1,121 @@
+/* Short touch viewports have room beside the board. Give the controls and the
+   multiplayer panel their own rails so they cannot cover a playable square. */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 500px) and (any-pointer: coarse) {
+  .match-experience {
+    --landscape-edge: 6px;
+    --landscape-target: 44px;
+    --landscape-left: clamp(144px, 22cqw, 174px);
+    --landscape-right: 0px;
+    --landscape-dock: calc(2 * var(--landscape-target));
+    background: #100d08;
+  }
+  .match-experience:is([data-friend-duel], [data-online-match]) { --landscape-right: clamp(142px, 22cqw, 178px); }
+  .match-experience[data-royal-command] { --landscape-right: clamp(176px, 29cqw, 234px); }
+  .match-experience[data-match-ready="true"] .match-board {
+    inset-inline: var(--landscape-left) var(--landscape-right);
+  }
+
+  .match-experience .hud[data-tier="small"] { --hud-edge: var(--landscape-edge); }
+  .hud[data-tier="small"] .hud-left {
+    width: calc(var(--landscape-left) - 2 * var(--hud-edge));
+    align-items: stretch;
+  }
+  .hud[data-tier="small"] .hud-sides { width: 100%; padding: 0; }
+  .hud[data-tier="small"] .hud-plate {
+    grid-template-columns: var(--hud-medal) minmax(0, 1fr) auto;
+    grid-template-areas: "medal id id" "foot foot clock";
+    gap: 2px 4px;
+    min-height: 48px;
+    padding: 3px 4px 3px 7px;
+  }
+  .hud[data-tier="small"] .hud-plate-id > * { overflow: hidden; text-overflow: ellipsis; }
+  .hud[data-tier="small"] .hud-plate-foot { justify-content: flex-start; }
+  .hud[data-tier="small"] .hud-clock { min-width: 36px; padding-inline: 2px; }
+
+  .hud[data-tier="small"] .hud-right { display: contents; }
+  .hud[data-tier="small"] .hud-controls {
+    position: absolute;
+    inset: auto auto var(--hud-edge) var(--hud-edge);
+    width: calc(var(--landscape-left) - 2 * var(--hud-edge));
+  }
+  .hud[data-tier="small"] .hud-controls:has(.hud-pop),
+  .hud[data-tier="small"] .match-ledger:not(.is-folded) { z-index: 5; }
+  .hud[data-tier="small"] .hud-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(var(--landscape-target), 1fr));
+    gap: 0;
+    padding: 0;
+  }
+  .hud[data-tier="small"] .hud-bar-group { display: contents; }
+  .hud[data-tier="small"] .hud-bar :is(kbd, .hud-pad-hint) { display: none; }
+  .match-experience .hud[data-tier="small"] .hud-bar button.hud-tile {
+    min-width: var(--landscape-target);
+    min-height: var(--landscape-target);
+    padding: 0;
+  }
+  .match-experience .hud[data-tier="small"] .hud-pop {
+    inset: auto auto 0 calc(100% + 6px);
+    max-height: calc(100cqh - 2 * var(--hud-edge));
+    overflow: auto;
+    background: #16110cf5;
+  }
+
+  .match-experience .hud[data-tier="small"] .match-ledger {
+    position: absolute;
+    inset: auto auto calc(var(--hud-edge) + var(--landscape-dock) + 4px) var(--hud-edge);
+    width: calc(var(--landscape-left) - 2 * var(--hud-edge));
+  }
+  .match-experience .hud[data-tier="small"] button.hud-ledger-toggle {
+    min-height: var(--landscape-target);
+    gap: 4px;
+    padding-inline: 6px;
+    letter-spacing: .04em;
+  }
+  .hud[data-tier="small"] .hud-ledger-toggle em { overflow: hidden; margin-left: 0; text-overflow: ellipsis; }
+  .hud[data-tier="small"] .hud-ledger-body {
+    position: absolute;
+    inset: auto auto 0 calc(100% + 6px);
+    width: min(240px, 40cqw);
+    padding-block: 8px;
+    background: #16110cf5;
+    box-shadow: inset 0 0 0 1px var(--hud-line);
+  }
+  .hud[data-tier="small"] .hud-ledger-body ol { max-height: min(114px, 32cqh); }
+  .match-experience .hud .daily-objective {
+    position: absolute;
+    inset: 111px auto auto var(--hud-edge);
+    gap: 2px 6px;
+    width: calc(var(--landscape-left) - 2 * var(--hud-edge));
+    margin: 0;
+    padding-block: 4px;
+  }
+
+  .match-experience .match-overlay > .online-match,
+  .match-experience .hud .online-match.royal-council {
+    inset: var(--landscape-edge) var(--landscape-edge) auto auto;
+    width: calc(var(--landscape-right) - 2 * var(--landscape-edge));
+    max-height: calc(100% - 2 * var(--landscape-edge));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .match-experience .hud .online-match.royal-council { gap: 4px; padding: 7px; }
+  .match-experience .hud .royal-council-header h2 { font-size: 1.2rem; }
+  .match-experience .hud .royal-council .online-match-line { padding: 5px 7px; font-size: 13px; }
+  .match-experience .hud .royal-council .royal-council-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .match-experience .hud .royal-council .royal-row-details { grid-column: 1 / -1; grid-row: 2; padding: 0 .35rem .35rem; }
+  .match-experience .hud .royal-council .royal-notation { justify-self: start; }
+
+  .match-experience[data-match-ready="true"] .match-overlay > .match-subtitles,
+  .match-experience[data-match-ready="true"] .match-overlay:has(.royal-council) > .match-subtitles {
+    inset: auto calc(var(--landscape-right) + var(--landscape-edge)) 54px calc(var(--landscape-left) + var(--landscape-edge));
+    width: auto;
+    transform: none;
+  }
+  .match-experience .hud[data-tier="small"] button.hud-skip { left: calc(var(--landscape-left) + var(--hud-edge)); }
+  .hud[data-tier="small"] .match-result {
+    inset: 0;
+    z-index: 4;
+    width: min(640px, calc(100% - 2 * var(--hud-edge)));
+    max-height: calc(100% - 2 * var(--hud-edge));
+  }
+}

@@ -33,6 +33,7 @@ const lessonStorage = (): Storage | null => { try { return window.localStorage; 
 import type { OnlineMatchLink } from "./online/online-link";
 import type { FriendMatchLink } from "./friend/friend-match-link";
 import "./MatchPortrait.css";
+import "./MatchLandscape.css";
 const OnlineMatchPanel = lazy(() => import("./online/OnlineMatchPanel"));
 const FriendMatchPanel = lazy(() => import("./friend/FriendMatchPanel"));
 
