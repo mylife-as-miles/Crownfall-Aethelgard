@@ -25,6 +25,8 @@ import { queuedAnnouncement, tapAnnouncement } from "./match-hud-model";
 // [vr-tutorial] The First Lesson (shared/play/tutorial, ./tutorial): played on this match when config.lesson is set.
 import LessonOverlay from "./tutorial/LessonOverlay";
 import type { LessonRuntime, LessonSnapshot } from "./tutorial/LessonRuntime";
+import { recordGambitAttempt } from "./daily-progress";
+import { DailyObjective, DailyResult } from "./DailyGambit";
 import { lessonMemoryKey, writeLessonMemory } from "../../../shared/play/tutorial/support";
 const lessonStorage = (): Storage | null => { try { return window.localStorage; } catch { return null; } };
 // [vr-online] An online duel's link (moves to and from the opponent) and its part of the HUD.
@@ -105,6 +107,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   const violence = useRef<ViolenceIntensity>(DEFAULT_VIOLENCE_INTENSITY);
   useEffect(() => { motion.current = reducedMotion; engine.current?.setReducedMotion(reducedMotion); }, [reducedMotion]);
   const [snapshot, setSnapshot] = useState<GameSnapshot | null>(null);
+  const [dailyResult, setDailyResult] = useState<"solved" | "missed" | null>(null);
   const [ready, setReady] = useState(false);
   // `staged`: the scene is on screen (the opening, then the match). `ready`: the match itself has begun.
   const [staged, setStaged] = useState(false);
@@ -149,7 +152,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   // and go on from the same frame (SceneEngine.setHeld).
   const openPause = () => {
     const game = controller.current;
-    if (!ready || pauseOpen) return;
+    if (!ready || pauseOpen || dailyResult) return;
     // [vr-online] An online duel is not held by one player's pause: the opponent's game goes on.
     if (game && !onlineLink.current && !game.getSnapshot().paused) { game.setPaused(true); pauseHeld.current = game.getSnapshot().paused; }
     engine.current?.setHeld(true);
@@ -223,6 +226,10 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     // Each game played on this battlefield (the first, and every rematch played in place, A-01) has its number:
     // whatever is still pending from a game that has been replaced does nothing.
     let gameRound = 0;
+    const daily = config.daily;
+    let attemptId: string | null = null;
+    let dailyLine: string[] = [];
+    let dailyReply: string | null | undefined;
     // The match is heard once, as its loading screen first goes; a rematch leaves the sound as the player has it.
     let heard = false;
     const hear = () => { if (heard) return; heard = true; audio.setMuted(false); audio.setScene("battle"); };
@@ -243,6 +250,12 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
      */
     const begin = async (at: number, cut: MatchOpeningCut | "none") => {
       const scene = active!, match = game!;
+      if (daily) {
+        dailyLine = [];
+        dailyReply = undefined;
+        attemptId = null;
+        setDailyResult(null);
+      }
       // The opening: the arena, each army taking the field, the two against each other, and the camera round to
       // where the match is played from. Skipped, it ends there at once.
       const plan = matchOpeningFor(config, cut, motion.current);
@@ -297,7 +310,11 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
         hear();
         // Download time never consumes either player's clock or starts an AI turn.
         // [vr-online] Online, the game begins held with the online seed and side; both battlefields up lets it go.
-        match.start(lessonRef.current?.startOptions() ?? { ...matchOptions(config), ...onlineLink.current?.startOptions() }, { held: !!onlineLink.current }); // [vr-tutorial]
+        const options = lessonRef.current?.startOptions() ?? { ...matchOptions(config), ...onlineLink.current?.startOptions() };
+        match.start(daily ? {
+          ...options, startingFen: daily.fen,
+          scriptedOpponent: () => dailyReply ? { from: dailyReply.slice(0, 2), to: dailyReply.slice(2, 4), promotion: dailyReply[4] as PieceKind | undefined } : null,
+        } : options, { held: !!onlineLink.current });
         onlineLink.current?.fieldReady();
       }
       setStaged(true); setReady(true);
@@ -310,6 +327,28 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
         ]);
         if (cancelled || !canvas.current) return;
         game = new Controller(); controller.current = game;
+        if (daily) {
+          game.on("move", move => {
+            if (move.color !== config.playerColor || attemptId) return;
+            attemptId = crypto.getRandomValues(new Uint32Array(4)).join('-');
+            recordGambitAttempt(daily.day, attemptId, 'started');
+          });
+          game.on("settled", move => {
+            if (cancelled || contextLost) return;
+            dailyLine.push(`${move.from}${move.to}${move.promotion ?? ''}`);
+            if (move.color !== config.playerColor) return;
+            dailyReply = daily.branches[dailyLine.join(' ')];
+            if (dailyReply) return;
+            if (dailyReply === null && move.san.endsWith('#')) {
+              if (attemptId) recordGambitAttempt(daily.day, attemptId, 'solved');
+              setDailyResult('solved');
+            } else {
+              game?.setPaused(true);
+              setDailyResult('missed');
+            }
+            active?.setInteractive(false);
+          });
+        }
         detachOnline = onlineLink.current?.attach(game) ?? null; // [vr-online]
         // The opening's sounds are fetched while the battlefield loads, so they are in hand when it starts.
         if (matchOpeningFor(config, openingWanted.current, motion.current)) audio.preloadOpening();
@@ -330,6 +369,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
             }
           },
           onConclusionState: active => { if (!cancelled) setConclusion(active); },
+          skipMatchEnding: !!daily,
           onMoveRefused: () => lessonRef.current?.refused(), // [vr-tutorial]
           onChronicle: written => { if (!cancelled) setChronicle(written); },
           onCombatActive: active => { if (!cancelled) setFighting(active); },
@@ -468,7 +508,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   useEffect(() => { if (!online) return; online.onNewGame(() => rematchNow.current()); return () => online.onNewGame(null); }, [online]);
   const keyDown = (event: KeyboardEvent<HTMLCanvasElement>) => {
     const view = engine.current, game = controller.current;
-    if (!ready || !view || !game || confirm || pauseOpen) return;
+    if (!ready || !view || !game || confirm || pauseOpen || dailyResult) return;
     if (promotion) {
       // Q, R, B and N choose at once; the arrows move the focus round the four, Enter or Space chooses it
       // (promotion/promotionChoice.ts). Escape backs out of it: nothing is played, and the Pawn is in hand again.
@@ -548,7 +588,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   };
   useEffect(() => { if (ready) lessonRef.current?.run(); }, [ready, lesson !== null]);
 
-  return <section className="match-experience" aria-label={`${config.mode === "ai-battle" ? "AI Battle" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel"} match`} data-match-mode={snapshot?.mode} data-match-setting={config.setting} data-match-ready={ready} data-match-opening={opening?.beat ?? "none"} data-match-plies={snapshot?.sanList.length ?? 0} data-match-busy={snapshot?.busy ?? false} data-match-conclusion={conclusion} data-match-paused={pauseOpen} onPointerDown={() => void audio.unlock()}>
+  return <section className="match-experience" aria-label={config.daily ? t('Today’s Gambit') : `${config.mode === "ai-battle" ? "AI Battle" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel"} match`} data-gambit-day={config.daily?.day} data-match-mode={snapshot?.mode} data-match-setting={config.setting} data-match-ready={ready} data-match-opening={opening?.beat ?? "none"} data-match-plies={snapshot?.sanList.length ?? 0} data-match-busy={snapshot?.busy ?? false} data-match-conclusion={conclusion} data-match-paused={pauseOpen} onPointerDown={() => void audio.unlock()}>
     <canvas ref={canvas} tabIndex={ready ? 0 : -1} onKeyDown={keyDown} role="application" aria-label="Crownfall chessboard" aria-describedby="match-keys" />
     <p id="match-keys" className="match-sr">{t('Use arrow keys to explore squares. Enter or Space selects a piece and a destination. Escape clears selection. For promotion press Q, R, B or N, or Escape to take the Pawn back in hand.')} {t('While a move is being played or the computer is thinking, Enter on one of your pieces and then on a square queues that move for when the board is free, and Enter anywhere else hurries a piece that is walking.')} {t('U takes a move back, F flips the board, M turns the sound on or off.')} {t('Shift with the arrow keys turns and tilts the view, plus and minus bring it closer and farther, and R puts it back.')} {t('With nothing selected, Escape opens the pause menu.')}</p>
     <div aria-live="polite" className="match-sr">{announcement}</div>
@@ -556,6 +596,8 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
       <MatchHud key={gameNumber} config={config} armies={armies} snapshot={snapshot} clocks={snapshot?.clock.enabled ? { w: time(snapshot.clock.whiteMs), b: time(snapshot.clock.blackMs) } : null}
         reducedMotion={reducedMotion} conclusion={conclusion} fighting={fighting} promotion={promotion} promotionFocus={promotionFocus} muted={muted} brightness={brightness}
         chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}
+        objective={config.daily && !dailyResult ? <DailyObjective gambit={config.daily} used={Math.floor((snapshot?.sanList.length ?? 0) / 2)} /> : undefined}
+        dailyOutcome={config.daily && dailyResult ? <DailyResult gambit={config.daily} result={dailyResult} onBack={onBack} onRetry={rematch} /> : undefined}
         confirm={confirm} onConfirmCancel={() => setConfirm(null)} onConfirmAccept={() => { const action = confirm; setConfirm(null); if (action === "leave") onBack(); else if (action === "restart") { if (online) online.offerRematch(); else rematch(); } else if (online) online.resign(); else controller.current?.resign(); }}>
         <small hidden aria-hidden="true" data-battlefield-stats data-board-model={graphicsStats.board === true ? "baked" : "procedural"} data-gpu={String(graphicsStats.gpu ?? "")} data-quality={automaticGraphics ? 'auto' : quality} data-fps={String(graphicsStats.fps ?? '')} data-render-scale={String(graphicsStats.renderScale ?? '')}>{String(graphicsStats.features ?? '')} {String(graphicsStats.pixels ?? '')}</small>
       </MatchHud>

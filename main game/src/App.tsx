@@ -40,6 +40,9 @@ import type { PlayMode } from "../../shared/play/match";
 import { ONLINE, ONLINE_CARD } from "./play/online/availability"; // [vr-online]
 import { withoutLessonClaims } from "./lessons/card/pad-claim"; // [lessons-ui]
 import { TutorialsMount } from "./lessons/codex/TutorialsMount"; import { codexHoldsInput } from "./lessons/codex/open"; // [lessons-ui] the Tutorials codex
+import { dailyGambit, utcDay, type DailyGambit } from '../../shared/play/daily/gambit';
+import { DailyEntry } from './play/DailyGambit';
+import { useGambitDay } from './play/daily-progress';
 
 type Panel = MenuPanel | "settings-reset";
 type Screen = MenuScreen | "match";
@@ -47,6 +50,7 @@ type Screen = MenuScreen | "match";
 // Write settled preference changes and clear film notices after a short delay.
 const PREFERENCES_WRITE_DELAY_MS = 250;
 const FILM_NOTICE_MS = 6000;
+const dailyIndex = cards.length;
 
 const PlayRoute = lazy(() => import("./play/PlayRoute"));
 const LessonEntry = lazy(() => import("./play/tutorial/LessonEntry")); // [vr-tutorial] the First Lesson
@@ -115,6 +119,10 @@ export default function App() {
   }, []);
   const [playMode, setPlayMode] = useState<PlayMode | "online-duel">("classic"); // [vr-online]
   const [lessonWanted, setLessonWanted] = useState<false | "first" | "knights">(false); // [vr-tutorial] a lesson opens the match on its board
+  const [dailyWanted, setDailyWanted] = useState<DailyGambit | null>(null);
+  const gambitDay = useGambitDay();
+  const todaysGambit = dailyGambit(gambitDay);
+  const launchGambit = useRef(import.meta.env.MODE === 'devvit' && document.documentElement.dataset.crownfallEntry === 'daily');
   const [lessonReplay, setLessonReplay] = useState<LessonReplay | null>(null); // [game-lessons] a lesson asked for in Settings
   const [lessonsRevision, setLessonsRevision] = useState(0);
   const [selected, setSelected] = useState<number>(1);
@@ -190,6 +198,8 @@ export default function App() {
     playRefs.current[index]?.focus({ preventScroll: true });
   }, []);
   const movePlay = useCallback((direction: Direction) => {
+    if (direction === 'up') { selectPlayOption(dailyIndex); return; }
+    if (selected === dailyIndex) { selectPlayOption(direction === 'left' ? cards.length - 1 : 0); return; }
     if (direction !== "left" && direction !== "right") return;
     const step = direction === "right" ? 1 : -1;
     selectPlayOption((selected + step + cards.length) % cards.length);
@@ -221,6 +231,7 @@ export default function App() {
   const skipOpening = useCallback(() => openingEvent({ type: "skip" }), [openingEvent]);
   const openTab = useCallback((tab: MenuTab, direction = tab === "play" ? -1 : 1) => {
     if (boot.blocking) return;
+    setDailyWanted(null);
     setTransitionDirection(direction);
     setPanel(null);
     setScreen(tab);
@@ -249,8 +260,22 @@ export default function App() {
   const changeTab = useCallback((direction: number) => {
     openTab(activeTab === "play" ? "settings" : "play", direction);
   }, [activeTab, openTab]);
+  const startDaily = useCallback(() => {
+    if (boot.blocking) return;
+    setDailyWanted(dailyGambit(utcDay()));
+    setSelected(dailyIndex);
+    setPlayMode('classic');
+    setPanel(null);
+    setScreen('match');
+  }, [boot.blocking]);
+  useEffect(() => {
+    if (!launchGambit.current || boot.blocking) return;
+    launchGambit.current = false;
+    startDaily();
+  }, [boot.blocking, startDaily]);
   const activate = useCallback((index: number) => {
     if (boot.blocking) return;
+    if (index === dailyIndex) { startDaily(); return; }
     setSelected(index);
     if (cards[index].id === "classic" || cards[index].id === "local-duel") {
       setPlayMode(cards[index].id as PlayMode);
@@ -266,7 +291,7 @@ export default function App() {
       setPanel(null);
       setScreen("chapters");
     } else setPanel(cards[index].id);
-  }, [boot.blocking]);
+  }, [boot.blocking, startDaily]);
   const previewChapter = useCallback((chapter: ChapterItem) => {
     if (boot.blocking) return;
     // The Prologue entry plays the prologue film (this press is its gesture) and returns here.
@@ -497,7 +522,7 @@ export default function App() {
         if (screen === "settings" && !settingsCategory) selectSettings(first ? 0 : 5);
         else if (screen === "settings") detailRef.current?.edge?.(!first);
         else if (screen === "chapters") chaptersRef.current?.edge?.(!first);
-        else if (screen === "play") selectPlayOption(first ? 0 : cards.length - 1);
+        else if (screen === "play") selectPlayOption(first ? dailyIndex : cards.length - 1);
       }
       if (action === "select" && !((event.code === "Enter" || event.code === "Space") && event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
@@ -745,7 +770,7 @@ export default function App() {
 
         <MenuTransition viewKey={viewKey} reducedMotion={reducedMotion} direction={transitionDirection}>
         {screen === "match" ? (
-          <MatchSettingsContext.Provider value={matchSettings}><ScreenBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab("play", -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => openTab("play", -1)} /></Suspense></ScreenBoundary></MatchSettingsContext.Provider>
+          <MatchSettingsContext.Provider value={matchSettings}><ScreenBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab("play", -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} daily={dailyWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => openTab("play", -1)} /></Suspense></ScreenBoundary></MatchSettingsContext.Provider>
         ) : screen === "chapters" ? (
           <Chapters ref={chaptersRef} chapters={chapters} newlyUnlocked={chapterJustUnlocked} selected={chapterSelected} onSelect={setChapterSelected} onPreview={previewChapter} onBack={back} reducedMotion={reducedMotion} />
         ) : screen === "settings" ? (
@@ -773,6 +798,7 @@ export default function App() {
             buttonRefs={settingsRefs}
           />
         ) : (<>
+        <DailyEntry gambit={todaysGambit} selected={selected === dailyIndex} buttonRef={button => { playRefs.current[dailyIndex] = button; }} onFocus={() => setSelected(dailyIndex)} onPlay={startDaily} />
         {screen === "play" && !panel && !boot.blocking && <Suspense fallback={null}><LessonEntry onStart={(lesson) => { setPlayMode("classic"); setLessonWanted(lesson); setPanel(null); setScreen("match"); }} /></Suspense> /* [vr-tutorial] */}
         <section className="game-cards" aria-label="Play options">
           {cards.map((card, index) => (

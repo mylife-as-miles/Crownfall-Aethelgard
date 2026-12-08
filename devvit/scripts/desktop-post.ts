@@ -1,5 +1,5 @@
 import { constants } from 'node:fs';
-import { copyFile, mkdir, readFile, readdir, stat } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
@@ -15,18 +15,27 @@ async function filesIn(root: string) {
 }
 
 export function packageDesktopPost(): Plugin {
+  let hostScript: string | undefined;
   return {
     name: 'crownfall-desktop-post',
     apply: 'build',
     generateBundle: {
       order: 'post',
       handler(_options, bundle) {
-        if (this.environment.name === 'client') delete bundle['game.html'];
+        if (this.environment.name !== 'client') return;
+        const game = bundle['game.html'];
+        const scripts = game?.type === 'asset' && typeof game.source === 'string'
+          ? game.source.match(/<script\b[^>]*\bsrc=["'][^"']+["'][^>]*><\/script>/gi) : null;
+        if (!scripts?.length) throw new Error('Devvit did not build the game’s Reddit navigation script.');
+        hostScript = scripts.join('\n');
+        delete bundle['game.html'];
+        delete bundle['daily.html'];
       },
     },
     async writeBundle(options, bundle) {
       if (this.environment.name !== 'client') return;
       if (!options.dir) throw new Error('Devvit needs a client output directory for Crownfall.');
+      if (!hostScript) throw new Error('Devvit needs the built navigation script.');
 
       const desktopDist = resolve(process.env.CROWNFALL_DEVVIT_DESKTOP_DIST ?? defaultDesktopDist);
       const desktopEntry = join(desktopDist, 'index.html');
@@ -39,21 +48,24 @@ export function packageDesktopPost(): Plugin {
       }
 
       const clientDist = resolve(options.dir);
+      const gameHtml = html.replace('</head>', `  ${hostScript}\n  </head>`);
+      const dailyHtml = gameHtml.replace('<html ', '<html data-crownfall-entry="daily" ');
       const publicDir = this.environment.config.publicDir;
       const launcherFiles = [...Object.keys(bundle), ...(publicDir ? await filesIn(publicDir) : [])];
       const desktopFiles = (await filesIn(desktopDist)).map(source => ({
         source: join(desktopDist, source),
         destination: source === 'index.html' ? 'game.html' : source,
       }));
-      const outputFiles = new Set(launcherFiles);
-      let bytes = 0;
+      if (launcherFiles.includes('daily.html')) throw new Error('Crownfall’s daily entry conflicts with the Devvit launcher.');
+      const outputFiles = new Set([...launcherFiles, 'daily.html']);
+      let bytes = Buffer.byteLength(gameHtml) + Buffer.byteLength(dailyHtml);
       for (const file of launcherFiles) bytes += (await stat(join(clientDist, file))).size;
       for (const file of desktopFiles) {
         if (outputFiles.has(file.destination)) {
           throw new Error(`The Crownfall and Devvit builds both contain ${file.destination}.`);
         }
         outputFiles.add(file.destination);
-        bytes += (await stat(file.source)).size;
+        if (file.destination !== 'game.html') bytes += (await stat(file.source)).size;
       }
       if (bytes > assetLimitBytes) {
         throw new Error(`Crownfall needs ${bytes} bytes of Devvit Web assets. The Devvit CLI limit is ${assetLimitBytes} bytes.`);
@@ -66,7 +78,10 @@ export function packageDesktopPost(): Plugin {
         await mkdir(dirname(destination), { recursive: true });
         await copyFile(file.source, destination, constants.COPYFILE_FICLONE);
       }
-      await copyFile(desktopEntry, join(clientDist, 'game.html'));
+      await Promise.all([
+        writeFile(join(clientDist, 'game.html'), gameHtml),
+        writeFile(join(clientDist, 'daily.html'), dailyHtml),
+      ]);
       this.environment.logger.info(`Crownfall 3D post: ${(bytes / 1024 ** 2).toFixed(1)} MiB of client assets`);
     },
   };

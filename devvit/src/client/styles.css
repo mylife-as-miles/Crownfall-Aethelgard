@@ -66,7 +66,8 @@ button:focus-visible {
   text-transform: uppercase;
 }
 .splash p { margin-block: 1rem 1.5rem; max-inline-size: 17rem; line-height: 1.45; color: var(--paper); }
-.splash .button { min-inline-size: 9.5rem; justify-content: space-between; }
+.splash-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.splash .button { justify-content: space-between; }
 
 .button {
   display: inline-flex;

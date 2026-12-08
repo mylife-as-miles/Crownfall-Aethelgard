@@ -1,25 +1,29 @@
 import { requestExpandedMode } from '@devvit/web/client';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { dailyGambit, dayStart, gambitDate, observeGambitDay, utcDay } from '../../../shared/play/daily/gambit';
 import './styles.css';
 
-createRoot(document.getElementById('root')!).render(
-  <main className="splash">
+function Splash() {
+  const [day, setDay] = useState(utcDay);
+  useEffect(() => observeGambitDay(setDay), []);
+  const gambit = dailyGambit(day);
+  function launch(event: MouseEvent, entry: 'daily' | 'game') {
+    if (window.parent === window) window.location.assign(`./${entry}.html`);
+    else requestExpandedMode(event, entry);
+  }
+  return <main className="splash">
     <div className="splash-copy">
       <h1><span>Crownfall</span> Aethelgard</h1>
-      <p>Challenge the computer or share the board with a friend.</p>
-      <button
-        className="button primary"
-        type="button"
-        onClick={(event) => {
-          if (window.parent === window) {
-            window.location.assign('./game.html');
-          } else {
-            requestExpandedMode(event.nativeEvent, 'game');
-          }
-        }}
-      >
-        Play chess <span aria-hidden="true">→</span>
-      </button>
+      <p><time dateTime={new Date(dayStart(day)).toISOString().slice(0, 10)}>{gambitDate(day)}</time> · {gambit.difficulty} · Mate in {gambit.mateIn}</p>
+      <div className="splash-actions">
+        <button className="button primary" type="button" onClick={event => launch(event.nativeEvent, 'daily')}>
+          Play Today’s Gambit <span aria-hidden="true">→</span>
+        </button>
+        <button className="button" type="button" onClick={event => launch(event.nativeEvent, 'game')}>Other chess modes</button>
+      </div>
     </div>
-  </main>,
-);
+  </main>;
+}
+
+createRoot(document.getElementById('root')!).render(<Splash />);

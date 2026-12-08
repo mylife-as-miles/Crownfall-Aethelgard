@@ -41,6 +41,8 @@ export interface StartOptions {
   seed?: number;
   /** [vr-tutorial] The First Lesson (shared/play/tutorial): the player's moves it takes, and the rival's scripted answer. */
   lesson?: LessonMoves;
+  /** A puzzle's strongest defense, played through the normal animation and rules path. */
+  scriptedOpponent?: LessonMoves["reply"];
 }
 
 /** [vr-tutorial] A lesson's hold on the board: only `allows` moves are offered and played; the rival never searches. */
@@ -809,7 +811,7 @@ export class GameController extends Emitter<ControllerEvents> {
 
   /** Undo one ply (hotseat) or a full move pair (vs computer). */
   undo(): boolean {
-    if (this.options.lesson) return false; // [vr-tutorial] a lesson's position is scripted
+    if (this.options.lesson || this.options.scriptedOpponent) return false;
     const wasOver = this.status === "over";
     if (this.replay || (!wasOver && this.status !== "playing") || this.busy || this.thinking || !this.hasUndoTurn(this.snapshot.moves)) return false;
     if (wasOver && this.clock.enabled && (this.clock.whiteMs <= 0 || this.clock.blackMs <= 0)) return false;
@@ -845,7 +847,9 @@ export class GameController extends Emitter<ControllerEvents> {
     const turn = this.chess.turn() as Faction;
     if ((mode === "ai" || mode === "campaign") && turn === this.options.playerColor) return;
     if (this.thinking) return;
-    if (this.options.lesson) { void this.playLessonReply(this.options.lesson); return; } // [vr-tutorial]
+    const lesson = this.options.lesson;
+    const reply = lesson ? lesson.reply.bind(lesson) : this.options.scriptedOpponent;
+    if (reply) { void this.playScriptedReply(reply); return; }
 
     const generation = this.generation;
     this.thinking = true;
@@ -891,9 +895,9 @@ export class GameController extends Emitter<ControllerEvents> {
     if (!moved && generation === this.generation && this.status === "playing") this.pauseFailedEngine();
   }
 
-  /** [vr-tutorial] The rival's scripted answer after a short beat, or nothing (it waits for the lesson's next step). */
-  private async playLessonReply(lesson: LessonMoves): Promise<void> {
-    const reply = lesson.reply(this.chess.fen());
+  /** The rival's scripted answer after a short beat. */
+  private async playScriptedReply(choose: LessonMoves["reply"]): Promise<void> {
+    const reply = choose(this.chess.fen());
     if (!reply) return;
     const generation = this.generation;
     this.thinking = true;
@@ -1036,7 +1040,7 @@ export class GameController extends Emitter<ControllerEvents> {
       canUndo:
         (this.status === "playing" || (this.status === "over" && (!this.clock.enabled || (this.clock.whiteMs > 0 && this.clock.blackMs > 0)))) &&
         this.hasUndoTurn(position.moves) &&
-        !this.options.lesson && // [vr-tutorial]
+        !this.options.lesson && !this.options.scriptedOpponent &&
         !this.thinking &&
         !this.busy &&
         this.options.mode !== "attract" &&

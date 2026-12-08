@@ -1,6 +1,8 @@
 # Crownfall Aethelgard on Devvit Web
 
-The **Play chess** button on a Reddit post opens Crownfall’s 3D desktop app in an expanded webview. Devvit serves the desktop build and its models, arenas, animations and audio from the same origin. The server handles the moderator menu action that creates a playable post.
+**Play Today’s Gambit** opens the dated puzzle directly in Crownfall’s expanded 3D webview. **Other chess modes** opens the desktop Play menu. Devvit serves the desktop build and its models, arenas, animations and audio from the same origin. The server handles the moderator menu action that creates a playable post.
+
+The desktop and Reddit builds use the same UTC puzzle schedule. The initial bank contains 30 verified positions. Attempts and streaks are stored in the browser. The solved card in Reddit links back to the current post for discussion.
 
 Classic, the local two-player modes, First Lesson and Settings run in the webview. Online Duel remains visible as unavailable because the desktop transport requires external Supabase connections.
 
@@ -22,7 +24,7 @@ npm run build --prefix devvit
 npm run preview --prefix devvit
 ```
 
-Open `http://127.0.0.1:4174/splash.html` and select **Play chess**. The build writes `dist/client` and `dist/server` under `devvit/`. It uses `devvit/.build/desktop` for the intermediate desktop build, so the usual desktop preview can run separately.
+Open `http://127.0.0.1:4174/splash.html` and select **Play Today’s Gambit**. The build writes `dist/client` and `dist/server` under `devvit/`. It uses `devvit/.build/desktop` for the intermediate desktop build, so the usual desktop preview can run separately.
 
 To package an existing `npm --prefix 'main game' run build -- --mode devvit` output, run `npm run package:desktop --prefix devvit`. Use the `CROWNFALL_DEVVIT_DESKTOP_DIST` environment variable if the desktop build is in a different directory.
 
@@ -35,4 +37,4 @@ npx devvit login
 npm run dev -- r/YOUR_TEST_SUBREDDIT
 ```
 
-The command builds the complete client before playtest installs or updates the app on the subreddit. From the subreddit’s moderator menu, choose **Create a Crownfall post**. Open the post and choose **Play chess** to expand the game. Restart playtest after changing the code to rebuild its bundle.
+The command builds the complete client before playtest installs or updates the app on the subreddit. From the subreddit’s moderator menu, choose **Create a Crownfall post**. Open the post and choose **Play Today’s Gambit** to expand the game. Restart playtest after changing the code to rebuild its bundle.

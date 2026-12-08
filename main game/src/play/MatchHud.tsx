@@ -119,6 +119,8 @@ export interface MatchHudProps {
   viewFound: boolean;
   /** The renderer's hidden figures, read by the game's checks; they stay in the move record. */
   children?: ReactNode;
+  objective?: ReactNode;
+  dailyOutcome?: ReactNode;
 }
 
 /** The setup's drifting motes, fewer, for the result panel (placed once, seeded, so they do not jump). */
@@ -198,7 +200,7 @@ function Plate({ side, army, foe, role, state, lit, clock, low, snapshot }: {
 
 export default function MatchHud({
   config, armies, snapshot, clocks, reducedMotion, conclusion, fighting, promotion, promotionFocus = "q", muted, brightness,
-  chronicle, confirm, onConfirmCancel, onConfirmAccept, actions, pauseOpen, queued, viewFound, children,
+  chronicle, confirm, onConfirmCancel, onConfirmAccept, actions, pauseOpen, queued, viewFound, children, objective, dailyOutcome,
 }: MatchHudProps) {
   const { t, locale } = useMenuLocale();
   const prompts = useInputPrompts();
@@ -206,6 +208,7 @@ export default function MatchHud({
   const root = useRef<HTMLDivElement>(null);
   const stage = useStage(root);
   const { tier } = stage;
+  const directActions = tier === "wide" && !config.daily;
   const [touch] = useState(() => { try { return window.matchMedia("(pointer: coarse)").matches; } catch { return false; } });
   // The move record: open or folded as the player left it, else open only where the stage has room for it.
   const [ledgerChoice, setLedgerChoice] = useState<boolean | null>(null);
@@ -231,7 +234,7 @@ export default function MatchHud({
   // The latest move is kept in view as the record grows.
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [moves.length, ledgerOpen]);
   // A menu shut by the stage growing wide is not left open behind it.
-  useEffect(() => { if (tier === "wide") setPop((open) => (open === "menu" ? null : open)); }, [tier]);
+  useEffect(() => { if (directActions) setPop((open) => (open === "menu" ? null : open)); }, [directActions]);
   // What is open closes on a press anywhere else.
   useEffect(() => {
     if (!pop) return;
@@ -337,8 +340,8 @@ export default function MatchHud({
   const summary = result ? resultSummary(result, nameOf) : null;
   const matchActions = <>
     {config.mode === "ai-battle" && <button type="button" className="hud-tile" onClick={press(actions.togglePause)}><Glyph name={snapshot?.paused ? "play" : "pause"} /><span className="hud-label">{t(snapshot?.paused ? "Resume battle" : "Pause battle")}</span></button>}
-    <button type="button" className="hud-tile" disabled={!canResign} onClick={ask("resign")}><Glyph name="flag" /><span className="hud-label">{t("Resign")}</span></button>
-    <button type="button" className="hud-tile" onClick={ask("restart")}><Glyph name="again" /><span className="hud-label">{t("Rematch")}</span></button>
+    {!config.daily && <button type="button" className="hud-tile" disabled={!canResign} onClick={ask("resign")}><Glyph name="flag" /><span className="hud-label">{t("Resign")}</span></button>}
+    <button type="button" className="hud-tile" onClick={ask("restart")}><Glyph name="again" /><span className="hud-label">{t(config.daily ? "Restart puzzle" : "Rematch")}</span></button>
     <button type="button" className="hud-tile" onClick={ask("leave")}><Glyph name="leave" /><span className="hud-label">{t("Back to Play")}</span></button>
   </>;
 
@@ -374,7 +377,8 @@ export default function MatchHud({
         {tier === "wide" && promotionPicker}
       </div>
 
-      <div className="hud-right" inert={pauseOpen || undefined}>
+      <div className="hud-right" inert={pauseOpen || !!dailyOutcome || undefined}>
+        {objective}
         <nav className="hud-controls" aria-label="Match controls">
           <div className="hud-bar hud-panel">
             {pad && <span className="hud-pad-hint" aria-hidden="true"><kbd>{pad.hud}</kbd></span>}
@@ -382,12 +386,12 @@ export default function MatchHud({
               <button type="button" className="hud-tile hud-tile--icon hud-tile--pause" aria-keyshortcuts="Escape" disabled={promotion} onClick={press(actions.pause)}><Glyph name="pause" /><span className="hud-label">{t("Pause")}</span><Key>{keys.pause}</Key></button>
             </div>
             <div className="hud-bar-group hud-bar-group--play">
-              <button type="button" className="hud-tile" disabled={!canUndo} aria-keyshortcuts="U" onClick={press(actions.undo)}><Glyph name="undo" /><span className="hud-label">{t("Undo")}</span><Key>{keys.undo}</Key></button>
+              {!config.daily && <button type="button" className="hud-tile" disabled={!canUndo} aria-keyshortcuts="U" onClick={press(actions.undo)}><Glyph name="undo" /><span className="hud-label">{t("Undo")}</span><Key>{keys.undo}</Key></button>}
               <button type="button" className="hud-tile" aria-keyshortcuts="F" onClick={press(actions.flip)}><Glyph name="flip" /><span className="hud-label">{t("Flip board")}</span><Key>{keys.flip}</Key></button>
               <button type="button" className="hud-tile hud-tile--sound" aria-pressed={!muted} aria-keyshortcuts="M" onClick={press(actions.toggleSound)}><Glyph name={muted ? "mute" : "sound"} /><span className="hud-label">{t(muted ? "Sound off" : "Sound on")}</span><Key>{keys.sound}</Key></button>
               <button type="button" className="hud-tile hud-tile--icon" data-hud-opens aria-expanded={pop === "brightness"} aria-controls={pop === "brightness" ? brightnessId : undefined} onClick={toggle("brightness")}><Glyph name="sun" /><span className="hud-label">{t("Brightness")}</span></button>
             </div>
-            {tier === "wide"
+            {directActions
               ? <div className="hud-bar-group hud-bar-group--match">{matchActions}</div>
               : <div className="hud-bar-group hud-bar-group--match"><button type="button" className="hud-tile" data-hud-opens aria-expanded={pop === "menu"} aria-controls={pop === "menu" ? menuId : undefined} onClick={toggle("menu")}><Glyph name="menu" /><span className="hud-label">{t("Menu")}</span></button></div>}
           </div>
@@ -398,13 +402,13 @@ export default function MatchHud({
               <span className="hud-stat" aria-hidden="true"><b>{Math.round(brightness * 100)}</b><i>%</i></span>
             </div>
           </div>}
-          {tier !== "wide" && pop === "menu" && <div className="hud-pop hud-pop--menu hud-panel" id={menuId} role="group" aria-label={t("Menu")}>
+          {!directActions && pop === "menu" && <div className="hud-pop hud-pop--menu hud-panel" id={menuId} role="group" aria-label={t("Menu")}>
             <p className="hud-heading"><Glyph name="flag" /><span>{t("Menu")}</span></p>
             {matchActions}
           </div>}
         </nav>
 
-        <aside className={`match-ledger hud-panel${ledgerOpen ? "" : " is-folded"}`} aria-label="Move record">
+        {config.daily ? children : <aside className={`match-ledger hud-panel${ledgerOpen ? "" : " is-folded"}`} aria-label="Move record">
           {children}
           <h2 className="hud-ledger-head">
             <button type="button" className="hud-ledger-toggle" aria-expanded={ledgerOpen} aria-controls={ledgerId} onClick={() => setLedgerChoice(!ledgerOpen)}>
@@ -421,9 +425,9 @@ export default function MatchHud({
               </li>)}</ol>
             </> : <p className="hud-ledger-empty">{t("No moves yet.")}</p>}
           </div>
-        </aside>
+        </aside>}
         {/* How the view is turned from the device in use, until it has been: then it is only in the pause menu. */}
-        {!touch && tier !== "small" && !viewFound && !result && <ViewHints hints={viewHints(device)} />}
+        {!config.daily && !touch && tier !== "small" && !viewFound && !result && <ViewHints hints={viewHints(device)} />}
       </div>
 
       {(conclusion || fighting) && <button type="button" className="hud-skip" inert={pauseOpen || undefined} data-skip-fight={conclusion ? undefined : ""} onClick={press(conclusion ? actions.skipEnding : actions.skipFight)}>
@@ -436,7 +440,8 @@ export default function MatchHud({
 
       {tier !== "wide" && promotionPicker}
 
-      {result && summary && !conclusion && <div className="match-result hud-panel" role="status" inert={pauseOpen || undefined} data-outcome={result.winner ? "win" : "draw"} style={result.winner ? tintOf(armies[result.winner]) : undefined}>
+      {dailyOutcome}
+      {!config.daily && result && summary && !conclusion && <div className="match-result hud-panel" role="status" inert={pauseOpen || undefined} data-outcome={result.winner ? "win" : "draw"} style={result.winner ? tintOf(armies[result.winner]) : undefined}>
         <Motes />
         {/* The winner under its flag, as the opening shows each kingdom; a phone keeps to the medallion, and a draw
             shows both kingdoms' medallions. */}

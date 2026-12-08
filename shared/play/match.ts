@@ -1,5 +1,6 @@
 import type { ArmySkinId } from "../../web/src/assets/generated";
 import type { StartOptions } from "../../web/src/core/gameController";
+import type { DailyGambit } from "./daily/gambit";
 
 export type PlayMode = "classic" | "local-duel";
 export type GamePortSetting = "scene-01" | "scene-02";
@@ -16,6 +17,7 @@ export interface MatchConfig {
   /** [vr-tutorial] A lesson is played in this match (shared/play/tutorial): the First Lesson, or the Knight's Harrow.
    * Scripted rival, no opening. */
   lesson?: "first" | "knights";
+  daily?: DailyGambit;
   /** [vr-online] An online duel's two players, by side (their replay is saved under these names). */
   players?: Record<"w" | "b", string>;
 }

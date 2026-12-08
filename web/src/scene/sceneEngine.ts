@@ -186,6 +186,8 @@ export interface SceneCallbacks {
   onCombatActive?: (active: boolean) => void;
   onTacticalView?: (active: boolean) => void;
   onConclusionState?: (active: boolean) => void;
+  /** A short challenge shows its result as soon as the final move settles. */
+  skipMatchEnding?: boolean;
   /**
    * The chronicle of a battle that has ended (shared/play/chronicle.ts), written by the ending (playEndCinematic) from
    * the record, the live game's and a replay's alike; null when the board leaves that ending for a new game.
@@ -1987,7 +1989,7 @@ export class SceneEngine {
         this.promotionResolve?.("gone");
         this.dropHeldTap();
         if (this.selected) this.clearSelection();
-        if (!this.campaignBattle) void this.playEndCinematic();
+        if (!this.campaignBattle && !this.callbacks.skipMatchEnding) void this.playEndCinematic();
         this.npc.ended();   // [npc-brain] the hand is judged; after a mate, the beaten side's dead whisper together
       }),
     ];
