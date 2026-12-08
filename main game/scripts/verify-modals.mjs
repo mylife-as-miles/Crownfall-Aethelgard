@@ -117,10 +117,13 @@ try {
   await page.evaluate(() => { window.__modalPadHeld = [0]; });
   await page.getByRole("dialog", { name: states[0].title, exact: true }).waitFor(); await page.waitForTimeout(700);
   assert.equal(await dialog(page).evaluate((node) => node.open), true, "holding opener A must not confirm the newly opened modal");
+  const releasedAt = await page.evaluate(() => { window.__modalPadHeld = []; return window.__modalPadReads; });
+  await page.waitForFunction((prior) => window.__modalPadReads > prior + 1, releasedAt);
+  await page.evaluate(() => { window.__modalPadHeld = [0]; });
+  await restored(page, states[0].title);
   await page.evaluate(() => { window.__modalPadHeld = []; });
-  await pad(page, [0], () => restored(page, states[0].title));
   await open(page); await page.waitForTimeout(400); await page.evaluate(() => { window.__modalPadHeld = [1]; }); await restored(page, states[0].title); await page.waitForTimeout(700);
-  assert.equal(await dialog(page).evaluate((node) => node.open), false, "holding cancel B must not open the another dialog");
+  assert.equal(await dialog(page).evaluate((node) => node.open), false, "holding cancel B must not open another dialog");
   await page.evaluate(() => { window.__modalPadHeld = []; });
   await page.getByRole("button", { name: states[0].title, exact: true }).focus(); await page.keyboard.down("Enter");
   await page.getByRole("dialog", { name: states[0].title, exact: true }).waitFor(); await page.keyboard.down("Enter");
