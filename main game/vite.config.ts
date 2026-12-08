@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { stripPrivatePreviewBuildInputs } from "../scripts/private-preview-build-env";
 import { publicBuildFilter } from "../scripts/public-build-filter";
+import { adaptDevvitBasis } from "../scripts/devvit-basis";
 
 function devvitDesktopBuild(): Plugin {
   return {
@@ -15,6 +16,14 @@ function devvitDesktopBuild(): Plugin {
     },
     transformIndexHtml() {
       return [{ tag: "meta", attrs: { name: "crownfall-target", content: "devvit" }, injectTo: "head" }];
+    },
+    writeBundle: {
+      order: "post",
+      sequential: true,
+      async handler({ dir }) {
+        if (!dir) throw new Error("The Devvit desktop build needs an output directory.");
+        await adaptDevvitBasis(dir);
+      },
     },
   };
 }
