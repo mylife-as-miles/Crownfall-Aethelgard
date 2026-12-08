@@ -129,7 +129,10 @@ try {
     await page.getByRole("button", { name, exact: true }).click();
     if (name === "Classic" || name === "Local Duel") {
       await page.getByRole("region", { name: `${name} setup`, exact: true }).waitFor();
-      assert.equal(await page.getByRole("button", { name: "Start match", exact: true }).isDisabled(), true);
+      const start = page.getByRole("button", { name: "Start match", exact: true });
+      assert.equal(await start.isEnabled(), true);
+      assert.equal(await start.evaluate(button => button === document.activeElement), true);
+      assert.equal(await page.getByRole("button", { name: "Setting 1 Eclipse", exact: true }).getAttribute("aria-pressed"), "true");
       await page.getByRole("button", { name: /Setting 2 Violet Night/ }).click();
       assert.equal(await page.getByRole("button", { name: "Start match", exact: true }).isEnabled(), true);
       assert.equal(await page.locator('.match-experience').count(), 0, "selection alone never starts play");
@@ -162,7 +165,7 @@ try {
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), saveKey), initialSave);
   }
   assert.equal(await page.getByRole("button", { name: "New Gambit", exact: true }).count(), 0);
-  record("Classic and Local Duel require a battlefield selection before Start; chapter and online previews remain explicit about availability");
+  record("Classic and Local Duel open ready to start on Eclipse and allow a battlefield change");
 
   const legacySave = JSON.stringify({ name: "Existing record", chapter: "Legacy demo", updatedAt: "2026-01-01T00:00:00.000Z" });
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: saveKey, value: legacySave });

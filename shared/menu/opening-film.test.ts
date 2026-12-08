@@ -117,9 +117,9 @@ test('both cuts resolve under the deployment path; the replay row is shared copy
   assert.equal(resolveOpeningFilm('full', 'https://example.test/crownfall/?x=1#y'), 'https://example.test/crownfall/video/crownfall-opening.mp4');
   assert.equal(resolveOpeningFilm('short', 'https://example.test/crownfall'), 'https://example.test/crownfall/video/crownfall-opening-titles.mp4');
   assert.notEqual(OPENING_FILMS.full.src, OPENING_FILMS.short.src);
-  const row = openingFilmRow({ reducedMotion: false });
+  const row = openingFilmRow();
   assert.deepEqual([row.id, row.label, row.value], ['play-opening', 'Play the opening', 'Play']);
-  assert.ok(openingFilmRow({ reducedMotion: true }).description.endsWith(OPENING_FILM_COPY.row.reducedMotion));
+  assert.equal(row.description, OPENING_FILM_COPY.row.description);
 });
 
 test('the Prologue entry plays the prologue from Chapters at once, and closing it is not a start', () => {

@@ -113,13 +113,15 @@ try {
   await page.goto(`${base}/?model=none`); await waitForBootReady(page);
   await openSetup(page, 'classic');
   const start = page.getByRole('button', { name: 'Start match', exact: true });
-  assert.equal(await start.isDisabled(), true);
+  assert.equal(await start.isEnabled(), true);
   assert.equal(await page.locator('.match-experience').count(), 0);
   assert.equal(await radio(page, 'Match clock', 'No clock').isChecked(), true);
   assert.equal(await radio(page, 'Computer strength', 'Medium').isChecked(), true);
   assert.equal(await radio(page, 'Your side', 'First move').isChecked(), true);
-  await capture(page, 'classic-1280x720-unselected');
-  pass('Classic requires explicit battlefield selection and preserves Untimed/Medium/first-move defaults, with you leading Aethelgard against Solforiz');
+  assert.equal(await start.evaluate(button => button === document.activeElement), true);
+  assert.equal(await page.locator('.match-setup').getAttribute('data-battlefield'), 'scene-01');
+  await capture(page, 'classic-1280x720-default');
+  pass('Classic opens ready to start on Eclipse with Untimed/Medium/first-move defaults, with you leading Aethelgard against Solforiz');
 
   const eclipse = page.getByRole('button', { name: 'Setting 1 Eclipse', exact: true });
   const violet = page.getByRole('button', { name: 'Setting 2 Violet Night', exact: true });
@@ -147,12 +149,12 @@ try {
   pass('Real keyboard supports battlefield Enter/Space, clock arrows/wrap, native radios and no covered-menu focus leakage; reduced motion has no running setup animations');
   await page.keyboard.press('Escape'); await page.getByRole('region', { name: 'Play options', exact: true }).waitFor();
   assert.equal(await page.getByRole('dialog').count(), 0, 'setup Escape must not leak into the newly mounted main menu');
-  await openSetup(page, 'classic'); assert.equal(await start.isDisabled(), true); await back(page);
-  pass('Escape and Back return to Play; re-entry starts a fresh explicit setup');
+  await openSetup(page, 'classic'); assert.equal(await start.isEnabled(), true); await back(page);
+  pass('Escape and Back return to Play; re-entry restores the default setup');
 
   await openSetup(page, 'local-duel');
   assert.equal(await group(page, 'Computer strength').count(), 0); assert.equal(await group(page, 'Your side').count(), 0);
-  assert.equal(await start.isDisabled(), true); await eclipse.click(); await choose(page, 'Match clock', '5 minutes each');
+  assert.equal(await start.isEnabled(), true); await eclipse.click(); await choose(page, 'Match clock', '5 minutes each');
   await capture(page, 'local-duel-1280x720'); await back(page);
   pass('Local Duel keeps battlefield/clock controls and does not expose computer-strength or single-player-side controls');
 
@@ -255,7 +257,11 @@ try {
   for (const mode of ['classic','local-duel']) {
     await harness.evaluate(mode => window.__mountSetup(mode), mode);
     await harness.getByRole('region', { name: mode === 'classic' ? 'Classic setup' : 'Local Duel setup', exact: true }).waitFor();
-    assert.equal(await harness.getByRole('button', { name: 'Start match', exact: true }).isDisabled(), true);
+    assert.equal(await harness.getByRole('button', { name: 'Start match', exact: true }).isEnabled(), true);
+    await harness.keyboard.press('Enter');
+    assert.deepEqual(await harness.evaluate(() => window.__setupLaunches.at(-1)), {
+      mode, setting: 'scene-01', difficulty: 'medium', playerColor: 'w', clockMinutes: null, armies: { w: 'ivory', b: 'sun' },
+    }, 'Enter starts with defaults without selecting any option');
     for (const setting of ['scene-01','scene-02']) {
       await harness.getByRole('button', { name: setting === 'scene-01' ? 'Setting 1 Eclipse' : 'Setting 2 Violet Night', exact: true }).click();
       for (const difficulty of mode === 'classic' ? ['easy','medium','hard'] : ['medium']) {

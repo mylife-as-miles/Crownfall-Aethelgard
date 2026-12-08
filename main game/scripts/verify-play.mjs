@@ -43,8 +43,8 @@ try {
   await installBoardProbe(page);
   await page.getByRole('tab', { name: 'Play', exact: true }).click();
   await page.getByRole('button', { name: 'Local Duel', exact: true }).click();
-  assert.equal(await page.getByRole('button', { name: 'Start match', exact: true }).isDisabled(), true);
-  await page.getByRole('button', { name: /Setting 1 Eclipse/ }).click();
+  assert.equal(await page.getByRole('button', { name: 'Start match', exact: true }).isEnabled(), true);
+  assert.equal(await page.getByRole('button', { name: 'Setting 1 Eclipse', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('.match-experience').count(), 0);
   await chooseSetupRadio('Match clock', '5 minutes each');
   // Fail one real request to exercise the recovery UI, then retry normally.

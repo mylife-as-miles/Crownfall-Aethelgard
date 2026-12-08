@@ -30,7 +30,7 @@ export interface SettingsDetailProps {
   onNextTrack?(): void;
   /** Opens the end-credits film over this page. Without it (inside a match) its row is left out. */
   onPlayCredits?(): void;
-  /** Replays the whole opening film over the Credits page. Without it (inside a match) its row is left out. */
+  /** Plays the opening film over the Credits page. Without it (inside a match) its row is left out. */
   onPlayOpening?(): void;
   /** The film's notice for the Credits page, such as a playback failure. */
   creditsStatus?: string;
@@ -155,7 +155,7 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
   } else {
     rows = [
       ...(onPlayCredits ? [{ ...creditsFilmRow({ reducedMotion }), kind: "action", change: onPlayCredits, adjust: onPlayCredits } satisfies SettingsRow] : []),
-      ...(onPlayOpening ? [{ ...openingFilmRow({ reducedMotion }), kind: "action", change: onPlayOpening, adjust: onPlayOpening } satisfies SettingsRow] : []),
+      ...(onPlayOpening ? [{ ...openingFilmRow(), kind: "action", change: onPlayOpening, adjust: onPlayOpening } satisfies SettingsRow] : []),
       { id: "project", label: "Project", value: "Crownfall", description: "Crownfall: Aethelgard. A standalone main-menu preview for the Crownfall project." },
       { id: "artwork", label: "Artwork & Sorcerer", value: "Supplied assets", description: "The card artwork and animated sorcerer were supplied for this project." },
       // The licence (CC BY 4.0) asks for this credit wherever the model is used: the arena's flock and the Queen's rite.

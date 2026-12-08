@@ -1,5 +1,5 @@
 // Story mode: the Prologue entry in Chapters plays the prologue film with sound and returns there.
-// (The startup opening itself is covered by verify-launch.mjs.) Real keys and clicks, with the
+// (The manual opening film is covered by verify-launch.mjs.) Real keys and clicks, with the
 // browser's autoplay policy emulated: no sound until a trusted press.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -67,8 +67,7 @@ try {
   const story = await newContext();
   const chapters = await story.newPage();
   await boot(chapters);
-  const opening0 = await shell(chapters, "data-opening-film");
-  if (opening0 !== "closed") { await chapters.keyboard.press("Escape"); await waitPhase(chapters, "closed"); }
+  assert.equal(await shell(chapters, "data-opening-film"), "closed");
   const seenBefore = await seen(chapters);
   await chapters.getByRole("tab", { name: "Play", exact: true }).click();
   await waitForMenuIdle(chapters);

@@ -129,8 +129,7 @@ export const OPENING_FILM_COPY = Object.freeze({
   row: Object.freeze({
     label: 'Play the opening',
     value: 'Play',
-    description: 'Watch the Crownfall: Aethelgard opening film again, with sound (4 min). A film by Osita Miles. Back skips it at any time.',
-    reducedMotion: 'Reduce motion is on, so the opening does not play by itself when the game starts.',
+    description: 'Watch the Crownfall: Aethelgard opening film with sound (4 min). A film by Osita Miles. Back skips it at any time.',
   }),
   skip: 'Skip',
   pause: 'Pause',
@@ -340,11 +339,11 @@ export function openingStartupSeen(previous: OpeningFilmState, next: OpeningFilm
 }
 
 /** The Credits category's replay row, identical in both menus. It plays the whole film. */
-export function openingFilmRow(options: { reducedMotion: boolean }): { id: 'play-opening'; label: string; value: string; description: string } {
+export function openingFilmRow(): { id: 'play-opening'; label: string; value: string; description: string } {
   const copy = OPENING_FILM_COPY.row;
   return {
     id: 'play-opening', label: copy.label, value: copy.value,
-    description: options.reducedMotion ? `${copy.description} ${copy.reducedMotion}` : copy.description,
+    description: copy.description,
   };
 }
 

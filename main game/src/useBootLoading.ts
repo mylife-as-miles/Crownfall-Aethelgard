@@ -93,7 +93,6 @@ export default function useBootLoading(reducedMotion: boolean) {
     return () => clearTimeout(timer);
   }, [phase, reducedMotion]);
 
-  const finish = useCallback(() => setPhase("complete"), []);
   const continueToMenu = useCallback(() => setPhase(reducedMotion ? "complete" : "leaving"), [reducedMotion]);
   const retry = useCallback(() => {
     // A fresh document retries failed images and font faces as well as their UI nodes.
@@ -114,5 +113,5 @@ export default function useBootLoading(reducedMotion: boolean) {
   else if (ready) status = "The board awaits";
   if (slow && !ready) status = "Still preparing the menu. You can continue while it finishes.";
 
-  return { blocking: phase !== "complete", visible: phase !== "complete", leaving: phase === "leaving", ready, typeReady, degraded, progress, status, attempt, model, canContinue: degraded && ready || slow, onModelState, continueToMenu, finish, retry };
+  return { blocking: phase !== "complete", visible: phase !== "complete", leaving: phase === "leaving", ready, typeReady, degraded, progress, status, attempt, model, canContinue: degraded && ready || slow, onModelState, continueToMenu, retry };
 }

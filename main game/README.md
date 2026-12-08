@@ -9,11 +9,11 @@ npm run dev
 
 Open `http://localhost:5173`. `npm run build` checks TypeScript and produces `dist/`. `npm run preview` serves that build.
 
-The top navigation has Play and Settings. Play offers CLASSIC, LOCAL DUEL, CHAPTERS and ONLINE DUEL in the supplied artwork order. Classic and Local Duel open battlefield setup. Chapters opens the chapter grid. Online Duel shows an availability message when online play is disabled. Settings persist in the browser. Low quality disables shader particles. Ambient Motion off and OS reduced motion stop animation.
+The top navigation has Play and Settings. Play offers CLASSIC, LOCAL DUEL, CHAPTERS and ONLINE DUEL in the supplied artwork order. Classic and Local Duel open setup with Eclipse selected and Start match focused. Chapters opens the chapter grid. Online Duel shows an availability message when online play is disabled. Settings persist in the browser. Low quality disables shader particles. Ambient Motion off and OS reduced motion stop animation.
 
 ## Classic and Local Duel
 
-Classic plays against the computer; Local Duel is two humans on this device. Select Setting 1 (Eclipse) or Setting 2 (Violet Night), choose a clock and, for Classic, computer strength and side, then Start. The existing Crownfall loading screen reports preparation and offers Back to setup; failures offer Retry. The clock and computer start only when the pieces and selected battlefield are ready.
+Classic plays against the computer. Local Duel lets two players share a device. Press Start match to play on Eclipse with the default settings. You can choose Violet Night, a clock, and, in Classic, your side and the computer strength. Matches use a short, skippable arena introduction. The loading screen reports preparation and offers Retry or Back to setup when appropriate. The clock and computer start when the match begins.
 
 Fresh clones can install the verified runtime assets from the [GitHub Release](https://github.com/mylife-as-miles/Crownfall/releases/tag/gameport-2026-11-03), from the repository root:
 
@@ -39,7 +39,7 @@ From the repository root, run `npm run setup`, `npm run build`, and `npm run che
 
 ## Loading and readiness
 
-Crownfall opens with the supplied portal environment, an original crown/orbit seal, restrained motes and the King’s Gambit wordmark. The wordmark waits for its real font before appearing, avoiding a fallback-font width jump. A small branded HTML shell covers the interval before the application JavaScript starts.
+Crownfall opens directly to Play after the loading screen. The First Lesson is available from Play. You can watch the full opening film from Settings → Credits. The loading screen uses the supplied portal environment, a crown and orbit seal, motes, and the King’s Gambit wordmark. The wordmark waits for its real font before appearing, avoiding a fallback-font width jump. A small branded HTML shell covers the interval before the application JavaScript starts.
 
 The menu mounts behind an inert loading overlay. Artwork must decode, the font group must settle, and the sorcerer must finish transfer, decoding, rig/Idle setup and its first successful rendered frame before the automatic reveal. The progress rail reports resource-preparation units; the transfer status reports actual known model bytes. Unknown-size transfers use an indeterminate rail. There is no simulated percentage or artificial minimum loading time. The 360ms exit is visual motion only; OS and in-app reduced motion make it immediate.
 

@@ -2,9 +2,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { LESSON_MATCH } from "../../../shared/play/tutorial/support"; // [vr-tutorial]
 import { KNIGHT_LESSON_MATCH } from "../../../shared/play/tutorial/knights"; // [vr-tutorial] the Knight's Harrow
 import type { MatchConfig, PlayMode } from "../../../shared/play/match";
+import type { MatchOpeningCut } from "../../../shared/play/match-opening";
 import type { MatchGraphicsSettings } from "../../../shared/play/graphics-recovery";
 import MatchSetup from "./MatchSetup";
-import NationsReveal, { shouldRevealKingdoms } from "./NationsReveal";
 import LoadingScreen from "../LoadingScreen";
 import "./play.css";
 
@@ -20,10 +20,9 @@ export default function PlayRoute({ mode, onBack, quality, automaticGraphics, re
   useEffect(() => { if (lesson) onLessonTaken?.(); }, []);
   // Retry mounts a new match. Rematches reuse the current battlefield.
   const [attempt, setAttempt] = useState(0);
-  // A match begun from the setup opens with the whole opening; a rematch or a retry with the short one.
-  const [opening, setOpening] = useState<"full" | "short">("full");
-  // The first time a player opens Classic or Local Duel, the four kingdoms are revealed before the setup.
-  const [reveal, setReveal] = useState(() => config ? false : shouldRevealKingdoms());
+  // Normal matches use the short cut. The full cut is available for cinematic previews.
+  const firstOpening: MatchOpeningCut = new URLSearchParams(window.location.search).get("opening") === "match" ? "full" : "short";
+  const [opening, setOpening] = useState(firstOpening);
   // [vr-online] The room is left with the match (Back to Play, Change battlefield) or when this route closes.
   const [online, setOnline] = useState<OnlineRoom | null>(null);
   const onlineRef = useRef(online); onlineRef.current = online;
@@ -33,8 +32,7 @@ export default function PlayRoute({ mode, onBack, quality, automaticGraphics, re
     {config ? <Suspense fallback={<LoadingScreen progress={null} status="Preparing the game…" ready={false} leaving={false} reducedMotion={reducedMotion} onBack={() => setConfig(null)} progressLabel="Preparing battlefield" />}>
       <MatchExperience key={attempt} config={config} online={online?.link} quality={quality} automaticGraphics={automaticGraphics} renderScale={renderScale} reducedMotion={reducedMotion} frameLimit={frameLimit} onBack={() => { leaveOnline(); onBack(); }} onSetup={() => { leaveOnline(); setConfig(null); }} onLowerGraphics={onLowerGraphics ? next => { onLowerGraphics(next); setOpening("short"); setAttempt(n => n + 1); } : undefined} onRetry={() => { setOpening("short"); setAttempt((n) => n + 1); }} opening={online ? "none" : opening} />
     </Suspense> : mode === "online-duel" ? <Suspense fallback={<LoadingScreen progress={null} status="Preparing online play…" ready={false} leaving={false} reducedMotion={reducedMotion} onBack={onBack} />}>
-      <OnlineLobby onBack={onBack} reducedMotion={reducedMotion} onMatch={(room, next) => { setOnline(room); setOpening("full"); setConfig(next); }} />
-    </Suspense> : reveal ? <NationsReveal onDone={() => setReveal(false)} onBack={onBack} reducedMotion={reducedMotion} />
-      : <MatchSetup mode={mode} onStart={(next) => { setOpening("full"); setConfig(next); }} onBack={onBack} reducedMotion={reducedMotion} />}
+      <OnlineLobby onBack={onBack} reducedMotion={reducedMotion} onMatch={(room, next) => { setOnline(room); setConfig(next); }} />
+    </Suspense> : <MatchSetup mode={mode} onStart={(next) => { setOpening(firstOpening); setConfig(next); }} onBack={onBack} reducedMotion={reducedMotion} />}
   </div>;
 }

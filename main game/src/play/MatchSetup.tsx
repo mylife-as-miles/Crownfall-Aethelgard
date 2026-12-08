@@ -1,7 +1,7 @@
 import { useMenuLocale } from "../MenuLocale";
 import { InputPrompt, InputPromptContext, useInputPrompts } from "../InputPrompt";
 import { useRef, useEffect, useId, useState } from "react";
-import { ARMY_KINGDOMS, BATTLEFIELDS, CLASSIC_PLAYER_ARMY, DEFAULT_MATCH_ARMIES, type ArmyId, type GamePortSetting, type MatchArmies, type MatchConfig, type PlayMode } from "../../../shared/play/match";
+import { ARMY_KINGDOMS, BATTLEFIELDS, CLASSIC_PLAYER_ARMY, DEFAULT_MATCH_ARMIES, type ArmyId, type MatchArmies, type MatchConfig, type PlayMode } from "../../../shared/play/match";
 import { MATCH_ARMY_CHOICES, MATCH_CLOCK_CHOICES, MATCH_RIVAL_CHOICES, MATCH_SETUP_MODES, MATCH_SIDE_CHOICES, MATCH_STRENGTH_CHOICES } from "../../../shared/play/setup";
 import { useSetupGamepad } from "./useSetupGamepad";
 import "./MatchSetup.css";
@@ -95,8 +95,8 @@ const MOTES = (() => {
 })();
 
 /**
- * Match setup in the main menu's look: its bronze wash (the chosen battlefield's art fills the screen once one is
- * picked), its drifting motes, its orange for what is chosen and its key chips, and each kingdom's sigil and colour.
+ * Match setup in the main menu's look: the selected battlefield fills the background, with the menu's bronze wash,
+ * drifting motes and orange selection accents.
  * The words are kept to names and choices. Every control keeps its full accessible name; the summary of the match is
  * read to screen readers rather than printed. Arena art is the creator's battlefield cards (/assets/play/<id>-card.webp);
  * every visible word goes through the menu's localisation, and the key
@@ -106,41 +106,48 @@ export default function MatchSetup({ mode, onStart, onBack, reducedMotion = fals
   const { t } = useMenuLocale();
   const prompts = useInputPrompts();
   const [device, setDevice] = useState(prompts.device);
-  const [setting, setSetting] = useState<GamePortSetting | null>(null);
-  // The battlefield art is always the screen's background: the chosen one, else the one under the pointer or focus,
-  // else the first. Start still waits for an explicit choice.
-  const [previewSetting, setPreviewSetting] = useState<GamePortSetting | null>(null);
-  const backdropSetting = setting ?? previewSetting ?? BATTLEFIELDS[0].id;
+  const [battlefield, setBattlefield] = useState<(typeof BATTLEFIELDS)[number]>(BATTLEFIELDS[0]);
   const [difficulty, setDifficulty] = useState<MatchConfig["difficulty"]>("medium");
   const [playerColor, setPlayerColor] = useState<"w" | "b">("w");
   const [clockMinutes, setClockMinutes] = useState<number | null>(null);
   const [rival, setRival] = useState<ArmyId>("sun");
   const [duelArmies, setDuelArmies] = useState<MatchArmies>({ ...DEFAULT_MATCH_ARMIES });
-  const heading = useRef<HTMLHeadingElement>(null);
+  const startButton = useRef<HTMLButtonElement>(null);
   const setupRef = useRef<HTMLElement>(null);
   const summaryId = useId();
   useSetupGamepad(setupRef, onBack, prompts.bindings, setDevice);
   const content = MATCH_SETUP_MODES[mode];
-  const battlefield = BATTLEFIELDS.find((item) => item.id === setting);
   const clockLabel = clockMinutes === null ? t("No clock") : `${clockMinutes} ${t("min each")}`;
   const strength = MATCH_STRENGTH_CHOICES.find((item) => item.value === difficulty)!;
   // Classic: you lead Aethelgard on the side you chose; the computer fields the rival on the other.
   const armies: MatchArmies = mode === "classic"
     ? (playerColor === "w" ? { w: CLASSIC_PLAYER_ARMY, b: rival } : { w: rival, b: CLASSIC_PLAYER_ARMY })
     : duelArmies;
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
+  const matchupLabel = mode === "classic"
+    ? `${t(`${strength.label} computer`)}, ${t(`Aethelgard against ${ARMY_KINGDOMS[rival]}`)}, ${t(`You move ${playerColor === "w" ? "first" : "second"}`)}.`
+    : `${t(`${ARMY_KINGDOMS[armies.w]} against ${ARMY_KINGDOMS[armies.b]}`)}, ${t("Two players")}.`;
+  useEffect(() => { startButton.current?.focus({ preventScroll: true }); }, []);
   return <InputPromptContext.Provider value={{ device, bindings: prompts.bindings }}><section
     ref={setupRef}
     className={`match-setup setup-war-room${mode === "local-duel" ? " is-local-duel" : ""}${reducedMotion ? " is-reduced-motion" : ""}`}
-    data-battlefield={setting || "unselected"}
+    data-battlefield={battlefield.id}
     aria-label={`${t(content.title)} setup`}
-    onKeyDown={(event) => { if (event.key === "Escape" || event.code === prompts.bindings.back) { event.preventDefault(); event.stopPropagation(); onBack(); } }}
+    onKeyDown={(event) => {
+      if (event.key === "Escape" || event.code === prompts.bindings.back) {
+        event.preventDefault();
+        event.stopPropagation();
+        onBack();
+      } else if (event.repeat && (event.code === "Enter" || event.code === "Space")) {
+        // A held activation from Play must not press Start after focus moves here.
+        event.preventDefault();
+      }
+    }}
   >
-    <div className="setup-backdrop" aria-hidden="true">{BATTLEFIELDS.map((item) => <span key={item.id} className={backdropSetting === item.id ? "is-shown" : undefined} style={{ backgroundImage: `url('${publicUrl(`/assets/play/${item.id}-card.webp`)}')` }} />)}</div>
+    <div className="setup-backdrop" aria-hidden="true">{BATTLEFIELDS.map((item) => <span key={item.id} className={battlefield.id === item.id ? "is-shown" : undefined} style={{ backgroundImage: `url('${publicUrl(`/assets/play/${item.id}-card.webp`)}')` }} />)}</div>
     <div className="setup-motes" aria-hidden="true">{MOTES.map((mote, index) => <i key={index} style={{ left: `${mote.left}%`, width: mote.size, height: mote.size, animationDelay: `${mote.delay}s`, animationDuration: `${mote.duration}s`, ["--mote-drift" as string]: `${mote.drift}px`, ["--mote-color" as string]: mote.color }} />)}</div>
     <div className="setup-frame">
       <header className="setup-header">
-        <h1 ref={heading} tabIndex={-1}>{t(content.title)}</h1>
+        <h1>{t(content.title)}</h1>
         {/* The match-up at a glance; screen readers get it from the summary in the footer. Each crest re-enters when
             its kingdom changes. */}
         <div className="setup-versus" aria-hidden="true">
@@ -162,25 +169,21 @@ export default function MatchSetup({ mode, onStart, onBack, reducedMotion = fals
               key={item.id}
               className={`setup-battlefield setup-battlefield--${item.id}`}
               aria-label={`${t(item.title)} ${t(item.subtitle)}`}
-              aria-pressed={setting === item.id}
-              onClick={() => setSetting(item.id)}
-              onPointerEnter={() => setPreviewSetting(item.id)}
-              onPointerLeave={() => setPreviewSetting(null)}
-              onFocus={() => setPreviewSetting(item.id)}
-              onBlur={() => setPreviewSetting(null)}
+              aria-pressed={battlefield.id === item.id}
+              onClick={() => setBattlefield(item)}
               onKeyDown={(event) => {
                 if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
                 event.preventDefault();
                 const next = event.key === "Home" ? 0 : event.key === "End" ? BATTLEFIELDS.length - 1 : Math.max(0, Math.min(BATTLEFIELDS.length - 1, index + (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1)));
                 (event.currentTarget.parentElement?.querySelectorAll("button")[next] as HTMLButtonElement | undefined)?.focus({ preventScroll: true });
-                setSetting(BATTLEFIELDS[next].id);
+                setBattlefield(BATTLEFIELDS[next]);
               }}
             >
               <span className="setup-battlefield-fallback" aria-hidden="true"><CrownMark /></span>
               <span className="setup-battlefield-art" style={{ backgroundImage: `url('${publicUrl(`/assets/play/${item.id}-card.webp`)}')` }} aria-hidden="true" />
               <span className="setup-battlefield-shade" aria-hidden="true" />
               <span className="setup-battlefield-tag" aria-hidden="true">{NUMERALS[index]}</span>
-              <span className="setup-selection-mark" aria-hidden="true">{setting === item.id ? "✓" : ""}</span>
+              <span className="setup-selection-mark" aria-hidden="true">{battlefield.id === item.id ? "✓" : ""}</span>
               <strong className="setup-battlefield-name">{t(item.subtitle)}</strong>
             </button>)}
           </div>
@@ -246,10 +249,10 @@ export default function MatchSetup({ mode, onStart, onBack, reducedMotion = fals
           <span className="setup-hint" aria-hidden="true"><kbd><InputPrompt action="select" /></kbd>{t("Select")}</span>
           <button type="button" className="setup-back" aria-label={t("Back to Play")} onClick={onBack}><kbd aria-hidden="true"><InputPrompt action="back" /></kbd>{t("Back")}</button>
         </div>
-        <p id={summaryId} className="setup-summary" role="status" aria-live="polite" aria-atomic="true">{battlefield
-          ? `${t(battlefield.subtitle)}, ${clockLabel}. ${mode === "classic" ? `${t(`${strength.label} computer`)}, ${t(`Aethelgard against ${ARMY_KINGDOMS[rival]}`)}, ${t(`You move ${playerColor === "w" ? "first" : "second"}`)}.` : `${t(`${ARMY_KINGDOMS[armies.w]} against ${ARMY_KINGDOMS[armies.b]}`)}, ${t("Two players")}.`}`
-          : t("Choose a battlefield to continue.")}</p>
-        <button type="button" className="setup-start" disabled={!setting} aria-label={t("Start match")} aria-describedby={summaryId} onClick={() => { if (setting) onStart({ mode, setting, difficulty, playerColor, clockMinutes, armies }); }}><span>{t(setting ? "Start match" : "Choose a battlefield")}</span><ArrowMark /></button>
+        <p id={summaryId} className="setup-summary" role="status" aria-live="polite" aria-atomic="true">
+          {`${t(battlefield.subtitle)}, ${clockLabel}. ${matchupLabel}`}
+        </p>
+        <button type="button" ref={startButton} className="setup-start" aria-label={t("Start match")} aria-describedby={summaryId} onClick={() => onStart({ mode, setting: battlefield.id, difficulty, playerColor, clockMinutes, armies })}><span>{t("Start match")}</span><ArrowMark /></button>
       </footer>
     </div>
   </section></InputPromptContext.Provider>;

@@ -23,7 +23,7 @@ import { controllerDevice, type InputDevice } from "./input-prompts";
 import { SETTINGS_RESET_COPY } from "../../shared/menu/settings";
 import CreditsFilm, { type CreditsFilmHandle } from "./CreditsFilm";
 import OpeningFilm, { type OpeningFilmHandle } from "./OpeningFilm";
-import { OPENING_FILM_CLOSED, markOpeningSeen, openingAtStartup, openingFilmIsOpen, openingFilmStatus, openingSeen, openingStartupFinished, openingStartupSeen, prologueFinished, prologueFromChapters, reduceOpeningFilm, type OpeningFilmEvent, type OpeningFilmState } from "../../shared/menu/opening-film";
+import { OPENING_FILM_CLOSED, openingFilmIsOpen, openingFilmStatus, prologueFinished, prologueFromChapters, reduceOpeningFilm, type OpeningFilmEvent, type OpeningFilmState } from "../../shared/menu/opening-film";
 import { CREDITS_FILM_CLOSED, creditsEntry, creditsFilmIsOpen, creditsFilmStatus, reduceCreditsFilm, type CreditsFilmEvent, type CreditsFilmState } from "../../shared/menu/credits-film";
 import { normalizePreferences, type BindingAction, type Direction, type Preferences, type SettingsCategory, type SettingsPageHandle, threeLevelQuality } from "./settings-types";
 import { publishMatchAudioPreferences } from "./play/match-audio-settings";
@@ -139,14 +139,12 @@ export default function App() {
   const filmRef = useRef<CreditsFilmHandle>(null);
   const previousFilmOpen = useRef(filmOpen);
   const filmEvent = useCallback((event: CreditsFilmEvent) => setCreditsFilm(current => reduceCreditsFilm(current, event)), []);
-  // The opening plays as the game starts (the whole film the first time, the title sequence after),
-  // or again from Credits. While it is open the menu waits, inert, beneath it.
+  // The opening film is available from Credits. Chapters plays its own prologue.
   const [opening, setOpening] = useState<OpeningFilmState>(OPENING_FILM_CLOSED);
   const openingOpen = openingFilmIsOpen(opening);
   const openingRef = useRef<OpeningFilmHandle>(null);
   const previousOpening = useRef(opening);
   const previousOpeningOpen = useRef(openingOpen);
-  const startupOpening = useRef(false);
   const openingEvent = useCallback((event: OpeningFilmEvent) => setOpening(current => reduceOpeningFilm(current, event)), []);
   const anyFilmOpen = filmOpen || openingOpen;
   const resetAction = useRef<(() => void) | null>(null);
@@ -288,7 +286,7 @@ export default function App() {
     setLessonReplay({ id, nonce: Date.now(), ...(step ? { step } : {}) });
   }, [boot.blocking, openTab]);
   const back = useCallback(() => {
-    // Back skips the opening: to the menu at startup, to the Credits page on a replay.
+    // Back returns from the opening film or the Prologue to its menu.
     if (openingOpen) { openingEvent({ type: "skip" }); return; }
     if (boot.blocking) return;
     // Back skips the film and lands on the Credits page beneath it.
@@ -320,24 +318,9 @@ export default function App() {
     if (opening.origin === "chapters" && screen !== "chapters") openingEvent({ type: "skip" });
   }, [openingOpen, opening.origin, screen, settingsCategory, openingEvent]);
 
-  // Start the opening alongside menu preparation: the full film on a first start,
-  // the title sequence afterwards, and no autoplay with reduced motion.
-  useEffect(() => {
-    if (startupOpening.current) return;
-    startupOpening.current = true;
-    const cut = openingAtStartup({ seen: openingSeen(menuStorage()), reducedMotion });
-    if (!cut) return;
-    openingEvent({ type: "open", cut, origin: "startup" });
-  }, [boot.blocking, boot.leaving, reducedMotion, openingEvent]);
-
-  // Once the startup opening is skipped or ends, this player has started Crownfall: later starts show the title
-  // sequence. A film that could not play records nothing, so the next start tries the whole film again.
+  // Only a completed Prologue introduces Chapter One.
   useEffect(() => {
     const previous = previousOpening.current;
-    if (openingStartupFinished(previous, opening)) {
-      if (openingStartupSeen(previous, opening)) markOpeningSeen(menuStorage());
-      boot.finish();
-    }
     if (screen === "chapters" && prologueFinished(previous, opening)) {
       const next = completePrologue(storyProgress, new Date().toISOString());
       setChapterJustUnlocked(!hasWatchedPrologue(storyProgress));
@@ -350,7 +333,7 @@ export default function App() {
       setPanel("chapter-preview");
     }
     previousOpening.current = opening;
-  }, [opening, screen, boot.finish, storyProgress]);
+  }, [opening, screen, storyProgress]);
 
   // A film that fails closes at once: say so where the player lands. The Credits page shows its own notice.
   useEffect(() => {
@@ -440,7 +423,7 @@ export default function App() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (screen === "match") return;
-      if (boot.blocking && !openingOpen) { bootKeys.current.add(event.code); return; }
+      if (boot.blocking) { bootKeys.current.add(event.code); return; }
       if (bootKeys.current.has(event.code)) return;
       if (event.code === 'F9' && !panel && screen === 'settings' && settingsCategory && settingsCategory !== 'input') {
         event.preventDefault(); detailRef.current?.reset(); return;
@@ -547,7 +530,7 @@ export default function App() {
       const pad = withoutLessonClaims(rawPad); // [lessons-ui] a lesson card's claimed buttons read as released
       if (rawPad && gamepadEngaged(rawPad)) setInputDevice(controllerDevice(rawPad.id));
       if (codexHoldsInput()) { frame = requestAnimationFrame(poll); return; } // [lessons-ui] the Tutorials codex reads the pad itself
-      if (boot.blocking && !openingOpen) {
+      if (boot.blocking) {
         bootPadBlocked.current = !!pad && gamepadEngaged(pad);
         if (pad && time > gamepadInputAt.current) {
           if (boot.canContinue && pad.buttons[0]?.pressed) { continueBoot(); gamepadInputAt.current = time + 500; }
@@ -868,7 +851,7 @@ export default function App() {
         {/* [lessons-ui] The Tutorials codex, opened from Settings, the pause menu or a lesson's "?" (lessons/codex/open.ts). */}
         <TutorialsMount locale={preferences.locale} platform={lessonsPlatform} capabilities={lessonsCapabilities} input={lessonsInput} reducedMotion={reducedMotion}
           volume={preferences.volume / 100} translateName={t} onShowMe={replayLesson} inMatch={screen === "match"} />
-        {boot.visible && !openingOpen && <LaunchArtwork leaving={boot.leaving} onContinue={boot.canContinue ? boot.continueToMenu : undefined} />}
+        {boot.visible && <LaunchArtwork leaving={boot.leaving} onContinue={boot.canContinue ? boot.continueToMenu : undefined} />}
       </div>
       {/* Outside the 16:9 stage so the film fills the whole viewport, letterboxed in black. */}
       {filmOpen && <CreditsFilm
