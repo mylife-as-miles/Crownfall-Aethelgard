@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { stripPrivatePreviewBuildInputs } from "../scripts/private-preview-build-env";
 import { publicBuildFilter } from "../scripts/public-build-filter";
-import { adaptDevvitBasis } from "../scripts/devvit-basis";
+import { adaptDevvitBasis } from "../scripts/devvit-basis.ts";
 
 function devvitDesktopBuild(): Plugin {
   return {
@@ -35,8 +35,9 @@ export default defineConfig(({ command, mode }) => {
   return {
   // The build copies only the public files the desktop app requests (scripts/public-build-filter.ts).
   plugins: [react(), publicBuildFilter(), ...(devvit ? [devvitDesktopBuild()] : [])],
-  // Devvit's WebView restricts network requests to the app itself. Desktop's optional Supabase configuration stays local.
-  ...(devvit ? { envPrefix: [] } : {}),
+  // Devvit's WebView needs same-origin URLs for fetched assets, including short audio clips.
+  // Keep the desktop's optional Supabase configuration out of this build.
+  ...(devvit ? { envPrefix: [], build: { assetsInlineLimit: 0 } } : {}),
   base: "./",
   // Prewarm the lazy rules dependency so first entry cannot trigger a dev-page reload. The match's post-processing
   // (web/src/scene/postfx.ts, the arena look's glare) is pmndrs postprocessing; the three.js passes left are the
