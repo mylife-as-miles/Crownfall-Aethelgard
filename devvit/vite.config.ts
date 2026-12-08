@@ -5,5 +5,6 @@ import { packageDesktopPost } from './scripts/desktop-post.ts';
 
 export default defineConfig({
   base: './',
+  build: { assetsDir: '' },
   plugins: [react(), devvit(), packageDesktopPost()],
 });
