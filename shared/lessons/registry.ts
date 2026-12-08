@@ -86,7 +86,6 @@ export const LESSONS: readonly LessonDef[] = Object.freeze([
   {
     id: "welcome", area: "menu", milestone: 1, platforms: ["desktop"], runtime: "steps", steps: [
       step("play", "menu.play", "menu.tab.play", press),
-      step("legacy", "menu.legacy", "menu.legacy", hover),
       step("lessons", "menu.settings.general", "menu.settings.general", press, { platforms: desktop }),
     ],
   },

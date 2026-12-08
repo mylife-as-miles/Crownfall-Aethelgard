@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { tsImport } from 'tsx/esm/api';
 import { installCrownfallAudioProbe } from '../../scripts/audio-playback-probe.mjs';
 import { waitForBootReady } from './boot-helpers.mjs';
-import { openCategory, leaveSettings } from './settings-helpers.mjs';
+import { openCategory } from './settings-helpers.mjs';
 const { CROWNFALL_SOUNDTRACK: tracks, NOW_PLAYING_COPY: copy } = await tsImport('../../shared/menu/soundtrack.ts', import.meta.url);
 const { createLegacyState } = await tsImport('../../shared/legacy/domain/state.ts', import.meta.url);
 const { parseLegacySave } = await tsImport('../../shared/legacy/domain/persistence.ts', import.meta.url);
@@ -17,7 +17,7 @@ const fixtures = { 'crownfall.legacy.save': `\n${JSON.stringify(createLegacyStat
 assert.ok(parseLegacySave(fixtures['crownfall.legacy.save']).ok); assert.equal(tracks.length, 26);
 const out = resolve(process.env.CROWNFALL_AUDIO_ARTIFACTS || 'artifacts/soundtrack');
 const base = new URL(process.env.CROWNFALL_TEST_URL || 'http://127.0.0.1:5173'); base.searchParams.set('ealdholt-preview', '1');
-const scopes = ['transport', 'toast', 'playlist', 'controls', 'legacy', 'missing'];
+const scopes = ['transport', 'toast', 'playlist', 'controls', 'missing'];
 const selected = process.argv.find(arg => arg.startsWith('--only='))?.slice(7).split(',') || scopes;
 for (const scope of selected) assert.ok(scopes.includes(scope));
 const report = { startedAt: new Date().toISOString(), profile: { quality: 'low', geometry: 'normal app-selected assets; Quest representative only for Legacy on this software host', rendering: 'SwiftShader', autoplayPolicy: 'Chromium default; no autoplay flags', physicalHeadset: false, subjectiveHeardQualityClaim: false },
@@ -159,23 +159,6 @@ async function controls() {
   await other.close();
   pass('controls', 'Music/master/music-bus mute preserves element+offset+sequence; SFX and music operate independently with real channel gains');
 }
-async function enterLegacy() {
-  if (await page.locator('.settings-detail, .settings-grid').count()) await leaveSettings(page);
-  await page.getByRole('tab', { name: 'Play', exact: true }).click(); await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
-  await page.locator('.ealdholt-preview[aria-hidden=false]').waitFor();
-  if (await page.locator('.ealdholt-preview[data-ealdholt-step=intro]').count()) await page.locator('.ealdholt-preview').getByRole('button', { name: 'Explore the village', exact: true }).click();
-  await page.locator('.ealdholt-preview[data-ealdholt-world=ready][data-ealdholt-step=village]').waitFor({ timeout: 240000 });
-}
-async function legacy() {
-  const before = await advancing('before route navigation'); await enterLegacy(); const after = await advancing('Legacy same media'); assert.equal(after.media.id, before.media.id); assert.equal(after.sequence, before.sequence); assert.equal(after.track.id, before.track.id);
-  const root = page.locator('.ealdholt-preview');
-  await page.waitForTimeout(5400); await assertPausedResume(() => root.getByRole('button', { name: 'Pause', exact: true }).click(), () => root.getByRole('dialog').getByRole('button', { name: 'Resume', exact: true }).click(), 'actual Ealdholt Pause/Resume');
-  for (const viewport of [{ width: 1280, height: 720 }, { width: 844, height: 390 }]) {
-    await page.setViewportSize(viewport); await seekEnded('ready LegacyOverview toast ' + viewport.width); await toastLayout('Legacy now-playing ' + viewport.width); await screenshot('legacy-playing-' + viewport.width + '.png');
-  }
-  await root.getByRole('button', { name: 'Back to Play', exact: true }).click(); await page.locator('.play-links').waitFor(); await noWrites('Legacy conservation after soundtrack');
-  pass('legacy', 'Home/MyLegacy keeps track/element/time/sequence; actual Pause/Resume preserves offset; safe Overview toast fits desktop+landscape; zero Legacy/estate writes');
-}
 async function transport() {
   const item = await advancing('first genuine gesture-unlocked playback'); assert.ok(item.media.duration > 100); assert.equal(item.media.preload, 'none');
   const requests = report.network.filter(item => item.event === 'request' && !item.missing); assert.ok(new Set(requests.map(item => item.url)).size <= 1, 'Initial unlock does not fetch every file.');
@@ -187,7 +170,7 @@ async function transport() {
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || chromium.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const mainScopes = selected.filter(scope => scope !== 'missing');
-  if (mainScopes.length) { await open(); for (const scope of mainScopes) { console.log('START ' + scope); await ({ transport, toast: toastMenu, playlist, controls, legacy })[scope](); await noWrites(scope + ' exact store check'); await save(); } await context.close(); }
+  if (mainScopes.length) { await open(); for (const scope of mainScopes) { console.log('START ' + scope); await ({ transport, toast: toastMenu, playlist, controls })[scope](); await noWrites(scope + ' exact store check'); await save(); } await context.close(); }
   if (selected.includes('missing')) {
     const fault = await open(true); assert.equal(fault.injected, true); const value = await advancing('one declared404 then real recovery'); assert.ok(value.value.probe.events.some(event => event.name === 'error'));
     assert.ok(report.network.filter(item => item.event === 'request' && item.missing).length <= tracks.length); await noWrites('404 conservation'); pass('missing', 'One declared isolated404 creates a genuine media error; bounded recovery actually plays another track', fault); await context.close();

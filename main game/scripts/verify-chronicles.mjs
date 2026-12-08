@@ -268,7 +268,7 @@ function on(page) {
     },
     enter: async () => {
       await page.getByRole("tab", { name: "Play", exact: true }).click();
-      await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+      await page.getByRole("button", { name: "Classic", exact: true }).focus();
       await page.keyboard.press("ArrowUp"); await helpers.playLink("Chronicles");
       await page.keyboard.press("Enter");
       await screen().waitFor();
@@ -344,7 +344,7 @@ await phase("entry, navigation and Back (medium, reduced motion)", async () => {
   try {
     const { screen, state, waitState, playLink, focusName, ready, settled, recordShown, markers, auditText } = ui;
     await page.getByRole("tab", { name: "Play", exact: true }).click();
-    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.getByRole("button", { name: "Classic", exact: true }).focus();
     await page.keyboard.press("ArrowUp"); await playLink("Chronicles");
     const openedAt = await ui.now();
     await page.keyboard.press("Enter");
@@ -718,7 +718,7 @@ await phase("motion: loading animation, entrance settle and flights", async () =
   const ui = on(page);
   try {
     await page.getByRole("tab", { name: "Play", exact: true }).click();
-    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.getByRole("button", { name: "Classic", exact: true }).focus();
     await page.keyboard.press("ArrowUp"); await ui.playLink("Chronicles");
     await page.evaluate(() => {
       window.__camera = [];
@@ -956,7 +956,7 @@ await phase("performance (medium): loops, long tasks, frame script time, round t
     const baseline = { heapMB: await heap(), canvases: await canvases() };
 
     // Interactive: open, settle, then trace a scripted interaction window with no screenshots.
-    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.getByRole("button", { name: "Classic", exact: true }).focus();
     await page.keyboard.press("ArrowUp"); await ui.playLink("Chronicles");
     await page.keyboard.press("Enter");
     await ui.ready();
@@ -1098,7 +1098,7 @@ await phase("4x CPU throttle: entry and one collection switch", async () => {
   const cdp = await page.context().newCDPSession(page);
   try {
     await page.getByRole("tab", { name: "Play", exact: true }).click();
-    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.getByRole("button", { name: "Classic", exact: true }).focus();
     await page.keyboard.press("ArrowUp"); await ui.playLink("Chronicles");
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     await startTrace(browser, page);

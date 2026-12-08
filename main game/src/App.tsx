@@ -1,5 +1,5 @@
 import { readStoryProgress, saveStoryProgress, completePrologue, hasWatchedPrologue, storyChapters } from '../../shared/menu/story-progress';
-import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Atmosphere from "./Atmosphere";
 import CreatureStage from "./CreatureStage";
 import Chapters from "./Chapters";
@@ -24,19 +24,16 @@ import { controllerDevice, type InputDevice } from "./input-prompts";
 import { SETTINGS_RESET_COPY } from "../../shared/menu/settings";
 import CreditsFilm, { type CreditsFilmHandle } from "./CreditsFilm";
 import OpeningFilm, { type OpeningFilmHandle } from "./OpeningFilm";
-import { OPENING_FILM_CLOSED, ealdholtFromLegacy, ealdholtOpeningClosed, ealdholtOpeningSeen, ealdholtOpeningShouldPlay, markEaldholtOpeningSeen, markOpeningSeen, openingAtStartup, openingFilmIsOpen, openingFilmStatus, openingSeen, openingStartupFinished, openingStartupSeen, prologueFinished, prologueFromChapters, reduceOpeningFilm, type OpeningFilmEvent, type OpeningFilmState } from "../../shared/menu/opening-film";
+import { OPENING_FILM_CLOSED, markOpeningSeen, openingAtStartup, openingFilmIsOpen, openingFilmStatus, openingSeen, openingStartupFinished, openingStartupSeen, prologueFinished, prologueFromChapters, reduceOpeningFilm, type OpeningFilmEvent, type OpeningFilmState } from "../../shared/menu/opening-film";
 import { CREDITS_FILM_CLOSED, creditsEntry, creditsFilmIsOpen, creditsFilmStatus, reduceCreditsFilm, type CreditsFilmEvent, type CreditsFilmState } from "../../shared/menu/credits-film";
 import { normalizePreferences, type BindingAction, type Direction, type Preferences, type SettingsCategory, type SettingsPageHandle, threeLevelQuality } from "./settings-types";
 import { publishMatchAudioPreferences } from "./play/match-audio-settings";
 import { PLAY_CARDS as cards, NAV_TABS as tabs, getModalContent } from "../../shared/menu/content";
 import type { MenuPanel, MenuScreen, MenuTab } from "../../shared/menu/types";
-import { LegacyLayer, ealdholtInstalled } from "./legacy/LegacyLayer";
 import { lessonsListRows, lessonsPlace, type LessonsListRow } from "./lessons/lessons-list"; // [game-lessons]
 import type { LessonReplay } from "./lessons/LessonHost";
 import { promptLabel } from "./input-prompts";
 import type { LessonId } from "../../shared/lessons/registry";
-import type { LegacyScreenHandle } from "./legacy/legacy-handle";
-import type { DesktopEnvironmentQuality } from "./legacy/environment-contract";
 import "./styles.css";
 // The motion shared by every screen: light on a selection, panels swinging in, a press sinking (see that file).
 import "./ui-motion.css";
@@ -49,16 +46,13 @@ import { withoutLessonClaims } from "./lessons/card/pad-claim"; // [lessons-ui]
 import { TutorialsMount } from "./lessons/codex/TutorialsMount"; import { codexHoldsInput } from "./lessons/codex/open"; // [lessons-ui] the Tutorials codex
 
 type Panel = MenuPanel | "settings-reset";
-type Screen = MenuScreen | "legacy" | "match";
+type Screen = MenuScreen | "match";
 const PLAY_LINKS = [
-  { id: "legacy", label: "My Legacy" },
   { id: "chronicles", label: "Chronicles" },
   { id: "replays", label: "Match Replays" },
 ] as const;
 const optionCount = cards.length + PLAY_LINKS.length;
 
-// The Legacy layer fades in over this long before the menu's ambient renderers pause beneath it.
-const LEGACY_COVER_MS = 340;
 // A slider sends a change per tick; preferences are written once they settle (and before the page goes away).
 const PREFERENCES_WRITE_DELAY_MS = 250;
 // A film that fails closes at once; its notice stays on the menu this long.
@@ -68,8 +62,6 @@ const PlayRoute = lazy(() => import("./play/PlayRoute"));
 const LessonEntry = lazy(() => import("./play/tutorial/LessonEntry")); // [vr-tutorial] the First Lesson
 // [game-lessons] The lessons for every area (lessons/LessonHost.tsx), and their list in Settings.
 const LessonHost = lazy(() => import("./lessons/LessonHost"));
-// My Legacy needs no render when a menu preference changes elsewhere.
-const LegacyLayerView = memo(LegacyLayer);
 
 const preferencesKey = "crownfall.main-game.preferences";
 /** The pad list, or null where the browser refuses the Gamepad API (a gamepad Permissions-Policy, or a frame without allow="gamepad", throws). */
@@ -164,7 +156,6 @@ export default function App() {
   const [preferences, setPreferences] = useState<Preferences>(getPreferences);
   const t = (text: string) => translate(text, preferences.locale);
   const [preferencesSaved, setPreferencesSaved] = useState(true);
-  const [legacyAudioPaused, setLegacyAudioPaused] = useState(false);
   // The end-credits film plays over the Credits page; it never changes the screen or category.
   const [creditsFilm, setCreditsFilm] = useState<CreditsFilmState>(CREDITS_FILM_CLOSED);
   const filmOpen = creditsFilmIsOpen(creditsFilm);
@@ -177,7 +168,6 @@ export default function App() {
   const openingOpen = openingFilmIsOpen(opening);
   const openingRef = useRef<OpeningFilmHandle>(null);
   const previousOpening = useRef(opening);
-  const previousLegacyOpening = useRef(opening);
   const previousOpeningOpen = useRef(openingOpen);
   const startupOpening = useRef(false);
   const openingEvent = useCallback((event: OpeningFilmEvent) => setOpening(current => reduceOpeningFilm(current, event)), []);
@@ -187,7 +177,7 @@ export default function App() {
   const boot = useBootLoading(reducedMotion);
   const continueBoot = boot.continueToMenu;
   const retryBoot = boot.retry;
-  const audioBlocked = !openingOpen && (boot.blocking || screen === "match" || screen === "replays" || screen === "legacy" && legacyAudioPaused);
+  const audioBlocked = !openingOpen && (boot.blocking || screen === "match" || screen === "replays");
   const audio = useMenuAudio(preferences, audioBlocked);
   const rememberWindowed = useCallback(() => setPreferences(current => ({ ...current, fullscreen: false })), []);
   usePreferredFullscreen(preferences.fullscreen, rememberWindowed);
@@ -215,20 +205,9 @@ export default function App() {
   const gamepadShoulderHeld = useRef(false);
   // Any menu input held on the last poll: audio is unlocked once per press, not every frame of a hold.
   const gamepadUnlockHeld = useRef(false);
-  const gamepadPolledAt = useRef(0);
   const [filmNotice, setFilmNotice] = useState("");
-  const legacyRef = useRef<LegacyScreenHandle>(null);
-  const [legacyMounted, setLegacyMounted] = useState(false);
-  const [legacyAudioToastSafe, setLegacyAudioToastSafe] = useState(false);
   // The Gamepad API is polled only while a pad is connected; browsers announce pads with gamepadconnected.
   const [gamepadConnected, setGamepadConnected] = useState(anyGamepadConnected);
-  const [menuSuspended, setMenuSuspended] = useState(false);
-  const legacyQuality = useMemo((): DesktopEnvironmentQuality => ({
-    preset: threeLevelQuality(preferences.quality), extra: preferences.quality === "ultra",
-    renderScale: preferences.renderScale,
-    frameLimit: preferences.frameLimit,
-  }), [preferences.quality, preferences.renderScale, preferences.frameLimit]);
-
   const closePanel = useCallback(() => {
     resetAction.current = null;
     restoreFocus.current = true;
@@ -338,57 +317,28 @@ export default function App() {
     setChapterPreview(chapter);
     setPanel("chapter-preview");
   }, [boot.blocking, openingEvent]);
-  const enterLegacy = useCallback(() => {
-    setLegacyMounted(true);
-    setTransitionDirection(1);
-    setPanel(null);
-    setScreen("legacy");
-  }, []);
-  const openLegacy = useCallback(() => {
-    if (boot.blocking) return;
-    // The first visit to My Legacy plays the House Ealdholt opening (this press is its gesture) over Play, in every
-    // build: the film is a finished cut in public/video, not the licensed village, which only development builds
-    // have. My Legacy is not mounted, so nothing of it starts loading, until the film has closed. Later visits open
-    // at once.
-    if (ealdholtOpeningShouldPlay({
-      seen: ealdholtOpeningSeen(menuStorage()), reducedMotion, automated: navigator.webdriver === true, search: window.location.search,
-    })) {
-      openTab("play");
-      openingEvent(ealdholtFromLegacy());
-      return;
-    }
-    enterLegacy();
-  }, [boot.blocking, reducedMotion, openingEvent, enterLegacy, openTab]);
-  // Every Legacy screen offers Play: it leaves My Legacy for the Play tab with the Classic card selected.
-  const playFromLegacy = useCallback(() => {
-    if (boot.blocking) return;
-    choosePlayOption(0);
-    openTab("play", -1);
-  }, [boot.blocking, choosePlayOption, openTab]);
   // [game-lessons] Settings > General > Lessons: go to the lesson's area; the host plays it once the area is on screen.
   const replayLesson = useCallback((id: LessonId, step?: string) => { // [lessons-ui] optional step: start the lesson there
-    if (boot.blocking) return;
+    if (boot.blocking || id === "ealdholt") return;
     setPanel(null);
     if (id === "first") { setPlayMode("classic"); setLessonWanted("first"); setScreen("match"); setLessonsRevision(value => value + 1); return; }
     if (id === "welcome") openTab("play", -1);
-    else if (id === "ealdholt") openLegacy();
     else if (id === "play-setup" || id === "match") { setPlayMode("classic"); setScreen("match"); }
     else if (id === "chapters") { setTransitionDirection(1); setScreen("chapters"); }
     else if (id === "chronicles") { setTransitionDirection(1); setScreen("chronicles"); }
     else if (id === "settings") setSettingsCategory(null);
     setLessonReplay({ id, nonce: Date.now(), ...(step ? { step } : {}) });
-  }, [boot.blocking, openTab, openLegacy]);
+  }, [boot.blocking, openTab]);
   const openPlayLink = useCallback((index: number) => {
     if (boot.blocking) return;
     const link = PLAY_LINKS[index];
     if (!link) return;
     setSelected(cards.length + index);
-    if (link.id === "legacy") openLegacy();
-    else if (link.id === "chronicles") {
+    if (link.id === "chronicles") {
       setTransitionDirection(1);
       setScreen("chronicles");
     } else openReplays(null);
-  }, [boot.blocking, openLegacy, openReplays]);
+  }, [boot.blocking, openReplays]);
   const back = useCallback(() => {
     // Back skips the opening: to the menu at startup, to the Credits page on a replay.
     if (openingOpen) { openingEvent({ type: "skip" }); return; }
@@ -396,13 +346,6 @@ export default function App() {
     // Back skips the film and lands on the Credits page beneath it.
     if (filmOpen) { filmEvent({ type: "skip" }); return; }
     if (panel) { closePanel(); return; }
-    if (screen === "legacy") {
-      // Unwinds dialog → inspection → overview inside the Legacy screen before returning to Play.
-      if (legacyRef.current?.cancel()) return;
-      setTransitionDirection(-1);
-      setScreen("play");
-      return;
-    }
     setTransitionDirection(-1);
     if (screen === "chapters") { openTab("play", -1); return; }
     if (screen === "chronicles") {
@@ -422,8 +365,7 @@ export default function App() {
   }, [panel, screen, settingsCategory, chroniclesReturn, closePanel, openTab, boot.blocking, filmOpen, filmEvent, openingOpen, openingEvent]);
   const activateSelected = useCallback(() => {
     if (boot.blocking) return;
-    if (screen === "legacy") legacyRef.current?.activate();
-    else if (screen === "replays") replayRef.current?.activate();
+    if (screen === "replays") replayRef.current?.activate();
     else if (screen === "chronicles") chroniclesRef.current?.activate();
     else if (screen === "chapters") chaptersRef.current?.activate();
     else if (screen === "settings") {
@@ -442,20 +384,7 @@ export default function App() {
     if (!openingOpen) return;
     if (opening.origin === "credits" && (screen !== "settings" || settingsCategory !== "credits")) openingEvent({ type: "skip" });
     if (opening.origin === "chapters" && screen !== "chapters") openingEvent({ type: "skip" });
-    // The House Ealdholt opening plays over Play, on the way into My Legacy.
-    if (opening.origin === "legacy" && screen !== "play") openingEvent({ type: "skip" });
   }, [openingOpen, opening.origin, screen, settingsCategory, openingEvent]);
-
-  // The House Ealdholt opening has closed. Ended or skipped (Skip, Back, Esc, gamepad B), it has been shown and is
-  // not played again; a film that could not play is not recorded. Either way My Legacy follows, unless the menu
-  // left Play beneath the film. A layout effect avoids painting Play between the film and My Legacy.
-  useLayoutEffect(() => {
-    const closed = ealdholtOpeningClosed(previousLegacyOpening.current, opening);
-    previousLegacyOpening.current = opening;
-    if (!closed) return;
-    if (closed !== "failed") markEaldholtOpeningSeen(menuStorage());
-    if (screen === "play" && !boot.blocking) enterLegacy();
-  }, [opening, screen, boot.blocking, enterLegacy]);
 
   // Start the opening alongside menu preparation: the full film on a first start,
   // the title sequence afterwards, and no autoplay with reduced motion.
@@ -531,7 +460,6 @@ export default function App() {
     // The film holds focus while it plays; closing it returns focus to the Credits page.
     if (filmOpen) { filmRef.current?.focus(); return; }
     if (panel) return;
-    if (screen === "legacy") { legacyRef.current?.focus(); return; }
     if (screen === "replays") { replayRef.current?.focus(); return; }
     if (screen === "chronicles") { chroniclesRef.current?.focus(); return; }
     if (screen === "chapters") { chaptersRef.current?.focus(); return; }
@@ -539,18 +467,6 @@ export default function App() {
     const target = screen === "settings" ? settingsRefs.current[settingsSelected] : playRefs.current[selected];
     target?.focus({ preventScroll: true });
   }, [screen, settingsCategory, panel, settingsSelected, selected, boot.blocking, filmOpen, openingOpen]);
-
-  // One render loop at a time: once the opaque Legacy layer has covered the stage,
-  // the sorcerer and particles pause and hide. Leaving restores them at once,
-  // before the layer fades out, so the menu looks exactly as it did.
-  useEffect(() => {
-    if (screen !== "legacy") {
-      setMenuSuspended(false);
-      return;
-    }
-    const timer = setTimeout(() => setMenuSuspended(true), reducedMotion ? 0 : LEGACY_COVER_MS);
-    return () => clearTimeout(timer);
-  }, [screen, reducedMotion]);
 
   useEffect(() => {
     let written = false;
@@ -598,7 +514,7 @@ export default function App() {
         event.preventDefault(); detailRef.current?.reset(); return;
       }
       const action = (Object.entries(preferences.bindings) as [BindingAction, string][]).find(([, code]) => code === event.code)?.[0];
-      // Text fields (the Legacy banner name and motto) keep every key except Escape.
+      // Text fields keep every key except Escape.
       const typing = event.target instanceof HTMLTextAreaElement || (event.target instanceof HTMLInputElement && (event.target.type === "text" || event.target.type === "search"));
       if (typing && event.code !== "Escape") return;
       if (event.repeat && (action === "select" || action === "back" || event.code === "Escape" || anyFilmOpen && event.code === "Space")) {
@@ -647,16 +563,14 @@ export default function App() {
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return;
       if (action === "previousTab" || action === "nextTab") {
         event.preventDefault();
-        if (screen === "legacy") legacyRef.current?.cycle(action === "nextTab" ? 1 : -1);
-        else if (screen === "chronicles") chroniclesRef.current?.cycle(action === "nextTab" ? 1 : -1);
+        if (screen === "chronicles") chroniclesRef.current?.cycle(action === "nextTab" ? 1 : -1);
         else changeTab(action === "nextTab" ? 1 : -1);
         return;
       }
       const direction = action && ["left", "right", "up", "down"].includes(action) ? action as Direction : undefined;
       if (direction) {
         event.preventDefault();
-        if (screen === "legacy") legacyRef.current?.move(direction);
-        else if (screen === "replays") replayRef.current?.move(direction);
+        if (screen === "replays") replayRef.current?.move(direction);
         else if (screen === "chronicles") chroniclesRef.current?.move(direction);
         else if (screen === "chapters") chaptersRef.current?.move(direction);
         else if (screen === "settings") {
@@ -668,8 +582,7 @@ export default function App() {
       if (action === "first" || action === "last") {
         event.preventDefault();
         const first = action === "first";
-        if (screen === "legacy") legacyRef.current?.edge?.(!first);
-        else if (screen === "settings" && !settingsCategory) selectSettings(first ? 0 : 5);
+        if (screen === "settings" && !settingsCategory) selectSettings(first ? 0 : 5);
         else if (screen === "settings") detailRef.current?.edge?.(!first);
         else if (screen === "replays") replayRef.current?.edge?.(!first);
         else if (screen === "chronicles") chroniclesRef.current?.edge?.(!first);
@@ -757,17 +670,6 @@ export default function App() {
         frame = requestAnimationFrame(poll);
         return;
       }
-      // Right stick orbits and the triggers zoom the Legacy camera every frame, scaled by frame time.
-      const polledAt = gamepadPolledAt.current;
-      gamepadPolledAt.current = time;
-      if (pad && !panel && screen === "legacy" && polledAt > 0) {
-        const delta = Math.min(0.1, Math.max(0, (time - polledAt) / 1000));
-        const yaw = Math.abs(pad.axes[2] ?? 0) > 0.18 ? pad.axes[2] : 0;
-        const pitch = Math.abs(pad.axes[3] ?? 0) > 0.18 ? -pad.axes[3] : 0;
-        const trigger = (pad.buttons[7]?.value ?? 0) - (pad.buttons[6]?.value ?? 0);
-        const zoom = Math.abs(trigger) > 0.08 ? trigger : 0;
-        if (yaw || pitch || zoom) legacyRef.current?.orbit(yaw * delta, pitch * delta, zoom * delta);
-      }
       const left = !!pad && (pad.buttons[14]?.pressed || pad.axes[0] < -0.55);
       const right = !!pad && (pad.buttons[15]?.pressed || pad.axes[0] > 0.55);
       const up = !!pad && (pad.buttons[12]?.pressed || pad.axes[1] < -0.55);
@@ -799,8 +701,7 @@ export default function App() {
             gamepadInputAt.current = time + 350;
           }
         } else if (direction) {
-          if (screen === "legacy") legacyRef.current?.move(direction);
-          else if (screen === "replays") replayRef.current?.move(direction);
+          if (screen === "replays") replayRef.current?.move(direction);
           else if (screen === "chronicles") chroniclesRef.current?.move(direction);
           else if (screen === "chapters") chaptersRef.current?.move(direction);
           else if (screen === "settings") {
@@ -823,8 +724,7 @@ export default function App() {
         } else if ((pad.buttons[4]?.pressed || pad.buttons[5]?.pressed) && !gamepadShoulderHeld.current) {
           // One tab per press: holding a shoulder button must not lap the tabs every 250 ms.
           gamepadShoulderHeld.current = true;
-          if (screen === "legacy") legacyRef.current?.cycle(pad.buttons[5]?.pressed ? 1 : -1);
-          else if (screen === "chronicles") chroniclesRef.current?.cycle(pad.buttons[5]?.pressed ? 1 : -1);
+          if (screen === "chronicles") chroniclesRef.current?.cycle(pad.buttons[5]?.pressed ? 1 : -1);
           else changeTab(pad.buttons[5]?.pressed ? 1 : -1);
           gamepadInputAt.current = time + 250;
         }
@@ -837,7 +737,7 @@ export default function App() {
 
   const lessonsPlatform = "desktop" as const;
   const lessonsInput = inputDevice === "keyboard" ? "mouse" as const : "gamepad" as const;
-  const lessonsCapabilities = useMemo(() => lessonsPlace(ealdholtInstalled()), []);
+  const lessonsCapabilities = useMemo(lessonsPlace, []);
   const lessonsRows = useMemo<LessonsListRow[]>(() => screen === "settings" && settingsCategory === "general"
     ? lessonsListRows(lessonsCapabilities, preferences.locale) : [],
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -849,14 +749,13 @@ export default function App() {
   }, []);
   const lessonsOffers = useMemo(() => !(navigator.webdriver && !new URLSearchParams(window.location.search).has("lessons")), []);
   const detailScreenOpen = screen === "chapters" || screen === "settings" && !!settingsCategory;
-  const legacyOpen = screen === "legacy";
   const displayedPanel = panel || lastPanel.current;
   const modalContent = displayedPanel === "settings-reset" ? SETTINGS_RESET_COPY : getModalContent(displayedPanel, chapterPreview);
   const viewKey = screen === "settings" ? `settings:${settingsCategory || "grid"}` : screen;
   // Chronicles and a match draw their own full stage: the sorcerer and the motes
   // pause and hide beneath them, keeping their renderers for the return.
   const stageResting = screen === "chronicles" || screen === "match" || screen === "replays";
-  const stageSuspended = menuSuspended || stageResting || anyFilmOpen;
+  const stageSuspended = stageResting || anyFilmOpen;
   // Behind the loading screen, a dialog or a blurred detail page the stage holds
   // its last frame: no WebGL frames and no CSS animation under the blur.
   const stageFrozen = boot.visible || !!panel || detailScreenOpen;
@@ -896,7 +795,7 @@ export default function App() {
       data-opening-film={opening.phase}
       data-opening-cut={openingOpen ? opening.cut : undefined}
       data-audio-film-gain={audio.status?.filmGain ?? 0}
-      data-boot-state={boot.visible ? boot.leaving ? "leaving" : boot.degraded ? "degraded" : "loading" : "ready"} className={`menu-shell ${preferences.motion ? "" : "reduce-motion"} ${screen === "settings" ? "is-settings" : ""} ${screen === "settings" && settingsCategory ? "settings-detail-open" : ""} ${detailScreenOpen ? "detail-screen-open" : ""} ${legacyOpen ? "legacy-open" : ""} ${preferences.showHints ? "" : "hide-control-hints"}`}>
+      data-boot-state={boot.visible ? boot.leaving ? "leaving" : boot.degraded ? "degraded" : "loading" : "ready"} className={`menu-shell ${preferences.motion ? "" : "reduce-motion"} ${screen === "settings" ? "is-settings" : ""} ${screen === "settings" && settingsCategory ? "settings-detail-open" : ""} ${detailScreenOpen ? "detail-screen-open" : ""} ${preferences.showHints ? "" : "hide-control-hints"}`}>
       <div className="menu-stage">
         <div className="scene-wash" aria-hidden="true" />
         <Atmosphere
@@ -909,7 +808,7 @@ export default function App() {
         />
         <CreatureStage reducedMotion={!preferences.motion} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} onLoadState={boot.onModelState} loadAttempt={boot.attempt} suspended={stageSuspended} frozen={stageFrozen} placeholder={!boot.blocking} />
         <div className="menu-content" inert={boot.blocking || anyFilmOpen} aria-hidden={boot.blocking || anyFilmOpen || undefined}>
-        <nav className={`main-nav${stageResting ? " main-nav--hidden" : ""}`} aria-label="Main menu" inert={detailScreenOpen || legacyOpen || stageResting}>
+        <nav className={`main-nav${stageResting ? " main-nav--hidden" : ""}`} aria-label="Main menu" inert={detailScreenOpen || stageResting}>
           <button
             className="shoulder-button"
             aria-label={t('Previous menu tab')}
@@ -945,7 +844,7 @@ export default function App() {
         <MenuTransition viewKey={viewKey} reducedMotion={reducedMotion} direction={transitionDirection}>
         {screen === "match" ? (
           <MatchSettingsContext.Provider value={matchSettings}><ScreenBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab("play", -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onWatchReplay={openReplays} onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => openTab("play", -1)} /></Suspense></ScreenBoundary></MatchSettingsContext.Provider>
-        ) : screen === "legacy" ? null : screen === "chapters" ? (
+        ) : screen === "chapters" ? (
           <Chapters ref={chaptersRef} chapters={chapters} newlyUnlocked={chapterJustUnlocked} selected={chapterSelected} onSelect={setChapterSelected} onPreview={previewChapter} onBack={back} reducedMotion={reducedMotion} />
         ) : screen === "replays" ? (
           <ScreenBoundary key="replays" title="Match replays could not be opened" message="Reload to try the replay viewer again." onBack={back}>
@@ -1026,11 +925,10 @@ export default function App() {
 
         </MenuTransition>
 
-        {legacyMounted && <LegacyLayerView environmentAudioOutput={audio.effectsOutput} ref={legacyRef} active={legacyOpen} reducedMotion={reducedMotion} quality={legacyQuality} onBack={back} onPlay={playFromLegacy} onAudioToastSafetyChange={setLegacyAudioToastSafe} onAudioSuspensionChange={setLegacyAudioPaused} />}
 
-        <NowPlaying status={audio.status} blocked={audioBlocked || !!panel || anyFilmOpen || legacyOpen && !legacyAudioToastSafe} reducedMotion={reducedMotion} surface={legacyOpen ? "legacy" : "menu"} />
+        <NowPlaying status={audio.status} blocked={audioBlocked || !!panel || anyFilmOpen} reducedMotion={reducedMotion} />
 
-        {screen !== "chapters" && !legacyOpen && !stageResting && !(screen === "settings" && settingsCategory) && <footer className="controller-hints" aria-label="Menu controls">
+        {screen !== "chapters" && !stageResting && !(screen === "settings" && settingsCategory) && <footer className="controller-hints" aria-label="Menu controls">
           <button aria-label={t('Select')} onClick={activateSelected}>
             <span className="controller-key" aria-hidden="true">
               <InputPrompt action="select" />

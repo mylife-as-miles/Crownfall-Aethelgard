@@ -15,8 +15,9 @@ test('desktop builds keep runtime assets and omit developer records', () => {
   assert.ok(!kept(desktop, 'derived-assets.json'));
   for (const path of ['models/crownfall-sorcerer.glb', 'models/crownfall-sorcerer-menu.glb', 'fonts/7cHpv4kjgoGqM7EPCw.woff2', 'fonts/7cHpv4kjgoGqM7EPCw.ttf',
     'assets/environments/card-new-1600.webp', 'assets/environments/card-new.webp', 'assets/play/kingdoms/korvenia.webp', 'assets/legacy/environment/textures/stone.png',
-    CREDITS_FILM.src, ...Object.values(OPENING_FILMS).map((film) => film.src), 'gameport/scene-01/arena.glb']) assert.ok(kept(desktop, path), path);
+    CREDITS_FILM.src, ...Object.values(OPENING_FILMS).filter((film) => film !== OPENING_FILMS.ealdholt).map((film) => film.src), 'gameport/scene-01/arena.glb']) assert.ok(kept(desktop, path), path);
   assert.ok(!kept(desktop, 'assets/legacy/ealdholt-loading.webp'));
+  assert.ok(!kept(desktop, OPENING_FILMS.ealdholt.src));
 });
 
 test('the village files ship only with the release village', () => {

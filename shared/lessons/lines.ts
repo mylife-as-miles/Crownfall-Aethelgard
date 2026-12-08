@@ -22,14 +22,6 @@ export { LESSON_LOCALES as LESSONS_LOCALES };
 /** What George says in each step (its caption), by `<lesson>.<step>`. */
 export const LESSONS_LINES: Readonly<Record<string, Six>> = {
   // Welcome
-  "welcome.legacy": [
-    "*My Legacy* is House Ealdholt: watch your village unseen, bend time and weather, follow its people.",
-    "*Mi legado* es House Ealdholt: vela por tu aldea sin ser visto, domina su tiempo y su clima, sigue a su gente.",
-    "*Mon héritage*, c’est House Ealdholt : veillez sur votre village sans être vu, réglez son temps, son ciel, suivez ses gens.",
-    "“*我的传承*”就是 House Ealdholt：暗中守望你的村庄，掌控时间与天气，跟随村民的一天。",
-    "「*我が遺産*」はHouse Ealdholt。姿を見せずに村を見守り、時と天気を操り、村人を見届けましょう。",
-    "*My Legacy* na House Ealdholt: watch your village, nobody go see you, control im time and weather, follow im people.",
-  ],
   "welcome.play": [
     "On *Play*, battles begin: against the computer, against a friend, or in the story's Chapters.",
     "En *Jugar* empiezan las batallas: contra el ordenador, contra un amigo o en los Capítulos de la historia.",
@@ -422,7 +414,7 @@ export const LESSONS_HOW_TEMPLATES: Readonly<Record<HowKind, Readonly<Record<Les
 
 /** A target's name as the screen shows it (English source; the menus' table translates it where it has a row). */
 export const CONTROL_NAMES: Readonly<Record<string, string>> = {
-  "menu.legacy": "My Legacy", "menu.tab.play": "Play", "menu.tab.settings": "Settings", "menu.settings.general": "General",
+  "menu.tab.play": "Play", "menu.tab.settings": "Settings", "menu.settings.general": "General",
   "ealdholt.eagle": "Eagle", "ealdholt.map": "Map", "ealdholt.views": "Views", "ealdholt.quest.tray": "Views", "ealdholt.quest.eagle": "Eagle",
   "ealdholt.quest.walk": "Walk",
   "setup.start": "Start match", "match.flip": "Flip board", "match.pause": "Pause", "match.resume": "Resume",

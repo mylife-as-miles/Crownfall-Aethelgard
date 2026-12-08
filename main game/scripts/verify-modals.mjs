@@ -88,13 +88,8 @@ try {
 
   await page.setViewportSize({ width: 1280, height: 720 });
   await toPlay(page);
-  await page.getByRole("button", { name: "My Legacy", exact: true }).click();
-  await page.locator('.legacy-layer[data-legacy-layer="active"]').waitFor();
-  assert.equal(await dialog(page).evaluate((node) => node.open), false, "My Legacy opens its screen, not the shared modal");
-  await page.keyboard.press("Escape");
-  await page.locator(".play-links").waitFor();
-  await page.waitForFunction(() => document.activeElement?.dataset.playLink === "legacy");
-  record("My Legacy no longer opens a limited-state modal: it opens its destination screen and Back restores the Play link");
+  assert.equal(await page.getByRole("button", { name: "My Legacy", exact: true }).count(), 0);
+  assert.equal(await page.locator(".legacy-layer").count(), 0);
 
   await page.setViewportSize({ width: 1280, height: 720 }); await open(page);
   for (const [key, name] of [["ArrowRight", "Cancel"], ["ArrowDown", "Cancel"], ["ArrowLeft", "Confirm"], ["ArrowUp", "Confirm"], ["End", "Cancel"], ["Home", "Confirm"], ["Tab", "Cancel"], ["Tab", "Confirm"], ["Shift+Tab", "Cancel"]]) { await page.keyboard.press(key); await focus(page, name); }
@@ -176,7 +171,7 @@ try {
 } catch (error) { failure = error; }
 finally {
   await mkdir("artifacts/modals", { recursive: true });
-  await writeFile("artifacts/modals/verification.json", JSON.stringify({ passed: !failure, scope: `DOM-only model=none shared Confirm/Cancel modal across ${states.length} states and 3 viewports (My Legacy opens its own screen, verified by verify-legacy.mjs); native focus/keyboard, configured bindings, simulated standard controller, backdrop behavior and reduced motion. Actual GLB captures are separate.`, checks, layouts, errors, ...(failure ? { failure: String(failure.stack || failure) } : {}) }, null, 2) + "\n");
+  await writeFile("artifacts/modals/verification.json", JSON.stringify({ passed: !failure, scope: `DOM-only model=none shared Confirm/Cancel modal across ${states.length} states and 3 viewports; native focus/keyboard, configured bindings, simulated standard controller, backdrop behavior and reduced motion. Actual GLB captures are separate.`, checks, layouts, errors, ...(failure ? { failure: String(failure.stack || failure) } : {}) }, null, 2) + "\n");
   await browser.close();
 }
 if (failure) throw failure;

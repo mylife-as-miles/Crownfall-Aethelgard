@@ -61,7 +61,6 @@ export const DESKTOP_BLOCKERS: readonly string[] = [
 /** Each gate's signal, as the page shows it. */
 export const DESKTOP_SIGNALS: Readonly<Record<string, Probe>> = {
   // Welcome
-  "menu.legacy": { any: [{ hover: "[data-play-link='legacy']" }, { present: "[data-play-link='legacy'].is-selected" }] },
   "menu.play": { present: ".game-cards" },
   "menu.settings.general": { present: ".settings-detail--general" },
   // House Ealdholt (AethelgardPreview, observer/ObserverHud, eagle/EagleMinimap)
@@ -98,7 +97,6 @@ export const DESKTOP_SIGNALS: Readonly<Record<string, Probe>> = {
  * (open a drawer, then choose in it) lists the inner control first, so the light moves on as the drawer opens. */
 export const DESKTOP_TARGETS: Readonly<Record<string, readonly string[]>> = {
   // Use stable identities so the controls also match in localized menus.
-  "menu.legacy": ["[data-play-link='legacy']"],
   "menu.tab.play": ["[data-tab=play]"],
   "menu.tab.settings": ["[data-tab=settings]"],
   "menu.settings.general": [".settings-tile:first-child", "[data-tab=settings]"],

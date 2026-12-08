@@ -19,6 +19,7 @@ export interface PublicBuildContext {
  * village cannot take (shared/legacy/aethelgard/visit-route.ts returns null for it in production). */
 const VILLAGE_FILES: readonly PublicBuildRule[] = [
   { prefix: 'assets/legacy/environment/aethelgard/', reason: 'village scenery, residents and ground textures (village route only)' },
+  { prefix: 'video/crownfall-ealdholt-opening.mp4', reason: 'film for the House Ealdholt village route' },
 ];
 
 export function publicBuildRules(context: PublicBuildContext): readonly PublicBuildRule[] {
@@ -47,7 +48,7 @@ async function measure(path: string): Promise<{ files: number; bytes: number }> 
 
 interface ResolvedConfig { command: 'build' | 'serve'; publicDir: string; root: string; build: { outDir: string }; plugins: readonly { name: string; api?: unknown }[] }
 
-/** The desktop asset filter. List it after releaseVillagePlugin. */
+/** The desktop asset filter. */
 export function publicBuildFilter(log: (line: string) => void = (line) => console.log(line)) {
   let config: ResolvedConfig | null = null;
   return {

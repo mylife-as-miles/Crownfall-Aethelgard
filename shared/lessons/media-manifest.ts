@@ -23,12 +23,6 @@ const drawn = (file: string, alt: string, focus?: readonly [number, number]): Le
 export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.freeze({
   "welcome.lessons": clip("settings-general", "In Settings, the pointer presses General, where the Lessons list is.", [0.3, 0.45]),
 
-  "ealdholt.time": drawn("ealdholt-time", "A drawn plate: under Time, a finger picks a faster speed for the day.", [0.5, 0.45]),
-  "ealdholt.weather": drawn("ealdholt-weather", "A drawn plate: under Sky, a finger picks clear, rain or a storm.", [0.5, 0.45]),
-  "ealdholt.follow": drawn("ealdholt-follow", "A drawn plate: with Watch lit, one villager is ringed in light and followed along their path.", [0.55, 0.6]),
-  "ealdholt.overview": drawn("ealdholt-overview", "A drawn plate: Views is open and a finger chooses Overview.", [0.7, 0.5]),
-  "ealdholt.eagle": drawn("ealdholt-eagle", "A drawn plate: the G key sends the view up as the eagle, and G again brings it back.", [0.5, 0.45]),
-  "ealdholt.map": drawn("ealdholt-map", "A drawn plate: the M key opens the large map of the land.", [0.55, 0.5]),
 
   "play-setup.field": clip("setup-field", "The pointer picks a battlefield in the setup.", [0.5, 0.4]),
   "play-setup.clock": clip("setup-clock", "The pointer picks a clock for the match.", [0.5, 0.5]),

@@ -47,8 +47,6 @@ export interface SpectatorControls {
   speed(value: number): void;
   camera(value: "cinematic" | "top" | "black"): void;
 }
-const LegacyMatchReview = lazy(() => import('./LegacyMatchReview'));
-
 /** The opening to play before this match, or null: none was asked for, motion is reduced, or a script is driving
  * the browser (the game's checks start their matches at once; `?opening=match` plays it regardless). */
 function matchOpeningFor(config: MatchConfig, cut: MatchOpeningCut | "none", reducedMotion: boolean): MatchOpeningPlan | null {
@@ -77,23 +75,13 @@ const steadyFrames = (limit: number) => new Promise<void>((resolve) => {
   idle = window.setTimeout(finish, 4000);
   frame = requestAnimationFrame(tick);
 });
-export default function MatchExperience(props: Parameters<typeof ActiveMatchExperience>[0]) {
-  const [accepted, setAccepted] = useState(props.config.mode !== "classic" || !props.config.legacy);
-  if (!accepted && props.config.mode === "classic" && props.config.legacy) return <Suspense fallback={<LoadingScreen progress={null} status="Preparing match stakes" ready={false} leaving={false} reducedMotion={props.reducedMotion} onBack={props.onSetup} />}>
-    <LegacyMatchReview setup={props.config.legacy} onAccept={() => setAccepted(true)} onBack={props.onSetup} />
-  </Suspense>;
-  return <ActiveMatchExperience {...props} />;
-}
-
-
-function ActiveMatchExperience({ config, quality, automaticGraphics = false, renderScale = 100, reducedMotion, frameLimit = 0, onBack, onSetup, onRetry, onLowerGraphics, onWatchReplay, embedded = false, onSnapshot, onSpectatorReady, onReplayReady, opening: openingCut = "none", round: rematchRound = 0, online }: {
+export default function MatchExperience({ config, quality, automaticGraphics = false, renderScale = 100, reducedMotion, frameLimit = 0, onBack, onSetup, onRetry, onLowerGraphics, onWatchReplay, embedded = false, onSnapshot, onSpectatorReady, onReplayReady, opening: openingCut = "none", round: rematchRound = 0, online }: {
   /** [vr-online] An online duel: the other side is the remote player's (main game/src/play/online/online-link.ts). */
   online?: OnlineMatchLink;
   /** The opening played before the first move: the whole of it, the short one of a rematch, or none (the default). */
   opening?: MatchOpeningCut | "none";
   /**
-   * Load the match afresh (the parent mounts a new one): Retry after a failure, and a rematch of a match with legacy
-   * stakes, which are reviewed again. Every other rematch is played in place, on the battlefield already up (A-01).
+   * Load the match afresh when the player retries after a failure. Rematches reuse the current battlefield.
    */
   onRetry(): void;
   /** Applies one step lower graphics and reloads the match (after the graphics card stopped it). */
@@ -133,7 +121,7 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
   const sideNames = useRef(nameOf); sideNames.current = nameOf;
   events.current = { onSnapshot, onSpectatorReady, onReplayReady };
   // Made once per match, and without crypto.randomUUID, which a plain-http LAN address does not have (M-14).
-  const [initialMatchId] = useState(() => (config.mode === "classic" ? config.legacy?.matchId : undefined) ?? localId("match"));
+  const [initialMatchId] = useState(() => localId("match"));
   const matchId = useRef(initialMatchId);
   /** The games played on this battlefield: each rematch played in place is the next (the HUD starts afresh with it). */
   const [gameNumber, setGameNumber] = useState(0);
@@ -141,7 +129,6 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
   const rematchInPlace = useRef<((cut: MatchOpeningCut | "none") => boolean) | null>(null);
   const completed = useRef<ReplayEntry | null>(null);
   const [replay, setReplay] = useState<ReplayEntry | null>(null);
-  const [legacyNotice, setLegacyNotice] = useState("");
   const [replayNotice, setReplayNotice] = useState("");
   const [savingReplay, setSavingReplay] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -257,7 +244,6 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
     // A lost graphics context ends the match where it stands (M-10): the error screen covers the board, so neither
     // clock may run and the computer may not move behind it. Retry builds the match again on a new context.
     let contextLost = false;
-    let legacyRecorder: import("../../../web/src/legacy/musterBridge").MusterRecorder | null = null;
     let detachOnline: (() => void) | null = null; // [vr-online]
     let active: SceneEngine | null = null;
     let game: GameController | null = null;
@@ -362,11 +348,6 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
         detachOnline = onlineLink.current?.attach(game) ?? null; // [vr-online]
         // The opening's sounds are fetched while the battlefield loads, so they are in hand when it starts.
         if (matchOpeningFor(config, openingWanted.current, motion.current)) audio.preloadOpening();
-        if (config.legacy && config.mode === "classic") {
-          const { beginOriginalLegacyMatch } = await import("./legacy-match");
-          if (cancelled) return;
-          legacyRecorder = beginOriginalLegacyMatch(game, config.legacy, message => { if (!cancelled) setLegacyNotice(message); });
-        }
         game.on("state", snapshot => {
           setSnapshot(snapshot); events.current.onSnapshot?.(snapshot);
           const square = snapshot.lastMove ? lastSquare.copy(squareToWorld(snapshot.lastMove.to)) : null;
@@ -506,7 +487,7 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
       }
     })();
     return () => {
-      cancelled = true; sorcerer = null; legacyRecorder?.dispose(); detachOnline?.(); game?.dispose();
+      cancelled = true; sorcerer = null; detachOnline?.(); game?.dispose();
       lessonRef.current?.dispose(); lessonRef.current = null; // [vr-tutorial]
       rematchInPlace.current = null;
       loads.abort();
@@ -523,12 +504,11 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
    * Another game on the battlefield that is up (A-01): the engine, the arena's look and its world stay, the game is
    * begun again (with the short opening where the match had one), and everything that belonged to the last game is
    * cleared: its replay, its notices, its ending, its chronicle and its id. It used to mount a new match, which loaded
-   * the whole battlefield again (some 80 files and a new graphics context). Retry after a failure still loads afresh,
-   * and so does a match with legacy stakes, whose stakes are reviewed again.
+   * the whole battlefield again (some 80 files and a new graphics context). Retry after a failure still loads afresh.
    */
   const rematch = () => {
     if (lessonRef.current) endLesson("skipped"); // [vr-tutorial] another game ends the lesson: a real battle follows
-    if (error || (config.mode === "classic" && config.legacy)) { onRetry(); return; }
+    if (error) { onRetry(); return; }
     // Still loading: the game about to begin is a fresh one already.
     const again = rematchInPlace.current;
     if (!again) return;
@@ -536,7 +516,7 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
     pauseHeld.current = false;
     setConfirm(null); setReady(false); setOpening(null);
     setConclusion(false); setChronicle(null); setFighting(false); setQueued(null); setPromotion(false);
-    completed.current = null; setReplay(null); setReplayNotice(""); setSavingReplay(false); setLegacyNotice("");
+    completed.current = null; setReplay(null); setReplayNotice(""); setSavingReplay(false);
     matchId.current = localId("match");
     setAnnouncement("Arrow keys explore squares. Enter selects a piece or a destination.");
     setGameNumber((n) => n + 1);
@@ -652,7 +632,7 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
     {!staged || error ? <LoadingScreen progress={error ? null : progress} status={error ?? loading} ready={false} leaving={false} reducedMotion={reducedMotion} degraded={!!error} onRetry={error ? onRetry : undefined} onLowerGraphics={error && recovery?.next && onLowerGraphics ? () => onLowerGraphics(recovery.next!) : undefined} lowerGraphicsLabel={recovery?.action ?? undefined} onBack={embedded ? undefined : onSetup} progressLabel="Preparing battlefield" /> : opening ? <><MatchOpening plan={opening.plan} beat={opening.beat} onSkip={() => engine.current?.skipMatchOpening()} />{subtitleLog}</> : !ready ? null : !embedded ? <div className="match-overlay">
       <MatchHud key={gameNumber} config={config} armies={armies} snapshot={snapshot} clocks={snapshot?.clock.enabled ? { w: time(snapshot.clock.whiteMs), b: time(snapshot.clock.blackMs) } : null}
         reducedMotion={reducedMotion} conclusion={conclusion} fighting={fighting} promotion={promotion} promotionFocus={promotionFocus} muted={muted} brightness={brightness}
-        replayReady={!!replay} savingReplay={savingReplay} replayNotice={replayNotice} legacyNotice={legacyNotice} chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}
+        replayReady={!!replay} savingReplay={savingReplay} replayNotice={replayNotice} chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}
         confirm={confirm} onConfirmCancel={() => setConfirm(null)} onConfirmAccept={() => { const action = confirm; setConfirm(null); if (action === "leave") onBack(); else if (action === "restart") { if (online) online.offerRematch(); else rematch(); } else if (online) online.resign(); else controller.current?.resign(); }}>
         <small hidden aria-hidden="true" data-battlefield-stats data-board-model={graphicsStats.board === true ? "baked" : "procedural"} data-gpu={String(graphicsStats.gpu ?? "")} data-quality={automaticGraphics ? 'auto' : quality} data-fps={String(graphicsStats.fps ?? '')} data-render-scale={String(graphicsStats.renderScale ?? '')}>{String(graphicsStats.features ?? '')} {String(graphicsStats.pixels ?? '')}</small>
       </MatchHud>

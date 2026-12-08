@@ -131,7 +131,6 @@ export const CODEX_UI: Readonly<Record<CodexUiId, Six>> = {
 
 /** Each step's title in the codex, by `<lesson>.<step>`. */
 export const CODEX_STEP_TITLES: Readonly<Record<string, Six>> = {
-  "welcome.legacy": ["My Legacy", "Mi legado", "Mon héritage", "我的传承", "我が遺産", "My Legacy"],
   "welcome.play": ["Play", "Jugar", "Jouer", "开始游戏", "プレイ", "Play"],
   "welcome.lessons": ["Every lesson, kept", "Todas las lecciones, guardadas", "Toutes les leçons, gardées", "每一课都在", "すべてのレッスン", "Every lesson dey kept"],
   "ealdholt.time": ["Time", "El tiempo", "Le temps", "时间", "時間", "Time"],

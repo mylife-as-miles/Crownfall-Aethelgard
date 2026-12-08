@@ -22,11 +22,11 @@ test("a step without media gives null, and an unknown lesson or step gives null"
   assert.equal(lessonPoster("welcome" as LessonId, "no-such-step"), null);
 });
 
-test("House Ealdholt and Online Duel are drawn in code, never recorded", () => {
+test("Online Duel is drawn in code and retired Legacy media is omitted", () => {
   for (const [key, entry] of Object.entries(LESSON_MEDIA)) {
-    if (/^(ealdholt|online-duel)\./.test(key)) assert.equal(entry.kind, "drawn", key);
+    if (/^online-duel\./.test(key)) assert.equal(entry.kind, "drawn", key);
   }
-  for (const files of Object.values(LESSON_MEDIA_FILES)) assert.ok(!/bannerhold/i.test(JSON.stringify(files)));
+  for (const files of Object.values(LESSON_MEDIA_FILES)) assert.ok(!/bannerhold|ealdholt|welcome-legacy/i.test(JSON.stringify(files)));
   for (const entry of Object.values(LESSON_MEDIA)) assert.ok(!/bannerhold/i.test(entry.alt + entry.file));
 });
 
@@ -79,7 +79,7 @@ test("every file's origin is recorded in PROVENANCE.md", () => {
 });
 
 test("steps with recorded demonstrations show their clips", () => {
-  for (const key of steps.filter(key => key !== "welcome.legacy" && key !== "welcome.play")) {
+  for (const key of steps.filter(key => key !== "welcome.play" && !key.startsWith("ealdholt."))) {
     const [lesson, step] = key.split(".") as [LessonId, string];
     const media = lessonMedia(lesson, step);
     assert.ok(media, `${key} has no media`);

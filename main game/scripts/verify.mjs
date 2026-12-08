@@ -54,9 +54,11 @@ try {
   assert.deepEqual(await page.getByRole("tab").evaluateAll((elements) => elements.map((element) => element.getAttribute("aria-label"))), ["Play", "Settings"]);
   assert.equal(await page.locator(".nav-notification").count(), 0);
   const playLinks = page.getByRole("group", { name: "More play options", exact: true });
-  assert.deepEqual(await playLinks.getByRole("button").allTextContents(), ["My Legacy", "Chronicles", "Match Replays"]);
+  assert.deepEqual(await playLinks.getByRole("button").allTextContents(), ["Chronicles", "Match Replays"]);
   await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
   await page.keyboard.press("ArrowUp");
+  assert.equal(await playLinks.getByRole("button", { name: "Match Replays", exact: true }).evaluate((button) => button === document.activeElement), true);
+  await page.keyboard.press("ArrowLeft");
   assert.equal(await playLinks.getByRole("button", { name: "Chronicles", exact: true }).evaluate((button) => button === document.activeElement), true);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");

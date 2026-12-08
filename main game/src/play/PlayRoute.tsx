@@ -19,8 +19,7 @@ export default function PlayRoute({ mode, onBack, quality, automaticGraphics, re
   // [vr-tutorial] The request is taken once: the next Classic or Local Duel opens its setup as before.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (lesson) onLessonTaken?.(); }, []);
-  // A new match mounted for Retry (and for a rematch with legacy stakes); every other rematch is played in place inside
-  // MatchExperience, on the battlefield already loaded (A-01).
+  // Retry mounts a new match. Rematches reuse the current battlefield.
   const [attempt, setAttempt] = useState(0);
   // A match begun from the setup opens with the whole opening; a rematch or a retry with the short one.
   const [opening, setOpening] = useState<"full" | "short">("full");

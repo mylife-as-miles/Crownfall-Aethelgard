@@ -10,11 +10,8 @@ export interface LessonsListRow { id: LessonId; title: string; summary: string; 
 const storage = (): Storage | null => { try { return window.localStorage; } catch { return null; } };
 
 /** What this build and device offer the lessons (registry.ts capabilities). */
-export function lessonsPlace(ealdholt: boolean): LessonCapability[] {
-  return [
-    ...(ealdholt ? ["ealdholt" as const] : []),
-    ...reportedLessonCapabilities(),
-  ];
+export function lessonsPlace(): LessonCapability[] {
+  return reportedLessonCapabilities().filter(capability => capability !== "ealdholt");
 }
 
 export function lessonsListRows(capabilities: readonly LessonCapability[], locale: Locale): LessonsListRow[] {

@@ -1,7 +1,6 @@
-// Checks the delivered module graph, rather than assuming import() split it.
-// Run after the desktop production build. No browser or development fixtures load.
+// Check production route boundaries and deferred replay loading after a desktop build.
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,10 +8,6 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'main game/package.json'));
 const ts = require('typescript');
-const fixtureMarker = 'House Vesperine';
-// The house name is also a normal founding suggestion. Only this tape ID
-// distinguishes fixture records from legitimate content in the lazy screen.
-const fixtureTapeMarker = 'fixture-captive-1';
 const app = 'main game';
 const dist = join(root, app, 'dist');
 const html = await readFile(join(dist, 'index.html'), 'utf8');
@@ -24,8 +19,6 @@ const visit = async (url, owner = join(dist, 'index.html')) => {
   if (startup.has(path)) return;
   startup.add(path);
   const code = await readFile(path, 'utf8');
-  assert.ok(!code.includes(fixtureMarker), `${app}: fixture data leaked into startup`);
-  assert.ok(!/\/(?:LegacyScreen|legacy-experience|fixtures)-[^/]+\.js$/.test(path), `${app}: Legacy is eager`);
   assert.ok(!/\/ReplayScreen-[^/]+\.js$/.test(path), `${app}: Replay is eager`);
   assert.ok(!code.includes('crownfall.showcase.replays.v1'), `${app}: Replay rules/archive leaked into startup`);
   const source = ts.createSourceFile(path, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
@@ -61,11 +54,8 @@ await visitReplay(join(dist, 'assets', replay[0]));
 const archiveModules = [...replayGraph].filter(([, code]) => code.includes('crownfall.showcase.replays.v1')).map(([path]) => path);
 assert.ok(archiveModules.length, `${app}: Replay lazy graph contains its archive`);
 for (const path of archiveModules) assert.ok(!startup.has(path), `${app}: Replay archive is isolated from startup`);
-const fixtures = assets.filter((path) => /^fixtures-.*\.js$/.test(path));
-assert.equal(fixtures.length, 1, `${app}: development fixtures have their own chunk`);
-assert.ok((await readFile(join(dist, 'assets', fixtures[0]), 'utf8')).includes(fixtureTapeMarker), `${app}: fixture chunk contains the preview tapes`);
-for (const file of assets.filter((path) => path.endsWith('.js') && !fixtures.includes(path))) {
-  const code = await readFile(join(dist, 'assets', file), 'utf8');
-  assert.ok(!code.includes(fixtureTapeMarker), `${app}: fixture records leaked outside their lazy chunk (${file})`);
-}
-console.log(JSON.stringify({ app, startupModules: startup.size, fixtureChunk: fixtures[0], replayChunk: replay[0], passed: true }, null, 2));
+const removedRoutes = /^(?:LegacyScreen|LegacyMatchReview|legacy-match|legacy-experience|fixtures)-.*\.js$/u;
+assert.deepEqual(assets.filter(file => removedRoutes.test(file)), [], `${app}: the desktop build contains a removed Legacy route`);
+assert.deepEqual(assets.filter(file => /^(?:ealdholt[-_]|welcome-legacy-)/u.test(file)), [], `${app}: the desktop build contains retired lesson media`);
+await assert.rejects(access(join(dist, 'video', 'crownfall-ealdholt-opening.mp4')), { code: 'ENOENT' });
+console.log(JSON.stringify({ app, startupModules: startup.size, replayChunk: replay[0], passed: true }, null, 2));

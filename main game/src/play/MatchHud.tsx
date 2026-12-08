@@ -111,7 +111,6 @@ export interface MatchHudProps {
   replayReady: boolean;
   savingReplay: boolean;
   replayNotice: string;
-  legacyNotice: string;
   /** What the battle meant (shared/play/chronicle.ts), written by the ending, shown under the result. */
   chronicle?: Chronicle | null;
   /** The question being asked, if any, and its two answers. */
@@ -206,7 +205,7 @@ function Plate({ side, army, foe, role, state, lit, clock, low, snapshot }: {
 
 export default function MatchHud({
   config, armies, snapshot, clocks, reducedMotion, conclusion, fighting, promotion, promotionFocus = "q", muted, brightness,
-  replayReady, savingReplay, replayNotice, legacyNotice, chronicle, confirm, onConfirmCancel, onConfirmAccept, actions, pauseOpen, queued, viewFound, children,
+  replayReady, savingReplay, replayNotice, chronicle, confirm, onConfirmCancel, onConfirmAccept, actions, pauseOpen, queued, viewFound, children,
 }: MatchHudProps) {
   const { t, locale } = useMenuLocale();
   const prompts = useInputPrompts();
@@ -466,7 +465,6 @@ export default function MatchHud({
           </div>
           {chronicle && <section className="match-chronicle" aria-label="Chronicle of the battle"><h3>{chronicle.title}</h3>{chronicle.lines.map((line, index) => <p key={index}>{line}</p>)}</section>}
           <p className="hud-result-notice" aria-live="polite">{replayNotice}</p>
-          {legacyNotice && <p className="hud-result-notice">{legacyNotice}</p>}
           <div className="hud-result-actions">
             {replayReady && <>
               <button type="button" className="hud-tile" disabled={!actions.watchReplay} onClick={() => actions.watchReplay?.()}><Glyph name="watch" /><span className="hud-label">{t("Watch Replay")}</span></button>

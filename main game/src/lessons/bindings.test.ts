@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { LESSONS, lineKey } from "../../../shared/lessons/registry";
 import { LESSONS_LINES, LESSONS_LOCALES } from "../../../shared/lessons/lines";
+import { reportLessonCapability } from "../../../shared/lessons/signals";
 import { lessonSteps, placeOf } from "../../../shared/lessons/plan";
 import { DESKTOP_AREAS, DESKTOP_SIGNALS, DESKTOP_TARGETS, probeKinds, type Probe } from "./bindings";
-import { lessonsListRows } from "./lessons-list";
+import { lessonsListRows, lessonsPlace } from "./lessons-list";
 import { captionSeconds, narrationFor } from "./narrator";
 import { LESSONS_VOICE } from "../../../web/src/assets/audio/lessons";
 
@@ -43,10 +44,12 @@ test("every binding is read by a probe the host knows, through selectors the pag
   for (const lesson of LESSONS.filter(item => item.milestone === 1 && item.runtime === "steps")) assert.ok(seen.has(lesson.area), lesson.area);
 });
 
-test("the Lessons list shows what this build offers: House Ealdholt only with the full village, no My Legacy lesson without it", () => {
+test("desktop offers the active lessons and omits House Ealdholt", () => {
   const ids = (has: Parameters<typeof lessonsListRows>[0]) => lessonsListRows(has, "en").map(row => row.id);
   assert.deepEqual(ids([]), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "settings"]);
-  assert.deepEqual(ids(["ealdholt"]), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "settings"]);
+  reportLessonCapability("ealdholt", true);
+  try { assert.ok(!ids(lessonsPlace()).includes("ealdholt")); }
+  finally { reportLessonCapability("ealdholt", false); }
   const row = lessonsListRows([], "fr")[1]!;
   assert.equal(row.title, "Bienvenue");
   assert.equal(row.status, "Pas encore suivie");
@@ -64,8 +67,10 @@ test("George is heard in the player's language, else in English, else the captio
     assert.ok(LESSONS_LOCALES.includes(locale as never), locale);
     for (const key of Object.keys(lines ?? {})) assert.ok(LESSONS_LINES[key], `${locale}: ${key}`);
   }
-  // Welcome and House Ealdholt are voiced in all six languages (the creator's priority).
-  for (const locale of LESSONS_LOCALES) for (const lesson of ["welcome", "ealdholt"] as const) {
-    for (const step of LESSONS.find(item => item.id === lesson)!.steps) assert.ok(LESSONS_VOICE[locale]?.[lineKey(lesson, step.id)], `${locale} ${lesson}.${step.id} is not voiced`);
+  for (const locale of LESSONS_LOCALES) {
+    for (const step of LESSONS.find(item => item.id === "welcome")!.steps) {
+      assert.ok(LESSONS_VOICE[locale]?.[lineKey("welcome", step.id)], `${locale} welcome.${step.id} is not voiced`);
+    }
+    assert.ok(!Object.keys(LESSONS_VOICE[locale] ?? {}).some(key => key.startsWith("ealdholt.")));
   }
 });

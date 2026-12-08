@@ -50,12 +50,12 @@ test("every step of every lesson has its spoken line, and every lesson its title
   for (const key of Object.keys(LESSONS_HOW)) assert.ok(keys.has(key as never), `how-to ${key} belongs to no step`);
 });
 
-test("lessons are short: three to six steps on each platform, each line brief, a step's line under about 9 s", () => {
+test("lessons are short: two to six steps on each platform, each line brief, a step's line under about 9 s", () => {
   const assume: LessonCapability[] = ["ealdholt", "online", "classic"];
   for (const lesson of LESSONS.filter(item => item.runtime === "steps")) {
     for (const platform of lesson.platforms) {
       const steps = lessonSteps(lesson, placeOf(platform, assume));
-      assert.ok(steps.length >= 3 || lesson.id === "chapters", `${lesson.id} on ${platform}: ${steps.length} steps`);
+      assert.ok(steps.length >= 2, `${lesson.id} on ${platform}: ${steps.length} steps`);
       assert.ok(steps.length <= 6, `${lesson.id} on ${platform}: ${steps.length} steps`);
     }
     for (const step of lesson.steps) assert.ok(LESSONS_LINES[lineKey(lesson.id, step.id)]![0].length <= 100, `${lesson.id}.${step.id} is long`);
@@ -110,10 +110,9 @@ test("the step machine opens a step only on its own signal, and Skip step and Sk
   assert.equal(state.passed, true);
   assert.equal(awaitedSignal(state), null);
   state = reduceSteps(state, { type: "next" });
-  assert.equal(currentLessonStep(state)?.id, "legacy");
-  state = reduceSteps(state, { type: "skip-step" });
-  assert.deepEqual(state.skipped, ["legacy"]);
-  for (const signal of ["menu.settings.general"]) { state = reduceSteps(state, { type: "signal", signal }); state = reduceSteps(state, { type: "next" }); }
+  assert.equal(currentLessonStep(state)?.id, "lessons");
+  state = reduceSteps(state, { type: "signal", signal: "menu.settings.general" });
+  state = reduceSteps(state, { type: "next" });
   assert.equal(state.outcome, "completed");
   assert.equal(reduceSteps(state, { type: "skip-lesson" }), state, "an ended lesson stays ended");
   const skipped = reduceSteps(startSteps("welcome", steps), { type: "skip-lesson" });
