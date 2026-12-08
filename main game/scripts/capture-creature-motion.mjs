@@ -26,7 +26,7 @@ try {
   await page.locator('.creature-stage[data-active-animation="Idle"]').waitFor();
   // Leave the menu untouched through more than two complete authored loops.
   await page.waitForTimeout(6800);
-  for (const label of ["Home", "Showcase", "Settings", "Play"]) {
+  for (const label of ["Settings", "Play"]) {
     await page.getByRole("tab", { name: label, exact: true }).click();
     await waitForMenuIdle(page);
     await page.waitForTimeout(1000);

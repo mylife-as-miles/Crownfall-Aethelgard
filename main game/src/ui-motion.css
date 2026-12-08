@@ -14,7 +14,7 @@
 }
 
 /* ------------------------------------------------------------------ light across a chosen tile */
-:is(.game-card, .home-tile, .settings-tile, .chapter-tile, .showcase-tile).is-selected::after {
+:is(.game-card, .settings-tile, .chapter-tile).is-selected::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -25,7 +25,7 @@
   animation: cf-sweep .7s var(--cf-ease-out) both;
 }
 @keyframes cf-sweep { to { transform: translateX(125%); } }
-:is(.game-card, .home-tile, .settings-tile, .chapter-tile, .showcase-tile):active { transform: scale(.985); }
+:is(.game-card, .settings-tile, .chapter-tile):active { transform: scale(.985); }
 
 /* ------------------------------------------------------------------ a bar of light behind a chosen row */
 .settings-row { isolation: isolate; }
@@ -128,14 +128,14 @@
 .ealdholt-preview :is(.obs-tile, .obs-row, .obs-act, .obs-cta):active:not(:disabled) { transform: scale(.985); }
 
 /* ------------------------------------------------------------------ reduced motion */
-.reduce-motion :is(.game-card, .home-tile, .settings-tile, .chapter-tile, .showcase-tile, .settings-row)::after,
+.reduce-motion :is(.game-card, .settings-tile, .chapter-tile, .settings-row)::after,
 .reduce-motion .settings-row::before,
 :is(.is-reduced-motion, .is-reduced) :is(.setup-choice-face, .obs-tile, .obs-row)::after { animation: none !important; display: none; }
 .reduce-motion .settings-detail-list > div,
 :is(.setup-war-room.is-reduced-motion, .reduce-motion .setup-war-room) :is(.setup-battlefields, .setup-terms, .setup-option-group),
 .ealdholt-preview.is-reduced :is(.obs-chronicle, .obs-panel, .obs-panel > *, .obs-house) { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.game-card, .home-tile, .settings-tile, .chapter-tile, .showcase-tile, .settings-row)::after, .settings-row::before,
+  :is(.game-card, .settings-tile, .chapter-tile, .settings-row)::after, .settings-row::before,
   :is(.setup-choice-face, .obs-tile, .obs-row)::after { animation: none !important; display: none; }
   .settings-detail-list > div, .setup-war-room :is(.setup-battlefields, .setup-terms, .setup-option-group),
   .ealdholt-preview :is(.obs-chronicle, .obs-panel, .obs-panel > *, .obs-house) { animation: none !important; }

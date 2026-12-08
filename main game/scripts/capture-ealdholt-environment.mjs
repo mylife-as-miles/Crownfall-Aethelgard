@@ -168,8 +168,8 @@ try {
     await until(async () => await page.locator('.menu-shell').count() > 0
       && await page.locator('.loading-screen').count() === 0, 'normal menu boot', 150000);
     assert.equal(await sessionRaw(), null, 'A fresh context starts without an inherited save.');
-    await page.getByRole('tab', { name: 'Home', exact: true }).click();
-    await page.locator('.home-grid').waitFor();
+    await page.getByRole('tab', { name: 'Play', exact: true }).click();
+    await page.locator('.play-links').waitFor();
     await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
     await root().waitFor();
     await until(async () => {

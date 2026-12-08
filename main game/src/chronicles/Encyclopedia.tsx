@@ -44,7 +44,7 @@ export interface EncyclopediaHandle {
 interface EncyclopediaProps {
   readonly controller: EncyclopediaController;
   readonly reducedMotion: boolean;
-  /** Play the game an article carries (`replay`) on the board, in Showcase; Back returns to the article. */
+  /** Play the game an article carries (`replay`) on the replay board; Back returns to the article. */
   readonly onWatch?: (replay: EncyclopediaReplayId, articleId: string) => void;
 }
 

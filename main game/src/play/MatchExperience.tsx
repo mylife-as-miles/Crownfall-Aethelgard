@@ -119,7 +119,7 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
     lessonRef.current = null; runtime.dispose(); setLesson(null);
     writeLessonMemory(lessonStorage(), outcome, new Date(), lessonMemoryKey(config.lesson));
   };
-  /** [vr-tutorial] The Knight's Harrow ends on its whole Gambit, as an exact replay in Showcase. */
+  /** [vr-tutorial] The Knight's Harrow ends on its whole Gambit, as an exact replay. */
   const watchKnightGambit = (): boolean => {
     if (config.lesson !== "knights" || !onWatchReplay) return false;
     onWatchReplay(replayEntryFromPGN(knightGambitPgn(Chess), { id: "knights-harrow", source: "match", createdAt: new Date().toISOString(), title: "The Knight's Harrow" }));

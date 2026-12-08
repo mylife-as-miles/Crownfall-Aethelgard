@@ -50,7 +50,7 @@ try {
   }, { key: saveKey, value: originalSave, quality });
   await page.goto(address.href, { waitUntil: "domcontentloaded" });
   await waitForBootReady(page);
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
   await page.getByRole("button", { name: "My Legacy", exact: true }).click();
   const root = page.locator(".ealdholt-preview");
   const world = page.locator(".ealdholt-world");
@@ -152,8 +152,8 @@ try {
   pass("pause stops drawing until explicit Resume");
 
   const resources = await world.evaluate(node => ({ ...node.dataset }));
-  await root.getByRole("button", { name: "Return to Home", exact: true }).click();
-  await page.locator(".home-grid").waitFor();
+  await root.getByRole("button", { name: "Back to Play", exact: true }).click();
+  await page.locator(".play-links").waitFor();
   const inactiveFrames = await world.getAttribute("data-render-frames");
   await page.waitForTimeout(400);
   assert.equal(await world.getAttribute("data-render-frames"), inactiveFrames);

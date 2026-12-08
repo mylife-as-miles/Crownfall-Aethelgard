@@ -124,12 +124,11 @@ try {
   await pad(0, () => page.getByRole("region", { name: "General settings", exact: true }).waitFor());
   await pad(1, () => grid(page).waitFor()); await focusName("General");
   await page.keyboard.press("Escape"); await focusName("Chapters");
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.keyboard.press("End"); await focusName("Herald Board");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("End"); await page.waitForFunction(() => document.activeElement?.dataset.playLink === "replays");
   await page.getByRole("tab", { name: "Settings", exact: true }).click();
-  await grid(page).waitFor(); await page.keyboard.press("Escape"); await focusName("Herald Board");
-  await page.getByRole("tab", { name: "Play", exact: true }).click();
-  record("Controller four-way grid/A/B and Settings back preserve the originating Home or Play selection and actual focus");
+  await grid(page).waitFor(); await page.keyboard.press("Escape"); await page.waitForFunction(() => document.activeElement?.dataset.playLink === "replays");
+  record("Controller four-way grid/A/B and Settings back preserve the originating Play selection and actual focus");
 
   await openCategory(page, "General");
   assert.match(await row("language").getAttribute("aria-label"), /English.*read only/i);

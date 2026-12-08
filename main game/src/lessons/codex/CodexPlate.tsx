@@ -21,7 +21,6 @@ const DEVICES: Record<LessonId, ReactNode> = {
   ealdholt: <g {...line}><path d="M50 88V54M50 70l-9-8M50 64l10-9" /><path d="M50 56c-16 4-30-4-27-17 2-8 9-10 13-9 1-9 9-15 17-13 7-6 19-2 20 7 9 0 14 9 10 16 4 9-5 18-15 15-4 3-11 4-18 1z" /><path d="M38 88h24" /></g>,
   chapters: <g {...line}><path d="M50 32c-8-6-20-8-32-6v52c12-2 24 0 32 6 8-6 20-8 32-6V26c-12-2-24 0-32 6z" /><path d="M50 32v52" /><path d="M26 40c7-1 13 0 18 3M26 50c7-1 13 0 18 3M56 43c5-3 11-4 18-3M56 53c5-3 11-4 18-3" opacity=".55" /></g>,
   chronicles: <g {...line}><path d="M30 16h40M30 84h40" /><path d="M34 16c0 18 32 22 32 34S34 66 34 84M66 16c0 18-32 22-32 34s32 16 32 34" /><path d="M43 76c2-5 12-5 14 0z" fill="currentColor" opacity=".7" /></g>,
-  showcase: <g {...line}><path d="M50 14l7 25 25 11-25 11-7 25-7-25-25-11 25-11z" /><circle cx="50" cy="50" r="6" /><path d="M24 24l8 8M76 24l-8 8M24 76l8-8M76 76l-8-8" opacity=".55" /></g>,
   "online-duel": <g {...line}><path d="M14 86V48h20v38M14 48v-8h5v4h4v-4h2v4h4v-4h5v8" /><path d="M66 86V48h20v38M66 48v-8h5v4h4v-4h2v4h4v-4h5v8" /><path d="M30 38c8-22 32-22 40 0" strokeDasharray="3 5" /><path d="M8 86h84" /></g>,
 };
 

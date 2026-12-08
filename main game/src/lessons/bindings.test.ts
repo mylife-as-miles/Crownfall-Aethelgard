@@ -45,16 +45,16 @@ test("every binding is read by a probe the host knows, through selectors the pag
 
 test("the Lessons list shows what this build offers: House Ealdholt only with the full village, no My Legacy lesson without it", () => {
   const ids = (has: Parameters<typeof lessonsListRows>[0]) => lessonsListRows(has, "en").map(row => row.id);
-  assert.deepEqual(ids([]), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
-  assert.deepEqual(ids(["ealdholt"]), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
+  assert.deepEqual(ids([]), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "settings"]);
+  assert.deepEqual(ids(["ealdholt"]), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "settings"]);
   const row = lessonsListRows([], "fr")[1]!;
   assert.equal(row.title, "Bienvenue");
   assert.equal(row.status, "Pas encore suivie");
 });
 
 test("George is heard in the player's language, else in English, else the caption alone keeps its time", () => {
-  const voice = { en: { "welcome.home": "en.mp3", "match.view": "en-view.mp3" }, fr: { "welcome.home": "fr.mp3" } };
-  assert.deepEqual(narrationFor("welcome.home", "fr", voice), { url: "fr.mp3", voice: "own" });
+  const voice = { en: { "welcome.play": "en.mp3", "match.view": "en-view.mp3" }, fr: { "welcome.play": "fr.mp3" } };
+  assert.deepEqual(narrationFor("welcome.play", "fr", voice), { url: "fr.mp3", voice: "own" });
   assert.deepEqual(narrationFor("match.view", "fr", voice), { url: "en-view.mp3", voice: "english" });
   assert.deepEqual(narrationFor("chapters.back", "fr", voice), { url: null, voice: "none" });
   assert.ok(captionSeconds("Short.") >= 2.2);

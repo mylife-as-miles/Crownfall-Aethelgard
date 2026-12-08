@@ -29,7 +29,7 @@ export interface ReplayStageStatus { ready: boolean; performing: 'move' | 'battl
 interface ReplayStageProps {
   /** A recorded match (record.match is set). */
   record: ShowcaseRecord;
-  /** The Showcase session's timeline: where the board should be, and whether it plays. */
+  /** The replay session's timeline: where the board should be, and whether it plays. */
   ply: number;
   playing: boolean;
   speed: number;

@@ -162,18 +162,17 @@ try {
   await pad(1, async () => { await page.getByRole("region", { name: "Play options", exact: true }).waitFor(); });
   assert.equal(await page.getByRole("button", { name: "Chapters", exact: true }).evaluate((button) => button === document.activeElement), true);
   await openChapters(page); await page.keyboard.press('Home'); await selected(1);
-  await pad(5, () => page.getByRole("region", { name: "Showcase options", exact: true }).waitFor());
-  await pad(1, () => selected(1));
-  await pad(4, () => page.getByRole("region", { name: "Home options", exact: true }).waitFor());
+  await pad(5, () => page.getByRole("region", { name: "Settings categories", exact: true }).waitFor());
+  await pad(1, () => page.getByRole("region", { name: "Play options", exact: true }).waitFor());
+  await openChapters(page); await selected(1);
+  await pad(4, () => page.getByRole("region", { name: "Settings categories", exact: true }).waitFor());
   await page.keyboard.press("e"); await waitForMenuIdle(page);
   await openChapters(page); await selected(1);
-  await page.keyboard.press("e"); await waitForMenuIdle(page);
-  await page.getByRole("region", { name: "Showcase options", exact: true }).waitFor();
   await page.keyboard.press("e"); await waitForMenuIdle(page);
   await page.getByRole("region", { name: "Settings categories", exact: true }).waitFor();
   await page.keyboard.press("Escape"); await waitForMenuIdle(page);
   await page.getByRole("region", { name: "Play options", exact: true }).waitFor();
-  record("Controller four-way/A/B and LB/RB plus Q/E keep Chapters tied to Play, restore its selection from Showcase and avoid Settings Back loops");
+  record("Controller and keyboard navigation return Chapters to Play and preserve its selection");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (let index = 0; index < 3; index++) {

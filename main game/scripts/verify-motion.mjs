@@ -90,7 +90,7 @@ try {
   // round-trip consuming the short entry animation on a loaded test runner.
   const moving = await page.evaluate(() => new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error("Normal screen transition never entered running state")), 2000);
-    document.querySelector('.main-nav [role="tab"][aria-label="Home"]').click();
+    document.querySelector('.main-nav [role="tab"][aria-label="Settings"]').click();
     const sample = () => {
       const host = document.querySelector(".menu-transition"), live = host.querySelector(".menu-transition-live"), ghost = host.querySelector(".menu-transition-ghost");
       if (host.dataset.transitionState !== "running") { requestAnimationFrame(sample); return; }
@@ -99,16 +99,16 @@ try {
     };
     requestAnimationFrame(sample);
   }));
-  samples.push({ label: "first normal Home animation frame", ...moving });
-  await inspect("normal Home entry focus/accessibility");
+  samples.push({ label: "first normal Settings animation frame", ...moving });
+  await inspect("normal Settings entry focus/accessibility");
   assert.ok(moving.ghostChildren > 0 && moving.activeAnimations > 0, "normal motion must retain an animated outgoing layer");
   assert.ok(moving.livePoses.some((pose) => pose.opacity < 1 || !["none", "matrix(1, 0, 0, 1, 0, 0)"].includes(pose.transform)), "normal screen entry must have an intermediate visual pose");
   await assertFocus();
   await waitForMenuIdle(page);
-  assert.equal((await inspect("settled Home")).ghostChildren, 0);
+  assert.equal((await inspect("settled Settings")).ghostChildren, 0);
   record("Normal screen entry has real intermediate motion, one inert aria-hidden exit layer, live incoming focus, unique IDs and complete cleanup");
 
-  for (const name of ["Play", "Settings", "Home", "Settings", "Play", "Home", "Play"]) {
+  for (const name of ["Play", "Settings", "Play", "Settings", "Play"]) {
     await page.evaluate((label) => document.querySelector(`.main-nav [role="tab"][aria-label="${label}"]`).click(), name);
     await frame();
     await inspect(`interrupted ${name}`);
@@ -128,7 +128,7 @@ try {
   samples.push({ label: "settled nav indicator", ...navIndicator });
   assert.equal(navIndicator.pointerEvents, "none"); assert.equal(navIndicator.hidden, "true");
   assert.ok(Math.abs(navIndicator.x - navIndicator.activeX) < 1 && Math.abs(navIndicator.width - navIndicator.activeWidth) < 1, `moving tab indicator must settle on the active tab without intercepting clicks: ${JSON.stringify(navIndicator)}`);
-  record("Rapid interrupted Home/Play/Settings navigation settles on the last requested screen without stale exits, duplicate live controls or lost selection");
+  record("Rapid interrupted Play/Settings navigation settles on the last requested screen without stale exits, duplicate live controls or lost selection");
 
   await clickTab("Settings");
   for (const category of ["General", "Video", "Controls", "Audio"]) {
@@ -147,18 +147,15 @@ try {
   record("Rapid category entry and Back retain incoming row/grid focus and selected category through animation interruptions");
 
   await page.keyboard.press("q"); await waitForMenuIdle(page);
-  assert.equal(await tab("Home").getAttribute("aria-selected"), "true");
+  assert.equal(await tab("Settings").getAttribute("aria-selected"), "true");
   await page.keyboard.press("e"); await waitForMenuIdle(page);
   assert.equal(await tab("Play").getAttribute("aria-selected"), "true");
-  await page.keyboard.press("e"); await waitForMenuIdle(page);
-  assert.equal(await tab("Showcase").getAttribute("aria-selected"), "true");
-  await page.keyboard.press("e"); await waitForMenuIdle(page);
-  assert.equal(await tab("Settings").getAttribute("aria-selected"), "true");
-  await pad(4); assert.equal(await tab("Showcase").getAttribute("aria-selected"), "true");
+  await pad(5); assert.equal(await tab("Settings").getAttribute("aria-selected"), "true");
+  await pad(4); assert.equal(await tab("Play").getAttribute("aria-selected"), "true");
   await pad(5); assert.equal(await tab("Settings").getAttribute("aria-selected"), "true");
   await page.keyboard.press("Escape"); await waitForMenuIdle(page);
   await assertFocus();
-  record("Q/E and standard-controller LB/RB keep the four-tab order and restore reachable incoming content after Settings Back");
+  record("Q/E and standard-controller LB/RB switch between Play and Settings and restore reachable incoming content after Settings Back");
 
   await clickTab("Play");
   // Classic and Local Duel open their match setup screen (since a0ff6e7); Back returns to Play with the card still
@@ -219,17 +216,17 @@ try {
 
   for (const viewport of [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
-    for (const name of ["Home", "Play", "Showcase", "Settings"]) {
+    for (const name of ["Play", "Settings"]) {
       await clickTab(name, false);
       await frame(); await inspect(`${viewport.width}px ${name} in motion`);
       await waitForMenuIdle(page); await inspect(`${viewport.width}px ${name} settled`);
     }
   }
-  record("All four screens remain within desktop and landscape page bounds during motion, interruption and settled layouts");
+  record("Both screens remain within desktop and landscape page bounds during motion, interruption and settled layouts");
 
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const name of ["Home", "Play", "Showcase", "Settings"]) {
+  for (const name of ["Play", "Settings"]) {
     await clickTab(name, false); await frame();
     const result = await inspect(`OS reduced ${name}`);
     assert.equal(result.state, "idle"); assert.equal(result.ghostChildren, 0); assert.equal(result.activeAnimations, 0);
@@ -237,7 +234,7 @@ try {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await setMotion(page, false);
   await leaveSettings(page);
-  for (const name of ["Home", "Settings", "Play"]) {
+  for (const name of ["Settings", "Play"]) {
     await clickTab(name, false); await frame();
     const result = await inspect(`saved reduced ${name}`);
     assert.equal(result.state, "idle"); assert.equal(result.ghostChildren, 0); assert.equal(result.activeAnimations, 0);

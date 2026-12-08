@@ -3,9 +3,6 @@
  * area is on screen, what each gate's signal is (read from the screen's own state, its data- attributes and classes, or
  * from the player's own events: a click, a key, a drag), and which control a step's spotlight and ghost pointer go to.
  * Nothing here touches the screens' code: a screen is read as the page shows it, so the bindings only name selectors.
- *
- * The same page runs inside the Quest app (the embedded desktop screens: Play setup, Chapters, Chronicles, Settings), so
- * these bindings serve those screens there too.
  */
 import type { LessonArea } from "../../../shared/lessons/registry";
 
@@ -46,9 +43,8 @@ export const DESKTOP_AREAS: readonly { readonly area: LessonArea; readonly probe
   { area: "legacy-ealdholt", probe: { present: ".legacy-layer.is-active .ealdholt-preview[data-ealdholt-mode='inherited'][data-ealdholt-step='village'][data-ealdholt-world='ready']" } },
   { area: "chapters", probe: { present: ".chapters-screen" } },
   { area: "chronicles", probe: { present: ".chronicles-screen[data-load='ready'], .chronicles-screen:not([data-load])" } },
-  { area: "showcase", probe: { present: ".showcase-screen[data-showcase-view='overview']" } },
-  // The menu: Home, Play, the Settings tiles, and the General page (Welcome ends there).
-  { area: "menu", probe: { present: ".home-grid, .game-cards, .settings-grid, .settings-detail--general" } },
+  // Welcome starts on Play and finishes on the General settings page.
+  { area: "menu", probe: { present: ".game-cards, .settings-grid, .settings-detail--general" } },
   { area: "settings", probe: { present: ".settings-grid" } },
 ];
 
@@ -65,11 +61,8 @@ export const DESKTOP_BLOCKERS: readonly string[] = [
 /** Each gate's signal, as the page shows it. */
 export const DESKTOP_SIGNALS: Readonly<Record<string, Probe>> = {
   // Welcome
-  "menu.home": { present: ".home-grid" },
-  // My Legacy is selected by default: pointing at it, or moving along the tiles, is the player's own doing.
-  "menu.home.legacy": { any: [{ hover: ".home-tile--feature" }, { key: ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"] }] },
+  "menu.legacy": { any: [{ hover: "[data-play-link='legacy']" }, { present: "[data-play-link='legacy'].is-selected" }] },
   "menu.play": { present: ".game-cards" },
-  "menu.settings": { present: ".settings-grid" },
   "menu.settings.general": { present: ".settings-detail--general" },
   // House Ealdholt (AethelgardPreview, observer/ObserverHud, eagle/EagleMinimap)
   "ealdholt.time": { emitted: true },
@@ -90,15 +83,12 @@ export const DESKTOP_SIGNALS: Readonly<Record<string, Probe>> = {
   "match.moved": { grows: ".match-ledger .hud-ply" },
   "match.flip": { any: [{ click: ".hud-tile[aria-keyshortcuts='F']" }, { key: ["KeyF"] }] },
   "match.paused": { present: ".match-pause" },
-  "match.resumed": { sequence: [{ present: ".match-pause" }, { absent: ".match-pause" }] },
-  // Chapters, Chronicles, Showcase, Settings
+  // Chapters, Chronicles, Settings
   "chapters.browse": { changed: ".chapter-tile.is-selected", attr: "data-chapter-id" },
   "chapters.left": { any: [{ absent: ".chapters-screen" }, { present: "main.menu-shell:not([data-opening-film='closed'])" }] },
   "chronicles.browse": { changed: ".chronicles-screen", attr: "data-focus" },
   "chronicles.record": { present: ".chronicles-record" },
   "chronicles.left": { absent: ".chronicles-screen" },
-  "showcase.browse": { changed: ".showcase-tile.is-selected", attr: "data-control" },
-  "showcase.opened": { present: ".showcase-screen:not([data-showcase-view='overview'])" },
   "settings.general": { present: ".settings-detail--general" },
   "settings.language": { any: [{ present: ".settings-row.is-selected[data-setting='language']" }, { click: "[data-setting='language']" }] },
   "settings.left": { absent: ".settings-detail" },
@@ -107,12 +97,11 @@ export const DESKTOP_SIGNALS: Readonly<Record<string, Probe>> = {
 /** Each target, as a list of selectors: the first that matches a visible element is the one spotlit. A multi-part step
  * (open a drawer, then choose in it) lists the inner control first, so the light moves on as the drawer opens. */
 export const DESKTOP_TARGETS: Readonly<Record<string, readonly string[]>> = {
-  // The tabs by place, not label (their labels are translated): Home, Play, Showcase, Settings.
-  "menu.tab.home": [".nav-links > button.nav-item:nth-of-type(1)"],
-  "menu.home.legacy": [".home-tile--feature"],
-  "menu.tab.play": [".nav-links > button.nav-item:nth-of-type(2)"],
-  "menu.tab.settings": [".nav-links > button.nav-item:nth-of-type(4)"],
-  "menu.settings.general": [".settings-tile:first-child"],
+  // Use stable identities so the controls also match in localized menus.
+  "menu.legacy": ["[data-play-link='legacy']"],
+  "menu.tab.play": ["[data-tab=play]"],
+  "menu.tab.settings": ["[data-tab=settings]"],
+  "menu.settings.general": [".settings-tile:first-child", "[data-tab=settings]"],
   "ealdholt.time": ["[data-observer-time]"],
   "ealdholt.weather": ["[data-observer-sky-group]"],
   "ealdholt.watch": ["[data-observer-panel='watch'] [data-observer-watch]", "[data-ealdholt-tool='watch']", "[data-observer-open-watch]"],
@@ -128,13 +117,11 @@ export const DESKTOP_TARGETS: Readonly<Record<string, readonly string[]>> = {
   "match.view": [".hud-view-hints"],
   "match.flip": [".hud-tile[aria-keyshortcuts='F']"],
   "match.pause": [".hud-tile--pause"],
-  "match.resume": ["[data-pause-entry='resume']"],
   "chapters.grid": [".chapters-grid"],
   "chapters.back": [".chapters-back"],
   "chronicles.timeline": [".chronicles-timeline", ".chronicles-tabs"],
   "chronicles.records": [".chronicles-articles", ".chronicles-record-slot"],
   "chronicles.back": [".chronicles-footer-button[aria-label='Back']", ".chronicles-footer"],
-  "showcase.categories": [".showcase-overview"],
   "settings.general": [".settings-tile:first-child"],
   "settings.language": ["[data-setting='language']"],
   "settings.back": [".settings-detail-footer .settings-footer-button:first-child", ".settings-detail-footer"],

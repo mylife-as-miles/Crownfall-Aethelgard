@@ -50,7 +50,7 @@ async function open(missing = false) {
   await page.goto(base.href, { waitUntil: 'domcontentloaded' }); await waitForBootReady(page);
   const before = await read(); assert.equal(before.probe.media.length, 0, 'No media is constructed before a real gesture.');
   assert.equal(report.network.filter(item => item.event === 'request' && item.missing === missing).length, 0, 'No MP3 prefetch before unlock.');
-  await page.getByRole('tab', { name: 'Home', exact: true }).click();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click();
   await playing(); return fault;
 }
 async function read(label) {
@@ -161,7 +161,7 @@ async function controls() {
 }
 async function enterLegacy() {
   if (await page.locator('.settings-detail, .settings-grid').count()) await leaveSettings(page);
-  await page.getByRole('tab', { name: 'Home', exact: true }).click(); await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click(); await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
   await page.locator('.ealdholt-preview[aria-hidden=false]').waitFor();
   if (await page.locator('.ealdholt-preview[data-ealdholt-step=intro]').count()) await page.locator('.ealdholt-preview').getByRole('button', { name: 'Explore the village', exact: true }).click();
   await page.locator('.ealdholt-preview[data-ealdholt-world=ready][data-ealdholt-step=village]').waitFor({ timeout: 240000 });
@@ -173,7 +173,7 @@ async function legacy() {
   for (const viewport of [{ width: 1280, height: 720 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport); await seekEnded('ready LegacyOverview toast ' + viewport.width); await toastLayout('Legacy now-playing ' + viewport.width); await screenshot('legacy-playing-' + viewport.width + '.png');
   }
-  await root.getByRole('button', { name: 'Return to Home', exact: true }).click(); await page.locator('.home-grid').waitFor(); await noWrites('Legacy conservation after soundtrack');
+  await root.getByRole('button', { name: 'Back to Play', exact: true }).click(); await page.locator('.play-links').waitFor(); await noWrites('Legacy conservation after soundtrack');
   pass('legacy', 'Home/MyLegacy keeps track/element/time/sequence; actual Pause/Resume preserves offset; safe Overview toast fits desktop+landscape; zero Legacy/estate writes');
 }
 async function transport() {

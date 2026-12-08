@@ -37,7 +37,7 @@ test("entries: one per step played here, both setups listed, the First Lesson as
   const battle = codexCategories(placeOf("desktop", [])).find(category => category.id === "battle")!;
   assert.deepEqual(battle.entries.map(entry => entry.id), [
     "play-setup.field", "play-setup.clock", "play-setup.computer", "play-setup.rival", "play-setup.armies", "play-setup.start",
-    "match.view", "match.move", "match.flip", "match.pause", "match.replays", "first",
+    "match.view", "match.move", "match.flip", "match.pause", "first",
   ]);
 });
 
@@ -93,11 +93,11 @@ test("a lesson taken to the end has no new entries; a tab counts its new ones", 
   forgetCodexVisit();
   const storage = new MemoryStorage();
   const story = codexCategories(placeOf("desktop", [])).find(category => category.id === "story")!;
-  assert.equal(newCount(story, storage), 7);
-  writeLessonsRecord(storage, "chapters", "completed");
   assert.equal(newCount(story, storage), 5);
-  markCodexSeen(story.entries.find(entry => entry.lesson === "showcase")!, storage);
-  assert.equal(newCount(story, storage), 4);
+  writeLessonsRecord(storage, "chapters", "completed");
+  assert.equal(newCount(story, storage), 3);
+  markCodexSeen(story.entries.find(entry => entry.lesson === "chronicles")!, storage);
+  assert.equal(newCount(story, storage), 2);
 });
 
 test("without storage, or with refused storage, the codex works and remembers for this visit", () => {

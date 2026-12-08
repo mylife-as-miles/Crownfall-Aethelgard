@@ -51,27 +51,26 @@ try {
   assert.ok(bounds && Math.abs(bounds.x - 340) < 2 && Math.abs(bounds.y - 211) < 2, JSON.stringify(bounds));
   record("Default Play/Local Duel selection and reference card positioning");
 
-  assert.deepEqual(await page.getByRole("tab").evaluateAll((elements) => elements.map((element) => element.getAttribute("aria-label"))), ["Home", "Play", "Showcase", "Settings"]);
+  assert.deepEqual(await page.getByRole("tab").evaluateAll((elements) => elements.map((element) => element.getAttribute("aria-label"))), ["Play", "Settings"]);
   assert.equal(await page.locator(".nav-notification").count(), 0);
+  const playLinks = page.getByRole("group", { name: "More play options", exact: true });
+  assert.deepEqual(await playLinks.getByRole("button").allTextContents(), ["My Legacy", "Chronicles", "Match Replays"]);
+  await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+  await page.keyboard.press("ArrowUp");
+  assert.equal(await playLinks.getByRole("button", { name: "Chronicles", exact: true }).evaluate((button) => button === document.activeElement), true);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.getByRole("button", { name: "Local Duel", exact: true }).evaluate((button) => button === document.activeElement), true);
   await page.keyboard.press("q");
-  await page.getByRole("region", { name: "Home options", exact: true }).waitFor();
-  assert.equal(await page.locator("dialog").evaluate((element) => element.open), false);
-  await page.getByRole("tab", { name: "Play", exact: true }).click();
-  await page.keyboard.press("e");
-  await page.getByRole("region", { name: "Showcase options", exact: true }).waitFor();
-  assert.deepEqual(await page.getByRole("region", { name: "Showcase options", exact: true }).getByRole("button").evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label"))), ["AI Battles", "Arenas", "Match Replays"]);
-  assert.equal(await page.locator("dialog").evaluate((dialog) => dialog.open), false);
-  await page.keyboard.press("e");
   await grid(page).waitFor();
-  assert.equal(await page.locator("dialog").evaluate((dialog) => dialog.open), false);
-  await page.keyboard.press("Escape");
+  await page.keyboard.press("e");
+  await playLinks.waitFor();
+  await page.getByRole("tab", { name: "Settings", exact: true }).click();
+  await grid(page).waitFor();
   await page.getByRole("button", { name: "Back", exact: true }).click();
-  await page.getByRole("heading", { name: "Return to Home?", exact: true }).waitFor();
-  await page.getByRole("button", { name: "Confirm", exact: true }).click();
-  await page.getByRole("region", { name: "Home options", exact: true }).waitFor();
-  await page.keyboard.press("Escape");
   await page.getByRole("region", { name: "Play options", exact: true }).waitFor();
-  record("Home/Play/Showcase/Settings screen navigation, tab shortcuts and Back return to the correct screen");
+  assert.equal(await page.locator("dialog").evaluate((dialog) => dialog.open), false);
+  record("Play and Settings navigation, Play links, tab shortcuts and Back");
 
   const cardBounds = await page.locator(".game-card").evaluateAll((elements) => elements.map((element) => {
     const { x, y, width, height } = element.getBoundingClientRect();
@@ -98,13 +97,19 @@ try {
     return { source, width: image.naturalWidth, height: image.naturalHeight };
   })));
   assert.equal(new Set(artworks.map((art) => art.source)).size, 4);
-  assert.ok(artworks.every((art) => art.width === 2048 && art.height === 1143));
   const manifest = JSON.parse(await readFile("artifacts/card-artwork.json", "utf8"));
   assert.deepEqual(manifest.cards.map((card) => card.sourceFile), ["288933.jpg", "288939.jpg", "288943.jpg", "289365.jpg"]);
+  const derived = JSON.parse(await readFile("public/derived-assets.json", "utf8"));
   for (const [index, art] of artworks.entries()) {
+    const path = new URL(art.source).pathname.slice(1);
+    const record = derived.files.find((asset) => asset.path === path);
+    assert.ok(record, `missing derived asset ${path}`);
+    assert.equal(`public/${record.source}`, manifest.cards[index].deliveryFile);
+    assert.equal(record.sourceSha256, manifest.cards[index].deliverySha256);
+    assert.deepEqual([art.width, art.height], record.settings.size);
     const response = await page.request.get(art.source);
     assert.ok(response.ok());
-    assert.equal(createHash("sha256").update(await response.body()).digest("hex"), manifest.cards[index].deliverySha256);
+    assert.equal(createHash("sha256").update(await response.body()).digest("hex"), record.sha256);
   }
   record("Four mode labels, bold amber/gray typography, original geometry and supplied-artwork fingerprints are correct");
 
@@ -114,13 +119,13 @@ try {
   assert.equal(await chapters.evaluate((element) => element === document.activeElement), true);
   await page.keyboard.press("Enter");
   await chapterGrid(page).waitFor();
-  assert.equal(await chapterGrid(page).getByRole("button").count(), 14);
+  assert.equal(await chapterGrid(page).getByRole("button").count(), 15);
   assert.equal(await page.locator("dialog").evaluate((element) => element.open), false);
   await page.keyboard.press("Escape");
   await page.getByRole("region", { name: "Play options", exact: true }).waitFor();
   assert.equal(await chapters.getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("dialog").evaluate((element) => element.open), false);
-  record("Arrow navigation and focused Enter open the fourteen-chapter screen; Escape returns to the selected Chapters card");
+  record("Arrow navigation and focused Enter open the Prologue and chapter screen; Escape returns to the selected Chapters card");
 
   const initialSave = await page.evaluate((key) => localStorage.getItem(key), saveKey);
   assert.equal(initialSave, null, "fresh context has no legacy demo save");
@@ -137,16 +142,13 @@ try {
     }
     if (name === "Chapters") {
       await chapterGrid(page).waitFor();
-      assert.equal(await chapterGrid(page).getByRole("button").count(), 14);
-      assert.equal(await chapterGrid(page).locator('[aria-disabled="true"]').count(), 12);
-      await chapterGrid(page).getByRole("button", { name: chapterName(1), exact: true }).click();
-      await page.getByRole("heading", { name: chapterName(1), exact: true }).waitFor();
-      assert.match(await page.locator("dialog").innerText(), /not connected|unavailable/i);
-      assert.equal(await page.locator("dialog button").count(), 2);
-      assert.equal(await page.locator("dialog input, dialog form, dialog .save-slot").count(), 0);
-      previews.push({ mode: name, screen: "Fourteen-chapter selection", preview: await page.locator("dialog").innerText() });
-      await page.keyboard.press("Escape");
-      await chapterGrid(page).waitFor();
+      assert.equal(await chapterGrid(page).getByRole("button").count(), 15);
+      assert.equal(await chapterGrid(page).locator('[aria-disabled="true"]').count(), 14);
+      const locked = chapterGrid(page).getByRole("button", { name: chapterName(1), exact: true });
+      await locked.focus();
+      await page.keyboard.press("Enter");
+      assert.match(await chaptersRegion(page).getByRole("status").innerText(), /Chapter 01.*Prologue/i);
+      assert.equal(await page.locator("dialog").evaluate((element) => element.open), false);
       await chaptersRegion(page).getByRole("button", { name: "Back", exact: true }).click();
       await page.getByRole("region", { name: "Play options", exact: true }).waitFor();
       assert.equal(await page.evaluate((key) => localStorage.getItem(key), saveKey), initialSave);
@@ -155,7 +157,7 @@ try {
     await page.getByRole("heading", { name, exact: true }).waitFor();
     const text = await page.locator("dialog").innerText();
     assert.match(text, /not(?: yet)? (?:connected|available)|unavailable/i);
-    assert.match(text, /no gameplay will start here/i);
+    assert.match(text, /no matchmaking service is connected/i);
     assert.equal(await page.locator("dialog button").count(), 2, "mode previews offer only Confirm and Cancel");
     assert.equal(await page.locator("dialog input, dialog form, dialog .save-slot").count(), 0);
     assert.equal(page.url(), target.href, "a preview does not navigate into a game");

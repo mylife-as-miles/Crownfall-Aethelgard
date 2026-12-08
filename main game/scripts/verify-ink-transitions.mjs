@@ -59,7 +59,6 @@ try {
   await page.locator('dialog[open]').waitFor();
   await pose(page, '[data-story-introduction]', 'chapter-one');
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
-  await page.getByRole('tab', { name: 'Home', exact: true }).click();
   await page.getByRole('button', { name: 'Chronicles', exact: true }).click();
   await pose(page, '.menu-transition-live', 'chronicles');
   // Interrupt a reveal and navigate away: no invisible layer may block the menu.

@@ -60,7 +60,7 @@ const titleOf = (collection) => CHRONICLE_EXHIBITS.find((exhibit) => exhibit.id 
 
 // Every on-screen string must be shared Chronicles text or existing menu chrome.
 const chrome = ["Back", "Select", "A", "B", "Menu controls", "LB", "RB"];
-const existingChrome = `${await readFile("src/Showcase.tsx", "utf8")}\n${await readFile("src/App.tsx", "utf8")}`;
+const existingChrome = `${await readFile("src/ReplayScreen.tsx", "utf8")}\n${await readFile("src/App.tsx", "utf8")}`;
 for (const text of chrome) assert.ok(existingChrome.includes(`aria-label="${text}"`) || existingChrome.includes(`>${text}<`), `${text} is existing menu chrome`);
 const approvedText = [
   CHRONICLES_TITLE, CHRONICLES_MAP.alt,
@@ -186,9 +186,9 @@ function on(page) {
       const state = { collection: node.dataset.collection, focus: node.dataset.focus, entryId: node.dataset.entry || null, load: node.dataset.load };
       return Object.entries(want).every(([key, value]) => state[key] === value);
     }, partial),
-    homeTile: async (name) => {
-      await page.getByRole("region", { name: "Home options", exact: true }).waitFor();
-      await page.waitForFunction((label) => document.querySelector(`.home-tile[aria-label="${label}"]`)?.getAttribute("aria-pressed") === "true" && document.activeElement?.getAttribute("aria-label") === label, name);
+    playLink: async (name) => {
+      await page.getByRole("group", { name: "More play options", exact: true }).waitFor();
+      await page.waitForFunction((label) => document.activeElement?.matches(".play-links button.is-selected") && document.activeElement.textContent === label, name);
     },
     focusName: (name) => page.waitForFunction((label) => document.activeElement?.getAttribute("aria-label") === label || document.activeElement?.textContent === label, name),
     ready: (load = "ready") => page.waitForFunction((value) => document.querySelector(".menu-transition-live .chronicles-screen")?.dataset.load === value, load, { timeout: 400000 }),
@@ -267,10 +267,9 @@ function on(page) {
       console.log(`capture ${path}`);
     },
     enter: async () => {
-      await page.getByRole("tab", { name: "Home", exact: true }).click();
-      await helpers.homeTile("My Legacy");
-      await page.keyboard.press("ArrowRight");
-      await helpers.homeTile("Chronicles");
+      await page.getByRole("tab", { name: "Play", exact: true }).click();
+      await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+      await page.keyboard.press("ArrowUp"); await helpers.playLink("Chronicles");
       await page.keyboard.press("Enter");
       await screen().waitFor();
     },
@@ -338,17 +337,15 @@ async function phase(name, run) {
 
 // ---------------------------------------------------------------------------
 // 1. Entry, loading, the overview, nation records by mouse and keyboard,
-//    collections by every input, the controller, Back to Home, and captures.
+//    collections by every input, the controller, Back to Play, and captures.
 await phase("entry, navigation and Back (medium, reduced motion)", async () => {
   const page = await openPage({ quality: "medium" });
   const ui = on(page);
   try {
-    const { screen, state, waitState, homeTile, focusName, ready, settled, recordShown, markers, auditText } = ui;
-    await page.getByRole("tab", { name: "Home", exact: true }).click();
-    await homeTile("My Legacy");
-    const tile = await page.locator('.home-tile[aria-label="Chronicles"] img').evaluate((image) => new URL(image.currentSrc).pathname);
-    assert.equal(tile, CHRONICLES_MAP.src, "the Home tile and the Atlas share one map file");
-    await page.keyboard.press("ArrowRight"); await homeTile("Chronicles");
+    const { screen, state, waitState, playLink, focusName, ready, settled, recordShown, markers, auditText } = ui;
+    await page.getByRole("tab", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.keyboard.press("ArrowUp"); await playLink("Chronicles");
     const openedAt = await ui.now();
     await page.keyboard.press("Enter");
     await screen().waitFor();
@@ -367,7 +364,7 @@ await phase("entry, navigation and Back (medium, reduced motion)", async () => {
     metrics.entry = { quality: "medium", readyMs: Math.round(readyAt - openedAt) };
     const shell = await page.evaluate(() => ({
       dialog: document.querySelector("dialog").open,
-      home: document.querySelectorAll(".home-grid, .game-cards").length,
+      home: document.querySelectorAll(".play-links, .game-cards").length,
       nav: { visibility: getComputedStyle(document.querySelector(".main-nav")).visibility, inert: document.querySelector(".main-nav").inert },
       canvases: document.querySelectorAll(".chronicles-stage canvas").length,
       loader: getComputedStyle(document.querySelector(".chronicles-loading")).visibility,
@@ -382,7 +379,7 @@ await phase("entry, navigation and Back (medium, reduced motion)", async () => {
     await page.mouse.move(1, 1);
     await ui.shot("overview");
     await auditText("overview");
-    record(`Home → Chronicles shows the loading state named by the approved title from the click, then the stage (ready in ${metrics.entry.readyMs} ms at medium on this host): a full-stage layer with the main navigation hidden and inert, the approved collection tabs only (no Contested Record) and one hidden button per nation`);
+    record(`Play → Chronicles shows the loading state named by the approved title from the click, then the stage (ready in ${metrics.entry.readyMs} ms at medium on this host): a full-stage layer with the main navigation hidden and inert, the approved collection tabs only (no Contested Record) and one hidden button per nation`);
 
     // Mouse: each nation's marker, clicked where the stage drew it, opens its entry and focus.
     for (const item of hotspots) {
@@ -433,8 +430,8 @@ await phase("entry, navigation and Back (medium, reduced motion)", async () => {
     assert.ok(spread(await markers()) > spread(turned) * 1.05, "the wheel zoomed in");
     record("Mouse: a drag orbits the view within its limits and the wheel zooms; neither opens an entry");
 
-    // Hover follows the Showcase rule; a resting pointer never takes focus back.
-    await page.keyboard.press("Escape"); await homeTile("Chronicles");
+    // Hover follows the menu rule; a resting pointer never takes focus back.
+    await page.keyboard.press("Escape"); await playLink("Chronicles");
     await page.keyboard.press("Enter"); await ready(); await settled("overview");
     const now = await markers();
     await page.mouse.move(now.aethelgard.x - 40, now.aethelgard.y + 30); await page.mouse.move(now.aethelgard.x, now.aethelgard.y, { steps: 4 });
@@ -503,7 +500,7 @@ await phase("entry, navigation and Back (medium, reduced motion)", async () => {
     await page.keyboard.press("q"); await waitState({ collection: "laws" });
     await page.keyboard.press("e"); await waitState({ collection: "atlas" });
     await page.keyboard.press("e"); await waitState({ collection: "interregnum" });
-    assert.equal(await page.locator(".main-nav [aria-selected='true']").getAttribute("aria-label"), "Home", "Q/E never left Chronicles for the menu tabs");
+    assert.equal(await page.locator(".main-nav [aria-selected='true']").getAttribute("aria-label"), "Play", "Q/E never left Chronicles for the menu tabs");
     await ui.pad(5, () => waitState({ collection: "laws" }));
     await ui.pad(4, () => waitState({ collection: "interregnum" }));
     await ui.pad(4, () => waitState({ collection: "atlas" }));
@@ -587,17 +584,17 @@ await phase("entry, navigation and Back (medium, reduced motion)", async () => {
     await ui.pad(1, () => waitState({ entryId: null }));
     record("Mocked standard controller: the D-pad and left stick move between nations and stops, A opens, B unwinds, the right stick orbits and the right trigger zooms the view, LB/RB cycle the collections");
 
-    // Back unwinds through the reducer, then returns Home with the tile selected and focused.
+    // Back unwinds through the reducer, then returns to Play with the tile selected and focused.
     await ui.pad(4, () => waitState({ collection: "atlas" }));
     await page.keyboard.press("Enter"); await waitState({ entryId: hotspots[content.getNextHotspot(content.getNextHotspot(padIndex, "down"), "left")].id });
     await page.keyboard.press("Escape"); await waitState({ entryId: null });
     assert.notEqual((await state()).focus, "overview");
     await page.keyboard.press("Backspace"); await waitState({ focus: "overview" });
     await screen().getByRole("button", { name: "Back", exact: true }).click();
-    await homeTile("Chronicles");
+    await playLink("Chronicles");
     assert.equal(await page.locator(".chronicles-screen").count(), 0);
-    assert.equal(await page.locator(".main-nav [aria-selected='true']").getAttribute("aria-label"), "Home");
-    record("Back (Escape, Backspace, B and the Back button) closes the entry, then the nation focus, then returns Home with the Chronicles tile selected and focused");
+    assert.equal(await page.locator(".main-nav [aria-selected='true']").getAttribute("aria-label"), "Play");
+    record("Back (Escape, Backspace, B and the Back button) closes the entry, then the nation focus, then returns to Play with the Chronicles link selected and focused");
   } finally {
     await page.close();
   }
@@ -611,7 +608,7 @@ await phase("parity fixture replayed through the UI", async () => {
   try {
     const { state, ready, settled, markers, waitState } = ui;
     await ui.enter();
-    assert.deepEqual(await state(), asScreenState(FIXTURE.start), "the Home tile opens the fixture's start state");
+    assert.deepEqual(await state(), asScreenState(FIXTURE.start), "the Play link opens the fixture's start state");
     let overviewProjection = null;
     const used = { collection: 0, back: 0 };
     const clickMap = async (x, y) => {
@@ -696,8 +693,8 @@ await phase("parity fixture replayed through the UI", async () => {
       }
       await ui.frames(3);
       if (event.type === "back" && !step.canUnwind && step.unchanged && before.focus === "overview" && before.entryId === null) {
-        await ui.homeTile("Chronicles");
-        replay.push({ step: index + 1, note: step.note, event, how, result: "returned Home with the Chronicles tile selected and focused" });
+        await ui.playLink("Chronicles");
+        replay.push({ step: index + 1, note: step.note, event, how, result: "returned to Play with the Chronicles link selected and focused" });
         continue;
       }
       const expected = asScreenState(step.expect);
@@ -707,7 +704,7 @@ await phase("parity fixture replayed through the UI", async () => {
       if (step.unchanged) assert.deepEqual(after, before, `step ${index + 1} changed the state`);
       replay.push({ step: index + 1, note: step.note, event, how, state: after });
     }
-    record(`The shared parity fixture's ${FIXTURE.steps.length} steps replay through the screen's own inputs (marker and ground clicks, arrows, Enter, Q/E, LB/RB, tab clicks, Escape, Backspace, B and the Back button) and every resulting state matches; the last Back returns Home`);
+    record(`The shared parity fixture's ${FIXTURE.steps.length} steps replay through the screen's own inputs (marker and ground clicks, arrows, Enter, Q/E, LB/RB, tab clicks, Escape, Backspace, B and the Back button) and every resulting state matches; the last Back returns to Play`);
   } finally {
     await page.close();
   }
@@ -720,9 +717,9 @@ await phase("motion: loading animation, entrance settle and flights", async () =
   const page = await openPage({ quality: "medium", motion: true });
   const ui = on(page);
   try {
-    await page.getByRole("tab", { name: "Home", exact: true }).click();
-    await ui.homeTile("My Legacy");
-    await page.keyboard.press("ArrowRight"); await ui.homeTile("Chronicles");
+    await page.getByRole("tab", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.keyboard.press("ArrowUp"); await ui.playLink("Chronicles");
     await page.evaluate(() => {
       window.__camera = [];
       new MutationObserver(() => {
@@ -814,8 +811,8 @@ await phase("flat fallback (WebGL disabled)", async () => {
     await page.locator("#chronicles-panel-laws .chronicles-item").nth(0).click(); await ui.recordShown(entriesOf("laws")[0]);
     await page.keyboard.press("Escape"); await ui.waitState({ entryId: null });
     await page.keyboard.press("Escape");
-    await ui.homeTile("Chronicles");
-    record("Without WebGL the flat painting offers the same entries: four rings on their painted places (each at least 6% of the image width), the same records by pointer and keyboard, the Interregnum and the Laws, and Back returns Home");
+    await ui.playLink("Chronicles");
+    record("Without WebGL the flat painting offers the same entries: four rings on their painted places (each at least 6% of the image width), the same records by pointer and keyboard, the Interregnum and the Laws, and Back returns to Play");
   } finally {
     await page.close();
   }
@@ -841,8 +838,8 @@ await phase("flat fallback (WebGL disabled)", async () => {
     await lostPage.keyboard.press("Escape"); await lost.waitState({ entryId: null });
     await lostPage.keyboard.press("Escape"); await lost.waitState({ focus: "overview" });
     await lostPage.keyboard.press("Escape");
-    await lost.homeTile("Chronicles");
-    record("A WebGL context lost after the stage is ready falls back to the flat painting with the same entries; the stage canvas is removed and Back still returns Home");
+    await lost.playLink("Chronicles");
+    record("A WebGL context lost after the stage is ready falls back to the flat painting with the same entries; the stage canvas is removed and Back still returns to Play");
   } finally {
     await lostPage.close();
   }
@@ -945,7 +942,7 @@ await phase("performance (medium): loops, long tasks, frame script time, round t
   const cdp = await page.context().newCDPSession(page);
   try {
     const creature = ".creature-model canvas", motes = ".mote-field canvas", stage = ".menu-transition-live .chronicles-stage canvas";
-    await page.getByRole("tab", { name: "Home", exact: true }).click();
+    await page.getByRole("tab", { name: "Play", exact: true }).click();
     await waitForMenuIdle(page);
     const heap = async () => {
       await cdp.send("HeapProfiler.collectGarbage");
@@ -955,11 +952,12 @@ await phase("performance (medium): loops, long tasks, frame script time, round t
     };
     const canvases = () => page.evaluate(() => ({ total: document.querySelectorAll("canvas").length, stage: document.querySelectorAll(".chronicles-stage canvas").length }));
     const homeLoops = { creature: await ui.drawsOver(creature), motes: await ui.drawsOver(motes) };
-    assert.ok(homeLoops.creature > 0 && homeLoops.motes > 0, `the menu loops run on Home ${JSON.stringify(homeLoops)}`);
+    assert.ok(homeLoops.creature > 0 && homeLoops.motes > 0, `the menu loops run on Play ${JSON.stringify(homeLoops)}`);
     const baseline = { heapMB: await heap(), canvases: await canvases() };
 
     // Interactive: open, settle, then trace a scripted interaction window with no screenshots.
-    await page.keyboard.press("ArrowRight"); await ui.homeTile("Chronicles");
+    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.keyboard.press("ArrowUp"); await ui.playLink("Chronicles");
     await page.keyboard.press("Enter");
     await ui.ready();
     await ui.settled("overview");
@@ -994,12 +992,12 @@ await phase("performance (medium): loops, long tasks, frame script time, round t
       sourceMaps: !!resolveSourceMap,
     };
 
-    // Five round trips Home ↔ Chronicles, each waiting for ready, then exit.
-    await page.keyboard.press("Escape"); await ui.homeTile("Chronicles");
+    // Five round trips Play ↔ Chronicles, each waiting for ready, then exit.
+    await page.keyboard.press("Escape"); await ui.playLink("Chronicles");
     const warm = { heapMB: await heap(), canvases: await canvases() };
     for (let trip = 0; trip < 5; trip++) {
       await page.keyboard.press("Enter"); await ui.ready(); await ui.settled();
-      await page.keyboard.press("Escape"); await ui.homeTile("Chronicles");
+      await page.keyboard.press("Escape"); await ui.playLink("Chronicles");
     }
     await page.waitForTimeout(500);
     const after = { heapMB: await heap(), canvases: await canvases() };
@@ -1015,7 +1013,7 @@ await phase("performance (medium): loops, long tasks, frame script time, round t
     const exitSync = await page.evaluate(() => { performance.mark("chronicles:sync-exit"); return performance.getEntriesByName("chronicles:sync-exit").pop().startTime; });
     const exitAt = await ui.now();
     await page.keyboard.press("Escape");
-    await ui.homeTile("Chronicles");
+    await ui.playLink("Chronicles");
     const homeAt = await ui.now();
     await page.waitForFunction(() => (document.querySelector(".mote-field canvas")?.__draws ?? 0) > 0);
     const motesAt = await ui.now();
@@ -1045,9 +1043,9 @@ await phase("performance (medium): loops, long tasks, frame script time, round t
     metrics.exit.stageDisposalMs = ownTime(/^src\/chronicles\/stage\.ts$/);
     metrics.loops = { home: homeLoops, chroniclesOpen: openLoops, afterExit: exitLoops, windowFrames: 40 };
     assert.deepEqual(metrics.afterInteractive.chroniclesAttributableOver50ms, [], `no Chronicles-attributable long task over 50 ms after interactive ${JSON.stringify(classified.map((task) => ({ ms: task.durationMs, reason: task.reason, groups: task.groupsMs })))}`);
-    record(`One render loop at a time with the real sorcerer: on Home the sorcerer drew ${homeLoops.creature} and the motes ${homeLoops.motes} calls in 40 frames; with Chronicles open only the stage drew and the menu's stage layers stopped compositing; on exit Home showed ${metrics.exit.backToHomeTileMs} ms after Back, both menu loops resumed (first mote frame after ${metrics.exit.backToFirstMoteFrameMs} ms) and the stage's canvas and context were released (${metrics.exit.backToStageContextReleasedMs} ms); exit long tasks, attributed: ${metrics.exit.longTasks.map((task) => `${task.durationMs} ms ${task.owner}`).join("; ") || "none"} (inside them: stage disposal ${metrics.exit.stageDisposalMs} ms, atmosphere rebuild ${metrics.exit.atmosphereRebuildMs} ms)`);
+    record(`One render loop at a time with the real sorcerer: on Play the sorcerer drew ${homeLoops.creature} and the motes ${homeLoops.motes} calls in 40 frames; with Chronicles open only the stage drew and the menu's stage layers stopped compositing; on exit Play showed ${metrics.exit.backToHomeTileMs} ms after Back, both menu loops resumed (first mote frame after ${metrics.exit.backToFirstMoteFrameMs} ms) and the stage's canvas and context were released (${metrics.exit.backToStageContextReleasedMs} ms); exit long tasks, attributed: ${metrics.exit.longTasks.map((task) => `${task.durationMs} ms ${task.owner}`).join("; ") || "none"} (inside them: stage disposal ${metrics.exit.stageDisposalMs} ms, atmosphere rebuild ${metrics.exit.atmosphereRebuildMs} ms)`);
     record(`After interactive at medium: ${classified.length} long task(s) over 50 ms in a ${metrics.afterInteractive.windowMs} ms traced window, none attributable to Chronicles (${classified.map((task) => `${task.durationMs} ms: ${task.reason}`).join("; ") || "none"}); script per frame p50/p95/p99 ${Object.values(metrics.afterInteractive.scriptPerFrameMs).join("/")} ms`);
-    record(`Five Home ↔ Chronicles round trips: canvases back to ${after.canvases.total} (stage ${after.canvases.stage}); heap after GC ${baseline.heapMB} → ${after.heapMB} MB (${metrics.roundTrips.heapGrowthMB} MB; ${metrics.roundTrips.heapGrowthSinceFirstVisitMB} MB since the first visit)`);
+    record(`Five Play ↔ Chronicles round trips: canvases back to ${after.canvases.total} (stage ${after.canvases.stage}); heap after GC ${baseline.heapMB} → ${after.heapMB} MB (${metrics.roundTrips.heapGrowthMB} MB; ${metrics.roundTrips.heapGrowthSinceFirstVisitMB} MB since the first visit)`);
   } finally {
     await cdp.detach().catch(() => {});
     await page.close();
@@ -1099,9 +1097,9 @@ await phase("4x CPU throttle: entry and one collection switch", async () => {
   const ui = on(page);
   const cdp = await page.context().newCDPSession(page);
   try {
-    await page.getByRole("tab", { name: "Home", exact: true }).click();
-    await ui.homeTile("My Legacy");
-    await page.keyboard.press("ArrowRight"); await ui.homeTile("Chronicles");
+    await page.getByRole("tab", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Local Duel", exact: true }).focus();
+    await page.keyboard.press("ArrowUp"); await ui.playLink("Chronicles");
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     await startTrace(browser, page);
     const throttleSync = await page.evaluate(() => { performance.mark("chronicles:sync-throttle"); return performance.getEntriesByName("chronicles:sync-throttle").pop().startTime; });
@@ -1131,7 +1129,7 @@ await phase("4x CPU throttle: entry and one collection switch", async () => {
       note: "Loading-phase tasks are the stage build behind the visible loading state; the 50 ms rule applies once the screen is interactive.",
     };
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
-    await page.keyboard.press("Escape"); await ui.homeTile("Chronicles");
+    await page.keyboard.press("Escape"); await ui.playLink("Chronicles");
     record(`Under 4× CPU throttling the screen appeared ${metrics.throttled.clickToScreenMs} ms after the click, the stage was ready after ${metrics.throttled.clickToReadyMs} ms, and the collection switch took ${metrics.throttled.collectionSwitchMs} ms; long tasks after interactive: ${JSON.stringify(metrics.throttled.longTasksAfterInteractiveMs)}`);
   } finally {
     await cdp.detach().catch(() => {});

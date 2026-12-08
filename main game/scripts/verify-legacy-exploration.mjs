@@ -366,7 +366,7 @@ async function verifyRetiredFieldMigration() {
     };
   }, { house: initialRaw, estateKey, mixedRaw, renderScale });
   const openStored = async () => {
-    await page.getByRole('tab', { name: 'Home', exact: true }).click();
+    await page.getByRole('tab', { name: 'Play', exact: true }).click();
     await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
     await page.locator('.legacy-screen[data-environment-ready="true"][data-session="stored"]').waitFor();
   };
@@ -460,7 +460,7 @@ async function verifyGuestLayoutIsolation(productionEstateRaw) {
     };
   }, { house: initialRaw, estateKey, estateLayout: productionEstateRaw, renderScale });
   const openGuest = async () => {
-    await page.getByRole('tab', { name: 'Home', exact: true }).tap();
+    await page.getByRole('tab', { name: 'Play', exact: true }).tap();
     await page.getByRole('button', { name: 'My Legacy', exact: true }).tap();
     await page.locator('.legacy-screen[data-environment-ready="true"][data-session="guest"][data-legacy-mode="founding"]').waitFor();
   };
@@ -612,7 +612,7 @@ async function verifyCorePlacementFirst(baseline) {
   record('Core builder: actual Place creates visible source-derived cottage geometry and persists only the separate estate layout.');
   const expected = (await estate()).placements;
   await page.reload(); await waitForBootReady(page);
-  await page.getByRole('tab', { name: 'Home', exact: true }).click();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click();
   await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
   await page.locator('.legacy-screen[data-environment-ready="true"][data-session="stored"]').waitFor();
   assert.deepEqual((await estate()).placements, expected);
@@ -673,7 +673,7 @@ async function verifyFiveCachedLegacyRoundtrips() {
   assert.equal(await page.locator('[data-exploration="overview"]').isVisible(), true);
   const layer = page.locator('.legacy-layer');
   const back = layer.locator('[data-legacy-back]');
-  assert.equal(await back.getAttribute('aria-label'), 'Return to Home', 'finish overlay unwinding before counting roundtrips');
+  assert.equal(await back.getAttribute('aria-label'), 'Back to Play', 'finish overlay unwinding before counting roundtrips');
   const canvas = await layer.locator('.legacy-stage canvas').elementHandle();
   assert.ok(canvas, 'the real Legacy renderer canvas exists');
   const before = {
@@ -689,9 +689,9 @@ async function verifyFiveCachedLegacyRoundtrips() {
   let warmedResources;
   try {
     for (let cycle = 1; cycle <= 5; cycle++) {
-      assert.equal(await back.getAttribute('aria-label'), 'Return to Home');
+      assert.equal(await back.getAttribute('aria-label'), 'Back to Play');
       await back.click();
-      await page.locator('.home-grid').waitFor();
+      await page.locator('.play-links').waitFor();
       await page.locator('.legacy-layer[data-legacy-layer="hidden"].is-dormant').waitFor({ state: 'attached' });
       assert.equal(await layer.getAttribute('aria-hidden'), 'true');
       assert.equal(await layer.evaluate(element => element.inert), true);
@@ -788,7 +788,7 @@ try {
   await page.goto(`${origin}/?model=none&legacyStats=1`);
   await waitForBootReady(page);
   const expectedCounters = await seedProductionHouse();
-  await page.getByRole('tab', { name: 'Home', exact: true }).click();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click();
   await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
   await page.locator('.legacy-screen[data-environment-ready="true"][data-session="stored"]').waitFor();
   if (await page.locator('.legacy-aftermath').count()) await page.keyboard.press('Escape');
@@ -939,7 +939,7 @@ try {
   assert.deepEqual(JSON.parse(savedLayout).placements, expectedPlacements);
   const beforeReloadWrites = await estateWrites();
   await page.reload(); await waitForBootReady(page);
-  await page.getByRole('tab', { name: 'Home', exact: true }).click(); await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click(); await page.getByRole('button', { name: 'My Legacy', exact: true }).click();
   await page.locator('.legacy-screen[data-environment-ready="true"][data-session="stored"]').waitFor();
   assert.deepEqual((await estate()).placements, expectedPlacements, 'both source-building records, plots and rotations survive an actual app reload');
   await assertRendered(cottage);

@@ -76,7 +76,7 @@ async function failureDiagnostics() {
       const roots = [...document.querySelectorAll('.ealdholt-preview')];
       const count = selector => document.querySelectorAll(selector).length;
       return { readyState: document.readyState, visibility: document.visibilityState,
-        menuCount: count('.menu-shell'), homeCount: count('.home-grid'), loadingCount: count('.loading-screen'), viteOverlayCount: count('vite-error-overlay'),
+        menuCount: count('.menu-shell'), homeCount: count('.play-links'), loadingCount: count('.loading-screen'), viteOverlayCount: count('vite-error-overlay'),
         rootCount: roots.length, roots: roots.map(node => ({ ariaHidden: node.getAttribute('aria-hidden'), inert: node.hasAttribute('inert'),
           state: Object.fromEntries(['ealdholtUi', 'ealdholtStep', 'ealdholtWorld', 'ealdholtPaused', 'ealdholtMode', 'ealdholtSaved', 'ealdholtBusy', 'ealdholtDrawer'].map(key => [key, node.dataset[key] ?? null])),
           worldCount: node.querySelectorAll('.ealdholt-world').length })),
@@ -239,7 +239,7 @@ async function contactSheet() {
   await sharp(png).resize({ width: 600 }).jpeg({ quality: 70 }).toFile(jpeg); report.contactSheet = { png, jpeg, sources: report.captures.map(capture => capture.name) };
 }
 async function enter() {
-  await page.getByRole('tab', { name: 'Home', exact: true }).click(); await page.locator('.home-grid').waitFor();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click(); await page.locator('.play-links').waitFor();
   await page.getByRole('button', { name: 'My Legacy', exact: true }).click(); await root().waitFor();
   await until(async () => { const data = await control('.ealdholt-world').evaluate(node => ({ ...node.dataset }), undefined, { timeout: 150000 }); return data.modelReady === 'true' && Number(data.renderFrames) > 0; }, 'current High village first frame', 150000);
   assert.equal(await root().getAttribute('data-ealdholt-ui'), 'world-first');
@@ -371,7 +371,7 @@ try {
     pass('ordinary-People-dialogue-and-activity-open-and-close-through-real-input');
   });
   await stage('Home-and-Play', async () => {
-    await control(S.home).click(); await page.locator('.home-grid').waitFor(); await stored('Home'); await enter(); await assets('Home re-entry'); await control(S.play).click(); await page.locator('.game-cards').waitFor();
+    await control(S.home).click(); await page.locator('.play-links').waitFor(); await stored('Home'); await enter(); await assets('Home re-entry'); await control(S.play).click(); await page.locator('.game-cards').waitFor();
     await page.getByRole('button', { name: 'Classic', exact: true }).click(); await page.locator('.match-setup').waitFor(); assert.equal(await page.getByRole('button', { name: 'Start match', exact: true }).isVisible(), true);
     await page.keyboard.press('Escape'); await page.locator('.game-cards').waitFor(); await stored('existing Classic setup'); pass('Home-and-existing-Classic-Play-remain-reachable');
   }, 150000);

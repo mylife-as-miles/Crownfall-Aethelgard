@@ -26,8 +26,8 @@ const visit = async (url, owner = join(dist, 'index.html')) => {
   const code = await readFile(path, 'utf8');
   assert.ok(!code.includes(fixtureMarker), `${app}: fixture data leaked into startup`);
   assert.ok(!/\/(?:LegacyScreen|legacy-experience|fixtures)-[^/]+\.js$/.test(path), `${app}: Legacy is eager`);
-  assert.ok(!/\/(?:Showcase|showcase-experience)-[^/]+\.js$/.test(path), `${app}: Showcase is eager`);
-  assert.ok(!code.includes('crownfall.showcase.replays.v1'), `${app}: Showcase rules/archive leaked into startup`);
+  assert.ok(!/\/ReplayScreen-[^/]+\.js$/.test(path), `${app}: Replay is eager`);
+  assert.ok(!code.includes('crownfall.showcase.replays.v1'), `${app}: Replay rules/archive leaked into startup`);
   const source = ts.createSourceFile(path, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
   for (const statement of source.statements) {
     if ((ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement)) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
@@ -39,28 +39,28 @@ const visit = async (url, owner = join(dist, 'index.html')) => {
 };
 for (const entry of entries) await visit(entry);
 const assets = await readdir(join(dist, 'assets'));
-const showcase = assets.filter((path) => /^(?:Showcase|showcase-experience)-.*\.js$/.test(path));
-assert.equal(showcase.length, 1, `${app}: Showcase has its own lazy chunk`);
+const replay = assets.filter((path) => /^ReplayScreen-.*\.js$/.test(path));
+assert.equal(replay.length, 1, `${app}: Replay has its own lazy chunk`);
 // Bundlers may extract the archive into a shared lazy storage chunk. Verify
 // its actual dependency graph and startup isolation instead of its filename.
-const showcaseGraph = new Map();
-const visitShowcase = async (path) => {
-  if (showcaseGraph.has(path)) return;
+const replayGraph = new Map();
+const visitReplay = async (path) => {
+  if (replayGraph.has(path)) return;
   const code = await readFile(path, 'utf8');
-  showcaseGraph.set(path, code);
+  replayGraph.set(path, code);
   const source = ts.createSourceFile(path, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
   for (const statement of source.statements) {
     if ((ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement)) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
       const dependency = statement.moduleSpecifier.text;
-      assert.ok(dependency.startsWith('.'), `${app}: unexpected unbundled Showcase dependency ${dependency}`);
-      await visitShowcase(resolve(dirname(path), dependency));
+      assert.ok(dependency.startsWith('.'), `${app}: unexpected unbundled Replay dependency ${dependency}`);
+      await visitReplay(resolve(dirname(path), dependency));
     }
   }
 };
-await visitShowcase(join(dist, 'assets', showcase[0]));
-const archiveModules = [...showcaseGraph].filter(([, code]) => code.includes('crownfall.showcase.replays.v1')).map(([path]) => path);
-assert.ok(archiveModules.length, `${app}: Showcase lazy graph contains its archive`);
-for (const path of archiveModules) assert.ok(!startup.has(path), `${app}: Showcase archive is isolated from startup`);
+await visitReplay(join(dist, 'assets', replay[0]));
+const archiveModules = [...replayGraph].filter(([, code]) => code.includes('crownfall.showcase.replays.v1')).map(([path]) => path);
+assert.ok(archiveModules.length, `${app}: Replay lazy graph contains its archive`);
+for (const path of archiveModules) assert.ok(!startup.has(path), `${app}: Replay archive is isolated from startup`);
 const fixtures = assets.filter((path) => /^fixtures-.*\.js$/.test(path));
 assert.equal(fixtures.length, 1, `${app}: development fixtures have their own chunk`);
 assert.ok((await readFile(join(dist, 'assets', fixtures[0]), 'utf8')).includes(fixtureTapeMarker), `${app}: fixture chunk contains the preview tapes`);
@@ -68,4 +68,4 @@ for (const file of assets.filter((path) => path.endsWith('.js') && !fixtures.inc
   const code = await readFile(join(dist, 'assets', file), 'utf8');
   assert.ok(!code.includes(fixtureTapeMarker), `${app}: fixture records leaked outside their lazy chunk (${file})`);
 }
-console.log(JSON.stringify({ app, startupModules: startup.size, fixtureChunk: fixtures[0], showcaseChunk: showcase[0], passed: true }, null, 2));
+console.log(JSON.stringify({ app, startupModules: startup.size, fixtureChunk: fixtures[0], replayChunk: replay[0], passed: true }, null, 2));

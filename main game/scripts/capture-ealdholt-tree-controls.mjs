@@ -161,8 +161,8 @@ async function captureNormalEntry() {
     const proceed = page.getByRole('button', { name: 'Continue to menu', exact: false });
     if (await proceed.isVisible()) { await proceed.click(); normalEntry.interactions.push('Continue to menu'); }
     await page.locator('.menu-shell[data-boot-state="ready"]').waitFor({ timeout: 45000 });
-    await page.getByRole('tab', { name: 'Home', exact: true }).click(); normalEntry.interactions.push('Home tab');
-    await page.locator('.home-grid').waitFor(); const before = await stores(); normalEntry.before = digest(before);
+    await page.getByRole('tab', { name: 'Play', exact: true }).click(); normalEntry.interactions.push('Home tab');
+    await page.locator('.play-links').waitFor(); const before = await stores(); normalEntry.before = digest(before);
     await page.getByRole('button', { name: 'My Legacy', exact: true }).click(); normalEntry.interactions.push('My Legacy home tile');
     const ui = page.locator('.ealdholt-preview[aria-hidden="false"]'); await ui.waitFor({ timeout: 45000 });
     assert.equal(await ui.getAttribute('data-ealdholt-mode'), 'inherited');

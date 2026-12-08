@@ -3,7 +3,6 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { waitForBootReady } from "./boot-helpers.mjs";
 import { waitForMenuIdle, waitForDialogClosed } from "./motion-helpers.mjs";
-import { chapterGrid, chaptersRegion, chapterName, openChapters } from "./chapters-helpers.mjs";
 import { openCategory, leaveSettings, setMotion } from "./settings-helpers.mjs";
 
 const target = new URL(process.env.CROWNFALL_TEST_URL || "http://localhost:5173");
@@ -12,14 +11,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const checks = [], layouts = [], errors = [];
 const record = (text) => { checks.push(text); console.log(`PASS ${text}`); };
 const defaults = { left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "ArrowDown", select: "Enter", back: "Escape", previousTab: "KeyQ", nextTab: "KeyE", first: "Home", last: "End" };
-const states = [
-  ...["Classic", "Local Duel", "Online Duel"].map((title) => ({ kind: "mode", title })),
-  // My Legacy opens its destination screen, not a dialog (checked below and in verify-legacy.mjs).
-  ...["Chronicles", "Herald Board"].map((title) => ({ kind: "home", title })),
-  ...[1, 2].map((number) => ({ kind: "chapter", number, title: chapterName(number) })),
-  { kind: "quit", title: "Return to Home?" },
-];
-const quitState = states.find((state) => state.kind === "quit");
+const states = [{ title: "Online Duel" }];
 let failure;
 try {
   const createPage = async ({ motion = false, reducedMotion = "reduce", bindings = {} } = {}) => {
@@ -43,24 +35,14 @@ try {
   const button = (page, name) => dialog(page).getByRole("button", { name, exact: true });
   const focus = async (page, name) => page.waitForFunction((label) => document.activeElement?.getAttribute("aria-label") === label && document.querySelector("dialog")?.contains(document.activeElement), name);
   const toPlay = async (page) => {
-    if (await chapterGrid(page).count()) { await page.keyboard.press("Escape"); await waitForMenuIdle(page); }
     if (await page.locator(".settings-grid,.settings-detail").count()) await leaveSettings(page);
     await page.getByRole("tab", { name: "Play", exact: true }).click(); await waitForMenuIdle(page);
   };
   const open = async (page, state = states[0]) => {
     await toPlay(page);
-    let restore = state.title;
-    if (state.kind === "home") {
-      await page.getByRole("tab", { name: "Home", exact: true }).click(); await waitForMenuIdle(page);
-      await page.getByRole("button", { name: state.title, exact: true }).click();
-    } else if (state.kind === "chapter") {
-      await openChapters(page); await chapterGrid(page).getByRole("button", { name: state.title, exact: true }).click();
-    } else if (state.kind === "quit") {
-      restore = await page.locator('.game-card[aria-pressed="true"]').getAttribute("aria-label");
-      await page.getByRole("button", { name: "Back", exact: true }).click();
-    } else await page.getByRole("button", { name: state.title, exact: true }).click();
+    await page.getByRole("button", { name: state.title, exact: true }).click();
     await page.getByRole("dialog", { name: state.title, exact: true }).waitFor(); await focus(page, "Confirm");
-    return restore;
+    return state.title;
   };
   const restored = async (page, name) => {
     await waitForDialogClosed(page);
@@ -92,15 +74,12 @@ try {
       assert.ok(Math.abs(layout.heading.x + layout.heading.width / 2 - (layout.stage.x + layout.stage.width / 2)) < 2);
       assert.ok(layout.heading.y >= layout.stage.y + layout.stage.height * .15 && layout.heading.bottom < layout.stage.y + layout.stage.height * .45);
       assert.ok(layout.buttons[0].right < layout.buttons[1].x && layout.buttons.every((item) => item.height >= 30));
-      if (state.kind !== "quit") assert.match(layout.text, /not connected|unavailable/i);
+      assert.match(layout.text, /unavailable/i);
       layouts.push({ viewport, state: state.title, ...layout });
       await button(page, "Cancel").click(); await restored(page, restore);
       if (viewport.width === 1280) {
         await open(page, state); await button(page, "Confirm").click(); await waitForDialogClosed(page); await waitForMenuIdle(page);
-        if (state.kind === "quit") {
-          assert.equal(await page.getByRole("tab", { name: "Home", exact: true }).getAttribute("aria-selected"), "true");
-          assert.equal(await page.locator('.home-tile[aria-pressed="true"]').evaluate((node) => node === document.activeElement), true);
-        } else await restored(page, restore);
+        await restored(page, restore);
       }
       assert.equal(await page.evaluate(() => localStorage.getItem("crownfall.main-game.save")), "existing-modal-verification-record"); assert.equal(page.url(), target.href);
     }
@@ -109,14 +88,13 @@ try {
 
   await page.setViewportSize({ width: 1280, height: 720 });
   await toPlay(page);
-  await page.getByRole("tab", { name: "Home", exact: true }).click(); await waitForMenuIdle(page);
   await page.getByRole("button", { name: "My Legacy", exact: true }).click();
   await page.locator('.legacy-layer[data-legacy-layer="active"]').waitFor();
   assert.equal(await dialog(page).evaluate((node) => node.open), false, "My Legacy opens its screen, not the shared modal");
   await page.keyboard.press("Escape");
-  await page.locator(".home-grid").waitFor();
-  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "My Legacy");
-  record("My Legacy no longer opens a limited-state modal: it opens its destination screen and Back restores the Home tile");
+  await page.locator(".play-links").waitFor();
+  await page.waitForFunction(() => document.activeElement?.dataset.playLink === "legacy");
+  record("My Legacy no longer opens a limited-state modal: it opens its destination screen and Back restores the Play link");
 
   await page.setViewportSize({ width: 1280, height: 720 }); await open(page);
   for (const [key, name] of [["ArrowRight", "Cancel"], ["ArrowDown", "Cancel"], ["ArrowLeft", "Confirm"], ["ArrowUp", "Confirm"], ["End", "Cancel"], ["Home", "Confirm"], ["Tab", "Cancel"], ["Tab", "Confirm"], ["Shift+Tab", "Cancel"]]) { await page.keyboard.press(key); await focus(page, name); }
@@ -124,32 +102,30 @@ try {
   for (const bumper of [4, 5]) await pad(page, [bumper], async () => assert.equal(await dialog(page).evaluate((node) => node.open), true));
   assert.equal(await page.locator('.main-nav [aria-selected="true"]').getAttribute("aria-label"), "Play");
   assert.equal(await page.locator(".menu-transition").getAttribute("data-view-key"), "play");
-  await page.keyboard.press("Enter"); await restored(page, "Classic");
+  await page.keyboard.press("Enter"); await restored(page, states[0].title);
   record("Native modal focus traps Tab/Shift-Tab; arrow/Home/End navigation works, Enter activates the focused action and Q/E/LB/RB do not reach the menu");
 
   await open(page);
   for (const [code, name] of [[15, "Cancel"], [13, "Cancel"], [14, "Confirm"], [12, "Confirm"]]) await pad(page, [code], () => focus(page, name));
   await pad(page, [], () => focus(page, "Cancel"), [1, 0]); await pad(page, [], () => focus(page, "Confirm"), [-1, 0]);
-  await pad(page, [1], () => restored(page, "Classic"));
-  await open(page, quitState); await pad(page, [15], () => focus(page, "Cancel"));
-  await pad(page, [0], async () => { await waitForDialogClosed(page); assert.equal(await page.getByRole("tab", { name: "Play", exact: true }).getAttribute("aria-selected"), "true"); });
-  await open(page, quitState); await pad(page, [0], async () => { await waitForDialogClosed(page); await waitForMenuIdle(page); assert.equal(await page.getByRole("tab", { name: "Home", exact: true }).getAttribute("aria-selected"), "true"); });
-  record("Controller D-pad/axes move between actions; B cancels and A activates current focus, including distinct Quit Cancel/Confirm destinations");
+  await pad(page, [1], () => restored(page, states[0].title));
+  await open(page); await pad(page, [0], () => restored(page, states[0].title));
+  record("Controller D-pad and axes move between actions, B cancels and A activates the focused action");
 
-  await toPlay(page); await page.getByRole("button", { name: "Classic", exact: true }).focus();
+  await toPlay(page); await page.getByRole("button", { name: states[0].title, exact: true }).focus();
   await page.waitForTimeout(400);
   await page.evaluate(() => { window.__modalPadHeld = [0]; });
-  await page.getByRole("dialog", { name: "Classic", exact: true }).waitFor(); await page.waitForTimeout(700);
+  await page.getByRole("dialog", { name: states[0].title, exact: true }).waitFor(); await page.waitForTimeout(700);
   assert.equal(await dialog(page).evaluate((node) => node.open), true, "holding opener A must not confirm the newly opened modal");
   await page.evaluate(() => { window.__modalPadHeld = []; });
-  await pad(page, [0], () => restored(page, "Classic"));
-  await open(page); await page.waitForTimeout(400); await page.evaluate(() => { window.__modalPadHeld = [1]; }); await restored(page, "Classic"); await page.waitForTimeout(700);
-  assert.equal(await dialog(page).evaluate((node) => node.open), false, "holding cancel B must not open the underlying Quit dialog");
+  await pad(page, [0], () => restored(page, states[0].title));
+  await open(page); await page.waitForTimeout(400); await page.evaluate(() => { window.__modalPadHeld = [1]; }); await restored(page, states[0].title); await page.waitForTimeout(700);
+  assert.equal(await dialog(page).evaluate((node) => node.open), false, "holding cancel B must not open the another dialog");
   await page.evaluate(() => { window.__modalPadHeld = []; });
-  await page.getByRole("button", { name: "Classic", exact: true }).focus(); await page.keyboard.down("Enter");
-  await page.getByRole("dialog", { name: "Classic", exact: true }).waitFor(); await page.keyboard.down("Enter");
+  await page.getByRole("button", { name: states[0].title, exact: true }).focus(); await page.keyboard.down("Enter");
+  await page.getByRole("dialog", { name: states[0].title, exact: true }).waitFor(); await page.keyboard.down("Enter");
   assert.equal(await dialog(page).evaluate((node) => node.open), true); await page.keyboard.up("Enter");
-  await page.keyboard.down("Escape"); await restored(page, "Classic"); await page.keyboard.down("Escape");
+  await page.keyboard.down("Escape"); await restored(page, states[0].title); await page.keyboard.down("Escape");
   assert.equal(await dialog(page).evaluate((node) => node.open), false); await page.keyboard.up("Escape");
   record("Held controller A/B and repeated Select/Back keydowns cannot auto-confirm, double-close or activate the menu behind the modal");
 
@@ -159,7 +135,8 @@ try {
   assert.equal(await dialog(page).evaluate((node) => node.open), true);
   await page.mouse.move(inner.x + inner.width / 2, inner.y + 4); await page.mouse.down(); await page.mouse.move(outer.x + 5, outer.y + 5); await page.mouse.up();
   assert.equal(await dialog(page).evaluate((node) => node.open), true, "dragging from content to backdrop must not dismiss");
-  await page.mouse.click(outer.x + 5, outer.y + 5); await restored(page, "Classic");
+  await page.mouse.click(outer.x + 5, outer.y + 5); await restored(page, states[0].title);
+  await toPlay(page);
   await openCategory(page, "Audio");
   const volume = page.getByRole("slider", { name: /^Master Volume$/i }); await volume.focus(); await volume.press("ArrowRight");
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("crownfall.main-game.preferences")).volume), 66);
@@ -169,27 +146,25 @@ try {
 
   const custom = await createPage({ bindings: { right: "KeyD", select: "KeyF", back: "KeyX" } });
   await open(custom); await custom.keyboard.press("ArrowRight"); await focus(custom, "Confirm");
-  await custom.keyboard.press("d"); await focus(custom, "Cancel"); await custom.keyboard.press("f"); await restored(custom, "Classic");
-  await open(custom); await custom.keyboard.press("f"); await restored(custom, "Classic");
-  await open(custom); await custom.keyboard.press("x"); await restored(custom, "Classic");
-  await open(custom, quitState); await custom.keyboard.press("d"); await custom.keyboard.press("Space"); await waitForDialogClosed(custom);
-  assert.equal(await custom.getByRole("tab", { name: "Play", exact: true }).getAttribute("aria-selected"), "true");
-  await open(custom, quitState); await custom.keyboard.press("Enter"); await waitForDialogClosed(custom); await waitForMenuIdle(custom);
-  assert.equal(await custom.getByRole("tab", { name: "Home", exact: true }).getAttribute("aria-selected"), "true"); await custom.close();
+  await custom.keyboard.press("d"); await focus(custom, "Cancel"); await custom.keyboard.press("f"); await restored(custom, states[0].title);
+  await open(custom); await custom.keyboard.press("f"); await restored(custom, states[0].title);
+  await open(custom); await custom.keyboard.press("x"); await restored(custom, states[0].title);
+  await open(custom); await custom.keyboard.press("d"); await custom.keyboard.press("Space"); await restored(custom, states[0].title);
+  await open(custom); await custom.keyboard.press("Enter"); await restored(custom, states[0].title); await custom.close();
   record("Configured direction/Select/Back bindings drive the modal, while native Enter and Space still activate focused buttons");
 
   const motion = await createPage({ motion: true, reducedMotion: "no-preference" });
   for (let index = 0; index < 3; index++) {
     await open(motion); await button(motion, "Cancel").click();
-    await motion.evaluate(() => document.querySelector('.game-card[aria-label="Classic"]').click());
-    await motion.getByRole("dialog", { name: "Classic", exact: true }).waitFor(); await focus(motion, "Confirm");
+    await motion.evaluate(() => document.querySelector('.game-card[aria-label="Online Duel"]').click());
+    await motion.getByRole("dialog", { name: states[0].title, exact: true }).waitFor(); await focus(motion, "Confirm");
     assert.deepEqual(await dialog(motion).getByRole("button").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label"))), ["Confirm", "Cancel"]);
-    await motion.keyboard.press("Escape"); await restored(motion, "Classic");
+    await motion.keyboard.press("Escape"); await restored(motion, states[0].title);
   }
   await motion.emulateMedia({ reducedMotion: "reduce" }); await open(motion); await button(motion, "Cancel").click();
   await motion.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await dialog(motion).evaluate((node) => getComputedStyle(node).display), "none");
-  await motion.emulateMedia({ reducedMotion: "no-preference" }); await setMotion(motion, false); await leaveSettings(motion);
+  await motion.emulateMedia({ reducedMotion: "no-preference" }); await toPlay(motion); await setMotion(motion, false); await leaveSettings(motion);
   await open(motion); await button(motion, "Cancel").click(); await motion.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await dialog(motion).evaluate((node) => getComputedStyle(node).display), "none"); await motion.close();
   record("Rapid close/reopen retains one complete focused modal; OS and saved reduced motion remove its exit delay");

@@ -40,7 +40,7 @@ try {
   await button('Save Replay').click(); await page.getByText('Saved on this device.', { exact: true }).waitFor();
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('crownfall.showcase.replays.v1')).entries.length), 1);
   pass('Finished match offers Watch/Save; saving twice keeps one correct durable replay');
-  await button('Watch Replay').click(); assert.equal(await page.getByRole('tab', { name: 'Showcase', exact: true }).getAttribute('aria-selected'), 'true'); await ready('.gameplay-stage[data-replay-ready="true"]');
+  await button('Watch Replay').click(); await page.getByRole('heading', { name: 'MATCH REPLAYS', exact: true }).waitFor(); await ready('.gameplay-stage[data-replay-ready="true"]');
   await button('Next move').click(); await ready('.gameplay-stage[data-replay-fen*="4P3"]');
   assert.match(await page.locator('.showcase-replay-row strong').first().innerText(), /Player 1 vs Player 2/);
   assert.match(await page.locator('.showcase-replay-row small').first().innerText(), /Local Duel.*1-0.*2026/);
@@ -51,46 +51,11 @@ try {
   await page.screenshot({ path: '../artifacts/match-replays/recorded-match.png' });
   pass(`${fixturePieces ? 'Fixture pieces and real arena' : 'Actual arena/pieces'} replay e4 correctly; step, rewind, speed and camera work without Legacy writes`);
   await page.reload(); await waitForBootReady(page, { continueOnFailure: true }); console.log('MENU READY');
-  await page.getByRole('tab', { name: 'Showcase', exact: true }).click(); await button('Match Replays').click(); await ready('.showcase-replay-row');
-  pass('Replay survives reload in Showcase Match Replays');
-  await button('Back').click(); await button('AI Battles').click();
-  await ready('.match-experience[data-match-ready="true"][data-match-mode="demo"]');
-  assert.equal(await page.getByRole('tab', { name: 'Showcase', exact: true }).isVisible(), true);
-  assert.equal(await page.locator('.showcase-detail--battles .showcase-stage-wrap .match-experience').count(), 1);
-  assert.equal(await page.locator('.gameplay-showcase-controls, .match-hud, .match-ledger').count(), 0);
-  const shell = await page.locator('.menu-shell').boundingBox();
-  const stage = await page.locator('.showcase-detail--battles .showcase-stage-wrap').boundingBox();
-  const panel = await page.locator('.showcase-detail--battles .showcase-information').boundingBox();
-  const canvasBox = await page.locator('.match-experience canvas').boundingBox();
-  assert.ok(Math.abs(stage.width / shell.width - .5625) < .005, 'approved stage width');
-  assert.ok(stage.x + stage.width < panel.x, 'information panel remains beside stage');
-  assert.ok(Math.abs(canvasBox.width - stage.width) < 4 && Math.abs(canvasBox.height - stage.height) < 4, 'game is contained in approved stage');
-
-  await page.waitForFunction(() => Number(document.querySelector('.match-experience')?.getAttribute('data-match-plies')) > 0);
-  await button('Pause').click(); await ready('.match-experience[data-match-busy="false"]');
-  const ply = await page.locator('.match-experience').getAttribute('data-match-plies'); await page.waitForTimeout(2000);
-  assert.equal(await page.locator('.match-experience').getAttribute('data-match-plies'), ply);
-  await page.screenshot({ path: '../artifacts/match-replays/ai-battle.png' });
-  pass('AI Battles retains the approved framed stage, sidebar and transport with real gameplay and pause');
-  await button('Back').click(); await button('Arenas').click();
-  await ready('.gameplay-stage[data-replay-ready="true"][data-replay-setting="scene-01"]');
-  assert.equal(await page.getByRole('group', { name: 'Choose an arena', exact: true }).locator('button').count(), 2);
-  assert.equal(await page.locator('.showcase-detail--arenas .showcase-stage-wrap .gameplay-stage').count(), 1);
-  assert.equal(await page.getByRole('tab', { name: 'Showcase', exact: true }).isVisible(), true);
-  await button('Board').click(); await ready('.gameplay-stage[data-replay-camera="top"]');
-  await page.screenshot({ path: '../artifacts/match-replays/match-arena.png' });
-
-  await page.getByRole('button', { name: /Violet Night/ }).click();
-  await ready('.gameplay-stage[data-replay-ready="true"][data-replay-setting="scene-02"]');
-  await page.setViewportSize({ width: 844, height: 390 });
-  await page.screenshot({ path: '../artifacts/match-replays/arena-landscape.png' });
-  const smallShell = await page.locator('.menu-shell').boundingBox();
-  const smallStage = await page.locator('.showcase-detail--arenas .showcase-stage-wrap').boundingBox();
-  assert.ok(Math.abs(smallStage.width / smallShell.width - .5625) < .005);
-  await button('View original artwork').click(); await page.locator('.showcase-artwork img').waitFor();
-  await button('Return to 3D stage').click(); await button('Back').click();
-  await page.getByRole('region', { name: 'Showcase options', exact: true }).waitFor();
-  pass('Arenas retains approved desktop/landscape framing, both environment selectors, artwork, cameras and Back'); assert.deepEqual(errors, []);
+  await button('Match Replays').click(); await ready('.showcase-replay-row');
+  pass('Replay survives reload and opens from Play');
+  await button('Back').click(); await button('Match Replays').waitFor();
+  assert.equal(await button('Match Replays').evaluate(node => document.activeElement === node), true);
+  assert.deepEqual(errors, []);
 
 } catch (e) { failure = e; await page.screenshot({ path: '../artifacts/match-replays/failure.png' }); console.log((await page.locator('body').innerText()).slice(-1600)); }
 finally { clearInterval(diagnostics); await writeFile('../artifacts/match-replays/verification.json', JSON.stringify({ passed: !failure, fixturePieces, checks, errors, failure: failure?.stack }, null, 2)); await browser.close(); }

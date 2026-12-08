@@ -29,7 +29,7 @@ export const CODEX_CATEGORIES: readonly { readonly id: CodexCategoryId; readonly
   { id: "basics", sources: [{ lesson: "welcome" }, { lesson: "settings" }] },
   { id: "battle", sources: [{ lesson: "play-setup" }, { lesson: "match" }, { lesson: "first" }] },
   { id: "legacy", sources: [{ lesson: "ealdholt" }] },
-  { id: "story", sources: [{ lesson: "chapters" }, { lesson: "chronicles" }, { lesson: "showcase" }] },
+  { id: "story", sources: [{ lesson: "chapters" }, { lesson: "chronicles" }] },
   { id: "online", sources: [{ lesson: "online-duel" }] },
 ]);
 
@@ -131,10 +131,8 @@ export const CODEX_UI: Readonly<Record<CodexUiId, Six>> = {
 
 /** Each step's title in the codex, by `<lesson>.<step>`. */
 export const CODEX_STEP_TITLES: Readonly<Record<string, Six>> = {
-  "welcome.home": ["Home", "Inicio", "Accueil", "主页", "ホーム", "Home"],
   "welcome.legacy": ["My Legacy", "Mi legado", "Mon héritage", "我的传承", "我が遺産", "My Legacy"],
   "welcome.play": ["Play", "Jugar", "Jouer", "开始游戏", "プレイ", "Play"],
-  "welcome.settings": ["Showcase and Settings", "Exhibición y Ajustes", "Vitrine et Paramètres", "展示与设置", "ショーケースと設定", "Showcase and Settings"],
   "welcome.lessons": ["Every lesson, kept", "Todas las lecciones, guardadas", "Toutes les leçons, gardées", "每一课都在", "すべてのレッスン", "Every lesson dey kept"],
   "ealdholt.time": ["Time", "El tiempo", "Le temps", "时间", "時間", "Time"],
   "ealdholt.weather": ["The sky", "El cielo", "Le ciel", "天空", "空", "Di sky"],
@@ -152,14 +150,11 @@ export const CODEX_STEP_TITLES: Readonly<Record<string, Six>> = {
   "match.move": ["Your move, and the duel", "Tu jugada y el duelo", "Votre coup, et le duel", "走棋与决斗", "指し手と決闘", "Your move, and di duel"],
   "match.flip": ["Flip the board", "Girar el tablero", "Retourner l’échiquier", "翻转棋盘", "盤を反転", "Flip di board"],
   "match.pause": ["The pause menu", "El menú de pausa", "Le menu pause", "暂停菜单", "一時停止メニュー", "Di pause menu"],
-  "match.replays": ["Resume, and your replays", "Reanudar y tus repeticiones", "Reprendre, et vos rediffusions", "继续与回放", "再開とリプレイ", "Continue, and your replays"],
   "chapters.prologue": ["The chapters", "Los capítulos", "Les chapitres", "章节", "チャプター", "Di chapters"],
   "chapters.back": ["Leaving Chapters", "Salir de Capítulos", "Quitter les Chapitres", "离开章节", "チャプターを出る", "Comot from Chapters"],
   "chronicles.eras": ["The eras", "Las eras", "Les époques", "时代", "時代", "Di eras"],
   "chronicles.record": ["A record", "Un registro", "Un récit", "一则记录", "記録", "One record"],
   "chronicles.back": ["Leaving Chronicles", "Salir de Crónicas", "Quitter les Chroniques", "离开编年史", "年代記を出る", "Comot from Chronicles"],
-  "showcase.choose": ["The choices", "Las opciones", "Les choix", "选项", "項目", "Di choices"],
-  "showcase.open": ["Opening one", "Abrir una", "En ouvrir un", "打开一项", "開く", "Open one"],
   "settings.general": ["General", "General", "Général", "常规", "一般", "General"],
   "settings.language": ["Language", "Idioma", "Langue", "语言", "言語", "Language"],
   "settings.back": ["Leaving Settings", "Salir de Ajustes", "Quitter les Paramètres", "离开设置", "設定を出る", "Comot from Settings"],

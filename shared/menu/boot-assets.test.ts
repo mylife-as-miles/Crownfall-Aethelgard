@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BOOT_ARTWORK, DEFERRED_ARTWORK } from './boot-assets';
 import { CHRONICLES_MAP } from '../chronicles/content';
-import { HOME_CONTENT, PLAY_CARDS } from './content';
+import { PLAY_CARDS } from './content';
 import { MENU_ASSETS } from './theme';
 import {
   DERIVED_ASSETS_MANIFEST, MENU_TTF_FONTS, PLAY_CARD_ARTWORK,
@@ -15,8 +15,7 @@ test('boot waits only for the art of the first screen (Play)', () => {
   for (const [url] of BOOT_ARTWORK) assert.match(url, /-1600\.webp$/, 'boot loads the Play-sized copies');
 });
 
-test('Home, Chronicles and the illustrated sorcerer load behind the menu, not before it', () => {
-  for (const item of HOME_CONTENT) if (item.imageSrc) assert.ok(DEFERRED_ARTWORK.includes(item.imageSrc));
+test('Chronicles and the illustrated sorcerer load behind the menu, not before it', () => {
   assert.ok(DEFERRED_ARTWORK.includes(CHRONICLES_MAP.src));
   assert.ok(DEFERRED_ARTWORK.includes(MENU_ASSETS.illustration));
   for (const source of DEFERRED_ARTWORK) assert.ok(!BOOT_ARTWORK.some(([url]) => url === source));

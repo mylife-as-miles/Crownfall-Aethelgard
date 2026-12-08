@@ -22,7 +22,7 @@ test("both fallback states share honest failure and re-entry guidance, hidden du
   for (const load of ["flat", "failed"] as const) assert.equal(getChroniclesLoadFailure(load), CHRONICLES_LOAD_FAILURE);
   for (const load of ["loading", "ready"] as const) assert.equal(getChroniclesLoadFailure(load), null);
   assert.match(CHRONICLES_LOAD_FAILURE, /Records remain available/);
-  assert.match(CHRONICLES_LOAD_FAILURE, /Return Home and reopen Chronicles to retry/);
+  assert.match(CHRONICLES_LOAD_FAILURE, /Return to Play and reopen Chronicles to retry/);
 });
 
 // Development fixtures for these tests only: never content and never shipped.

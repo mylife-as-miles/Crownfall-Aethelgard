@@ -34,7 +34,7 @@ function snapshotView(host: HTMLElement, viewKey: string): Snapshot {
       } else if (original instanceof HTMLTextAreaElement && copy instanceof HTMLTextAreaElement) copy.value = original.value;
       if (original.scrollTop || original.scrollLeft) scrollPositions.push({ node: copy, top: original.scrollTop, left: original.scrollLeft });
       // Interruptions should fade the currently visible pose, not flash to full opacity.
-      if (index === 0 || original.getAnimations().length || original.matches(".card-art, .home-tile-art")) {
+      if (index === 0 || original.getAnimations().length || original.matches(".card-art")) {
         const style = getComputedStyle(original);
         if (copy instanceof HTMLElement || copy instanceof SVGElement) {
           copy.style.opacity = style.opacity;
@@ -121,7 +121,7 @@ export default class MenuTransition extends Component<MenuTransitionProps, Recor
         { opacity: 1, offset: .16 },
         { opacity: 1, transform: "perspective(1500px) translate3d(0, 0, 0) rotateY(0deg) scale(1)", transformOrigin: enterOrigin },
       ], { duration: 520, delay: 90, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" }));
-      const tiles = node.querySelectorAll(":scope > .game-card, :scope > .home-tile, :scope > .settings-tile, :scope > .showcase-overview > .showcase-tile, :scope > .chapters-grid > .chapter-tile");
+      const tiles = node.querySelectorAll(":scope > .game-card, :scope > .settings-tile, :scope > .chapters-grid > .chapter-tile");
       tiles.forEach((tile, index) => {
         this.animations.push(tile.animate([
           { opacity: 0, transform: "translate3d(0, 16px, 0) scale(.965)" },

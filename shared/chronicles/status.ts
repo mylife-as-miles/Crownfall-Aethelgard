@@ -6,7 +6,7 @@
 import type { ChroniclesLoad } from './types';
 
 /** Shared interface feedback; approved records remain available in the fallback. */
-export const CHRONICLES_LOAD_FAILURE = 'The 3D map could not load. Records remain available. Return Home and reopen Chronicles to retry.';
+export const CHRONICLES_LOAD_FAILURE = 'The 3D map could not load. Records remain available. Return to Play and reopen Chronicles to retry.';
 
 export function getChroniclesLoadFailure(load: ChroniclesLoad): string | null {
   return load === 'flat' || load === 'failed' ? CHRONICLES_LOAD_FAILURE : null;

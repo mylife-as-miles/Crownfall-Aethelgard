@@ -52,7 +52,7 @@ export function closeAppositive(name: string): string {
 export const LEGACY_COPY = {
   title: "My Legacy",
   tagline: "Your Banner. Your People. Your Place in Crownfall.",
-  backToHome: "Return to Home",
+  backToHome: "Back to Play",
   navigation: {
     play: "Play",
     playLabel: "Leave My Legacy for Play",
@@ -94,7 +94,7 @@ export const LEGACY_COPY = {
     confirmAction: "Raise the banner",
     back: "Back",
     next: "Continue",
-    cancel: "Return to Home",
+    cancel: "Back to Play",
   },
   landmarks: {
     "banner-hall": {

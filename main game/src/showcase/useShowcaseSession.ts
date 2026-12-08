@@ -7,7 +7,7 @@ export function sessionForPage(): ShowcaseSession {
   return pageSession ??= new ShowcaseSession();
 }
 
-// The lazy Showcase route owns one session per page. Leaving the route pauses
+// The lazy replay route owns one session per page. Leaving the route pauses
 // its clock, while the current board and watch position survive menu changes.
 export function useShowcaseSession(suspended = false) {
   const [session] = useState(sessionForPage);

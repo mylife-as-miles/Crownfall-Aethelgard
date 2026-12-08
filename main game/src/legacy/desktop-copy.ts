@@ -55,12 +55,12 @@ export const DESKTOP_LEGACY_COPY = {
   },
   failure: {
     title: "My Legacy could not open",
-    body: "Something stopped My Legacy from loading. Home and Play are unaffected.",
+    body: "Something stopped My Legacy from loading. You can retry or return to Play.",
     retry: "Retry",
     reload: "Reload the page",
     reloadNote: "It failed again. Reloading the page fetches the current version of Crownfall.",
     /** Mirrors LEGACY_COPY.backToHome: the failure state must render without the Legacy chunk (verify-legacy checks they match). */
-    home: "Return to Home",
+    home: "Back to Play",
     details: "Details",
   },
 } as const;

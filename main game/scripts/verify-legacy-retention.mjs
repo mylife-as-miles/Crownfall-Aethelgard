@@ -26,7 +26,7 @@ page.on("console", (message) => { if (message.type() === "error") errors.push(me
 const report = { measuredAt: new Date().toISOString(), target: target.href, warmupTrips: 15, measuredTrips: 15, checkpoints: [], snapshots: [], errors, caveat: "Same-state production preview in software-rendered Chromium. Post-GC live-heap diagnostics are not physical GPU/Quest performance or universal leak certification. Snapshotting itself perturbs execution; no frame-budget claim is made. Full snapshots stay in a local temporary directory." };
 
 async function enter() {
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
   await page.getByRole("button", { name: "My Legacy", exact: true }).click();
   await page.locator('.legacy-screen[data-environment-ready="true"]').waitFor();
 }
@@ -41,7 +41,7 @@ async function trip() {
   await page.keyboard.press("Escape");
   await page.locator("[data-landmark-panel]").waitFor({ state: "detached" });
   await page.keyboard.press("Escape");
-  await page.locator(".home-grid").waitFor();
+  await page.locator(".play-links").waitFor();
   await enter();
   await page.waitForTimeout(300);
 }

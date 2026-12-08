@@ -43,8 +43,8 @@ async function open(viewport, params = {}, storage = {}) {
   await page.goto(address(params));
   await waitForBootReady(page);
   await page.evaluate(() => document.fonts.ready);
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator(".home-grid").waitFor();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator(".play-links").waitFor();
   await page.keyboard.press("Home");
   await page.keyboard.press("Enter");
   await page.locator('.legacy-screen[data-environment-ready="true"]').waitFor({ timeout: 90000 });
@@ -205,11 +205,11 @@ try {
     await page.addInitScript(() => localStorage.setItem("crownfall.main-game.preferences", JSON.stringify({ quality: "high", motion: false, volume: 65 })));
     await page.goto(address({ legacy: "fresh" }));
     await waitForBootReady(page);
-    await page.getByRole("tab", { name: "Home", exact: true }).click();
-    await page.locator(".home-grid").waitFor();
+    await page.getByRole("tab", { name: "Play", exact: true }).click();
+    await page.locator(".play-links").waitFor();
     await page.getByRole("button", { name: "My Legacy", exact: true }).click();
     await page.locator("[data-legacy-failure]").waitFor();
-    await shot(page, "legacy-failure", "A failed Legacy chunk (blocked on purpose for this capture): the honest failure state with Retry and Return to Home; Home and Play keep working");
+    await shot(page, "legacy-failure", "A failed Legacy chunk (blocked on purpose for this capture): the honest failure state with Retry and Back to Play; Home and Play keep working");
     await context.close();
   }
 } finally {

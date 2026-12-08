@@ -147,30 +147,31 @@ async function waitForLegacy(page) {
 }
 
 async function openLegacyByKeyboard(page) {
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator(".home-grid").waitFor();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator(".play-links").waitFor();
+  await page.keyboard.press("ArrowUp");
   await page.keyboard.press("Home");
-  await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
+  await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
   await page.keyboard.press("Enter");
   await waitForLegacy(page);
 }
 
 async function openLegacyByMouse(page) {
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator(".home-grid").waitFor();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator(".play-links").waitFor();
   await page.getByRole("button", { name: "My Legacy", exact: true }).click();
   await waitForLegacy(page);
 }
 
-/** Escape until Home is back, asserting each unwinding step left Legacy only at the end. */
-async function escapeToHome(page, maxSteps = 4) {
+/** Escape until Play is back, asserting each unwinding step left Legacy only at the end. */
+async function escapeToPlay(page, maxSteps = 4) {
   for (let step = 0; step < maxSteps; step++) {
     if (await page.locator('.legacy-layer[data-legacy-layer="active"]').count() === 0) break;
     await page.keyboard.press("Escape");
     await page.waitForTimeout(120);
   }
-  await page.locator(".home-grid").waitFor();
-  await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy" && document.activeElement?.getAttribute("aria-pressed") === "true");
+  await page.locator(".play-links").waitFor();
+  await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy" && document.activeElement?.getAttribute("aria-pressed") === "true");
 }
 
 async function pad(page, buttons, after) {
@@ -559,7 +560,7 @@ async function measurePerformance() {
     const trips = leakSlope ? 15 : 5;
     const checkpoints = [{ trips: 0, ...before }];
     for (let trip = 0; trip < trips; trip++) {
-      await escapeToHome(page);
+      await escapeToPlay(page);
       await openLegacyByKeyboard(page);
       await page.waitForTimeout(300);
       if (leakSlope) {
@@ -811,7 +812,7 @@ async function webEntryGraph() {
 }
 
 try {
-  // 1. Entry by keyboard and mouse, lazy loading, menu suspension and Back to Home.
+  // 1. Entry by keyboard and mouse, lazy loading, menu suspension and Back to Play.
   if (section("entry")) {
     const { context, page, requests } = await createPage();
     assert.equal(requests.some((path) => /LegacyScreen|createStandInEnvironment|createLegacyEnvironment/.test(path)), false, "Legacy screen and environment load only on entry");
@@ -827,21 +828,21 @@ try {
     assert.equal(await page.locator(".creature-stage").evaluate((element) => getComputedStyle(element).visibility), "hidden");
     await focusIs(page, () => document.activeElement?.closest(".legacy-founding") !== null && document.activeElement?.getAttribute("aria-checked") === "true");
     const back = page.locator("[data-legacy-back]");
-    assert.equal(await back.isVisible(), true, "Back to Home control is visible");
-    assert.equal(await back.getAttribute("aria-label"), "Return to Home");
-    await escapeToHome(page);
-    assert.equal(await page.locator(".creature-stage").evaluate((element) => element.classList.contains("is-suspended") || getComputedStyle(element).visibility !== "visible"), false, "sorcerer stage restored on Home");
+    assert.equal(await back.isVisible(), true, "Back to Play control is visible");
+    assert.equal(await back.getAttribute("aria-label"), "Back to Play");
+    await escapeToPlay(page);
+    assert.equal(await page.locator(".creature-stage").evaluate((element) => element.classList.contains("is-suspended") || getComputedStyle(element).visibility !== "visible"), false, "sorcerer stage restored on Play");
     assert.equal(await page.locator(".main-nav").evaluate((element) => getComputedStyle(element).visibility), "visible");
     // Once faded out, the mounted screen goes dormant so the menu does no style or layout work for it.
     await page.waitForFunction(() => { const layer = document.querySelector(".legacy-layer"); return layer?.classList.contains("is-dormant") && getComputedStyle(layer).contentVisibility === "hidden"; });
-    record(`Home → My Legacy by keyboard opens the 3D Legacy screen (no modal, environment: ${environmentSource}); Legacy code loads lazily on entry; top nav hidden; sorcerer and particles suspend; Escape returns Home with the My Legacy tile focused and the hidden screen goes dormant (content-visibility: hidden)`);
+    record(`Play → My Legacy by keyboard opens the 3D Legacy screen (no modal, environment: ${environmentSource}); Legacy code loads lazily on entry; top nav hidden; sorcerer and particles suspend; Escape returns to Play with the My Legacy link focused and the hidden screen goes dormant (content-visibility: hidden)`);
 
     await openLegacyByMouse(page);
     assert.equal(await legacyMode(page), "founding");
     await page.locator("[data-legacy-back]").click();
-    await page.locator(".home-grid").waitFor();
-    await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
-    record("Home → My Legacy by mouse; the always-visible Return to Home control goes back with Home focus restored");
+    await page.locator(".play-links").waitFor();
+    await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
+    record("Play → My Legacy by mouse; the always-visible Back to Play control goes back with Play focus restored");
     await context.close();
   }
 
@@ -1054,9 +1055,9 @@ try {
     assert.equal(await legacyMode(page), "bannerhold");
     assert.match(await page.locator(".legacy-next-strip [data-next-step]").innerText(), /Ready for the Muster[\s\S]*Accepted · awaiting the board/i);
     await page.keyboard.press("Escape");
-    await page.locator(".home-grid").waitFor();
-    await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
-    record("Back unwinds dialog → inspection → overview → Home and restores Home focus");
+    await page.locator(".play-links").waitFor();
+    await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
+    record("Back unwinds dialog → inspection → overview → Home and restores Play focus");
 
     // Abandon with confirmation: Keep first, then dissolve; the save is removed.
     await openLegacyByKeyboard(page);
@@ -1125,7 +1126,7 @@ try {
     await aftermath.waitFor({ state: "detached" });
     await focusIs(page, () => document.activeElement?.getAttribute("data-landmark") === "banner-hall");
     await page.keyboard.press("Escape");
-    await page.locator(".home-grid").waitFor();
+    await page.locator(".play-links").waitFor();
     await openLegacyByKeyboard(page);
     assert.equal(await page.locator(".legacy-aftermath").count(), 0, "acknowledged aftermath stays dismissed");
     assert.deepEqual(await writes(page), []);
@@ -1236,11 +1237,11 @@ try {
     await context.close();
   }
 
-  // 6. Standard gamepad (simulated): founding, landmarks, bumpers, right-stick orbit and B back to Home.
+  // 6. Standard gamepad (simulated): founding, landmarks, bumpers, right-stick orbit and B back to Play.
   if (section("gamepad")) {
     const { context, page } = await createPage({ params: { legacy: "fresh" }, gamepad: true });
-    await pad(page, [4], () => page.locator(".home-grid").waitFor());
-    await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
+    await pad(page, [12], () => focusIs(page, () => document.activeElement?.dataset.playLink === "chronicles"));
+    await pad(page, [14], () => focusIs(page, () => document.activeElement?.dataset.playLink === "legacy"));
     await pad(page, [0]);
     await waitForLegacy(page);
     await pad(page, [15], () => focusIs(page, () => document.activeElement?.getAttribute("data-nation") === "solforiz"));
@@ -1273,9 +1274,9 @@ try {
     await page.evaluate(() => { window.__padAxes = [0, 0, 1, 0]; });
     await page.waitForFunction((previous) => document.querySelector('.legacy-label[data-landmark="war-record"]')?.style.transform !== previous, before, { timeout: 15000 });
     await page.evaluate(() => { window.__padAxes = [0, 0, 0, 0]; });
-    await pad(page, [1], () => page.locator(".home-grid").waitFor());
-    await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
-    record("Controller in the Bannerhold: D-pad selects landmarks, RB cycles, A opens and RB switches panels, B closes, the right stick nudges the orbit (labels re-project), B returns Home with focus");
+    await pad(page, [1], () => page.locator(".play-links").waitFor());
+    await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
+    record("Controller in the Bannerhold: D-pad selects landmarks, RB cycles, A opens and RB switches panels, B closes, the right stick nudges the orbit (labels re-project), B returns to Play with focus");
     await context.close();
   }
 
@@ -1550,7 +1551,7 @@ try {
     const initialDownloads = downloads();
     await openLegacyByKeyboard(page);
     await page.waitForFunction(() => document.querySelector(".creature-stage")?.classList.contains("is-suspended"));
-    await escapeToHome(page);
+    await escapeToPlay(page);
     const preserved = await page.evaluate(() => ({ same: document.querySelector(".creature-model canvas") === window.__creatureCanvas, loaded: !!document.querySelector(".creature-model--loaded"), suspended: document.querySelector(".creature-stage").classList.contains("is-suspended") }));
     assert.deepEqual(preserved, { same: true, loaded: true, suspended: false });
     assert.equal(downloads(), initialDownloads, "the sorcerer is not downloaded again");
@@ -1558,14 +1559,15 @@ try {
     await context.close();
   }
 
-  // 9. Configurable bindings: a remapped keyboard drives Home → Legacy, landmarks, panels and Back.
+  // 9. Configurable bindings: a remapped keyboard drives Play → Legacy, landmarks, panels and Back.
   if (section("bindings")) {
     const bindings = { left: "KeyA", right: "KeyD", up: "KeyW", down: "KeyS", select: "KeyF", back: "Backspace", previousTab: "KeyZ", nextTab: "KeyC", first: "PageUp", last: "PageDown" };
     const { context, page } = await createPage({ params: { legacyPreview: "founded" }, preferences: { bindings } });
-    await page.getByRole("tab", { name: "Home", exact: true }).click();
-    await page.locator(".home-grid").waitFor();
+    await page.getByRole("tab", { name: "Play", exact: true }).click();
+    await page.locator(".play-links").waitFor();
+    await page.keyboard.press("w");
     await page.keyboard.press("PageUp");
-    await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
+    await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
     await page.keyboard.press("f");
     await waitForLegacy(page);
     await focusIs(page, () => document.activeElement?.getAttribute("data-landmark") === "banner-hall");
@@ -1587,9 +1589,9 @@ try {
     await page.locator("[data-landmark-panel]").waitFor({ state: "detached" });
     await focusIs(page, () => document.activeElement?.getAttribute("data-landmark") === "muster-grounds");
     await page.keyboard.press("Backspace");
-    await page.locator(".home-grid").waitFor();
-    await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
-    record("Remapped keyboard bindings (WASD, F, Backspace, Z/C, PageUp/PageDown) open My Legacy, move and cycle landmarks, open and cycle panels and unwind Back to Home");
+    await page.locator(".play-links").waitFor();
+    await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
+    record("Remapped keyboard bindings (WASD, F, Backspace, Z/C, PageUp/PageDown) open My Legacy, move and cycle landmarks, open and cycle panels and unwind Back to Play");
     await context.close();
   }
 
@@ -1643,7 +1645,7 @@ try {
   }
 
 
-  // 11. A failed Legacy chunk stays inside the Legacy layer: Home and Play keep working, Back returns Home, re-entry and Retry re-import it.
+  // 11. A failed Legacy chunk stays inside the Legacy layer: Play remains available, Back returns to Play, re-entry and Retry re-import it.
   if (section("boundary")) {
     const legacyChunk = /\/LegacyScreen(?:-[\w-]+)?\.(?:js|tsx)$/;
     const blockingPage = async () => {
@@ -1663,8 +1665,8 @@ try {
       await page.addInitScript(() => localStorage.setItem("crownfall.main-game.preferences", JSON.stringify({ quality: "low", motion: false, volume: 65 })));
       await page.goto(address({ legacy: "fresh" }));
       await waitForBootReady(page);
-      await page.getByRole("tab", { name: "Home", exact: true }).click();
-      await page.locator(".home-grid").waitFor();
+      await page.getByRole("tab", { name: "Play", exact: true }).click();
+      await page.locator(".play-links").waitFor();
       // Each attempt to load the screen is numbered on the layer, so a check never reads the previous attempt's failure.
       const enter = async (attempt) => {
         await page.getByRole("button", { name: "My Legacy", exact: true }).click();
@@ -1679,11 +1681,11 @@ try {
       const failure = page.locator("[data-legacy-failure]");
       assert.ok(network.blockedRequests >= 1, "the Legacy screen chunk request was blocked");
       assert.equal(await failure.getAttribute("data-legacy-failure"), "chunk");
-      assert.match(await failure.innerText(), /My Legacy could not open[\s\S]*Home and Play are unaffected/i);
+      assert.match(await failure.innerText(), /My Legacy could not open[\s\S]*You can retry or return to Play/i);
       await focusIs(page, () => document.activeElement?.hasAttribute("data-failure-retry"));
       await page.locator("[data-failure-home]").click();
-      await page.locator(".home-grid").waitFor();
-      await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
+      await page.locator(".play-links").waitFor();
+      await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
       await page.getByRole("tab", { name: "Play", exact: true }).click();
       await page.locator(".game-cards").waitFor();
       await page.getByRole("button", { name: "Classic", exact: true }).click();
@@ -1691,20 +1693,20 @@ try {
       assert.match(await page.locator("dialog.menu-dialog").innerText(), /Classic/);
       await page.keyboard.press("Escape");
       await page.locator("dialog.menu-dialog[open]").waitFor({ state: "detached" });
-      await page.getByRole("tab", { name: "Home", exact: true }).click();
-      await page.locator(".home-grid").waitFor();
+      await page.getByRole("tab", { name: "Play", exact: true }).click();
+      await page.locator(".play-links").waitFor();
       const attempts = network.blockedRequests;
       await enter(1);
       assert.ok(network.blockedRequests > attempts, "re-entering retried the download");
       await page.keyboard.press("Escape");
-      await page.locator(".home-grid").waitFor();
-      await focusIs(page, () => document.activeElement?.getAttribute("aria-label") === "My Legacy");
+      await page.locator(".play-links").waitFor();
+      await focusIs(page, () => document.activeElement?.dataset.playLink === "legacy");
       network.blocked = false;
       await page.getByRole("button", { name: "My Legacy", exact: true }).click();
       await waitForLegacy(page);
       assert.equal(await legacyMode(page), "founding", "re-entering after recovery opens My Legacy");
       assert.deepEqual(unexpected(), [], "only the provoked chunk failure was reported");
-      record("A blocked Legacy screen chunk shows the honest My Legacy could not open state inside the Legacy layer (Retry focused); Return to Home restores Home with focus, the Play tab and its Classic card still work, re-entering retries the download, Escape leaves the failure for Home, and re-entering after recovery opens the founding ceremony");
+      record("A blocked Legacy screen chunk shows the honest My Legacy could not open state inside the Legacy layer (Retry focused); Back to Play restores Play with focus, the Play tab and its Classic card still work, re-entering retries the download, Escape leaves the failure for Play, and re-entering after recovery opens the founding ceremony");
       await context.close();
     }
     {
@@ -1717,11 +1719,11 @@ try {
       await waitForLegacy(page);
       assert.equal(await legacyMode(page), "founding", "Retry re-imported the screen");
       assert.equal(await page.locator("[data-legacy-failure]").count(), 0);
-      assert.equal(failureHome, await page.locator("[data-legacy-back]").getAttribute("aria-label"), "the failure state's Return to Home matches the shared label");
+      assert.equal(failureHome, await page.locator("[data-legacy-back]").getAttribute("aria-label"), "the failure state's Back to Play matches the shared label");
       await page.locator("[data-legacy-back]").click();
-      await page.locator(".home-grid").waitFor();
+      await page.locator(".play-links").waitFor();
       assert.deepEqual(unexpected(), [], "only the provoked chunk failure was reported");
-      record("Retry (Enter on the focused button) re-imports the Legacy chunk under a fresh URL once the network recovers (browsers keep failed module fetches) and opens the founding ceremony; its Return to Home label matches the shared one");
+      record("Retry (Enter on the focused button) re-imports the Legacy chunk under a fresh URL once the network recovers (browsers keep failed module fetches) and opens the founding ceremony; its Back to Play label matches the shared one");
       await context.close();
     }
   }
@@ -1784,7 +1786,7 @@ try {
     const pointerWorst = Math.max(...report.actionsToPlay.filter((entry) => entry.method === "pointer").map((entry) => entry.toPlay));
     const keysWorst = Math.max(...report.actionsToPlay.filter((entry) => entry.method === "keys").map((entry) => entry.toPlay));
     assert.ok(pointerWorst <= 2, `pointer: at most two actions from any Legacy screen to Play (worst ${pointerWorst})`);
-    report.actionsSummary = { pointerWorstToPlay: pointerWorst, keysWorstToPlay: keysWorst, controller: "Controller B is the same Back action as Escape (App maps both to back()); the gamepad group verifies B from the Bannerhold to Home." };
+    report.actionsSummary = { pointerWorstToPlay: pointerWorst, keysWorstToPlay: keysWorst, controller: "Controller B is the same Back action as Escape (App maps both to back()); the gamepad group verifies B from the Bannerhold to Play." };
     record(`Actions back to Play counted from founding, the overview, each inspector, a dialog and the aftermath: pointer worst ${pointerWorst} (the footer Play route; a dialog is closed first), keyboard worst ${keysWorst} (Escape chain)`);
 
     report.webEntry = await webEntryGraph();

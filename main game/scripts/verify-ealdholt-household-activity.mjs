@@ -85,8 +85,8 @@ async function observed(label) {
   return { ...value, sidecar };
 }
 async function enter() {
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator(".home-grid").waitFor({ timeout: 45000 });
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator(".play-links").waitFor({ timeout: 45000 });
   await page.getByRole("button", { name: "My Legacy", exact: true }).click();
   await page.locator('.ealdholt-preview[aria-hidden="false"]').waitFor({ timeout: 45000 });
   await until(async () => {
@@ -234,7 +234,7 @@ try {
     await root().getByRole("dialog").getByRole("button", { name: P.actions.resume, exact: true }).click();
   }
   await root().getByRole("button", { name: P.actions.home, exact: true }).click();
-  await page.locator(".home-grid").waitFor();
+  await page.locator(".play-links").waitFor();
   await page.waitForTimeout(200);
   const away = await observed("Home host inactive"); await page.waitForTimeout(2200);
   assert.equal((await observed("Home after real interval")).sidecarRaw, away.sidecarRaw);

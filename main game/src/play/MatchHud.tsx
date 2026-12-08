@@ -347,7 +347,7 @@ export default function MatchHud({
     {config.mode === "ai-battle" && <button type="button" className="hud-tile" onClick={press(actions.togglePause)}><Glyph name={snapshot?.paused ? "play" : "pause"} /><span className="hud-label">{t(snapshot?.paused ? "Resume battle" : "Pause battle")}</span></button>}
     <button type="button" className="hud-tile" disabled={!canResign} onClick={ask("resign")}><Glyph name="flag" /><span className="hud-label">{t("Resign")}</span></button>
     <button type="button" className="hud-tile" onClick={ask("restart")}><Glyph name="again" /><span className="hud-label">{t("Rematch")}</span></button>
-    <button type="button" className="hud-tile" onClick={ask("leave")}><Glyph name="leave" /><span className="hud-label">{t(config.mode === "ai-battle" ? "Back to Showcase" : "Back to Play")}</span></button>
+    <button type="button" className="hud-tile" onClick={ask("leave")}><Glyph name="leave" /><span className="hud-label">{t("Back to Play")}</span></button>
   </>;
 
   // The board's own picker stands its four figures over the far side of the board. A wide stage has room for this one
@@ -483,7 +483,7 @@ export default function MatchHud({
       {pauseOpen && pauseLayer(<MatchPause ref={pauseMenu} config={config} armies={armies} snapshot={snapshot} reducedMotion={reducedMotion} tier={tier}
         backKey={backKey} viewHints={touch ? null : viewHints(device)} blocked={!!confirm} onResume={actions.resume} onExit={() => actions.ask("leave")} onTestSound={actions.testSound} />)}
 
-      {confirm && <MatchConfirm copy={{ ...CONFIRM[confirm], heading: t(confirm === "resign" ? "Resign" : confirm === "restart" ? "Rematch" : config.mode === "ai-battle" ? "Back to Showcase" : "Back to Play") }} backKey={backKey} onCancel={onConfirmCancel} onConfirm={onConfirmAccept} />}
+      {confirm && <MatchConfirm copy={{ ...CONFIRM[confirm], heading: t(confirm === "resign" ? "Resign" : confirm === "restart" ? "Rematch" : "Back to Play") }} backKey={backKey} onCancel={onConfirmCancel} onConfirm={onConfirmAccept} />}
     </div>
   </InputPromptContext.Provider>;
 }

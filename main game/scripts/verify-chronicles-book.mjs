@@ -26,7 +26,7 @@ try {
   });
   await page.goto(process.env.CROWNFALL_TEST_URL || 'http://127.0.0.1:5173/', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.menu-shell[data-boot-state="ready"]', { timeout: 60000 });
-  await page.getByRole('tab', { name: 'Home', exact: true }).click();
+  await page.getByRole('tab', { name: 'Play', exact: true }).click();
   await page.getByRole('button', { name: 'Chronicles', exact: true }).click();
   await wait('open');
   const samples = await page.evaluate(() => window.bookSamples);

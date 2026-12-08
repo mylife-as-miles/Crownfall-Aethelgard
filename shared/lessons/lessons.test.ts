@@ -55,7 +55,7 @@ test("lessons are short: three to six steps on each platform, each line brief, a
   for (const lesson of LESSONS.filter(item => item.runtime === "steps")) {
     for (const platform of lesson.platforms) {
       const steps = lessonSteps(lesson, placeOf(platform, assume));
-      assert.ok(steps.length >= 3 || lesson.id === "chapters" || lesson.id === "showcase", `${lesson.id} on ${platform}: ${steps.length} steps`);
+      assert.ok(steps.length >= 3 || lesson.id === "chapters", `${lesson.id} on ${platform}: ${steps.length} steps`);
       assert.ok(steps.length <= 6, `${lesson.id} on ${platform}: ${steps.length} steps`);
     }
     for (const step of lesson.steps) assert.ok(LESSONS_LINES[lineKey(lesson.id, step.id)]![0].length <= 100, `${lesson.id}.${step.id} is long`);
@@ -72,10 +72,10 @@ test("every step has a how-to line for every input of its platforms, in every la
       assert.doesNotMatch(how, /\{\w+\}/, `${lesson.id}.${step.id} ${input} ${locale} leaves a placeholder`);
     }
   }
-  assert.equal(lessonsHow("welcome.home", "mouse", "es", lessonById("welcome").steps[0]!.demo, "menu.tab.home", text => translate(text, "es")), "Haz clic en Inicio.");
+  assert.equal(lessonsHow("welcome.play", "mouse", "es", lessonById("welcome").steps[0]!.demo, "menu.tab.play", text => translate(text, "es")), "Haz clic en Jugar.");
   assert.equal(lessonsHow("ealdholt.eagle", "mouse", "en", { pointer: "key", key: "G" }, "ealdholt.eagle", text => text), "Press G, or Eagle on the bar below, to fly. G again returns you.");
   assert.equal(lessonsHow("match.flip", "mouse", "en", { pointer: "key", key: "F" }, "match.flip", text => text), "Press F, or click Flip board.");
-  assert.equal(lessonsHow("welcome.home", "gamepad", "en", { pointer: "press" }, "menu.tab.home", text => text, { select: "×" }), "Move to Home and press ×.");
+  assert.equal(lessonsHow("welcome.play", "gamepad", "en", { pointer: "press" }, "menu.tab.play", text => text, { select: "×" }), "Move to Play and press ×.");
   for (const name of Object.values(CONTROL_NAMES)) assert.ok(name.trim().length > 0);
 });
 
@@ -94,26 +94,26 @@ test("a lesson or a step for something missing here is hidden", () => {
   assert.equal(lessonForArea("online", desktop()), null);
   assert.equal(lessonForArea("online", desktop("online"))?.id, "online-duel");
   // The Lessons list: what this build and device offer.
-  assert.deepEqual(listedLessonIds(desktop()), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
-  assert.deepEqual(listedLessonIds(desktop("ealdholt")), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
+  assert.deepEqual(listedLessonIds(desktop()), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "settings"]);
+  assert.deepEqual(listedLessonIds(desktop("ealdholt")), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "settings"]);
 });
 
 test("the step machine opens a step only on its own signal, and Skip step and Skip lesson always work", () => {
   const steps = lessonSteps(lessonById("welcome"), placeOf("desktop", []));
   let state = startSteps("welcome", steps);
-  assert.equal(awaitedSignal(state), "menu.home");
-  state = reduceSteps(state, { type: "signal", signal: "menu.play" });
+  assert.equal(awaitedSignal(state), "menu.play");
+  state = reduceSteps(state, { type: "signal", signal: "menu.settings.general" });
   assert.equal(state.passed, false, "another step's signal does not open this one");
   state = reduceSteps(state, { type: "next" });
   assert.equal(state.index, 0, "next waits for the gate");
-  state = reduceSteps(state, { type: "signal", signal: "menu.home" });
+  state = reduceSteps(state, { type: "signal", signal: "menu.play" });
   assert.equal(state.passed, true);
   assert.equal(awaitedSignal(state), null);
   state = reduceSteps(state, { type: "next" });
   assert.equal(currentLessonStep(state)?.id, "legacy");
   state = reduceSteps(state, { type: "skip-step" });
   assert.deepEqual(state.skipped, ["legacy"]);
-  for (const signal of ["menu.play", "menu.settings", "menu.settings.general"]) { state = reduceSteps(state, { type: "signal", signal }); state = reduceSteps(state, { type: "next" }); }
+  for (const signal of ["menu.settings.general"]) { state = reduceSteps(state, { type: "signal", signal }); state = reduceSteps(state, { type: "next" }); }
   assert.equal(state.outcome, "completed");
   assert.equal(reduceSteps(state, { type: "skip-lesson" }), state, "an ended lesson stays ended");
   const skipped = reduceSteps(startSteps("welcome", steps), { type: "skip-lesson" });
@@ -199,7 +199,7 @@ test("the lessons' menu words are in the menus' translation table, so the Quest 
   assert.equal(lessonsUi("stepOf", "es", { n: 2, total: 5 }), "Paso 2 de 5");
   assert.equal(lessonsUi("showMeLabel", "en", { title: "Welcome" }), "Show me: Welcome");
   // The caption is the line's plain words (its rich-text marks are for the cards: rich-text.ts).
-  assert.equal(lessonsLine("welcome.home", "en"), "Welcome to the hall of Crownfall. Begin at Home, where your house is kept.");
+  assert.equal(lessonsLine("welcome.play", "en"), "On Play, battles begin: against the computer, against a friend, or in the story's Chapters.");
 });
 
 test("the voiced lines stay within the character budget", () => {

@@ -112,8 +112,8 @@ function retained(snapshot, expected) {
 }
 function legacyWrites(snapshot) { return snapshot.writes.filter(write => write.operation === "clear" || /^crownfall\.(legacy|estate)/.test(write.key)); }
 async function enter(page) {
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator(".home-grid").waitFor();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator(".play-links").waitFor();
   await page.getByRole("button", { name: "My Legacy", exact: true }).click();
   await page.locator('.ealdholt-preview[aria-hidden="false"]').waitFor();
 }
@@ -222,7 +222,7 @@ async function main() {
     const pause = root.getByRole("dialog"); await pause.waitFor();
     await pause.getByRole("button", { name: P.actions.resume, exact: true }).click();
     assert.equal(await root.getAttribute("data-ealdholt-paused"), "false");
-    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".home-grid").waitFor();
+    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".play-links").waitFor();
     await enter(page); await step(page, "village");
     observed = await snapshot(page, scope, "Home round trip"); retained(observed, expected); assert.equal(observed.bytes[archiveKey], originalRaw);
     completedRaw = observed.bytes[inheritedKey];
@@ -247,7 +247,7 @@ async function recovery(scope) {
     assert.equal(await root.getAttribute("data-ealdholt-saved"), "false");
     assert.equal(await root.getByRole("button", { name: P.intro.continue, exact: false }).count(), 0);
     await root.getByRole("button", { name: C.retry, exact: true }).click(); await root.getByRole("alert").waitFor();
-    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".home-grid").waitFor();
+    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".play-links").waitFor();
     await enter(page); await root.getByRole("alert").waitFor();
     await root.getByRole("button", { name: C.board, exact: true }).click(); await menuPlay(page);
     const observed = await snapshot(page, scope, "read-only recovery after Home and Play"); retained(observed, expected);
@@ -267,7 +267,7 @@ async function preview() {
     await root.getByRole("button", { name: P.banner.continue, exact: false }).click(); await step(page, "village");
     assert.equal(await root.locator(".ealdholt-household").count(), 0);
     assert.equal(await root.getByRole("button", { name: P.banner.edit, exact: false }).count(), 1);
-    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".home-grid").waitFor();
+    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".play-links").waitFor();
     const observed = await snapshot(page, scope, "preview banner flow and Home"); retained(observed, expected); assert.deepEqual(legacyWrites(observed), []);
     assert.equal(observed.bytes[archiveKey], undefined);
     pass(scope, "visit-only preview banner flow retains all original, estate and existing inherited bytes with zero inherited writes");
@@ -287,7 +287,7 @@ async function rejectedLock() {
     assert.equal(await root.getAttribute("data-ealdholt-saved"), "false");
     assert.equal(await root.getByText(C.saved, { exact: true }).count(), 0);
     await root.getByRole("button", { name: C.retry, exact: true }).click(); await root.getByRole("alert").waitFor();
-    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".home-grid").waitFor();
+    await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".play-links").waitFor();
     await enter(page); await root.getByRole("button", { name: C.board, exact: true }).click(); await menuPlay(page);
     const observed = await snapshot(page, scope, "explicit confirmation and retry refused by Web Locks"); retained(observed, expected);
     assert.deepEqual(legacyWrites(observed), []); assert.equal(observed.bytes[inheritedKey], undefined); assert.equal(observed.bytes[archiveKey], undefined);
@@ -387,7 +387,7 @@ async function conversation() {
     assert.equal(await root.locator(".ealdholt-household").count(), 0);
     await root.getByRole("button", { name: P.actions.pause, exact: true }).click();
     await root.getByRole("dialog").getByRole("button", { name: P.actions.resume, exact: true }).click();
-    await openRole(root, person); await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".home-grid").waitFor();
+    await openRole(root, person); await root.getByRole("button", { name: P.actions.home, exact: true }).click(); await page.locator(".play-links").waitFor();
     await enter(page); await step(page, "village");
     observed = await snapshot(page, scope, "close, Escape unwind, pause and Home round trip"); retained(observed, protectedExpected); assert.equal(observed.bytes[inheritedKey], savedRaw);
     assert.deepEqual(legacyWrites(observed).map(write => [write.operation, write.key]), [["set", inheritedKey]]);

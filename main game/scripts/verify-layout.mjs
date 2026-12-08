@@ -100,14 +100,14 @@ try {
       };
     });
     assert.equal(state.cards.length, 4);
-    assert.equal(state.navigation.length, 6);
-    assert.deepEqual(state.navigation.slice(1, -1).map((button) => button.label), ["Home", "Play", "Showcase", "Settings"]);
+    assert.equal(state.navigation.length, 4);
+    assert.deepEqual(state.navigation.slice(1, -1).map((button) => button.label), ["Play", "Settings"]);
     for (let a = 0; a < state.navigation.length; a++) for (let b = a + 1; b < state.navigation.length; b++) {
       const first = state.navigation[a], second = state.navigation[b];
       assert.ok(first.right <= second.x + 0.5 || second.right <= first.x + 0.5 || first.bottom <= second.y + 0.5 || second.bottom <= first.y + 0.5, `Play nav hit boxes overlap: ${first.label}/${second.label}`);
     }
     assert.ok(state.cards.every((card) => card.visible && card.textFits && card.headingFits));
-    assert.ok(state.cards.every((card) => card.image.width === 2048 && card.image.height === 1143));
+    assert.ok(state.cards.every((card) => card.image.width === 1600 && card.image.height === 893));
     assert.ok(state.scrollableWidth <= 1);
     assert.equal(state.scrollSnapType, "none");
     assert.equal(state.pageOverflow, false);

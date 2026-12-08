@@ -5,7 +5,7 @@ export const SETTINGS_STORAGE_COPY = Object.freeze({
   sessionDescription: 'Device storage is unavailable. Your changes work for this visit. Select to try saving again.',
 });
 
-export const SETTINGS_LICENSE_COPY = 'Project code is MIT licensed. Showcase rules use chess.js (BSD-2-Clause). Font and decoder notices are included with their assets; the chess.js notice is at /licenses/chess-js.txt. Supplied artwork retains its own rights.';
+export const SETTINGS_LICENSE_COPY = 'Project code is MIT licensed. Chess rules use chess.js (BSD-2-Clause). Font and decoder notices are included with their assets; the chess.js notice is at /licenses/chess-js.txt. Supplied artwork retains its own rights.';
 
 /**
  * The arenas' reverb was baked offline with Steam Audio (web/sound-design/rooms); none of its code ships, only the

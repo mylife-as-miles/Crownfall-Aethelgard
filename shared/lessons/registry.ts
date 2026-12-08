@@ -14,12 +14,12 @@
  */
 
 export type LessonId =
-  | "first" | "welcome" | "ealdholt" | "play-setup" | "match" | "chapters" | "chronicles" | "showcase" | "settings"
+  | "first" | "welcome" | "ealdholt" | "play-setup" | "match" | "chapters" | "chronicles" | "settings"
   | "online-duel";
 
 /** Where in the game a lesson is offered. */
 export type LessonArea =
-  | "menu" | "legacy-ealdholt" | "play-setup" | "match" | "match-board" | "chapters" | "chronicles" | "showcase" | "settings"
+  | "menu" | "legacy-ealdholt" | "play-setup" | "match" | "match-board" | "chapters" | "chronicles" | "settings"
   | "online";
 
 export type LessonPlatform = "desktop";
@@ -85,10 +85,8 @@ export const LESSONS: readonly LessonDef[] = Object.freeze([
   // 1. Welcome: the menu, on the first start, after the opening film.
   {
     id: "welcome", area: "menu", milestone: 1, platforms: ["desktop"], runtime: "steps", steps: [
-      step("home", "menu.home", "menu.tab.home", press),
-      step("legacy", "menu.home.legacy", "menu.home.legacy", hover),
       step("play", "menu.play", "menu.tab.play", press),
-      step("settings", "menu.settings", "menu.tab.settings", press),
+      step("legacy", "menu.legacy", "menu.legacy", hover),
       step("lessons", "menu.settings.general", "menu.settings.general", press, { platforms: desktop }),
     ],
   },
@@ -117,14 +115,13 @@ export const LESSONS: readonly LessonDef[] = Object.freeze([
     ],
   },
 
-  // The match: the view, a duel, the pause menu, and replays.
+  // The match: the view, a duel, and the pause menu.
   {
     id: "match", area: "match", milestone: 1, platforms: ["desktop"], runtime: "steps", steps: [
       step("view", "match.view", "match.view", { pointer: "drag" }),
       step("move", "match.moved", null, { pointer: "none" }),
       step("flip", "match.flip", "match.flip", { pointer: "key", key: "F" }),
       step("pause", "match.paused", "match.pause", { pointer: "key", key: "Esc" }),
-      step("replays", "match.resumed", "match.resume", press),
     ],
   },
 
@@ -140,12 +137,6 @@ export const LESSONS: readonly LessonDef[] = Object.freeze([
       step("eras", "chronicles.browse", "chronicles.timeline", press),
       step("record", "chronicles.record", "chronicles.records", press),
       step("back", "chronicles.left", "chronicles.back", press),
-    ],
-  },
-  {
-    id: "showcase", area: "showcase", milestone: 1, platforms: ["desktop"], runtime: "steps", steps: [
-      step("choose", "showcase.browse", "showcase.categories", hover),
-      step("open", "showcase.opened", "showcase.categories", press),
     ],
   },
   {

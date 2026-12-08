@@ -1,6 +1,5 @@
-import { CHRONICLES_MAP } from "../chronicles/content";
 import type {
-  ChapterItem, Direction, HomeContent, HomeDirection, MenuPanel,
+  ChapterItem, Direction, MenuPanel, MenuTab,
   ModalContent, PlayCard, SettingsCategory,
 } from "./types";
 
@@ -14,7 +13,7 @@ export const PLAY_CARDS = [
     label: "Classic",
     subtitle: "Make your opening move.",
     description: "Traditional chess against the computer.",
-    preview: "Choose Eclipse or Violet Night, then play against the computer on desktop or in VR.",
+    preview: "Choose Eclipse or Violet Night, then play against the computer.",
   },
   {
     id: "local-duel",
@@ -23,7 +22,7 @@ export const PLAY_CARDS = [
     label: "Local Duel",
     subtitle: "Share the board.",
     description: "Two players. One device.",
-    preview: "Choose Eclipse or Violet Night, then share one board with another player on desktop or in VR.",
+    preview: "Choose Eclipse or Violet Night, then share one board with another player.",
   },
   {
     id: "chapters",
@@ -45,50 +44,9 @@ export const PLAY_CARDS = [
   },
 ] as const satisfies readonly PlayCard[];
 export const NAV_TABS = [
-  { label: "HOME", panel: null, aria: "Home" },
-  { label: "PLAY", panel: null, aria: "Play" },
-  { label: "SHOWCASE", panel: null, aria: "Showcase" },
-  { label: "SETTINGS", panel: null, aria: "Settings" },
-] as const;
-
-// The tall tile occupies both rows. Returning right restores the last right
-// tile; outer edges clamp rather than wrapping across an unrelated cell.
-export function getNextHomeTile(
-  current: number,
-  direction: HomeDirection,
-  lastRightIndex = 1,
-): number {
-  if (direction === "left") return 0;
-  if (direction === "right")
-    return current === 0 ? (lastRightIndex === 2 ? 2 : 1) : current;
-  if (direction === "up") return current === 2 ? 1 : current;
-  return current === 1 ? 2 : current;
-}
-
-// Supplied Home artwork opens implemented destinations; Herald Board remains an information panel.
-export const HOME_CONTENT: HomeContent = [
-  {
-    id: "feature",
-    title: "My Legacy",
-    imageSrc: "/assets/home/my-legacy.webp",
-    action: "legacy",
-    destination: "legacy",
-  },
-  {
-    id: "upper",
-    title: "Chronicles",
-    imageSrc: CHRONICLES_MAP.src,
-    imageFit: "contain",
-    action: "chronicles",
-    destination: "chronicles",
-  },
-  {
-    id: "lower",
-    title: "Herald Board",
-    imageSrc: "/assets/home/herald-board.webp",
-    action: "herald",
-  },
-];
+  { id: "play", label: "PLAY", aria: "Play" },
+  { id: "settings", label: "SETTINGS", aria: "Settings" },
+] as const satisfies readonly { id: MenuTab; label: string; aria: string }[];
 
 export const CHAPTER_COLUMNS = 5;
 const artwork = ["new", "resume", "load", "browse"] as const;
@@ -131,11 +89,6 @@ export function getNextChapter(index: number, direction: Direction, preferredCol
   return Math.min(nextRow * CHAPTER_COLUMNS + preferredColumn, CHAPTERS.length - 1);
 }
 
-export const SHOWCASE_CATEGORIES = [
-  { id: "battles", title: "AI BATTLES", label: "AI Battles", status: "Live exhibition", description: "Watch the board come alive.", art: "/assets/environments/card-new.webp" },
-  { id: "arenas", title: "ARENAS", label: "Arenas", status: "Match environments", description: "Choose the setting for every move.", art: "/assets/environments/card-browse.webp" },
-  { id: "replays", title: "MATCH REPLAYS", label: "Match Replays", status: "Saved on this device", description: "Return to the turning point.", art: "" },
-] as const;
 export const ARENAS = [
   { label: "Arena 01", source: "/assets/environments/card-new.webp", alt: "Luminous ruined landscape with a ferris wheel" },
   { label: "Arena 02", source: "/assets/environments/card-resume.webp", alt: "Blue gateway and floating architecture" },
@@ -163,10 +116,5 @@ export function getModalContent(
     description: "Chapter gameplay is not connected in this build.",
     note: "This is a chapter-selection preview. Campaign progress and unlocks are not recorded.",
   };
-  if (panel === "quit") return { title: "Return to Home?", description: "Your menu preferences stay on this device." };
-  const home = HOME_CONTENT.find((item) => item.action === panel);
-  return {
-    title: home?.title || "Crownfall",
-    description: home?.destination ? "" : panel === "legacy" ? "Legacy profiles are unavailable in this build." : "The herald board is unavailable in this build.",
-  };
+  return { title: "Crownfall", description: "" };
 }

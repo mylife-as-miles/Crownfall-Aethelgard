@@ -22,14 +22,6 @@ export { LESSON_LOCALES as LESSONS_LOCALES };
 /** What George says in each step (its caption), by `<lesson>.<step>`. */
 export const LESSONS_LINES: Readonly<Record<string, Six>> = {
   // Welcome
-  "welcome.home": [
-    "Welcome to the hall of Crownfall. Begin at *Home*, where your house is kept.",
-    "Bienvenido a la sala de Crownfall. Empieza por *Inicio*, donde se guarda tu casa.",
-    "Bienvenue dans la grande salle de Crownfall. Commencez par *Accueil*, où votre maison est gardée.",
-    "欢迎来到 Crownfall 的大厅。从“*主页*”开始，那里守护着你的家族。",
-    "Crownfallの広間へようこそ。まずは「*ホーム*」へ。あなたの家がそこにあります。",
-    "Welcome to Crownfall hall. Start for *Home*, where dem keep your house.",
-  ],
   "welcome.legacy": [
     "*My Legacy* is House Ealdholt: watch your village unseen, bend time and weather, follow its people.",
     "*Mi legado* es House Ealdholt: vela por tu aldea sin ser visto, domina su tiempo y su clima, sigue a su gente.",
@@ -45,14 +37,6 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "在“*开始游戏*”里展开战斗：对战电脑、对战朋友，或进入故事的章节。",
     "「*プレイ*」で戦いが始まります。コンピューターと、友人と、あるいは物語のチャプターで。",
     "For *Play*, battle dey start: against computer, against your friend, or inside di story Chapters.",
-  ],
-  "welcome.settings": [
-    "*Showcase* lets you watch the board come alive. *Settings* keeps your language, comfort and sound.",
-    "*Exhibición* te deja ver cómo cobra vida el tablero. *Ajustes* guarda tu idioma, tu comodidad y el sonido.",
-    "La *Vitrine* vous montre l’échiquier prendre vie. Les *Paramètres* gardent votre langue, votre confort et le son.",
-    "“*展示*”让你看到棋盘焕发生机。“*设置*”里有语言、舒适度与声音。",
-    "「*ショーケース*」では盤が動き出す様子を見られます。「*設定*」には言語、快適さ、音があります。",
-    "*Showcase* go show you as di board dey come alive. *Settings* hold your language, comfort and sound.",
   ],
   "welcome.lessons": [
     "In *General*, every lesson waits, whenever you want to hear one again.",
@@ -193,15 +177,7 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "いつでも一時停止できます。設定、やり直し、あるいは退出も。",
     "Pause anytime you need: settings, fresh start, or di way out.",
   ],
-  "match.replays": [
-    "Every battle is kept. Watch it again in *Showcase*, under *Match Replays*.",
-    "Cada batalla se guarda. Vuelve a verla en *Exhibición*, en *Repeticiones*.",
-    "Chaque bataille est gardée. Revoyez-la dans la *Vitrine*, sous *Rediffusions*.",
-    "每场战斗都会保存。在“*展示*”的“*对局回放*”里重看。",
-    "すべての戦いは残ります。「*ショーケース*」の「*対局リプレイ*」でもう一度見られます。",
-    "Dem dey keep every battle. Watch am again for *Showcase*, under *Watch matches again*.",
-  ],
-  // Chapters, Chronicles, Showcase, Settings
+  // Chapters, Chronicles, Settings
   "chapters.prologue": [
     "The story is told in chapters. It begins with the *Prologue*.",
     "La historia se cuenta en capítulos. Empieza con el *prólogo*.",
@@ -241,22 +217,6 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "想离开时就离开，历史会等着你。",
     "いつでも戻れます。歴史はあなたを待っています。",
     "Comot anytime you like. Di history go wait for you.",
-  ],
-  "showcase.choose": [
-    "*Showcase* is for watching: AI battles, the arenas, and your saved replays.",
-    "*Exhibición* es para mirar: batallas de IA, las arenas y tus repeticiones guardadas.",
-    "La *Vitrine*, c’est pour regarder : batailles d’IA, arènes, et vos rediffusions.",
-    "“*展示*”用来观赏：电脑对战、竞技场，以及你保存的回放。",
-    "「*ショーケース*」は見るための場所。AI対戦、アリーナ、保存したリプレイがあります。",
-    "*Showcase* na for watching: computer battles, di arenas, and di matches wey you save.",
-  ],
-  "showcase.open": [
-    "Open one to begin.",
-    "Abre una para empezar.",
-    "Ouvrez-en une pour commencer.",
-    "打开一项开始吧。",
-    "どれかを開いて始めましょう。",
-    "Open one make you start.",
   ],
   "settings.general": [
     "Open *General*: your language and every lesson are there.",
@@ -318,7 +278,6 @@ export const LESSONS_TITLES: Readonly<Record<LessonId, Six>> = {
   match: ["In the battle", "En la batalla", "Dans la bataille", "战斗之中", "戦いの中で", "Inside di battle"],
   chapters: ["Chapters", "Capítulos", "Chapitres", "章节", "チャプター", "Chapters"],
   chronicles: ["Chronicles", "Crónicas", "Chroniques", "编年史", "年代記", "Chronicles"],
-  showcase: ["Showcase", "Exhibición", "Vitrine", "展示", "ショーケース", "Showcase"],
   settings: ["Settings", "Ajustes", "Paramètres", "设置", "設定", "Settings"],
   "online-duel": ["Online Duel", "Duelo en línea", "Duel en ligne", "在线对战", "オンライン対戦", "Online Duel"],
 };
@@ -333,12 +292,12 @@ export const LESSONS_SUMMARIES: Readonly<Record<LessonId, Six>> = {
     "Di board itself: your first moves, one duel and checkmate.",
   ],
   welcome: [
-    "Find your way around: Home, Play, Showcase and Settings.",
-    "Oriéntate: Inicio, Jugar, Exhibición y Ajustes.",
-    "Repérez-vous : Accueil, Jouer, Vitrine et Paramètres.",
-    "熟悉大厅：主页、开始游戏、展示和设置。",
-    "広間の案内。ホーム、プレイ、ショーケース、設定。",
-    "Know your way: Home, Play, Showcase and Settings.",
+    "Find your way around Play and Settings.",
+    "Oriéntate en Jugar y Ajustes.",
+    "Repérez-vous dans Jouer et Paramètres.",
+    "熟悉开始游戏和设置。",
+    "プレイと設定の案内。",
+    "Know your way around Play and Settings.",
   ],
   ealdholt: [
     "Watch over your village: time, the sky, your people, the eagle and the map.",
@@ -379,14 +338,6 @@ export const LESSONS_SUMMARIES: Readonly<Record<LessonId, Six>> = {
     "这片土地的历史，一个时代接一个时代。",
     "この地の歴史を、時代ごとに。",
     "Di history of dis land, era by era.",
-  ],
-  showcase: [
-    "AI battles, the arenas and your saved replays.",
-    "Batallas de IA, las arenas y tus repeticiones guardadas.",
-    "Batailles d’IA, arènes et vos rediffusions.",
-    "电脑对战、竞技场与已保存的回放。",
-    "AI対戦、アリーナ、保存したリプレイ。",
-    "Computer battles, di arenas and di matches wey you save.",
   ],
   settings: [
     "Language, comfort, sound, and every lesson.",
@@ -471,7 +422,7 @@ export const LESSONS_HOW_TEMPLATES: Readonly<Record<HowKind, Readonly<Record<Les
 
 /** A target's name as the screen shows it (English source; the menus' table translates it where it has a row). */
 export const CONTROL_NAMES: Readonly<Record<string, string>> = {
-  "menu.tab.home": "Home", "menu.home.legacy": "My Legacy", "menu.tab.play": "Play", "menu.tab.settings": "Settings", "menu.settings.general": "General",
+  "menu.legacy": "My Legacy", "menu.tab.play": "Play", "menu.tab.settings": "Settings", "menu.settings.general": "General",
   "ealdholt.eagle": "Eagle", "ealdholt.map": "Map", "ealdholt.views": "Views", "ealdholt.quest.tray": "Views", "ealdholt.quest.eagle": "Eagle",
   "ealdholt.quest.walk": "Walk",
   "setup.start": "Start match", "match.flip": "Flip board", "match.pause": "Pause", "match.resume": "Resume",
@@ -505,12 +456,9 @@ export const LESSONS_HOW: Readonly<Record<string, Readonly<Partial<Record<Lesson
     controllers: ["Flick the right stick left or right.", "Mueve el stick derecho a izquierda o derecha.", "Poussez le stick droit à gauche ou à droite.", "向左或向右拨动右摇杆。", "右スティックを左右に倒してください。", "Flick di right stick go left or right."],
   },
   "match.move": { any: ["Play any move on the board.", "Haz cualquier jugada en el tablero.", "Jouez n’importe quel coup sur l’échiquier.", "在棋盘上走任意一步。", "盤上で好きな一手を指してください。", "Play any move for di board."] },
-  "match.replays": { any: ["Choose Resume to finish the lesson.", "Elige Reanudar para terminar la lección.", "Choisissez Reprendre pour terminer la leçon.", "选择“继续”以结束本课。", "「再開」を選ぶとレッスンが終わります。", "Choose Continue from here to finish di lesson."] },
   "chapters.prologue": { any: ["Move along the chapters.", "Recorre los capítulos.", "Parcourez les chapitres.", "浏览各个章节。", "チャプターを見てまわってください。", "Move along di chapters."] },
   "chronicles.eras": { any: ["Choose another era on the timeline.", "Elige otra era en la línea del tiempo.", "Choisissez une autre époque sur la frise.", "在时间轴上选择另一个时代。", "年表で別の時代を選んでください。", "Choose another era for di timeline."] },
   "chronicles.record": { any: ["Choose a record.", "Elige un registro.", "Choisissez un récit.", "选择一则记录。", "記録を選んでください。", "Choose one record."] },
-  "showcase.choose": { any: ["Move along the choices.", "Recorre las opciones.", "Parcourez les choix.", "浏览各个选项。", "項目を見てまわってください。", "Move along di choices."] },
-  "showcase.open": { any: ["Open AI Battles, Arenas or Match Replays.", "Abre Batallas de IA, Arenas o Repeticiones.", "Ouvrez Batailles d’IA, Arènes ou Rediffusions.", "打开电脑对战、竞技场或对局回放。", "AI対戦、アリーナ、対局リプレイのどれかを開いてください。", "Open Computer battles, Arenas or Watch matches again."] },
   "online-duel.share": { any: ["Read the code to your friend.", "Lee el código a tu amigo.", "Lisez le code à votre ami.", "把代码念给朋友。", "コードを友人に伝えてください。", "Read di code give your friend."] },
 };
 

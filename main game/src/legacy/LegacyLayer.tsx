@@ -78,8 +78,8 @@ interface Attempt {
  * environment is never rebuilt on a Home round trip. Once it has faded out it
  * goes dormant (content-visibility: hidden), so the menu does no style or
  * layout work for the hidden screen. An error boundary keeps any Legacy
- * failure inside this layer: Home and Play keep working, and the layer offers
- * Retry and Return to Home.
+ * failure inside this layer: Play remains available, and the layer offers
+ * Retry and Back to Play.
  */
 export const LegacyLayer = forwardRef<LegacyScreenHandle, LegacyLayerProps>(function LegacyLayer({ active, reducedMotion, quality, onBack, onPlay, onAudioToastSafetyChange, onAudioSuspensionChange, environmentAudioOutput }, ref) {
   const [fadedOut, setFadedOut] = useState(false);

@@ -1,15 +1,14 @@
 import { Component, type KeyboardEvent, type ReactNode } from "react";
 
-interface ShowcaseBoundaryProps {
+interface ScreenBoundaryProps {
   children: ReactNode;
   onBack(): void;
-  /** What could not be opened; defaults to the Showcase viewer. */
-  title?: string;
-  message?: string;
+  title: string;
+  message: string;
 }
 
-/** A failed optional chunk (the Showcase viewer or the match) must leave the rest of the menu usable. */
-export default class ShowcaseBoundary extends Component<ShowcaseBoundaryProps, { failed: boolean }> {
+/** A failed lazy screen must leave the rest of the menu usable. */
+export default class ScreenBoundary extends Component<ScreenBoundaryProps, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   // Escape leaves too: over a match the menu's own key handler stands aside.
@@ -21,7 +20,7 @@ export default class ShowcaseBoundary extends Component<ShowcaseBoundaryProps, {
   };
   render() {
     if (!this.state.failed) return this.props.children;
-    const { title = "Showcase could not be opened", message = "The rest of the menu is available. Reload to try the Showcase viewer again." } = this.props;
+    const { title, message } = this.props;
     return <section role="alert" onKeyDown={this.keyDown} style={{ position: "absolute", inset: 0, display: "grid", placeContent: "center", textAlign: "center", gap: "1rem", color: "#d8c79f" }}>
       <h1 style={{ fontWeight: 500, color: "#d69d43" }}>{title}</h1>
       <p>{message}</p>

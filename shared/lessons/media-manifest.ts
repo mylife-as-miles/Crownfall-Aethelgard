@@ -21,10 +21,6 @@ const drawn = (file: string, alt: string, focus?: readonly [number, number]): Le
 
 /** Every step's media, by `<lesson>.<step>`. A step missing here has none. */
 export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.freeze({
-  "welcome.home": clip("welcome-home", "The pointer presses Home in the menu's top bar.", [0.3, 0.12]),
-  "welcome.legacy": drawn("welcome-legacy", "A drawn plate: the My Legacy tile lit, with a crowned shield, and the pointer resting on it.", [0.35, 0.5]),
-  "welcome.play": clip("welcome-play", "The pointer presses Play in the menu's top bar, and the Play page opens.", [0.4, 0.12]),
-  "welcome.settings": clip("welcome-settings", "The pointer presses Settings in the menu's top bar, and the Settings tiles appear.", [0.6, 0.12]),
   "welcome.lessons": clip("settings-general", "In Settings, the pointer presses General, where the Lessons list is.", [0.3, 0.45]),
 
   "ealdholt.time": drawn("ealdholt-time", "A drawn plate: under Time, a finger picks a faster speed for the day.", [0.5, 0.45]),
@@ -45,7 +41,6 @@ export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.f
   "match.move": clip("match-move", "A pawn is picked up and set down on an enemy pawn, and their duel begins.", [0.5, 0.55]),
   "match.flip": clip("match-flip", "The F key flips the board to the other side.", [0.5, 0.5]),
   "match.pause": clip("match-pause", "The Esc key opens the pause menu.", [0.5, 0.5]),
-  "match.replays": clip("match-replays", "In the pause menu, the pointer presses Resume and the match goes on.", [0.5, 0.5]),
 
   "chapters.prologue": clip("chapters-browse", "The pointer moves along the chapters.", [0.5, 0.5]),
   "chapters.back": clip("chapters-back", "The pointer presses Back to leave Chapters.", [0.1, 0.1]),
@@ -54,8 +49,6 @@ export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.f
   "chronicles.record": clip("chronicles-record", "On the era's timeline, the pointer opens a record.", [0.3, 0.85]),
   "chronicles.back": clip("chronicles-back", "The pointer presses Back to leave Chronicles.", [0.1, 0.1]),
 
-  "showcase.choose": clip("showcase-choose", "The pointer moves along the Showcase choices.", [0.5, 0.5]),
-  "showcase.open": clip("showcase-open", "The pointer opens Arenas in Showcase.", [0.5, 0.5]),
 
   "settings.general": clip("settings-general", "The pointer presses the General tile in Settings.", [0.3, 0.45]),
   "settings.language": clip("settings-language", "The pointer changes the menu's language in Settings.", [0.5, 0.5]),

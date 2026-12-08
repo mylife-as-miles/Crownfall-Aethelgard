@@ -9,7 +9,7 @@
 // Back and Forward, marks and a note made by selection and by a paragraph number, the
 // notebook and its export, the book whose leaves turn (buttons, arrow keys, links, the end
 // page), the page settings, search, the chronology, Escape back to the Atlas, the record
-// doorway, an article's game played in Showcase and Back to the article, a narrow window and the
+// doorway, an article's game played in Match Replays and Back to the article, a narrow window and the
 // Year 12 books that open after the Prologue; then the same
 // reader as the Quest headset projects it; then, with motion on, the library's entrance (the doors,
 // the hall, the shelf; a key or click going straight in; the doors closing on leaving; a narrow
@@ -49,8 +49,8 @@ const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("crownf
 const shot = (name) => page.screenshot({ path: `${directory}/${name}.png` });
 
 await check("Chronicles opens from Home with its encyclopedia doorway", async () => {
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator('.home-tile[aria-label="Chronicles"]').click();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator('[data-play-link="chronicles"]').click();
   await page.locator(".chronicles-screen").waitFor();
   await page.locator(".chronicles-encyclopedia-open").waitFor();
 });
@@ -318,7 +318,7 @@ await check("a nation's record opens that nation's shelf", async () => {
   assert.equal(await room.count(), 0);
 });
 
-await check("an article with a game plays it in Showcase, and Back returns to the article", async () => {
+await check("an article with a game plays it in Match Replays, and Back returns to the article", async () => {
   await page.locator(".chronicles-encyclopedia-open").click();
   await room.waitFor();
   await page.locator(".enc-search input").fill("Knight's Harrow lantern fee");
@@ -332,9 +332,9 @@ await check("an article with a game plays it in Showcase, and Back returns to th
   await shot("16-watch-article");
   await watch.click();
   await page.locator(".showcase-detail--replays").waitFor({ timeout: 60000 });
-  assert.equal(await room.count(), 0, "the reader gave way to Showcase");
+  assert.equal(await room.count(), 0, "the reader gave way to Match Replays");
   await page.waitForTimeout(1500);
-  await shot("17-watch-showcase");
+  await shot("17-watch-replay");
   await page.locator("body").press("Escape");
   await waitTitle("The Knight's Harrow");
   assert.equal(await page.locator(".pg-watch").count(), 1, "back on the article that played it");
@@ -371,8 +371,8 @@ await check("the Year 12 books stand on the Aethelgard shelf only once the Prolo
   await page.evaluate(() => localStorage.setItem("crownfall.story.progress.v1", JSON.stringify({ version: 1, prologue: { state: "completed", completedAt: new Date().toISOString() } })));
   await page.reload();
   await waitForBootReady(page, { timeout: 300000 });
-  await page.getByRole("tab", { name: "Home", exact: true }).click();
-  await page.locator('.home-tile[aria-label="Chronicles"]').click();
+  await page.getByRole("tab", { name: "Play", exact: true }).click();
+  await page.locator('[data-play-link="chronicles"]').click();
   await page.locator(".chronicles-encyclopedia-open").click();
   await page.locator('.enc-shelf[data-shelf="aethelgard"]').click();
   await page.locator('.bk[data-book="aeth-high-seat"]').waitFor({ timeout: 30000 });
@@ -558,8 +558,8 @@ const closeReader = async (target) => {
 await check("entrance: Chronicles opens with motion on", async () => {
   await motion.goto(target.href);
   await waitForBootReady(motion, { timeout: 300000 });
-  await motion.getByRole("tab", { name: "Home", exact: true }).click();
-  await motion.locator('.home-tile[aria-label="Chronicles"]').click();
+  await motion.getByRole("tab", { name: "Play", exact: true }).click();
+  await motion.locator('[data-play-link="chronicles"]').click();
   await motion.waitForFunction(() => ["ready", "flat", "failed"].includes(document.querySelector(".chronicles-screen")?.dataset.load), undefined, { timeout: 120000 });
 });
 
@@ -1031,8 +1031,8 @@ await check("fallback: with WebGL refused to the hall, the CSS doors and the rea
   });
   await plain.goto(target.href);
   await waitForBootReady(plain, { timeout: 300000 });
-  await plain.getByRole("tab", { name: "Home", exact: true }).click();
-  await plain.locator('.home-tile[aria-label="Chronicles"]').click();
+  await plain.getByRole("tab", { name: "Play", exact: true }).click();
+  await plain.locator('[data-play-link="chronicles"]').click();
   await plain.locator(".chronicles-encyclopedia-open").waitFor();
   await plain.waitForFunction(() => document.querySelector(".chronicles-screen")?.dataset.libraryHall === "failed", undefined, { timeout: 120000 });
   await plain.locator(".chronicles-encyclopedia-open").click();

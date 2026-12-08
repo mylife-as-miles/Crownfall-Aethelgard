@@ -42,9 +42,9 @@ try {
     await page.goto(url.href);
     await waitForBootReady(page, { timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.getByRole('tab', { name: 'Home', exact: true }).click();
+    await page.getByRole('tab', { name: 'Play', exact: true }).click();
     await waitForMenuIdle(page);
-    await page.locator('.home-tile[aria-label="Chronicles"]').click();
+    await page.locator('[data-play-link="chronicles"]').click();
     await page.waitForFunction(() => document.querySelector('.menu-transition-live .chronicles-screen')?.dataset.load === 'flat');
     await waitForMenuIdle(page);
     const screen = page.locator('.menu-transition-live .chronicles-screen');
@@ -76,8 +76,8 @@ try {
     }
     await screen.getByRole('button', { name: 'Back', exact: true }).click();
     await waitForMenuIdle(page);
-    assert.equal(await page.locator('.home-tile[aria-label="Chronicles"]').isVisible(), true);
-    evidence.checks.push({ viewport, passed: true, message: CHRONICLES_LOAD_FAILURE, record: record.id, back: 'entry -> focus -> Home', layout, capture });
+    assert.equal(await page.locator('[data-play-link="chronicles"]').isVisible(), true);
+    evidence.checks.push({ viewport, passed: true, message: CHRONICLES_LOAD_FAILURE, record: record.id, back: 'entry -> focus -> Play', layout, capture });
     await page.close();
   }
   assert.deepEqual(evidence.errors, [], 'no unexpected browser errors');
