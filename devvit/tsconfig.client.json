@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "customConditions": ["browser"],
+    "paths": {
+      "chess.js": ["./node_modules/chess.js"],
+      "three": ["../main game/node_modules/@types/three"],
+      "three/*": ["../main game/node_modules/@types/three/*"]
+    }
+  },
+  "include": ["src/client"]
+}
