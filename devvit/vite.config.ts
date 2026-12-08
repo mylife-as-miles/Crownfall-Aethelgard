@@ -1,8 +1,8 @@
 import { devvit } from '@devvit/start/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { packageDesktopPost } from './scripts/desktop-post.ts';
 
 export default defineConfig({
-  plugins: [react(), devvit()],
-  resolve: { dedupe: ['chess.js'] },
+  plugins: [react(), devvit(), packageDesktopPost()],
 });

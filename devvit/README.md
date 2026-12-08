@@ -1,25 +1,30 @@
 # Crownfall Aethelgard on Devvit Web
 
-The Reddit webview opens a 2D board in expanded mode. Classic plays against Crownfall’s existing computer engine. Local Duel lets two players share a device. The desktop renderer and story screens run in the desktop app.
+The **Play chess** button on a Reddit post opens Crownfall’s 3D desktop app in an expanded webview. Devvit serves the desktop build and its models, arenas, animations and audio from the same origin. The server handles the moderator menu action that creates a playable post.
 
-The webview bundles the board, computer worker, fonts and artwork on one origin. Matches run in the browser for the current session. The server handles the moderator menu action that creates a playable post.
+Classic, the local two-player modes, First Lesson and Settings run in the webview. Online Duel remains visible as unavailable because the desktop transport requires external Supabase connections.
 
 ## Build and inspect locally
 
-Use Node.js 24. From the repository root, install the Devvit package and build it.
+Use Node.js 24. From the repository root, install the desktop and Devvit dependencies, then prepare the original arena and army assets.
 
 ```sh
+npm run setup
 npm ci --prefix devvit
+node scripts/install-look-release.mjs
+node scripts/prepare-devvit-desktop.mjs
+```
+
+The look installer uses the pinned GitHub release. If you already have its archive, use `node scripts/install-look-release.mjs --zip /path/to/crownfall-360-panorama-arenas.zip`. The preparation script needs network access the first time it downloads the original remote models and audio.
+
+```sh
 npm run build --prefix devvit
 npm run preview --prefix devvit
 ```
 
-Open `http://127.0.0.1:4174/splash.html` to try the web client. The build writes `dist/client` and `dist/server` under `devvit/`. For type checking, run the repository setup first so TypeScript can resolve the desktop type declarations used by the shared engine.
+Open `http://127.0.0.1:4174/splash.html` and select **Play chess**. The build writes `dist/client` and `dist/server` under `devvit/`. It uses `devvit/.build/desktop` for the intermediate desktop build, so the usual desktop preview can run separately.
 
-```sh
-npm run setup
-npm run typecheck --prefix devvit
-```
+To package an existing `npm --prefix 'main game' run build -- --mode devvit` output, run `npm run package:desktop --prefix devvit`. Use the `CROWNFALL_DEVVIT_DESKTOP_DIST` environment variable if the desktop build is in a different directory.
 
 ## Test inside Reddit
 
@@ -30,4 +35,4 @@ npx devvit login
 npx devvit playtest r/YOUR_TEST_SUBREDDIT
 ```
 
-Playtest installs or updates the app on that subreddit. From the subreddit’s moderator menu, choose **Create a Crownfall post**. Open the post and choose **Play chess** to expand the board.
+Playtest installs or updates the app on that subreddit. From the subreddit’s moderator menu, choose **Create a Crownfall post**. Open the post and choose **Play chess** to expand the game. Restart playtest after changing desktop game code to rebuild its bundle.
