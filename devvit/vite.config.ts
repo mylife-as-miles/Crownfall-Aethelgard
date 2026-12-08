@@ -4,5 +4,6 @@ import { defineConfig } from 'vite';
 import { packageDesktopPost } from './scripts/desktop-post.ts';
 
 export default defineConfig({
+  base: './',
   plugins: [react(), devvit(), packageDesktopPost()],
 });

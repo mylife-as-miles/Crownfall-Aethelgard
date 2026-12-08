@@ -11,7 +11,7 @@
     "build": "node scripts/build.mjs",
     "package:desktop": "vite build",
     "typecheck": "tsc -p tsconfig.client.json && tsc -p tsconfig.server.json",
-    "dev": "devvit playtest",
+    "dev": "npm run build && devvit playtest",
     "preview": "python3 -m http.server --bind 127.0.0.1 --directory dist/client 4174"
   },
   "dependencies": {

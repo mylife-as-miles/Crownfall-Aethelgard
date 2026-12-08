@@ -32,7 +32,7 @@ The [Devvit Web overview](https://developers.reddit.com/docs/capabilities/devvit
 
 ```sh
 npx devvit login
-npx devvit playtest r/YOUR_TEST_SUBREDDIT
+npm run dev -- r/YOUR_TEST_SUBREDDIT
 ```
 
-Playtest installs or updates the app on that subreddit. From the subreddit’s moderator menu, choose **Create a Crownfall post**. Open the post and choose **Play chess** to expand the game. Restart playtest after changing desktop game code to rebuild its bundle.
+The command builds the complete client before playtest installs or updates the app on the subreddit. From the subreddit’s moderator menu, choose **Create a Crownfall post**. Open the post and choose **Play chess** to expand the game. Restart playtest after changing the code to rebuild its bundle.

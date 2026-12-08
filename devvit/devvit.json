@@ -20,7 +20,7 @@
       }
     ]
   },
-  "scripts": { "dev": "npm run build -- --watch", "build": "npm run build" },
+  "scripts": { "build": "npm run build" },
   "additionalSourceRoots": ["../main game", "../shared", "../web", "../scripts"],
   "sourceIgnores": ["dist/", ".build/", "/public/", "artifacts/", "test-results/"]
 }
