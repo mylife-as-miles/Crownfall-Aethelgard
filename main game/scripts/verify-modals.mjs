@@ -142,7 +142,8 @@ try {
   await toPlay(page);
   await openCategory(page, "Audio");
   const volume = page.getByRole("slider", { name: /^Master Volume$/i }); await volume.focus(); await volume.press("ArrowRight");
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("crownfall.main-game.preferences")).volume), 66);
+  assert.equal(await volume.inputValue(), "66");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("crownfall.main-game.preferences")).volume === 66);
   assert.equal(await dialog(page).evaluate((node) => node.open), false); await leaveSettings(page);
   record("Content clicks/drags stay open while a real backdrop click cancels; Settings still save their immediate preference changes without an invented Apply modal");
   await page.close();
