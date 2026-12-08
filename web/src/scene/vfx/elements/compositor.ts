@@ -8,7 +8,7 @@
  * back over the frame as its own draw. The match's bloom and grade then run once over all of it.
  *
  * Only for the match's own camera, into a 2D target the match drew (the arena's half-float scene target, or the
- * composer's): never to the canvas itself (the Low preset, safe rendering), in a headset, under an override material
+ * composer's): never to the canvas itself (the Low preset, safe rendering), under an override material
  * (a depth pass), or into a cube. There it draws nothing and the frame is as it was.
  */
 import * as THREE from "three";
@@ -154,7 +154,7 @@ export class ElementsCompositor {
     const target = renderer.getRenderTarget();
     const kind = target as unknown as { isWebGLCubeRenderTarget?: boolean; isWebGL3DRenderTarget?: boolean; isWebGLArrayRenderTarget?: boolean } | null;
     if (!target || kind?.isWebGLCubeRenderTarget || kind?.isWebGL3DRenderTarget || kind?.isWebGLArrayRenderTarget) return;
-    if (renderer.xr.isPresenting || scene.overrideMaterial || !(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
+    if (scene.overrideMaterial || !(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
     if (!this.client.wants(camera)) return;
     const width = target.width, height = target.height;
     const source = this.framebufferOf(target);

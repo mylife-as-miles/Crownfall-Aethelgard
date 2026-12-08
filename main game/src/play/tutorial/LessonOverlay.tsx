@@ -5,8 +5,7 @@
  * and a prompt row (Hear it again, Skip step, Skip lesson; Begin the battle at the end) that answers the pad (Y, X, B;
  * A to begin) and the keys (H, N; Enter to begin) as well as the pointer.
  *
- * It lives inside the match's `.match-xr-overlay`, so in a headset the match's own XR HUD panel (dom-vr-panel.ts) draws
- * it ahead of the board and passes presses to these very buttons: one panel, no second one competing for the rays. The
+ * The match overlay displays these controls above the board.
  * panel draws this markup as a picture, so the card keeps its own solid glass backing there (in Mixed Reality too).
  */
 import { useEffect, useState } from "react";

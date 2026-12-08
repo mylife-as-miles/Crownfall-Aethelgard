@@ -1,5 +1,4 @@
-# Typechecks, every unit suite and the menu/Legacy sync checks, on each pull request and on pushes to main.
-# Browser, headset and build checks stay manual (see AGENTS.md and docs/GAME_AUDIT_FIX_PLAN.md).
+# Desktop build, unit tests and asset checks on pull requests and pushes to main.
 name: Checks
 
 on:
@@ -31,21 +30,13 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             main game/package-lock.json
-            main-game-vr/package-lock.json
             web/package-lock.json
 
-      - name: Install the three packages
+      - name: Install desktop dependencies
         run: npm run setup
 
-      # The Quest app's copies of the desktop assets are generated and git-ignored; the Quest build makes them,
-      # and the sync check reads them.
-      - name: Generate the Quest asset copies
-        run: |
-          node --input-type=module -e "const m = await import('./scripts/sync-menu-assets.mjs'); await m.syncMenuAssets();"
-          node scripts/sync-legacy-environment-assets.mjs
-
-      - name: Typecheck desktop and Quest
-        run: npm run typecheck
+      - name: Build desktop
+        run: npm run build
 
       - name: Unit tests
         run: npm run test:all

@@ -87,7 +87,7 @@ test('fresh authoring refuses old approval claims, wrong release identity and ch
 });
 
 test('clearance override cannot relabel a prior source-bound CLI input',()=>{
- const result=spawnSync(process.execPath,[resolve(repository,'main-game-vr/node_modules/tsx/dist/cli.mjs'),resolve(repository,'scripts/characters/build-village-life-sites.mts'),'--clearance-height','3.5'],{encoding:'utf8',timeout:30000});
+ const result=spawnSync(process.execPath,[resolve(repository,'node_modules/tsx/dist/cli.mjs'),resolve(repository,'scripts/characters/build-village-life-sites.mts'),'--clearance-height','3.5'],{encoding:'utf8',timeout:30000});
  assert.notEqual(result.status,0);assert.match(result.stderr,/requires explicit --bootstrap-candidate/);
 });
 

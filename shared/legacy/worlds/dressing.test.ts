@@ -2,7 +2,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as DESKTOP from '../../../main game/node_modules/three/build/three.module.js';
-import * as QUEST from '../../../main-game-vr/node_modules/three/build/three.module.js';
 import { getBannerholdBlueprint } from '../environment/blueprint';
 import { environmentFixture } from '../environment/fixtures';
 import { atlasTile, HERALDRY_ATLAS_SIZE } from '../environment/heraldry/atlas';
@@ -21,7 +20,7 @@ import { HERALDRY as TEMPLE } from './golden-temple/banners';
 import { HERALDRY as MONOLITH } from './monolithwilds/banners';
 
 type Three = typeof DESKTOP;
-const RUNTIMES: [string, Three][] = [['desktop', DESKTOP], ['quest', QUEST as unknown as Three]];
+const RUNTIMES: [string, Three][] = [['desktop', DESKTOP]];
 
 // Establishing views and Quest staging scales, from each build.js, index.ts and source-environment.ts.
 const WORLDS: { id: string; heraldry: WorldHeraldry; view: { position: number[]; target: number[]; fov: number }; extent: { width: number; depth: number; height: number } }[] = [
@@ -220,7 +219,7 @@ for (const world of WORLDS) {
     assert.ok(readable.length >= 2, `${readable.length} house banners read at 1280x720`);
   });
 
-  test(`${world.id}: house banners are legible in Quest's staged miniature`, () => {
+  test(`${world.id}: house banners are legible at miniature scale`, () => {
     const scale = Math.min(2.4 / world.extent.width, 1.85 / world.extent.depth, .65 / world.extent.height);
     // The world centre is staged 1.3 m out and about 0.8 m below the eye: at least 1.5 m away.
     const degrees = sites.filter(s => s.heraldry === 'player').map(s => Math.atan2(s.width * 1.5 * (s.relief ?? world.heraldry.reliefScale ?? 1) * scale, 1.5) * 180 / Math.PI);

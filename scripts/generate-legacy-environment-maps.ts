@@ -13,7 +13,7 @@
 //                                seated VR eye point (software z-buffer, sun shadows, fog)
 //   <nation>-schedule.md         building, landmark, camera and VR tables
 //
-// Run: cd main-game-vr && npx tsx ../scripts/generate-legacy-environment-maps.ts [--no-png] [--nation=korvenia]
+// Run: npx tsx scripts/generate-legacy-environment-maps.ts [--no-png] [--nation=korvenia]
 // PNGs need Playwright's Chromium at /opt/pw-browsers/chromium (from "main game/node_modules");
 // sharp (when installed) palette-compresses them. Previews are blueprint massing, not final art.
 
@@ -2656,7 +2656,7 @@ function browser(): Promise<Browser> {
 
 async function compressPng(file: string): Promise<void> {
   try {
-    const req = createRequire(join(ROOT, "main-game-vr", "package.json"));
+    const req = createRequire(join(ROOT, "package.json"));
     const sharp = req("sharp") as (input: Buffer) => { png: (o: object) => { toBuffer: () => Promise<Buffer> } };
     const out = await sharp(readFileSync(file)).png({ palette: true, quality: 90, effort: 8, compressionLevel: 9 }).toBuffer();
     writeFileSync(file, out);

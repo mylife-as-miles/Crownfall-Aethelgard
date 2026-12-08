@@ -7,7 +7,7 @@
 // (grave candles and lanterns from the Kit: inverse square with a window, one visibility ray each). The moon's direct
 // light is a shadow-mapped real-time light in the desktop zone. Occluders are this zone's own geometry.
 //
-//   node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./main-game-vr/node_modules/tsx/dist/loader.mjs \
+//   node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./node_modules/tsx/dist/loader.mjs \
 //     shared/story/wyrdmark/zones/graveyard/tools/bake-sky.ts --out <asset root>/graveyard/bake/gi.bin [--rays 48] [--procs 3]
 //
 // The parent process splits the vertices between `procs` children (each rebuilds the same deterministic world).

@@ -1,5 +1,5 @@
 // Evidence plan for one household member, driven by the real shared face contract (matched views across members).
-//   main-game-vr/node_modules/.bin/tsx scripts/characters/review/member-evidence-plan.ts MEMBER GLB_DIR OUT_DIR BUILD/report.json
+//   npx tsx scripts/characters/review/member-evidence-plan.ts MEMBER GLB_DIR OUT_DIR BUILD/report.json
 // MEMBER is smith, spinner, child or elder; GLB_DIR holds the published set. Writes OUT_DIR/evidence-plan.json for
 // render-resident.mjs and OUT_DIR/face-contract-states.json. Evidence stays outside the repository.
 import fs from 'node:fs';

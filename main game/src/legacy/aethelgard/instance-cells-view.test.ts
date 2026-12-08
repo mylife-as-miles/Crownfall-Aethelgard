@@ -375,10 +375,3 @@ test('the stepwise build yields between chunks, matches the synchronous view and
       { signal: abort.signal, yieldToMain: async () => { abort.abort(); } }), /abort/i);
   } finally { f.cleanup(); }
 });
-
-test('Desktop and Quest adapter copies differ only in their three import', () => {
-  const root = new URL('../../../../', import.meta.url);
-  const read = (path: string) => readFileSync(new URL(path, root), 'utf8').replace(/from '(three|@iwsdk\/core)';/g, "from 'THREE';");
-  for (const file of ['instance-cells-view.ts', 'instance-cells-view.test.ts'])
-    assert.equal(read(`main game/src/legacy/aethelgard/${file}`), read(`main-game-vr/src/legacy/aethelgard/${file}`), `${file} copies diverge`);
-});

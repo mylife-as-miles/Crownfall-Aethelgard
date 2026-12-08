@@ -9,10 +9,9 @@ if (!report.verified || report.assets.length !== 12) throw new Error('Complete v
 const base = 'http://127.0.0.1:4188/';
 const names = {
   desktop: 'elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb',
-  quest: 'elderbloom-village-quest-coastal-pond-foliage-candidate-v2-normal16.glb',
 };
 const probes = {};
-for (const profile of ['desktop', 'quest']) {
+for (const profile of ['desktop']) {
   const metadataName = 'ealdholt-pond-' + profile + '-balanced-r1.metadata.json';
   const metadata = JSON.parse(await readFile(resolve(folder, metadataName), 'utf8'));
   const model = report.assets.find(asset => asset.name === names[profile]);
@@ -26,7 +25,7 @@ for (const profile of ['desktop', 'quest']) {
 const content = '# Local licensed village inputs; keep out of Git.\n'
   + 'VITE_ELDERBLOOM_PREVIEW_URL=' + base + '\n'
   + "VITE_ELDERBLOOM_POND_PROBES='" + JSON.stringify(probes) + "'\n";
-for (const app of ['main game', 'main-game-vr']) {
+for (const app of ['main game']) {
   const file = resolve(repository, app, '.env.development.local');
   let existing; try { existing = await readFile(file, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (existing !== undefined && existing !== content) throw new Error('Preserved existing development configuration: ' + app);

@@ -44,7 +44,6 @@ export interface ChroniclesStageOptions {
   renderScale: number;
   frameLimit: FrameLimit;
   reducedMotion: boolean;
-  projected?: boolean;
   /** 0–1, monotonic, between build steps. */
   onProgress(share: number): void;
   /** Programs compiled, textures uploaded and the first frame drawn. */
@@ -96,7 +95,6 @@ export async function createChroniclesStage(options: ChroniclesStageOptions): Pr
     renderScale: options.renderScale,
     frameLimit: options.frameLimit,
     reducedMotion: options.reducedMotion,
-    projected: options.projected,
     onReady() {
       settledReady = true;
       options.onProgress(1);

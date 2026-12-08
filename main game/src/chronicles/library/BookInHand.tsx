@@ -42,11 +42,11 @@ export function Cover({ item }: { item: EncyclopediaSummary }) {
 
 interface Geometry { W: number; H: number; D: number; wide: boolean; vw: number; vh: number; left: number; top: number }
 
-function measure(room: HTMLElement, item: EncyclopediaSummary, projected: boolean): Geometry {
+function measure(room: HTMLElement, item: EncyclopediaSummary): Geometry {
   const box = room.getBoundingClientRect();
   const vw = box.width, vh = box.height;
   const wide = vw >= 760;
-  const cap = projected ? 420 : 340;
+  const cap = 340;
   const W = Math.round(wide ? Math.min(cap, (vw - 140) / 2, (vh - 90) / ASPECT) : Math.min(vw - 40, 360, (vh - 110) / ASPECT));
   const H = Math.round(W * ASPECT);
   const look = bookLook(item);
@@ -54,8 +54,8 @@ function measure(room: HTMLElement, item: EncyclopediaSummary, projected: boolea
 }
 
 /** The reader's open book's page, in CSS pixels, for a room (what the hall's book paints its title page at). */
-export function pageSize(room: HTMLElement, item: EncyclopediaSummary, projected = false): { width: number; height: number } {
-  const g = measure(room, item, projected);
+export function pageSize(room: HTMLElement, item: EncyclopediaSummary): { width: number; height: number } {
+  const g = measure(room, item);
   return { width: g.W - 9, height: g.H - 12 };
 }
 
@@ -119,7 +119,6 @@ export interface BookInHandProps {
   readonly room: HTMLElement;
   readonly library: EncyclopediaLibrary;
   readonly reducedMotion: boolean;
-  readonly projected: boolean;
   readonly onClose: () => void;
   readonly onRead: (item: EncyclopediaSummary, mode: "full" | "book", fromStart: boolean) => void;
   readonly onBookmark: (id: string) => void;
@@ -127,8 +126,8 @@ export interface BookInHandProps {
   readonly onWatch?: () => void;
 }
 
-export const BookInHand = forwardRef<BookInHandHandle, BookInHandProps>(function BookInHand({ item, spine, room, library, reducedMotion, projected, onClose, onRead, onBookmark, onWatch }, ref) {
-  const [g] = useState(() => measure(room, item, projected));
+export const BookInHand = forwardRef<BookInHandHandle, BookInHandProps>(function BookInHand({ item, spine, room, library, reducedMotion, onClose, onRead, onBookmark, onWatch }, ref) {
+  const [g] = useState(() => measure(room, item));
   const [phase, setPhase] = useState<"in" | "open" | "out" | "leaving">("in");
   const stageRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
@@ -195,12 +194,12 @@ export const BookInHand = forwardRef<BookInHandHandle, BookInHandProps>(function
     cover.animate([{ transform: `${coverZ} rotateY(-180deg)` }, { transform: `${coverZ} rotateY(0deg)` }], options);
     slide.animate([{ transform: `translateX(${shift}px)` }, { transform: "translateX(0px)" }], options);
     // Back to where it stood, measured again in case the shelf moved.
-    const back = flight(measure(room, item, projected), spine).map((frame) => ({ ...frame, offset: 1 - (frame.offset as number) })).reverse()
+    const back = flight(measure(room, item), spine).map((frame) => ({ ...frame, offset: 1 - (frame.offset as number) })).reverse()
       .map((frame, index, all) => ({ ...frame, easing: index < all.length - 1 ? EASE : undefined }));
     const fly = book.animate(back, { duration: 720, delay: 340, fill: "forwards" });
     await fly.finished.catch(() => undefined);
     onClose();
-  }, [coverZ, fromHall, g, item, onClose, projected, room, shift, spine, still]);
+  }, [coverZ, fromHall, g, item, onClose, room, shift, spine, still]);
   useEffect(() => () => room.classList.remove("is-returning"), [room]);
 
   useEffect(() => { if (phase === "open") readRef.current?.focus({ preventScroll: true }); }, [phase]);
@@ -225,7 +224,7 @@ export const BookInHand = forwardRef<BookInHandHandle, BookInHandProps>(function
   const span = item.timeline.length ? formatSpan({ from: Math.min(...item.timeline.map((s) => s.from)), to: Math.max(...item.timeline.map((s) => s.to ?? s.from)) }) : null;
   const status = state.finished ? COPY.readThrough : state.reading ? COPY.percentRead(percent) : COPY.notStarted;
 
-  return createPortal(<div ref={stageRef} className={`ob-stage${projected ? " is-projected" : ""}${fromHall ? " is-from-hall" : ""}`} data-phase={phase} role="dialog" aria-modal="true" aria-label={item.title}>
+  return createPortal(<div ref={stageRef} className={`ob-stage${fromHall ? " is-from-hall" : ""}`} data-phase={phase} role="dialog" aria-modal="true" aria-label={item.title}>
     <div className="ob-backdrop" onClick={() => void close()} />
     <div ref={worldRef} className="ob-world">
       <div ref={shiftRef} className="ob-shift">
@@ -267,7 +266,7 @@ export const BookInHand = forwardRef<BookInHandHandle, BookInHandProps>(function
                   <button type="button" className={`ob-link${state.bookmarked ? " is-on" : ""}`} aria-pressed={state.bookmarked} onClick={() => onBookmark(item.id)}>
                     {state.bookmarked ? `★ ${COPY.bookmarked}` : `☆ ${COPY.bookmark}`}
                   </button>
-                  <button type="button" className="ob-link" onClick={() => void close()}>{COPY.putBack}{!projected && <kbd>Esc</kbd>}</button>
+                  <button type="button" className="ob-link" onClick={() => void close()}>{COPY.putBack}<kbd>Esc</kbd></button>
                 </div>
               </div>
             </div>

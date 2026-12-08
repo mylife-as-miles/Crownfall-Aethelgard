@@ -364,22 +364,6 @@
   .codex .codex-veil { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(6, 5, 4, 0.965); }
 }
 
-/* Inside the Quest app the page is drawn into a picture for the panel: a backdrop blur is not drawn there, so the veil
-   is a plain, darker glass; the targets are larger for a finger or a ray. */
-.codex.is-panel .codex-veil { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 6, 4, 0.975); }
-.codex.is-panel .codex-entry { min-height: calc(var(--u) * 3.9); }
-.codex.is-panel .codex-action { min-height: calc(var(--u) * 4.2); }
-.codex.is-panel .codex-tab, .codex.is-panel .codex-tab-step, .codex.is-panel .codex-back { min-height: calc(var(--u) * 4.2); }
-/* Mixed Reality: the room shows through round the panel; the codex keeps its own backing, a framed glass panel. */
-.codex.is-passthrough .codex-veil { background: transparent; }
-.codex.is-passthrough .codex-frame {
-  inset: calc(var(--u) * 1.2);
-  background: linear-gradient(180deg, rgba(18, 14, 9, 0.95), rgba(10, 8, 6, 0.95));
-  border: 1px solid rgba(231, 201, 131, 0.45);
-  border-radius: calc(var(--u) * 0.8);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, 0.45);
-}
-
 /* A short stage (a landscape phone): larger type for the height there is, a closer layout, a smaller picture. */
 @container (max-height: 520px) {
   .codex { --u: min(1.3cqw, 2.35cqh); }

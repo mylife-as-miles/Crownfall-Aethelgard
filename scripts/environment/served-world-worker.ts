@@ -25,8 +25,8 @@ export function compareServedTypeScript(transformed:string,expected:Uint8Array,f
 
 type FetchSource=(url:string)=>Promise<{ok:boolean;status:number;text():Promise<string>}>;
 export interface ServedWorldWorkerCheck extends Partial<ServedSourceComparison> {role:'caller'|'worker'|'shared-layout';url:string;file:string;passed:boolean;error?:string}
-export async function verifyServedWorldWorker(options:{baseUrl:string;repoRoot:string;app?:'desktop'|'native';fetchSource?:FetchSource}){
- const base=new URL(options.baseUrl),repoRoot=path.resolve(options.repoRoot),app=options.app??'desktop',appFolder=app==='native'?'main-game-vr':'main game';
+export async function verifyServedWorldWorker(options:{baseUrl:string;repoRoot:string;fetchSource?:FetchSource}){
+ const base=new URL(options.baseUrl),repoRoot=path.resolve(options.repoRoot),app='desktop',appFolder='main game';
  if(base.protocol!=='http:'&&base.protocol!=='https:')throw Error('A local HTTP development-server URL is required.');
  const fetchSource=options.fetchSource??(async url=>fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)})),checks:ServedWorldWorkerCheck[]=[];
  function localUrl(value:string,relative:string){const url=new URL(value,relative);if(url.origin!==base.origin)throw Error('Worker dependencies must use the requested development-server origin.');return url.href;}

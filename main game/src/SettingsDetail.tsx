@@ -1,4 +1,4 @@
-import { InputPrompt, useInputPrompts } from "./InputPrompt";
+import { InputPrompt } from "./InputPrompt";
 import { useMenuLocale } from "./MenuLocale";
 import { SUPPORTED_LOCALES, normalizeLocale } from "../../shared/menu/localization";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
@@ -66,7 +66,6 @@ const subtitleSizeLabel = (size: SubtitleSize) => size[0].toUpperCase() + size.s
 
 const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(function PreferencePage({ lessons, category, preferences, onChange, onBack, preferencesSaved, audioStatus, onTestSound, onNextTrack, onPlayCredits, onPlayOpening, creditsStatus, reducedMotion, onRetrySave, onRequestReset }, ref) {
   const { t } = useMenuLocale();
-  const { vr, vrMenu } = useInputPrompts();
   const [active, setActive] = useState(0);
   const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight, ratio: Math.min(window.devicePixelRatio, 1.5) }));
   const [fullscreen, setFullscreen] = useState(() => !!document.fullscreenElement);
@@ -76,18 +75,6 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
   const musicStatus = AUDIO_SETTINGS_COPY.musicStatus[audioStatus?.musicState ?? "idle"];
   const fullscreenAvailable = !!document.fullscreenElement || Boolean(document.fullscreenEnabled && typeof document.documentElement.requestFullscreen === "function");
   const update = (patch: Partial<Preferences>) => onChange({ ...p, ...patch });
-  const comfortChoice = <K extends "contrast" | "textScale" | "panelDistance" | "panelHeight" | "posture",>(
-    key: K, id: string, label: string, description: string,
-    choices: readonly { value: NonNullable<typeof vr>["preferences"][K]; label: string }[],
-  ): SettingsRow => {
-    const value = vr!.preferences[key];
-    const set = (next: NonNullable<typeof vr>["preferences"][K]) => vrMenu?.apply({ [key]: next });
-    return { id, label, description, kind: "choice", value: choices.find(option => option.value === value)!.label,
-      selectedValue: String(value), options: choices.map(option => ({ ...option, value: String(option.value) })),
-      change: next => { const option = choices.find(candidate => String(candidate.value) === next); if (option) set(option.value); },
-      adjust: direction => set(cycle(choices.map(option => option.value), value, direction)) };
-  };
-
   useEffect(() => {
     const resize = () => setViewport({ width: window.innerWidth, height: window.innerHeight, ratio: Math.min(window.devicePixelRatio, 1.5) });
     const change = () => { setFullscreen(!!document.fullscreenElement); setFullscreenError(""); };
@@ -113,10 +100,7 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
       { id: "language", label: "Language", value: SUPPORTED_LOCALES.find(item => item.value === p.locale)!.label, selectedValue: p.locale, kind: "choice", options: [...SUPPORTED_LOCALES], change: value => update({ locale: normalizeLocale(value) }), adjust: direction => update({ locale: cycle(SUPPORTED_LOCALES.map(item => item.value), p.locale, direction) }), description: "Choose the language used by the Crownfall menus. Your choice is saved on this device." },
       { id: "ambient-motion", label: "Ambient Motion", value: p.motion ? "On" : "Off", kind: "toggle", change: () => update({ motion: !p.motion }), adjust: () => update({ motion: !p.motion }), description: "Animate menu transitions, the sorcerer, and ambient particles. Your device’s reduced-motion preference always takes priority." },
       { id: "show-hints", label: "Control Hints", value: p.showHints ? "On" : "Off", kind: "toggle", change: () => update({ showHints: !p.showHints }), adjust: () => update({ showHints: !p.showHints }), description: "Show the control prompts along the bottom of the menu." },
-      // Shared with Quest: how much blood a capture shows in a match.
       { ...violenceIntensityRow(p.violence, { match: true }), selectedValue: p.violence, kind: "choice", options: VIOLENCE_INTENSITIES.map(level => ({ value: level, label: VIOLENCE_COPY.values[level] })), change: value => update({ violence: normalizeViolenceIntensity(value) }), adjust: direction => update({ violence: cycleViolenceIntensity(p.violence, direction) }) },
-      ...(vr ? [comfortChoice("contrast", "contrast", "Contrast", "Set the live menu contrast against the room.", [{ value: "standard", label: "Standard" }, { value: "high", label: "High" }])] : []),
-      { id: "experience", label: "Experience", value: vr ? "Quest VR" : "Desktop", description: vr ? "Use hands or VR controllers." : "Desktop and landscape screens. The Quest version uses hands in an immersive session." },
       { id: "save-preferences", label: "Save Preferences", value: preferencesSaved ? SETTINGS_STORAGE_COPY.saved : SETTINGS_STORAGE_COPY.session, kind: preferencesSaved ? undefined : "action", change: onRetrySave, adjust: onRetrySave, description: preferencesSaved ? SETTINGS_STORAGE_COPY.savedDescription : SETTINGS_STORAGE_COPY.sessionDescription },
       // [lessons-ui] Tutorials opens the codex (lessons/codex): every lesson to look up, each with Show me. The First Lesson
       // keeps its own row, replayed from here.
@@ -128,26 +112,6 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
         id: `lesson-${lesson.id}`, label: `${lesson.title} · ${lesson.status}`, value: lessonsUi("replay", p.locale), description: lesson.summary, kind: "action",
         change: () => lessons!.onReplay(lesson.id), adjust: () => lessons!.onReplay(lesson.id),
       })),
-    ];
-  } else if (category === "video" && vr) {
-    const quality = [{ value: "low", label: "Low" }, { value: "medium", label: "Medium" }, { value: "high", label: "High" }] as const;
-    const setQuality = (value: string) => {
-      const choice = quality.find(option => option.value === value);
-      if (choice) vrMenu?.apply({ quality: choice.value });
-    };
-    rows = [
-      { id: "screen-resolution", label: "Display Resolution", value: "Headset managed", section: "General Settings", description: "The immersive session sets the display resolution." },
-      { id: "frame-limit", label: "Frame Timing", value: "Headset managed", description: "The headset controls immersive frame timing." },
-      { id: "overall-quality", label: "Overall Quality", section: "Graphic Settings", value: quality.find(option => option.value === p.quality)?.label ?? "Medium",
-        selectedValue: p.quality, kind: "choice", options: [...quality], change: value => setQuality(String(value)),
-        adjust: direction => setQuality(cycle(quality.map(option => option.value), vr.preferences.quality, direction)),
-        description: "Adjust lighting, effects and supported peripheral shading for Quest." },
-      ...(!vr.playing ? [
-        comfortChoice("textScale", "text-scale", "Text Size", "Scale the menu and its text in your view.", [{ value: 100, label: "100%" }, { value: 125, label: "125%" }, { value: 150, label: "150%" }]),
-        comfortChoice("panelDistance", "panel-distance", "Menu Distance", "Move the menu nearer or farther from you.", [{ value: 1.2, label: "1.2 m" }, { value: 1.5, label: "1.5 m" }, { value: 1.8, label: "1.8 m" }]),
-        comfortChoice("panelHeight", "panel-height", "Menu Height", "Move the menu up or down without moving your viewpoint.", [{ value: "lower", label: "Lower" }, { value: "middle", label: "Middle" }, { value: "higher", label: "Higher" }]),
-        comfortChoice("posture", "posture", "Posture", "Place the menu for seated or standing use.", [{ value: "seated", label: "Seated" }, { value: "standing", label: "Standing" }]),
-      ] : []),
     ];
   } else if (category === "video") {
     const qualityOptions = [{ value: "low", label: "Low" }, { value: "medium", label: "Medium" }, { value: "high", label: "High" }, { value: "ultra", label: "Extra High" }];
@@ -181,7 +145,6 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
       ...(onNextTrack ? [{ id: "next-track", label: NOW_PLAYING_COPY.nextTrack, value: "→", description: AUDIO_SETTINGS_COPY.nextTrack.description, kind: audioStatus?.supported === false ? undefined : "action", change: onNextTrack, adjust: onNextTrack } satisfies SettingsRow] : []),
       toggle("sound-effects", AUDIO_SETTINGS_COPY.soundEffects, "soundEffects"),
       range("sfx-volume", AUDIO_SETTINGS_COPY.sfxVolume, "sfxVolume"),
-      // Shared with Quest: places the match's sounds around the player (shared/play/spatial-sound.ts).
       toggle("spatial-sound", AUDIO_SETTINGS_COPY.spatialSound, "spatialSound"),
       toggle("subtitles", { label: "Voice Subtitles", description: "Show what the pieces say in a match as subtitles: their pleas as their killers come, the king in check and in defeat, and the whispers of the fallen." }, "subtitles"),
       { id: "subtitle-size", label: "Subtitle Size", value: subtitleSizeLabel(p.subtitleSize), selectedValue: p.subtitleSize, kind: "choice", options: SUBTITLE_SIZES.map((size) => ({ value: size, label: subtitleSizeLabel(size) })), change: (value) => update({ subtitleSize: value as SubtitleSize }), adjust: (direction) => update({ subtitleSize: cycle(SUBTITLE_SIZES, p.subtitleSize, direction) }), description: "Draw match subtitles small, medium or large." },
@@ -191,9 +154,7 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
     ];
   } else {
     rows = [
-      // Shared with Quest: replays the end-credits film over this page.
       ...(onPlayCredits ? [{ ...creditsFilmRow({ reducedMotion }), kind: "action", change: onPlayCredits, adjust: onPlayCredits } satisfies SettingsRow] : []),
-      // Shared with Quest: replays the whole opening film over this page.
       ...(onPlayOpening ? [{ ...openingFilmRow({ reducedMotion }), kind: "action", change: onPlayOpening, adjust: onPlayOpening } satisfies SettingsRow] : []),
       { id: "project", label: "Project", value: "Crownfall", description: "Crownfall: Aethelgard. A standalone main-menu preview for the Crownfall project." },
       { id: "artwork", label: "Artwork & Sorcerer", value: "Supplied assets", description: "The card artwork, Home artwork, and animated sorcerer were supplied for this project." },
@@ -205,7 +166,6 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
       { id: "postprocessing", label: "Post-processing", value: "pmndrs · zlib", description: "The match's bloom, depth of field, antialiasing and tone mapping use postprocessing by Raoul van Rüschen and the pmndrs contributors, under the zlib licence." },
       // The figures' jiggle in the match (web/src/scene/jiggle): the method only, none of its code; the Quest app does not ship it.
       { id: "jiggle", label: "Jiggle Physics", value: "Naelstrof · MIT", description: "Jiggle physics: method after JigglePhysics by Naelstrof, MIT. The figures give a little under a heavy blow, a landing and a fall, and spring back. The licence is at /licenses/JigglePhysics-MIT.txt." },
-      // Shared with Quest: the arenas' reverb, baked offline (web/sound-design/rooms).
       { ...STEAM_AUDIO_CREDIT },
       { id: "technology", label: "Built With", value: "React · TypeScript · Three.js", description: "The interface uses React and TypeScript. The sorcerer and particle scene use Three.js and custom shaders." },
       { id: "typeface", label: "Typefaces", value: "Barlow", description: "Barlow and Barlow Condensed. Distributed under the SIL Open Font License; the license is included with this build." },
@@ -220,7 +180,6 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
     rowRefs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
   };
   const applyReset = () => {
-    if (vrMenu) { vrMenu.reset(category); return; }
     if (category === "general") update({ locale: INITIAL_PREFERENCES.locale, motion: INITIAL_PREFERENCES.motion, showHints: INITIAL_PREFERENCES.showHints, violence: INITIAL_PREFERENCES.violence });
     if (category === "video") update({ quality: INITIAL_PREFERENCES.quality, automaticGraphics: INITIAL_PREFERENCES.automaticGraphics, renderScale: INITIAL_PREFERENCES.renderScale, frameLimit: INITIAL_PREFERENCES.frameLimit });
     if (category === "audio") update({ volume: INITIAL_PREFERENCES.volume, musicVolume: INITIAL_PREFERENCES.musicVolume, sfxVolume: INITIAL_PREFERENCES.sfxVolume, music: INITIAL_PREFERENCES.music, soundEffects: INITIAL_PREFERENCES.soundEffects, spatialSound: INITIAL_PREFERENCES.spatialSound, subtitles: INITIAL_PREFERENCES.subtitles, subtitleSize: INITIAL_PREFERENCES.subtitleSize });
@@ -259,9 +218,9 @@ const PreferencePage = forwardRef<SettingsPageHandle, SettingsDetailProps>(funct
           <div className={`settings-value${row.kind ? " is-adjustable" : ""}`}>
             {row.kind === "choice" ? <>
               <button className="settings-step" type="button" aria-label={`${t("Decrease")} ${t(row.label)}`} onClick={() => row.adjust?.(-1)}>−</button>
-              {vr ? <button className="settings-choice-value" type="button" aria-label={`${t(row.label)}: ${t(row.value)}`} onClick={() => row.adjust?.(1)}>{t(row.value)}</button> : <select aria-label={t(row.label)} id={row.id === "particle-quality" ? "effect-quality" : row.id} value={row.selectedValue || (row.id === "frame-limit" ? String(p.frameLimit) : p.quality)} onChange={(event) => row.change?.(event.target.value)}>
+              <select aria-label={t(row.label)} id={row.id === "particle-quality" ? "effect-quality" : row.id} value={row.selectedValue || (row.id === "frame-limit" ? String(p.frameLimit) : p.quality)} onChange={(event) => row.change?.(event.target.value)}>
                 {row.options?.map((option) => <option key={option.value} value={option.value} disabled={option.disabled}>{t(option.label)}</option>)}
-              </select>}
+              </select>
               <button className="settings-step" type="button" aria-label={`${t("Increase")} ${t(row.label)}`} onClick={() => row.adjust?.(1)}>+</button>
             </> : row.kind === "toggle" ? <>
               <button className="settings-step" type="button" aria-label={`${t("Toggle")} ${t(row.label)}`} onClick={() => row.adjust?.(-1)}>−</button>

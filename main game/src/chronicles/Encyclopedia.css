@@ -191,34 +191,6 @@
 .enc-room[data-nation="aethelgard"] { --enc-gold-soft: #c47a52; }
 .enc-room[data-nation="kwind-09"] { --enc-gold-soft: #5fb4c0; }
 
-/* ---------------------------------------------------------------- in a headset
-   Drawn onto a panel a ray or pinch presses: no scrolling, no keyboard, larger type,
-   targets of a hand's size, and the page turned with Previous and Next. */
-.enc-room--projected {
-  --enc-read: clamp(20px, 1.55cqw, 30px);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "bar bar bar" "nav main aside" "nav pager aside";
-}
-.enc-room--projected .enc-main { overflow: hidden; scroll-behavior: auto; }
-.enc-room--projected :is(.enc-nav, .enc-aside) { overflow: hidden; }
-.enc-room--projected :is(.enc-chip, .enc-shelf, .enc-category, .enc-aside-link, .enc-portal-link, .enc-crumb, .enc-icon) { min-height: max(3.4cqh, 34px); }
-.enc-room--projected :is(.enc-shelf, .enc-category) { font-size: max(1.2cqw, 16px); }
-.enc-room--projected .enc-aside-link { font-size: max(1.05cqw, 15px); }
-.enc-room--projected .enc-link { padding: .1em 0 !important; }
-.enc-room--projected .enc-search input { cursor: default; }
-.enc-pager { grid-area: pager; display: flex; align-items: center; justify-content: center; gap: 1.6cqw; padding-top: max(1.2cqh, 8px); font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; }
-.enc-pager-turn { min-width: 12cqw; justify-content: center; font-size: max(1.05cqw, 15px) !important; }
-.enc-pager-turn:disabled { opacity: .35; cursor: default; }
-.enc-pager-label { min-width: 8cqw; text-align: center; color: var(--enc-ink-soft); font-size: max(1cqw, 14px); }
-.enc-keypad { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: max(.5cqw, 6px); max-width: 46em; margin: 0 auto max(2cqh, 14px); }
-.enc-keypad-query { grid-column: 1 / -1; padding: .4em .8em; border: 1px solid var(--enc-rule); border-radius: 4px; background: #0d0a07; color: #f0c27e; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: max(1.4cqw, 20px); }
-.enc-keypad-query span { animation: enc-caret 1s steps(1) infinite; }
-@keyframes enc-caret { 50% { opacity: 0; } }
-.enc-key { display: grid; place-items: center; min-height: max(5cqh, 44px); border: 1px solid #3a3024 !important; border-radius: 4px; background: #1b150f !important; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif !important; font-size: max(1.3cqw, 18px) !important; color: #e1d6be !important; text-align: center !important; }
-.enc-key:hover, .enc-key:focus-visible { border-color: var(--enc-gold-soft) !important; color: var(--enc-gold) !important; }
-.enc-key--wide { grid-column: span 2; font-size: max(1.05cqw, 15px) !important; }
-
-/* ---------------------------------------------------------------- smaller screens */
 @container (max-width: 1100px) {
   .enc-room { grid-template-columns: minmax(150px, 22cqw) minmax(0, 1fr); grid-template-areas: "bar bar" "nav main"; }
   .enc-aside { display: none; }
@@ -226,9 +198,6 @@
   .enc-bar { flex-wrap: wrap; row-gap: 8px; }
   .enc-crumbs { order: 9; flex-basis: 100%; }
   .enc-search { flex: 1 1 12em; }
-  /* Projected (a headset's panel): keep the pager under the page. Without this the narrow
-     layout drops the pager area and it falls into an implicit column beside the page. */
-  .enc-room.enc-room--projected { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "bar bar" "nav main" "nav pager"; }
 }
 @container (max-width: 720px) {
   .enc-room { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "bar" "nav" "main"; padding: 12px 16px; }
@@ -239,5 +208,4 @@
   .enc-shelves { display: flex; flex-wrap: wrap; gap: 4px; }
   .enc-categories { display: none; }
   .enc-main { padding: 0 16px 40px; }
-  .enc-room.enc-room--projected { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "bar" "nav" "main" "pager"; }
 }

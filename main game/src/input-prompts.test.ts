@@ -22,11 +22,3 @@ test('standard physical buttons use each detected controller family labels', () 
     assert.equal(promptLabel('previousTab', device, DEFAULT_BINDINGS), shoulder);
   }
 });
-
-test('immersive prompts reflect the headset input instead of the desktop device', () => {
-  assert.equal(promptLabel('select', 'keyboard', DEFAULT_BINDINGS, 'hands'), 'Pinch');
-  assert.equal(promptLabel('select', 'xbox', DEFAULT_BINDINGS, 'controllers'), 'Trigger');
-  assert.equal(promptLabel('back', 'keyboard', DEFAULT_BINDINGS, 'controllers'), 'B');
-  assert.equal(promptLabel('previousTab', 'playstation', DEFAULT_BINDINGS, 'controllers'), 'X');
-  assert.equal(promptLabel('right', 'keyboard', DEFAULT_BINDINGS, 'controllers'), 'Stick →');
-});

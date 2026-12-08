@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Triangle count of every mesh a zone builds, largest first (instances counted). From the worktree root:
-//   node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./main-game-vr/node_modules/tsx/dist/loader.mjs shared/story/wyrdmark/tools/tris.ts
+//   node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./node_modules/tsx/dist/loader.mjs shared/story/wyrdmark/tools/tris.ts
 // ZONE=cathedral (default), N=30 rows, CT=<flags> for the cathedral A/B flags.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

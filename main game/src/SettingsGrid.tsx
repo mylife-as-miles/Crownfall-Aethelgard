@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-import { useInputPrompts } from "./InputPrompt";
 import { useMenuLocale } from "./MenuLocale";
 import type { SettingsCategory } from "./settings-types";
 import { SETTINGS_CATEGORIES } from "../../shared/menu/content";
@@ -21,17 +20,11 @@ function Gear({ small = false, large = false }: { small?: boolean; large?: boole
   </g>;
 }
 
-function CategoryIcon({ category, vr = false }: { category: SettingsCategory; vr?: boolean }) {
+function CategoryIcon({ category }: { category: SettingsCategory }) {
   return <svg className={`settings-tile-icon settings-tile-icon--${category}`} viewBox="0 0 100 100" aria-hidden="true">
     {category === "general" && <Gear large />}
     {category === "controls" && <><Gear /><Gear small /></>}
-    {category === "input" && vr && <>
-      <path id="settings-vr-controller" d="M23 17c14 0 23 9 23 21 0 9-5 16-13 20l-5 22c-1 4-4 7-9 7-6 0-9-4-8-10l3-20C5 53 1 46 1 38c0-12 9-21 22-21Z" />
-      <use href="#settings-vr-controller" transform="translate(100 0) scale(-1 1)" />
-      {[16, 84].map(x => <circle key={x} className="settings-icon-cutout" cx={x} cy="38" r="5.5" />)}
-      {[31, 69].map(x => <g key={x} className="settings-icon-cutout"><circle cx={x} cy="32" r="3" /><circle cx={x} cy="43" r="3" /></g>)}
-    </>}
-    {category === "input" && !vr && <>
+    {category === "input" && <>
       <path d="M28 30h44c12 0 18 12 22 35 3 16-7 22-16 11L66 63H34L22 76C13 87 3 81 6 65c4-23 10-35 22-35Z" />
       <path className="settings-icon-cutout" d="M26 39h7v9h9v7h-9v9h-7v-9h-9v-7h9z" />
       <circle className="settings-icon-cutout" cx="74" cy="44" r="4.5" /><circle className="settings-icon-cutout" cx="84" cy="54" r="4.5" />
@@ -48,7 +41,6 @@ function CategoryIcon({ category, vr = false }: { category: SettingsCategory; vr
 
 export function SettingsGrid({ selected, onSelect, onActivate, buttonRefs }: SettingsGridProps) {
   const { t } = useMenuLocale();
-  const { vr } = useInputPrompts();
   return <section className="settings-grid" aria-label="Settings categories">
     {SETTINGS_CATEGORIES.map((category, index) => <button
       key={category}
@@ -62,7 +54,7 @@ export function SettingsGrid({ selected, onSelect, onActivate, buttonRefs }: Set
       onClick={() => { onSelect(index); onActivate(index); }}
     >
       <span className="settings-tile-title">{t(category)}</span>
-      <CategoryIcon category={category} vr={Boolean(vr)} />
+      <CategoryIcon category={category} />
     </button>)}
   </section>;
 }

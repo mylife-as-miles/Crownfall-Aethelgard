@@ -278,7 +278,3 @@ test('actual pinned village source provides exact household, aperture, surface a
   const a=site.anchors.find(a=>a.id.includes('well'))!;assert.ok(Math.abs(owner.groundHeight(a.sourceGroundPoint[0],a.sourceGroundPoint[2])-a.sourceGroundPoint[1])<.02);
  }finally{owner.dispose();damage.dispose();await damage.whenRetired;for(const scene of[parsed.scene,kit.scene])scene.traverse(o=>{if(o instanceof Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});}
 });
-
-test('paired adapters keep the same source qualification and differ only in their Three runtime import',async()=>{
- const [desktop,native]=await Promise.all([readFile(new URL('./building-emergency-sites.ts',import.meta.url),'utf8'),readFile(new URL('../../../../main-game-vr/src/legacy/aethelgard/building-emergency-sites.ts',import.meta.url),'utf8')]);assert.equal(native.replace(" from '@iwsdk/core';"," from 'three';"),desktop);
-});

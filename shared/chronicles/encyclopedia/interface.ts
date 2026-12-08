@@ -97,7 +97,6 @@ export const ENCYCLOPEDIA_COPY = Object.freeze({
   // A game an article plays on the board (replays.ts). Proposed 21 November 2026, awaiting approval.
   watch: "Watch the Gambit",
   watchHint: (moves: number) => `All ${moves} moves, played on the board`,
-  watchInHeadset: "Enter VR and open this article to watch the Gambit.",
   watchUnavailable: "The Gambit plays on the desktop screen, which this build does not include.",
   // The library's entrance (entrance.ts): the hint under the doors. Proposed 21 November 2026, awaiting approval.
   enterAtOnce: "Go straight in",

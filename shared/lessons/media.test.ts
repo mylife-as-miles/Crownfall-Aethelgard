@@ -22,9 +22,9 @@ test("a step without media gives null, and an unknown lesson or step gives null"
   assert.equal(lessonPoster("welcome" as LessonId, "no-such-step"), null);
 });
 
-test("House Ealdholt, Mixed Reality, the hand menu and Online Duel are drawn in code, never recorded", () => {
+test("House Ealdholt and Online Duel are drawn in code, never recorded", () => {
   for (const [key, entry] of Object.entries(LESSON_MEDIA)) {
-    if (/^(ealdholt|mixed-reality|hand-menu|online-duel)\./.test(key)) assert.equal(entry.kind, "drawn", key);
+    if (/^(ealdholt|online-duel)\./.test(key)) assert.equal(entry.kind, "drawn", key);
   }
   for (const files of Object.values(LESSON_MEDIA_FILES)) assert.ok(!/bannerhold/i.test(JSON.stringify(files)));
   for (const entry of Object.values(LESSON_MEDIA)) assert.ok(!/bannerhold/i.test(entry.alt + entry.file));
@@ -87,7 +87,7 @@ test("every step of every lesson has its demonstration, a clip where the screen 
   }
 });
 
-test("the posters' own list (the Quest's) names the same stills as the full list, and no clip", () => {
+test("the poster index names the same stills as the full list, and no clip", () => {
   assert.deepEqual(Object.keys(LESSON_MEDIA_POSTERS).sort(), Object.keys(LESSON_MEDIA_FILES).sort());
   for (const [id, url] of Object.entries(LESSON_MEDIA_POSTERS)) { assert.equal(url, LESSON_MEDIA_FILES[id]!.poster); assert.doesNotMatch(url, /\.webm/); }
   const source = readFileSync(fileURLToPath(new URL("./media-poster.ts", import.meta.url)), "utf8");

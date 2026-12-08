@@ -51,7 +51,7 @@ test("every step of every lesson has its spoken line, and every lesson its title
 });
 
 test("lessons are short: three to six steps on each platform, each line brief, a step's line under about 9 s", () => {
-  const assume: LessonCapability[] = ["ealdholt", "ealdholt-walk", "hands", "immersive-ar", "mr-table", "hand-menu", "online", "classic"];
+  const assume: LessonCapability[] = ["ealdholt", "online", "classic"];
   for (const lesson of LESSONS.filter(item => item.runtime === "steps")) {
     for (const platform of lesson.platforms) {
       const steps = lessonSteps(lesson, placeOf(platform, assume));
@@ -81,35 +81,21 @@ test("every step has a how-to line for every input of its platforms, in every la
 
 test("a lesson or a step for something missing here is hidden", () => {
   const desktop = (...has: LessonCapability[]) => placeOf("desktop", has);
-  const quest = (...has: LessonCapability[]) => placeOf("quest", has);
   // My Legacy's only lesson is House Ealdholt's: without the full village there is no My Legacy lesson at all.
   assert.equal(lessonForArea("legacy-ealdholt", desktop()), null);
   assert.equal(lessonForArea("legacy-ealdholt", desktop("ealdholt"))?.id, "ealdholt");
   assert.ok(!LESSONS.some(lesson => /bannerhold/i.test(lesson.id + lesson.area)), "no lesson for the Bannerhold fallback");
   assert.ok(!Object.keys(LESSONS_LINES).some(key => key.startsWith("bannerhold.")));
-  // The Ealdholt lesson's desktop steps on desktop, its tray steps on Quest.
   assert.deepEqual(lessonSteps(lessonById("ealdholt"), desktop("ealdholt")).map(step => step.id), ["time", "weather", "follow", "overview", "eagle", "map"]);
-  assert.deepEqual(lessonSteps(lessonById("ealdholt"), quest("ealdholt")).map(step => step.id), ["tray", "eagle-seat", "perch"]);
-  // Where the village's Quest experience reports its walk: teleport, then the comfort vignette and turning.
-  assert.deepEqual(lessonSteps(lessonById("ealdholt"), quest("ealdholt", "ealdholt-walk")).map(step => step.id), ["tray", "eagle-seat", "perch", "teleport", "comfort"]);
   // Classic or Local Duel decide the setup's middle steps.
   assert.deepEqual(lessonSteps(lessonById("play-setup"), desktop("classic")).map(step => step.id), ["field", "clock", "computer", "rival", "start"]);
   assert.deepEqual(lessonSteps(lessonById("play-setup"), desktop("local-duel")).map(step => step.id), ["field", "clock", "armies", "start"]);
-  // The Quest menu cannot see the desktop Settings page's General tile: Welcome ends at Settings there.
-  assert.deepEqual(lessonSteps(lessonById("welcome"), quest()).map(step => step.id), ["home", "legacy", "play", "settings"]);
   // Milestone 2: no immersive-ar, no Mixed Reality lesson; no hand menu or hands, no hand-menu lesson; no online, no Online Duel.
-  assert.equal(lessonForArea("mr-table", quest("mr-table")), null);
-  assert.equal(lessonForArea("mr-table", quest("immersive-ar", "mr-table"))?.id, "mixed-reality");
-  assert.equal(lessonForArea("hand-menu", quest("hand-menu")), null);
-  assert.equal(lessonForArea("hand-menu", quest("hand-menu", "hands"))?.id, "hand-menu");
   assert.equal(lessonForArea("online", desktop()), null);
   assert.equal(lessonForArea("online", desktop("online"))?.id, "online-duel");
   // The Lessons list: what this build and device offer.
   assert.deepEqual(listedLessonIds(desktop()), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
-  assert.equal(lessonOffered(lessonById("ealdholt"), quest()), false);
   assert.deepEqual(listedLessonIds(desktop("ealdholt")), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
-  assert.ok(listedLessonIds(quest("ealdholt", "hands", "hand-menu")).includes("hand-menu"));
-  assert.ok(!listedLessonIds(quest("ealdholt")).includes("mixed-reality"));
 });
 
 test("the step machine opens a step only on its own signal, and Skip step and Skip lesson always work", () => {

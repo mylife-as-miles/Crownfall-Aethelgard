@@ -11,21 +11,19 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const origin=new URL(process.env.CROWNFALL_TEST_URL??'http://127.0.0.1:4191');
 assert.ok(['localhost','127.0.0.1','[::1]'].includes(origin.hostname),'GPU check accepts loopback only.');
 const names=['garden-planting','garden-life','water-look'];
-const adapterPaths=['main game','main-game-vr'].flatMap(app=>names.map(name=>app+'/src/legacy/aethelgard/'+name+'.ts'));
+const adapterPaths=names.map(name=>'main game/src/legacy/aethelgard/'+name+'.ts');
 const hooks=[...adapterPaths,...['garden-planting','garden-particles','vegetation-wind','environment-material-shader','voxel-radiance-shaders','water-ripples'].map(name=>'shared/legacy/aethelgard/environment/'+name+'.ts')];
 const digest=path=>createHash('sha256').update(readFileSync(resolve(root,path))).digest('hex');
 const productionSha256=Object.fromEntries(hooks.map(path=>[path,digest(path)]));
-const nativeFiles=Object.fromEntries(['three.module.js','three.core.js'].map(name=>[name,readFileSync(resolve(root,'main-game-vr/node_modules/three/build',name),'utf8')]));
-const nativeModuleSha256=Object.fromEntries(Object.entries(nativeFiles).map(([name,source])=>[name,createHash('sha256').update(source).digest('hex')]));
 const adapters={};
-for(const [runtime,app,three] of [['desktop','main game','/node_modules/three/build/three.module.js'],['native-installed-renderer','main-game-vr','/__garden-native-three/three.module.js']]){
+for(const [runtime,app,three] of [['desktop','main game','/node_modules/three/build/three.module.js']]){
  for(const name of names){
   const path=resolve(root,app,'src/legacy/aethelgard',name+'.ts');
   // Use each unchanged production factory body. Only its runtime import is
   // redirected: Native's IWSDK re-export becomes its installed Three, without
   // loading an SDK world. Shared production modules still come through Vite.
   const source=readFileSync(path,'utf8').replace(/\bfrom\s*(['"])([^'"]+)\1/g,(all,quote,id)=>{
-   if(id==='three'||id==='@iwsdk/core')return 'from '+JSON.stringify(three);
+   if(id==='three')return 'from '+JSON.stringify(three);
    if(id.startsWith('.'))return 'from '+JSON.stringify('/@fs/'+resolve(dirname(path),id)+'.ts');
    return all;
   });
@@ -42,7 +40,6 @@ try{
  const page=await browser.newPage();page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
  await page.route('**/*',route=>{
   const url=new URL(route.request().url());if(url.origin!==origin.origin)return route.abort();
-  if(url.pathname.startsWith('/__garden-native-three/')){const source=nativeFiles[url.pathname.split('/').at(-1)];return source?route.fulfill({contentType:'text/javascript',body:source}):route.abort();}
   if(adapters[url.pathname])return route.fulfill({contentType:'text/javascript',body:adapters[url.pathname]});
   if(url.pathname==='/__garden-shaders-gpu.html')return route.fulfill({contentType:'text/html',body:'<!doctype html><link rel="icon" href="data:,"><canvas></canvas>'});
   // This isolated fixture has no reason to request application assets or pages.
@@ -57,7 +54,7 @@ try{
   const {EALDHOLT_POND_GRAVITY_WAVES}=await import(shared+'water-ripples.ts');
   if(EALDHOLT_POND_GRAVITY_WAVES.length!==5)throw Error('Expected the five production pond waves.');
   const links=[],rows=[],seams=[],shaderErrors=[];
-  const runtimes=[{name:'desktop',url:'/node_modules/three/build/three.module.js'},{name:'native-installed-renderer',url:'/__garden-native-three/three.module.js'}];
+  const runtimes=[{name:'desktop',url:'/node_modules/three/build/three.module.js'}];
   for(const runtime of runtimes){
    const T=await import(runtime.url),base='/__garden-adapters/'+runtime.name+'/';
    const {createEaldholtGardenPlanting}=await import(base+'garden-planting.js'),{createEaldholtGardenLife}=await import(base+'garden-life.js'),{applyEaldholtWaterLook}=await import(base+'water-look.js');
@@ -112,7 +109,7 @@ try{
   return{rows,links,seams,shaderErrors,weatherVersion:WORLD_ENVIRONMENT_SHADER_VERSION,pondWaves:EALDHOLT_POND_GRAVITY_WAVES.length};
  },{root});
  assert.equal(expired,false,'GPU fixture exceeded50 seconds.');assert.equal(errors.length,0,errors.join('\n'));assert.equal(result.shaderErrors.length,0,JSON.stringify(result.shaderErrors));assert.equal(result.rows.length,12);assert.ok(result.links.length>=10);
- for(const runtime of['desktop','native-installed-renderer']){
+ for(const runtime of['desktop']){
   assert.equal(result.rows.filter(row=>row.runtime===runtime).length,6);
   assert.ok(result.seams.some(row=>row.runtime===runtime&&row.wind&&row.full));
   assert.equal(result.seams.filter(row=>row.runtime===runtime&&row.label==='pond'&&row.waves===5).length,2);
@@ -120,4 +117,4 @@ try{
  for(const program of result.links)assert.ok(program.linked,JSON.stringify(program));for(const path of hooks)assert.equal(digest(path),productionSha256[path],'Production source changed during verification: '+path);
 }catch(error){failure=error instanceof Error?error.stack:String(error);process.exitCode=1;}
 finally{clearTimeout(deadline);if(browser){await browser.close();closed=true;}}
-console.log(JSON.stringify({passed:!failure&&!expired&&closed,browserClosed:closed,expired,failure,errors,productionSha256,nativeModuleSha256,...result,scope:'Actual production factory shaders and installed Desktop/Native Three WebGLRenderer compile, draw and LINK_STATUS only; Native runtime import redirected from IWSDK re-export to its installed Three. Full weather/GI on Native is shader compatibility coverage. No game assets, SDK world, screenshot, frame-rate, headset or visual-quality acceptance.'}));
+console.log(JSON.stringify({passed:!failure&&!expired&&closed,browserClosed:closed,expired,failure,errors,productionSha256,...result,scope:'Actual production factory shaders and installed Desktop/Native Three WebGLRenderer compile, draw and LINK_STATUS only; Native runtime import redirected from IWSDK re-export to its installed Three. Full weather/GI on Native is shader compatibility coverage. No game assets, SDK world, screenshot, frame-rate, headset or visual-quality acceptance.'}));

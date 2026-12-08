@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createEaldholtOpenWater as desktop } from '../../../../main game/src/legacy/aethelgard/open-water-runtime';
-import { createEaldholtOpenWater as native } from '../../../../main-game-vr/src/legacy/aethelgard/open-water-runtime';
 
 const weather = { wind: [1, .2] as const, windStrength: .6, rain: .3 };
 function harness(settings: { pixelRatio?: number; foreign?: boolean; explicit?: boolean } = {}) {
@@ -67,7 +66,7 @@ function harness(settings: { pixelRatio?: number; foreign?: boolean; explicit?: 
   };
 }
 
-for (const [platform, create] of [['desktop', desktop], ['native', native]] as const) {
+for (const [platform, create] of [['desktop', desktop]] as const) {
   test(`${platform}: actual FFT owner executes all Stockham axes and atomically publishes four fields with renderer state restored`, () => {
     const h = harness(), runtime = create(h.renderer as unknown as Parameters<typeof create>[0], { resolution: 32, maxUpdatesPerSecond: 8, now: h.now });
     h.track(runtime.uniforms.surface0.value); const empty = runtime.uniforms.surface0.value;

@@ -21,7 +21,7 @@ scratch outside Git. Example paths below are local private workspace paths.
 ```sh
 node scripts/chess/fetch_combat_sources.mjs --cache /workspace/private-assets/pawn-sources
 blender --background --factory-startup --python-exit-code 1 --python scripts/chess/build_combat_library.py -- --sources /workspace/private-assets/pawn-sources/manifest.json --sockets web/src/assets/chess/combat-v1/prop-sockets.json --output web/src/assets/chess/combat-v1 --scratch /workspace/private-assets/pawn-authoring --classes wp,bp
-node main-game-vr/node_modules/tsx/dist/cli.mjs scripts/chess/verify_pawn_contacts.mts --sources /workspace/private-assets/pawn-sources/manifest.json --report /workspace/private-assets/pawn-contacts.json
+node node_modules/tsx/dist/cli.mjs scripts/chess/verify_pawn_contacts.mts --sources /workspace/private-assets/pawn-sources/manifest.json --report /workspace/private-assets/pawn-contacts.json
 ```
 
 The fetcher verifies every original source's length and SHA-256 against committed
@@ -63,9 +63,9 @@ sha256, bytes, path), with the hashes from the sidecars. Neither Pawn carries a 
 the Aethelgard Pawn:
 
 ```sh
-node main-game-vr/node_modules/tsx/dist/cli.mjs scripts/chess/verify_pawn_contacts.mts --sources <manifest> --export-sockets web/src/assets/chess/combat-v1/prop-sockets-kingdoms.json --calibrate-defenses --classes ep,kp
+node node_modules/tsx/dist/cli.mjs scripts/chess/verify_pawn_contacts.mts --sources <manifest> --export-sockets web/src/assets/chess/combat-v1/prop-sockets-kingdoms.json --calibrate-defenses --classes ep,kp
 blender --background --factory-startup --python-exit-code 1 --python scripts/chess/blender5_action_shim.py -- scripts/chess/build_combat_library.py --sources <manifest> --sockets web/src/assets/chess/combat-v1/prop-sockets-kingdoms.json --output web/src/assets/chess/combat-v1 --scratch <scratch> --classes ep,kp
-node main-game-vr/node_modules/tsx/dist/cli.mjs scripts/chess/verify_pawn_contacts.mts --sources <manifest> --report <report> --classes ep,kp
+node node_modules/tsx/dist/cli.mjs scripts/chess/verify_pawn_contacts.mts --sources <manifest> --report <report> --classes ep,kp
 ```
 
 Export the sockets, bake, then export again: the second export should change nothing. If it does, bake once more.

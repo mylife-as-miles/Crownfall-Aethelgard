@@ -48,10 +48,6 @@ test('async preparation cancellation and mesh-cache disposal never dispose or re
  assert.ok(owner.stats.cachedMeshes<=512);assert.ok(owner.stats.cachedIndexBytes<=8*1024*1024);assert.ok(owner.stats.triangleReferences<=4*1024*1024);unchanged([r],before);owner.dispose();assert.equal(owner.stats.cachedMeshes,0);assert.equal(owner.stats.cachedIndexBytes,0);assert.equal(owner.meshFor(r,0,0,full),null);assert.equal(sourceDisposals,0);full.geometry.dispose();g.dispose();
 });
 
-test('paired exact terrain index differs only by its existing Three runtime import',()=>{
- const desktop=readFileSync(new URL('./source-terrain-raycast.ts',import.meta.url),'utf8'),native=readFileSync(new URL('../../../../main-game-vr/src/legacy/aethelgard/source-terrain-raycast.ts',import.meta.url),'utf8');assert.equal(native.replace(" from '@iwsdk/core';"," from 'three';"),desktop);
-});
-
 test('pathological source overlap exceeds the bounded index budget and retains the exact full-raycast fallback',()=>{
  const points:number[]=[];for(let i=0;i<2050;i++)points.push(0,0,0,100,0,0,0,0,100);const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(points,3));g.computeBoundingBox();const r=row(g),before=fingerprint([r]),full=proxy(r),{owner}=prepare([r]);
  try{assert.equal(owner.stats.fallbackRows,1);assert.equal(owner.stats.indexedRows,0);assert.equal(owner.stats.triangleReferences,0);assert.strictEqual(owner.meshFor(r,1,1,full),full);const raw=sampler([r],new Map([[r,full]])),accelerated=sampler([r],new Map([[r,full]]),owner);exact(accelerated(1.0123456789,1.123456789),raw(1.0123456789,1.123456789),1.0123456789,1.123456789);unchanged([r],before);}

@@ -431,11 +431,3 @@ a {
     scroll-behavior: auto !important;
   }
 }
-
-/* In the Quest headset (the desktop app embedded in the Quest page, played with hands): key hints are left out. */
-.cf-in-headset kbd, .cf-in-headset .setup-hint, .cf-in-headset .hud-view-hints, .cf-in-headset .credits-film-prompt { display: none !important; }
-.cf-in-headset .menu-shell[data-vr-contrast="high"] {
-  --menu-text: #f4ead8;
-  --menu-inactive-heading: #f4ead8;
-  --menu-surface: #16110b;
-}

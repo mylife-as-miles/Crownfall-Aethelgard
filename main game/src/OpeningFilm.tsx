@@ -157,7 +157,7 @@ export const OpeningFilm = forwardRef<OpeningFilmHandle, OpeningFilmProps>(funct
         <span className="credits-film-prompt" aria-hidden="true"><InputPrompt action="back" /></span>{t(story ? STORY_CINEMATIC_COPY.skip : OPENING_FILM_COPY.skip)}
       </button>
     </footer>
-  </section>, (document.documentElement.classList.contains("cf-in-headset") && document.getElementById("root")) || document.body);
+  </section>, document.body);
 });
 
 export default OpeningFilm;

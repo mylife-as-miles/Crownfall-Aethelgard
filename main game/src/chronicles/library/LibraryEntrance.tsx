@@ -10,14 +10,7 @@
 // Both run on the shared clock: every frame asks entranceAt(style, elapsed) where it stands. The reader is mounted
 // underneath from the first frame, so the end state is the reader exactly as it lays itself out;
 // the entrance only veils it, then leaves the DOM. Any click, key, Escape or gamepad press goes
-// straight in. In a headset (`gentle`) nothing travels toward the visitor: the doors open, the
-// lamps light and the reader fades in where the doors stood; when the Quest app draws the library around the
-// visitor (`immersive`, from the embedded VR menu's `immersiveLibrary`), this reader skips its own doors.
-//
-// The library's sound (entrance-audio.ts) lives here too, on the menu's effects bus: the entrance's sheet as each
-// run starts (immersive runs included: in the headset this bus is the one sounding), cut short by a skip; the hall's
-// ambience while the visitor is in the library; footsteps and books from the hall's cues (`crownfall:library-cue`);
-// and, in the headset, the Quest room's book sounds sent over the bridge (`librarySound`).
+// straight in. Entrance audio, footsteps and book sounds use the menu effects bus.
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { bookLook, sortBooks } from "../../../../shared/chronicles/encyclopedia/books";
 import { ENCYCLOPEDIA_SHELVES, type EncyclopediaCatalogue } from "../../../../shared/chronicles/encyclopedia/catalogue";
@@ -33,7 +26,6 @@ import { deviceArt } from "./art";
 import { Spine } from "./Bookcase";
 import { bayArt, doorArt, doorBackArt, endWallArt, facadeArt, lanternArt, prewarmEntranceArt, ribArt } from "./entrance-art";
 import { libraryCueAction, walkPace, WALK_STOP_AFTER } from "../../../../shared/chronicles/encyclopedia/entrance-cues";
-import type { EmbeddedLibrarySound } from "../../../../shared/play/embedded-vr-menu";
 import { useEntranceAudio, type EntranceAudioOutput } from "./entrance-audio";
 import { WALK_CUE_EVENT } from "./LibraryWalk";
 import { adoptWalk, disposeHalls, hallStatus, onHallStatus, prepareHall, releaseHall, rememberWanted, returnWalk, takeHall, walkState, type LibraryHall } from "./hall";
@@ -45,8 +37,6 @@ export interface LibraryEntranceHandle {
   skip(): boolean;
   /** The doorway is near the pointer or has focus: build the hall now if it is not built. */
   prewarm(): void;
-  /** A sound of the Quest's immersive room, sent over the embedded VR menu's bridge (played on this app's bus). */
-  librarySound(sound: EmbeddedLibrarySound): void;
 }
 
 interface LibraryEntranceProps {
@@ -57,7 +47,6 @@ interface LibraryEntranceProps {
   /** The Chronicles screen: the reader (.enc-room) is found inside it. */
   readonly screen: RefObject<HTMLElement | null>;
   readonly reducedMotion: boolean;
-  readonly projected: boolean;
   /** The menu's quality and render scale, as the archive's stage takes them. */
   readonly quality?: Quality;
   readonly renderScale?: number;
@@ -65,10 +54,6 @@ interface LibraryEntranceProps {
   readonly onPlaying?: (playing: boolean) => void;
   /** The menu's sound-effects bus (useMenuAudio's `effectsOutput`); without it the library is silent. */
   readonly effectsOutput?: EntranceAudioOutput;
-  /** False while the menu is paused (the headset's Pause): the ambience and footsteps stand down. */
-  readonly active?: boolean;
-  /** The Quest app draws the doors and the room around the visitor: no doors here, only their sound. */
-  readonly immersive?: boolean;
 }
 
 interface Run {
@@ -272,7 +257,7 @@ const MOTES = Array.from({ length: 30 }, (_, i) => {
   return { x: -280 + r(1) * 560, y: -180 + r(2) * 620, size: 1.6 + r(3) * 3.2, drift: 8 + r(4) * 14, delay: -r(5) * 9, duration: 6 + r(6) * 7 };
 });
 
-export const LibraryEntrance = forwardRef<LibraryEntranceHandle, LibraryEntranceProps>(function LibraryEntrance({ reading, page, catalogue, screen, reducedMotion, projected, quality = "medium", renderScale = 100, onPlaying, effectsOutput, active = true, immersive = false }, ref) {
+export const LibraryEntrance = forwardRef<LibraryEntranceHandle, LibraryEntranceProps>(function LibraryEntrance({ reading, page, catalogue, screen, reducedMotion, quality = "medium", renderScale = 100, onPlaying, effectsOutput }, ref) {
   const sound = useEntranceAudio(effectsOutput);
   const [run, setRun] = useState<Run | null>(null);
   const runs = useRef(0);
@@ -283,9 +268,6 @@ export const LibraryEntrance = forwardRef<LibraryEntranceHandle, LibraryEntrance
   pageRef.current = page;
   const onPlayingRef = useRef(onPlaying);
   onPlayingRef.current = onPlaying;
-  // The real-time library is for the desktop screen: the headset's projected reader keeps the CSS doors and the
-  // reader's bookcase. With reduced motion the doors cross-fade, and the hall is walked without easing or bob.
-  const hallWanted = !projected;
   const wanted = useRef({ quality, renderScale, catalogue, reducedMotion });
   wanted.current = { quality, renderScale, catalogue, reducedMotion };
 
@@ -303,27 +285,27 @@ export const LibraryEntrance = forwardRef<LibraryEntranceHandle, LibraryEntrance
   useEffect(() => { rememberWanted(wanted.current); }, [quality, renderScale, catalogue, reducedMotion]);
   // With reduced motion the walk is asked for from the reader, and the hall is built then (walkWhenReady).
   useEffect(() => {
-    if (!hallWanted || reducedMotion || run || walkState().hall) return;
+    if (reducedMotion || run || walkState().hall) return;
     const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 600));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
     const handle = idle(() => prepareHall(wanted.current), { timeout: 2500 });
     return () => cancel(handle);
-  }, [hallWanted, run, quality, renderScale, catalogue, reducedMotion]);
+  }, [run, quality, renderScale, catalogue, reducedMotion]);
   useEffect(() => {
     const host = screen.current;
     if (!host) return;
-    const show = (status: string) => { host.dataset.libraryHall = hallWanted ? status : "off"; };
+    const show = (status: string) => { host.dataset.libraryHall = status; };
     show(hallStatus());
     const stop = onHallStatus(show);
     return () => { stop(); delete host.dataset.libraryHall; };
-  }, [hallWanted, screen]);
+  }, [screen]);
   useEffect(() => () => disposeHalls(), []);
 
   // ---------------------------------------------------------------- sound
   // The clips are fetched as the Chronicles screen shows (decoded once the menu's audio is unlocked by a gesture).
   useEffect(() => { sound.preload(); }, [sound]);
   // The hall's ambience while the visitor is in the library; leaving (or a pause) fades it and stops the steps.
-  const inLibrary = reading && active;
+  const inLibrary = reading;
   useEffect(() => {
     sound.ambience(inLibrary);
     if (!inLibrary) sound.walk(0);
@@ -354,18 +336,16 @@ export const LibraryEntrance = forwardRef<LibraryEntranceHandle, LibraryEntrance
     if (reading === was.current) return;
     was.current = reading;
     const before = enteredBefore();
-    const style = entranceStyle({ reducedMotion, headset: projected, enteredBefore: reading ? before : true });
+    const style = entranceStyle({ reducedMotion, headset: false, enteredBefore: reading ? before : true });
     if (reading) markEntered();
     sound.start(style, reading ? "enter" : "exit");
-    // In the headset's immersive library the Quest app draws the doors and the room: the reader comes in at once.
-    if (immersive) return;
     runs.current += 1;
     // The walk in takes the hall only if it is already built: the click never waits for one. With reduced motion the
     // doors cross-fade onto the hall at once. Leaving, the walk gives the hall back for the doors to close on it.
     const shelf = shelfOf(pageRef.current, catalogue);
     const moving = style === "full" || style === "short";
     let hall: LibraryHall | null = null;
-    if (reading && hallWanted) {
+    if (reading) {
       // With reduced motion the doors cross-fade onto the reader's bookcase; the hall is walked only when asked.
       hall = moving ? takeHall(quality, renderScale, catalogue) : null;
     } else if (!reading) {
@@ -386,13 +366,9 @@ export const LibraryEntrance = forwardRef<LibraryEntranceHandle, LibraryEntrance
       return run.mode === "enter";
     },
     prewarm() {
-      if (hallWanted && !reducedMotion && !run && !walkState().hall) prepareHall(wanted.current);
+      if (!reducedMotion && !run && !walkState().hall) prepareHall(wanted.current);
     },
-    librarySound(command) {
-      if ("skip" in command) sound.skip();
-      else sound.book(command.book, command.place);
-    },
-  }), [run, hallWanted, reducedMotion, sound]);
+  }), [run, reducedMotion]);
   useEffect(() => {
     onPlayingRef.current?.(!!run);
   }, [run]);

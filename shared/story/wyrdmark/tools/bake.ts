@@ -5,7 +5,7 @@
 // The method follows leonxlnx/room-at-dawn (MIT, Copyright (c) 2026 Leon Lin): a few cheap bounce passes, then a
 // final gather against the previous pass, on a BVH from three-mesh-bvh. Here it runs in Node worker threads.
 //
-//   node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./main-game-vr/node_modules/tsx/dist/loader.mjs \
+//   node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./node_modules/tsx/dist/loader.mjs \
 //        shared/story/wyrdmark/tools/bake.ts --zone cathedral --assets <asset root> --out <asset root>/cathedral/bake/gi.bin [--spp 192] [--workers 3]
 // --zone picks which family's meshes are written (cathedral: nave, under, front; graveyard: yard, facade); both zones
 // always occlude. --sky hdr lights with the exterior look's HDR (and its yaw) instead of the analytic overcast sky.

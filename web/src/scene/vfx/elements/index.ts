@@ -135,7 +135,6 @@ export interface ElementsHost {
   /** The photosensitive option: the reduced form. */
   photosensitive?(): boolean;
   /** True while the match is drawn in a headset: elements are off there. */
-  inXR?(): boolean;
   /** The board: the height of the stone and the width of a square. */
   boardTop: number;
   tile: number;

@@ -1,7 +1,7 @@
 // Motion and presentation publisher for the crowd residents (original Crownfall code; motion and runtime fixer,
 // 8 November 2026). Run after scripts/characters/publish_clip_libraries.py and scripts/characters/crowd_publish.py:
 //
-//   main-game-vr/node_modules/.bin/tsx scripts/characters/crowd_motion_publish.ts [--check] [--only id,id]
+//   npx tsx scripts/characters/crowd_motion_publish.ts [--check] [--only id,id]
 //
 // For every published crowd resident (crowd-v1/residents/<id>.json) it writes, from the population, the clip library
 // manifest, the prop kits and the art registry:

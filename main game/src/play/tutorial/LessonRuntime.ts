@@ -2,11 +2,7 @@
  * The First Lesson, played on the running match: it walks the step machine (shared/play/tutorial/machine.ts) and
  * drives the real GameController and SceneEngine for it. It sets each step's position, lights its squares, lets
  * only its move through and plays the rival's scripted answer (StartOptions.lesson), speaks the narrator's line,
- * demonstrates the gesture (the ghost hands in a headset, the ghost cursor on desktop) and listens for the player's
- * own action to open the step's gate.
- *
- * It needs nothing new from the engine for the view gates or the headset: the camera, the renderer and the VR rig
- * (the camera's parent while presenting) come from SceneEngine.getBattlefieldContext().
+ * demonstrates the move with a ghost cursor, and listens for the player's action.
  */
 import * as THREE from "three";
 import type { Locale } from "../../../../shared/menu/localization";
@@ -15,13 +11,11 @@ import { KNIGHT_LINES, lessonHow, lessonLine, lessonUi, type FirstLineId, type K
 const KNIGHT_LINE_IDS: Readonly<Record<string, true>> = Object.fromEntries(Object.keys(KNIGHT_LINES).map((id) => [id, true]));
 import { lessonAllows, lessonMove, lessonPlan, samePosition, START_FEN, type LessonAction, type LessonId, type LessonStep, type LessonStepId } from "../../../../shared/play/tutorial/script";
 import "../../../../shared/play/tutorial/knights"; // the Knight's Harrow's steps join the script
-import { currentStep, hintDue, looksAt, reduceLesson, startLesson, viewGateOpens, type LessonEvent, type LessonState, type LessonViewSample } from "../../../../shared/play/tutorial/machine";
-import { findHandMenu, narrationLocale, type XRHandMenuCapability } from "../../../../shared/play/tutorial/support";
+import { currentStep, hintDue, reduceLesson, startLesson, viewGateOpens, type LessonEvent, type LessonState, type LessonViewSample } from "../../../../shared/play/tutorial/machine";
+import { narrationLocale } from "../../../../shared/play/tutorial/support";
 import type { GameController, LessonMoves, StartOptions } from "../../../../web/src/core/gameController";
 import type { SceneEngine } from "../../../../web/src/scene/sceneEngine";
-import { BOARD_TOP, TILE, squareToWorld } from "../../../../web/src/scene/board";
-import { GhostHands } from "../../../../web/src/scene/xr/tutorial/ghostHand";
-import type { DemoStage } from "../../../../web/src/scene/xr/tutorial/demoTracks";
+import { BOARD_TOP, TILE } from "../../../../web/src/scene/board";
 import { LESSON_VOICE, LESSON_VOICED } from "../../../../web/src/assets/audio/tutorial";
 import { KNIGHT_VOICE } from "../../../../web/src/assets/audio/knights";
 import { audio } from "../../../../web/src/audio/audioManager";
@@ -60,21 +54,15 @@ export interface LessonRuntimeOptions {
 }
 
 /** The board's centre, at its top, in the world; and where the desktop camera turns round. */
-const BOARD_CENTRE = new THREE.Vector3(0, BOARD_TOP, 0);
 const ORBIT_CENTRE = new THREE.Vector3(0, 0.35, 0);
 /** How high above the board top a figure is taken by its head, in world units (a giant's tabletop: about 11 cm). */
-const FIGURE_HEAD = 1.05;
 const BOARD_HALF = TILE * 4;
 /** The look gate: how long the gaze must rest on the board, and how long the welcome is heard first at least. */
-const LOOK_HOLD = 0.8;
 
 export class LessonRuntime {
   private state: LessonState;
   private locale: Locale;
-  private input: LessonInput = "mouse";
-  private handMenu: XRHandMenuCapability | null = null;
-  private unsubscribeHandMenu: (() => void) | null = null;
-  private presenting = false;
+  private readonly input: LessonInput = "mouse";
   private disposed = false;
   private started = false;
   private readonly releases: (() => void)[] = [];
@@ -86,15 +74,12 @@ export class LessonRuntime {
   // The step being played.
   private stepClock = 0;
   private passedClock = 0;
-  private lookHeld = 0;
   private pointerOnBoard = false;
   private keyLooked = false;
   /** The player has touched the view on desktop (a drag, the wheel, a key) since the step began. */
   private viewTouched = false;
   private baseline: LessonViewSample | null = null;
-  private baselineMode: "xr" | "desktop" = "desktop";
   private demoStarted = false;
-  private interactiveChanged = false;
   // The narrator.
   private readonly voice = new Audio();
   private speaking = false;
@@ -103,8 +88,6 @@ export class LessonRuntime {
   // Each frame.
   private lastTick = 0;
   private windowFrame = 0;
-  private xrFrameSession: XRSession | null = null;
-  private readonly hands = new GhostHands();
   private readonly cursor: GhostCursor;
   private readonly guide: BoardGuide; // [lessons-ui] the aura on the piece, the gold arrow over its square
   private readonly v = new THREE.Vector3();
@@ -121,7 +104,6 @@ export class LessonRuntime {
   constructor(private readonly options: LessonRuntimeOptions) {
     this.locale = options.locale;
     this.lesson = options.lesson ?? "first";
-    this.handMenu = findHandMenu();
     this.state = startLesson(lessonPlan({ handMenu: false }, this.lesson));
     this.moves = {
       allows: (from, to, promotion) => lessonAllows(currentStep(this.state), from, to, promotion),
@@ -148,7 +130,7 @@ export class LessonRuntime {
       }
       // The move shown is being made: the demonstration gives way to it (and to its duel).
       const shown = lessonMove(step);
-      if (shown && shown.from === event.from && shown.to === event.to) { this.hands.stop(); this.cursor.stop(); this.demoStarted = true; }
+      if (shown && shown.from === event.from && shown.to === event.to) { this.cursor.stop(); this.demoStarted = true; }
       this.recentMove = { from: event.from, to: event.to, settled: false, ...(event.promotion ? { promotion: event.promotion as "q" | "r" | "b" | "n" } : {}) };
       this.act({ kind: "move", from: event.from, to: event.to, settled: false, ...(event.promotion ? { promotion: event.promotion as "q" | "r" | "b" | "n" } : {}) });
     }));
@@ -226,15 +208,11 @@ export class LessonRuntime {
     if (this.disposed) return;
     this.disposed = true;
     cancelAnimationFrame(this.windowFrame);
-    this.xrFrameSession = null;
     this.guide.dispose(); // [lessons-ui]
     for (const release of this.releases.splice(0)) release();
-    this.unsubscribeHandMenu?.();
     this.voice.pause(); this.voice.removeAttribute("src");
-    this.hands.dispose();
     this.cursor.dispose();
     this.options.engine.setLessonMarks([]);
-    if (this.interactiveChanged) this.options.engine.setInteractive(true);
   }
 
   // ------------------------------------------------------------------ steps
@@ -261,18 +239,16 @@ export class LessonRuntime {
   private enterStep(): void {
     const step = currentStep(this.state);
     if (!step) return;
-    this.stepClock = 0; this.passedClock = 0; this.lookHeld = 0; this.keyLooked = false; this.demoStarted = false; this.viewTouched = false;
+    this.stepClock = 0; this.passedClock = 0; this.keyLooked = false; this.demoStarted = false; this.viewTouched = false;
     this.baseline = null;
-    this.hands.stop(); this.cursor.stop();
+    this.cursor.stop();
     // The step's move already begun in the step before (picked up there, set down at once): it counts, and the board
     // is left as it is.
     const carried = this.recentMove; this.recentMove = null;
     const begun = !this.state.practising && !!carried && step.gate.kind === "move" && carried.from === step.gate.from && carried.to === step.gate.to;
     if (begun) this.recentMove = carried; else this.setBoard(step);
     this.options.engine.setLessonMarks(begun ? [] : step.marks);
-    this.applyInteractive(step);
     this.speak(this.state.practising ? "practice" : step.line);
-    if (step.gate.kind === "palm" && this.handMenu?.open) this.act({ kind: "palm" });
     if (begun && carried) this.act({ kind: "move", from: carried.from, to: carried.to, settled: carried.settled });
     this.publish();
   }
@@ -286,22 +262,15 @@ export class LessonRuntime {
     game.start(this.startOptions());
   }
 
-  /** In a headset, a step that teaches moving the world takes every pinch for the world, none for the pieces. */
-  private applyInteractive(step: LessonStep): void {
-    const worldOnly = this.presenting && step.gate.kind === "view";
-    if (worldOnly) { this.options.engine.setInteractive(false); this.interactiveChanged = true; }
-    else if (this.interactiveChanged) { this.options.engine.setInteractive(true); this.interactiveChanged = false; }
-  }
-
   private stepPassed(): void {
     this.passedClock = 0;
-    this.hands.stop(); this.cursor.stop();
+    this.cursor.stop();
     audio.blip("press");
   }
 
   private finish(outcome: "completed" | "skipped"): void {
     this.voice.pause();
-    this.hands.stop(); this.cursor.stop();
+    this.cursor.stop();
     this.options.engine.setLessonMarks([]);
     const done = this.options.onFinish;
     this.dispose();
@@ -339,32 +308,18 @@ export class LessonRuntime {
   }
 
   private readonly windowTick = (now: number) => { this.tick(now); this.schedule(); };
-  private readonly xrTick = (now: number) => {
-    const session = this.options.engine.getBattlefieldContext().renderer.xr.getSession();
-    if (this.disposed || !session || session !== this.xrFrameSession) { this.xrFrameSession = null; return; }
-    this.tick(now);
-    session.requestAnimationFrame(this.xrTick);
-  };
-
   private tick(now: number): void {
     if (this.disposed) return;
     const delta = Math.min(0.1, (now - this.lastTick) / 1000);
-    // Both the page's and the headset's frames call in: one tick a frame.
-    if (delta < 0.004) return;
     this.lastTick = now;
-    const { renderer, camera } = this.options.engine.getBattlefieldContext();
-    const session = renderer.xr.isPresenting ? renderer.xr.getSession() : null;
-    if (session && this.xrFrameSession !== session) { this.xrFrameSession = session; session.requestAnimationFrame(this.xrTick); }
-    this.watchPresence(!!session, camera);
-    this.watchInput(session);
-    this.watchHandMenu();
+    const { camera } = this.options.engine.getBattlefieldContext();
     const step = currentStep(this.state);
     if (!step) return;
     this.stepClock += delta;
     if (this.speaking && (this.voice.ended || performance.now() / 1000 > this.speakingUntil)) { this.speaking = false; this.publish(); }
     if (!this.state.passed) {
       if (!this.demoStarted && this.stepClock > 0.5) this.startDemo(step);
-      this.watchGate(step, delta, camera);
+      this.watchGate(step, camera);
     } else {
       this.passedClock += delta;
       // On once the line has been heard (or after a few seconds) and the board is quiet: the rival has answered. A
@@ -376,83 +331,32 @@ export class LessonRuntime {
       const heard = !this.speaking || this.passedClock > (step.gate.kind === "select" ? 1.5 : 5);
       if (step.gate.kind !== "begin" && quiet && this.passedClock > 0.6 && heard) this.dispatch({ type: "next" });
     }
-    if (session) this.hands.update(delta);
-    else this.cursor.update(delta, camera);
-    this.guide.update(delta, this.state.passed ? [] : step.marks, camera, session); // [lessons-ui]
+    this.cursor.update(delta, camera);
+    this.guide.update(delta, this.state.passed ? [] : step.marks);
   }
 
-  private watchPresence(presenting: boolean, camera: THREE.Camera): void {
-    if (presenting === this.presenting) return;
-    this.presenting = presenting;
-    this.baseline = null;
-    const rig = presenting && camera.parent && !(camera.parent as THREE.Scene).isScene ? camera.parent : null;
-    if (rig) rig.add(this.hands.root); else this.hands.root.removeFromParent();
-    const step = currentStep(this.state);
-    if (step) { this.applyInteractive(step); this.demoStarted = false; this.hands.stop(); this.cursor.stop(); }
-    this.replan();
-  }
-
-  private watchInput(session: XRSession | null): void {
-    let input: LessonInput = "mouse";
-    if (session) {
-      input = "controllers";
-      for (const source of session.inputSources) if (source.hand) { input = "hands"; break; }
-    }
-    if (input !== this.input) { this.input = input; this.publish(); }
-  }
-
-  private watchHandMenu(): void {
-    const menu = findHandMenu();
-    if (menu === this.handMenu && (this.unsubscribeHandMenu || !menu)) return;
-    this.unsubscribeHandMenu?.(); this.unsubscribeHandMenu = null;
-    this.handMenu = menu;
-    if (menu) this.unsubscribeHandMenu = menu.subscribe(open => { if (open) this.act({ kind: "palm" }); });
-    this.replan();
-  }
-
-  private replan(): void {
-    this.dispatch({ type: "replan", plan: lessonPlan({ handMenu: this.presenting && !!this.handMenu }, this.lesson) });
-  }
-
-  private watchGate(step: LessonStep, delta: number, camera: THREE.Camera): void {
+  private watchGate(step: LessonStep, camera: THREE.Camera): void {
     const gate = step.gate;
     if (gate.kind === "select") {
       if (this.options.engine.selectedSquare === gate.square) this.act({ kind: "select", square: gate.square });
     } else if (gate.kind === "look") {
-      // The welcome is heard first; then the board must be looked at (in a headset), or pointed at (on desktop).
       if (this.speaking && this.stepClock < 6) return;
-      if (this.presenting) {
-        camera.getWorldPosition(this.v); camera.getWorldDirection(this.w);
-        const toBoard = this.v.subVectors(BOARD_CENTRE, this.v);
-        this.lookHeld = looksAt(this.w, toBoard) ? this.lookHeld + delta : 0;
-        if (this.lookHeld >= LOOK_HOLD) this.act({ kind: "look" });
-      } else if (this.pointerOnBoard || this.keyLooked) this.act({ kind: "look" });
+      if (this.pointerOnBoard || this.keyLooked) this.act({ kind: "look" });
     } else if (gate.kind === "view") {
-      const mode = this.presenting ? "xr" : "desktop";
-      if (!this.measureView(camera)) return;
+      this.measureView(camera);
       // The view the step starts from: followed for its first moments (a camera still coming home from a duel is not
       // the player's doing), then held. On desktop the player must also have touched the view.
-      const settling = this.stepClock < 1.2 || (mode === "desktop" && !this.viewTouched);
-      if (!this.baseline || this.baselineMode !== mode || settling) { this.baseline = { ...this.sample }; this.baselineMode = mode; return; }
-      if (viewGateOpens(gate.view, mode, this.baseline, this.sample)) this.act({ kind: "view", view: gate.view });
+      const settling = this.stepClock < 1.2 || !this.viewTouched;
+      if (!this.baseline || settling) { this.baseline = { ...this.sample }; return; }
+      if (viewGateOpens(gate.view, "desktop", this.baseline, this.sample)) this.act({ kind: "view", view: gate.view });
     }
   }
 
   /** Where the player stands to the world now (LessonViewSample), into `this.sample`. */
-  private measureView(camera: THREE.Camera): boolean {
-    if (this.presenting) {
-      const rig = camera.parent;
-      if (!rig || (rig as THREE.Scene).isScene) return false;
-      rig.updateMatrixWorld(true);
-      rig.worldToLocal(this.v.copy(BOARD_CENTRE));
-      this.sample.x = this.v.x; this.sample.y = this.v.y; this.sample.z = this.v.z;
-      this.sample.scale = rig.scale.x; this.sample.yaw = rig.rotation.y; this.sample.pitch = 0;
-      return true;
-    }
+  private measureView(camera: THREE.Camera): void {
     this.spherical.setFromVector3(this.v.subVectors(camera.position, ORBIT_CENTRE));
     this.sample.x = this.v.x; this.sample.y = this.v.y; this.sample.z = this.v.z;
     this.sample.scale = this.spherical.radius; this.sample.yaw = this.spherical.theta; this.sample.pitch = this.spherical.phi;
-    return true;
   }
 
   private overBoard(event: PointerEvent, canvas: HTMLCanvasElement): boolean {
@@ -469,28 +373,9 @@ export class LessonRuntime {
   private startDemo(step: LessonStep): void {
     this.demoStarted = true;
     const demo = step.demo;
-    if (demo.kind === "none") return;
-    if (this.presenting) {
-      this.hands.play(demo.kind, stage => this.measureStage(stage, demo.from ?? null, demo.to ?? null));
-    } else if (demo.kind !== "palm-turn") {
+    if (demo.kind !== "none" && demo.kind !== "palm-turn") {
       this.cursor.play(demo.kind, demo.from ?? null, demo.to ?? null);
     }
-  }
-
-  /** The demonstration's stage in the VR rig's space: the head, the board and its squares, a figure's height. */
-  private measureStage(stage: DemoStage, from: string | null, to: string | null): boolean {
-    const { camera } = this.options.engine.getBattlefieldContext();
-    const rig = camera.parent;
-    if (!rig || (rig as THREE.Scene).isScene) return false;
-    rig.updateMatrixWorld(true);
-    const local = (point: THREE.Vector3): [number, number, number] => { rig.worldToLocal(point); return [point.x, point.y, point.z]; };
-    const mutable = stage as { head: [number, number, number]; boardCentre: [number, number, number]; from: [number, number, number] | null; to: [number, number, number] | null; figure: number };
-    mutable.head = [camera.position.x, camera.position.y, camera.position.z];
-    mutable.boardCentre = local(this.v.copy(BOARD_CENTRE));
-    mutable.from = from ? local(squareToWorld(from)) : null;
-    mutable.to = to ? local(squareToWorld(to)) : null;
-    mutable.figure = FIGURE_HEAD / Math.max(0.01, rig.scale.x);
-    return true;
   }
 
   private publish(): void { if (!this.disposed && currentStep(this.state)) this.options.onChange(this.snapshot()); }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { LESSONS, lineKey } from "../../../shared/lessons/registry";
 import { LESSONS_LINES, LESSONS_LOCALES } from "../../../shared/lessons/lines";
-import { lessonSteps, placeOf, QUEST_NATIVE_LESSONS } from "../../../shared/lessons/plan";
+import { lessonSteps, placeOf } from "../../../shared/lessons/plan";
 import { DESKTOP_AREAS, DESKTOP_SIGNALS, DESKTOP_TARGETS, probeKinds, type Probe } from "./bindings";
 import { lessonsListRows } from "./lessons-list";
 import { captionSeconds, narrationFor } from "./narrator";
@@ -21,8 +21,7 @@ test("every step a desktop screen plays has its gate read from the page, and its
   for (const lesson of LESSONS.filter(item => item.runtime === "steps")) {
     // The steps played by the desktop app: on desktop, and the screens the Quest app embeds.
     const desktop = lessonSteps(lesson, placeOf("desktop", ["ealdholt", "classic", "local-duel", "online"]));
-    const embedded = QUEST_NATIVE_LESSONS.includes(lesson.id) ? [] : lessonSteps(lesson, placeOf("quest", ["classic", "local-duel"]));
-    for (const step of [...desktop, ...embedded]) {
+    for (const step of desktop) {
       if (lesson.milestone === 2) continue;
       assert.ok(DESKTOP_SIGNALS[step.gate.signal], `${lesson.id}.${step.id}: no binding for ${step.gate.signal}`);
       if (step.target) assert.ok(DESKTOP_TARGETS[step.target]?.length, `${lesson.id}.${step.id}: no target ${step.target}`);
@@ -45,13 +44,10 @@ test("every binding is read by a probe the host knows, through selectors the pag
 });
 
 test("the Lessons list shows what this build offers: House Ealdholt only with the full village, no My Legacy lesson without it", () => {
-  const ids = (has: Parameters<typeof lessonsListRows>[1]) => lessonsListRows("desktop", has, "en").map(row => row.id);
+  const ids = (has: Parameters<typeof lessonsListRows>[0]) => lessonsListRows(has, "en").map(row => row.id);
   assert.deepEqual(ids([]), ["first", "welcome", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
   assert.deepEqual(ids(["ealdholt"]), ["first", "welcome", "ealdholt", "play-setup", "match", "chapters", "chronicles", "showcase", "settings"]);
-  // Inside the Quest app: the embedded desktop screens' lessons, and its own screens' when it can play them.
-  assert.deepEqual(lessonsListRows("quest", [], "en").map(row => row.id), ["first", "play-setup", "chapters", "chronicles", "settings"]);
-  assert.ok(lessonsListRows("quest", ["hands"], "en", true).some(row => row.id === "welcome"));
-  const row = lessonsListRows("desktop", [], "fr")[1]!;
+  const row = lessonsListRows([], "fr")[1]!;
   assert.equal(row.title, "Bienvenue");
   assert.equal(row.status, "Pas encore suivie");
 });

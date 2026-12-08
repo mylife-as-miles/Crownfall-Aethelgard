@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 import * as desktop from 'three';
 import {patchWorldEnvironmentMaterial,WORLD_ENVIRONMENT_SHADER_VERSION} from '../../../../shared/legacy/aethelgard/environment/environment-material-shader';
@@ -20,8 +19,8 @@ import {worldSkyShader} from '../../../../shared/legacy/aethelgard/environment/w
 import {sampleWorldEnvironment} from '../../../../shared/legacy/aethelgard/environment/world-environment-state';
 import {WORLD_CELESTIAL_SHADER_VERSION} from '../../../../shared/legacy/aethelgard/environment/world-celestial-shader';
 
-const root=new URL('../../../../',import.meta.url),native=createRequire(new URL('main-game-vr/package.json',root))('three') as typeof desktop;
-const runtimes=[{name:'desktop',three:desktop,path:'main game'},{name:'native',three:native,path:'main-game-vr'}].map(runtime=>{
+const root=new URL('../../../../',import.meta.url);
+const runtimes=[{name:'desktop',three:desktop,path:'main game'}].map(runtime=>{
  // Use the installed renderer's ACTUAL private preprocessing functions. Merely
  // defining NUM_DIR_LIGHTS leaves a GLSL loop intact and misses the High bug.
  const source=readFileSync(new URL(runtime.path+'/node_modules/three/src/renderers/webgl/WebGLProgram.js',root),'utf8');
@@ -98,7 +97,7 @@ function celestial(runtime:Runtime){
    probe('twilight-overcast',twilight,[...twilight.celestial.moonDirection],0,1),probe('twilight-overcast-no-moon',twilight,[...twilight.celestial.moonDirection],0,1,0,twilight.celestial.moonVisibility,0)]};
 }
 
-test('installed r185 unrolling retains a separate cloud-light temporary per directional light in both runtimes',()=>{
+test('installed r185 unrolling retains a separate cloud-light temporary per directional light in the desktop runtime',()=>{
  assert.equal(WORLD_ENVIRONMENT_SHADER_VERSION,'queued-world-environment-v9');
  for(const runtime of runtimes)for(const lights of [0,1,2,3]){
   const current=pbr(runtime,lights),fragment=current.fragment;
@@ -106,17 +105,17 @@ test('installed r185 unrolling retains a separate cloud-light temporary per dire
   assert.equal((fragment.match(/\{\s*vec3 cfDirectionalWorld=[\s\S]*?cfCloudSunGain\(cfCloudWorldPoint\(cfEnvironmentPoint\)\);\s*\}/g)??[]).length,lights);
   assert.doesNotMatch(fragment,/#pragma unroll_loop_start|UNROLLED_LOOP_INDEX/);
  }
- for(const path of ['main game','main-game-vr'])assert.match(readFileSync(new URL(path+'/src/legacy/aethelgard/world-environment.ts',root),'utf8'),/customProgramCacheKey=.*WORLD_ENVIRONMENT_SHADER_VERSION/);
+ for(const path of ['main game'])assert.match(readFileSync(new URL(path+'/src/legacy/aethelgard/world-environment.ts',root),'utf8'),/customProgramCacheKey=.*WORLD_ENVIRONMENT_SHADER_VERSION/);
 });
 
-test('both installed-runtime PBR fixtures retain the recorded54-knot uniform profile before the optional GPU gate',()=>{
+test('desktop PBR fixtures retain the recorded54-knot uniform profile before the optional GPU gate',()=>{
  for(const runtime of runtimes){const prepared=pbr(runtime,2,true,'bank',false,false,true),profile=prepared.bankProfile!;
   assert.equal(profile.knots,54);assert.equal(profile.packed.length,164);assert.equal(profile.vectors,76);assert.equal(profile.stages.length,4);assert.equal(profile.exposure.length,128);assert.equal(profile.signature,bankStageDiagnosticSignature(Float32Array.from(profile.packed)));
   assert.match(prepared.fragment,/#define CROWNFALL_BANK_AUTHORED_KNOT_COUNT 54\b/);assert.match(prepared.fragment,/uniform vec4 uEaldholtValleyBankKnots\[41\]/);assert.match(prepared.fragment,/uniform vec4 uEaldholtValleyBank\[32\]/);assert.match(prepared.fragment,/uniform vec2 uEaldholtValleyWaterStages\[2\]/);assert.doesNotMatch(prepared.fragment,/#pragma unroll_loop_start|UNROLLED_LOOP_INDEX/);
  }
 });
 
-test('production celestial GPU fixtures retain calendar phases, cloud occlusion pairs and Native cloud budget before the opt-in gate',()=>{
+test('production celestial GPU fixtures retain calendar phases, cloud occlusion pairs and cloud budget before the opt-in gate',()=>{
  for(const runtime of runtimes){const sky=celestial(runtime);assert.equal(sky.probes.length,19);assert.equal(sky.steps,runtime.name==='native'?4:32);assert.match(sky.fragment,/uniform vec2 cfStarRotation/);assert.match(sky.fragment,/normal=east\*q.x\+north\*q.y-cfWorldMoon\*z/);assert.match(sky.fragment,/colour\+sky\*transmission/);assert.ok(sky.probes[0].illumination>.75);assert.ok(sky.probes[2].illumination<.01);assert.equal(sky.probes[2].washout,0);assert.equal(sky.probes[6].coverage,1);assert.equal(sky.probes[7].night,0);
   const probes=Object.fromEntries(sky.probes.map(probe=>[probe.name,probe]));
   assert.equal(probes['twilight-moon'].night,0);assert.ok(probes['twilight-moon'].moon[1]>.5&&probes['twilight-moon'].illumination>.85);

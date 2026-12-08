@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Contract tests for the Wyrdmark world: layout invariants, zone registry rules, and a deterministic build.
-// Run: node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./main-game-vr/node_modules/tsx/dist/loader.mjs --test shared/story/wyrdmark/*.test.ts
+// Run: node --import ./shared/story/wyrdmark/tools/three-resolve.mjs --import ./node_modules/tsx/dist/loader.mjs --test shared/story/wyrdmark/*.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as THREE from "three";

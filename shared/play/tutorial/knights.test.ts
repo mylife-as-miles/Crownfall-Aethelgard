@@ -11,7 +11,7 @@ import { KNIGHT_FENS, KNIGHT_GAMBIT_MOVES, KNIGHT_LESSON_MATCH, KNIGHT_STEPS, kn
 import { KNIGHT_LINES, LESSON_LOCALES, LESSON_UI, lessonHow, lessonLine, lessonUi, spokenCharacters } from "./lines";
 import { lessonAllows, lessonPlan, lessonStep, samePosition } from "./script";
 import { gateOpens, reduceLesson, startLesson } from "./machine";
-import { KNIGHT_LESSON_MEMORY_KEY, LESSON_MEMORY_KEY, lessonMemoryKey, readLessonFlag, readLessonMemory, writeLessonMemory } from "./support";
+import { KNIGHT_LESSON_MEMORY_KEY, LESSON_MEMORY_KEY, lessonMemoryKey, readLessonMemory, writeLessonMemory } from "./support";
 
 const play = (moves: readonly string[]) => {
   const game = new Chess();
@@ -123,9 +123,6 @@ test("every word of the lesson exists in six languages, within the narrator's bu
 test("the lesson's match fields Solforiz against Korvenia, and the battle after it is a normal Classic", () => {
   assert.deepEqual(matchArmies(KNIGHT_LESSON_MATCH), { w: "sun", b: "empire" });
   assert.deepEqual(matchArmies({ mode: "classic", playerColor: "w" }), { w: "ivory", b: "sun" }, "Classic is unchanged without a lesson");
-  assert.equal(readLessonFlag("?lesson=knights"), "knights");
-  assert.equal(readLessonFlag("?lesson=first"), "first");
-  assert.equal(readLessonFlag("?lesson=other"), null);
 });
 
 test("each lesson keeps its own record on the device", () => {

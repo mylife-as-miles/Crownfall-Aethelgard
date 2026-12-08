@@ -17,10 +17,6 @@ const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.m
 const preview = read("../legacy/aethelgard/AethelgardPreview.tsx");
 const observer = read("../legacy/aethelgard/observer/ObserverHud.tsx");
 const minimap = read("../legacy/aethelgard/eagle/EagleMinimap.tsx");
-const quest = read("../../../main-game-vr/src/legacy/aethelgard/preview-experience.ts");
-const questMenu = read("../../../main-game-vr/src/crownfall-system.ts");
-const questContract = read("../../../main-game-vr/src/legacy/aethelgard/preview-contract.ts");
-const questWalk = read("../../../main-game-vr/src/legacy/aethelgard/village-walk-view.ts");
 const lesson = lessonById("ealdholt");
 
 test("House Ealdholt is My Legacy's only lesson, offered on the village screen once it is ready", () => {
@@ -90,49 +86,4 @@ test("desktop: the steps, in order, each with its spoken line", () => {
     assert.ok(DESKTOP_SIGNALS[step.gate.signal], step.gate.signal);
     assert.ok(DESKTOP_TARGETS[step.target!]?.length, step.target!);
   }
-});
-
-test("Quest: the near-hand tray, Eagle and its perches emit the lesson's gates", () => {
-  const steps = lessonSteps(lesson, placeOf("quest", ["ealdholt"]));
-  assert.deepEqual(steps.map(step => step.id), ["tray", "eagle-seat", "perch"]);
-  assert.match(quest, /this\.bind\('TouchViews',[\s\S]*?if \(this\.villageSection === 'views'\) emitLessonSignal\('ealdholt\.quest\.tray'\)/);
-  assert.doesNotMatch(quest, /this\.bind\('TouchCamera',.*emitLessonSignal/, "Camera does not pass the Views step");
-  assert.match(quest, /this\.bind\('TouchEagle',[\s\S]*?if \(this\.villageSection === 'eagle'\) emitLessonSignal\('ealdholt\.quest\.eagle'\)/);
-  assert.match(quest, /this\.bind\('TouchPerch_'\+perch,\(\)=>this\.riseToPerch\(perch\)\)/);
-  assert.match(quest, /private riseToPerch\(perch:[\s\S]*?if \(!target\) return;[\s\S]*?emitLessonSignal\('ealdholt\.quest\.perch'\)/);
-  // The perches the line names are the five the tray offers.
-  assert.match(questContract, /EALDHOLT_EAGLE_PERCHES = \['village', 'temple-ruins', 'western-fort', 'riverside', 'land'\]/);
-  assert.match(LESSONS_LINES["ealdholt.perch"]![0], /village.*western fort.*temple.*riverside.*whole land/);
-  // Without the walk reported, the Quest steps stop at the perches.
-  assert.deepEqual(lessonSteps(lesson, placeOf("quest", ["ealdholt", "ealdholt-walk"])).map(step => step.id), ["tray", "eagle-seat", "perch", "teleport", "comfort"]);
-});
-
-test("Quest: the lesson waits for the inherited model, and highlights the enabled tray controls", () => {
-  assert.match(questMenu, /if \(s\.screen === 'legacy'\) return !this\.menuShown && this\.legacy\?\.ealdholtLessonReady/);
-  assert.match(quest, /get ealdholtLessonReady\(\): boolean \{\s*return this\.mode === 'inherited'[\s\S]*?this\.flow\.view === 'village' && !this\.loading && !this\.failed && this\.modelOwner !== null/);
-  assert.match(quest, /this\.enabled\.get\(name\) && this\.lessonControls\.includes\(name\)/);
-  assert.match(quest, /'ealdholt\.quest\.perches': EALDHOLT_EAGLE_PERCHES\.map/);
-  assert.match(quest, /createEaldholtPreviewFlow\(mode === 'inherited' \|\| startInVillage\)/, "the inherited route starts in the village");
-  assert.match(quest, /chooseInheritedBannerPreset\(this.visitSnapshot.bannerDraft, EALDHOLT_PRESETS\[0\].id\)/);
-});
-
-test("Quest: the village's own walk (Walk on the tray) teaches teleport, then the comfort vignette and turning", () => {
-  // Hand teleport and the comfort vignette are now in the village's Quest experience: the tray's Walk grows the village
-  // to life size, and the village emits the walk steps' gates and reports that it offers walking.
-  assert.match(quest, /reportLessonCapability\('ealdholt-walk', true\)/);
-  assert.match(quest, /reportLessonCapability\('ealdholt-walk', false\)/);
-  assert.match(quest, /this\.bind\('TouchWalk',\(\)=>this\.toggleWalk\(\)\)/);
-  assert.match(quest, /teleported: \(\) => emitLessonSignal\('ealdholt\.quest\.teleport'\)/);
-  assert.match(quest, /comforted: \(\) => emitLessonSignal\('ealdholt\.quest\.comfort'\)/);
-  assert.match(quest, /this\.bind\('TouchWalkVignette',.*emitLessonSignal\('ealdholt\.quest\.comfort'\)/);
-  assert.match(quest, /this\.bind\('TouchWalkTurnMode',.*emitLessonSignal\('ealdholt\.quest\.comfort'\)/);
-  assert.match(questWalk, /TeleportAim, TeleportValidator, WalkVignette/, "the Quest walk's own aiming, landing rule and vignette");
-  assert.match(questWalk, /from '\.\.\/walk-comfort-view'/, "the shared arc and vignette drawing");
-  assert.match(questContract, /'TouchWalk'/);
-  const [teleport, comfort] = lessonSteps(lesson, placeOf("quest", ["ealdholt", "ealdholt-walk"])).slice(3);
-  assert.deepEqual([teleport.gate.signal, teleport.target, comfort.gate.signal], ["ealdholt.quest.teleport", "ealdholt.quest.walk", "ealdholt.quest.comfort"]);
-  assert.match(LESSONS_LINES["ealdholt.teleport"]![0], /point where you would go/i);
-  assert.match(LESSONS_LINES["ealdholt.comfort"]![0], /edges of your view darken/i);
-  // Desktop is unchanged: no walk steps there.
-  assert.ok(!lessonSteps(lesson, placeOf("desktop", ["ealdholt", "ealdholt-walk"])).some(step => step.id === "teleport" || step.id === "comfort"));
 });

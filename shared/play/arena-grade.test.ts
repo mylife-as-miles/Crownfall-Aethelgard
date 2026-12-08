@@ -119,7 +119,5 @@ test("the arena look's tiers switch them the same way", () => {
   assert.deepEqual(tier("medium"), { rays: 0, lut: true });
   assert.ok(tier("high").rays > 0 && tier("high").lut);
   assert.ok(tier("ultra").rays >= tier("high").rays && tier("ultra").lut);
-  // The shafts stay out of the headset's stereo grade; the moments' colour work comes after the film grade.
-  assert.match(look, /perEye = new Set\(\[[^\]]*'uRayOn'/);
   assert.ok(look.indexOf("tFilmLut, (clamp(disp") < look.indexOf("disp = moGrade(disp, vUv)"));
 });

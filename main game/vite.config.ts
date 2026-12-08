@@ -13,7 +13,7 @@ export default defineConfig(({ command, mode }) => {
   // The village's local file service starts and stops with the dev server (scripts/private-village-service.ts);
   // release builds ship the verified local village installation, if any (scripts/release-village-build.ts).
   // The build copies only the public files the desktop app requests (scripts/public-build-filter.ts).
-  plugins: [react(), privateVillageService(privateInputs), releaseVillagePlugin({ profiles: ["desktop"] }), publicBuildFilter("desktop")],
+  plugins: [react(), privateVillageService(privateInputs), releaseVillagePlugin({ profiles: ["desktop"] }), publicBuildFilter()],
   base: "./",
   // Prewarm the lazy rules dependency so first entry cannot trigger a dev-page reload. The match's post-processing
   // (web/src/scene/postfx.ts, the arena look's glare) is pmndrs postprocessing; the three.js passes left are the

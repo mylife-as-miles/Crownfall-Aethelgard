@@ -1,8 +1,7 @@
 import { normalizeMenuAudioPreferences, type MenuAudioPreferences } from './audio';
 
 /**
- * The Crownfall end-credits film. Both menus play this one canonical file:
- * desktop from `main game/public`, Quest from the copy the asset sync mirrors.
+ * The Crownfall end-credits film, served from the desktop public directory.
  * check:sync verifies the bytes and hash below against provenance.json.
  */
 export const CREDITS_FILM = Object.freeze({
@@ -18,25 +17,6 @@ export const CREDITS_FILM = Object.freeze({
   sha256: '4e27cc61f5b61613eb6a85be023d1867a7ce6fca80f7b8ede9233497529d9b56',
 });
 
-/**
- * The Quest plays a 1280x720 encode of the same cut (Q-07): its film screen is about 1,000-1,200 display pixels
- * across, so 1080p frames cost 2.25 times the decode and upload for nothing visible. Generated from the file above
- * by scripts/generate-light-assets.ts with the original audio copied; check:sync verifies it against
- * derived-assets.json.
- */
-export const CREDITS_FILM_QUEST = Object.freeze({
-  id: 'crownfall-end-credits-720p',
-  src: 'quest/video/crownfall-end-credits-720p.mp4',
-  type: 'video/mp4; codecs="avc1.640028, mp4a.40.2"',
-  width: 1280,
-  height: 720,
-  framesPerSecond: 24,
-  durationSeconds: 182.252993,
-  bytes: 7450546,
-  sha256: '97048eca2e4ad28c5674b44a9ab530bdb1a11b12deceb3ed3f1e8986cb4d530f',
-  sourceSha256: CREDITS_FILM.sha256,
-});
-
 /** The adapter supplies an absolute public base, including its deployment path. */
 export function resolveCreditsFilm(baseUrl: string | URL): string {
   const base = new URL(baseUrl);
@@ -46,8 +26,6 @@ export function resolveCreditsFilm(baseUrl: string | URL): string {
   return new URL(CREDITS_FILM.src, base).href;
 }
 
-// Quest draws this copy through questText, which maps the typographic dash and
-// middle dot to its printable-ASCII text atlas; status lines are ASCII already.
 export const CREDITS_FILM_COPY = Object.freeze({
   title: 'Crownfall: Aethelgard — End Credits',
   accessibleName: 'Crownfall: Aethelgard end credits film',

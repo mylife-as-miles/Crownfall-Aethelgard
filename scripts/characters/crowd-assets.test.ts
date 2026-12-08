@@ -1,5 +1,5 @@
 // Published crowd level (crowd-v1): every resident and prop-kit file matches its provenance and the crowd budget,
-// and belongs to the village population. Run: main-game-vr/node_modules/.bin/tsx --test scripts/characters/crowd-assets.test.ts
+// and belongs to the village population. Run: npx tsx --test scripts/characters/crowd-assets.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

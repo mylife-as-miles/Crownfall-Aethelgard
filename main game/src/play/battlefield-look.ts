@@ -1,5 +1,4 @@
 /** Adapted from the supplied look viewer. SceneEngine retains camera, board, rules and animation ownership. */
-import { XR_HUD_LAYER } from "../../../web/src/scene/xrHud";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -412,7 +411,7 @@ function makeEmbers(center: number[], size: number[], count: number, air: ArenaP
 }
 
 // --- grade + Blender AgX (3D LUT) ----------------------------------------------------------------------------------
-function gradeMaterial(lut: THREE.Data3DTexture, lutMeta: { size: number; ev_min: number; ev_max: number }, hooks: ArenaGradeHook[], filmLut: THREE.Data3DTexture, stereo = false) {
+function gradeMaterial(lut: THREE.Data3DTexture, lutMeta: { size: number; ev_min: number; ev_max: number }, hooks: ArenaGradeHook[], filmLut: THREE.Data3DTexture) {
   // what the look's parts add to this pass (arena-kit.ts ArenaGradeHook)
   const hooked = (part: "pars" | "warp" | "scene" | "final") => hooks.map((hook) => hook[part] ?? "").join("\n");
   return new THREE.ShaderMaterial({
@@ -437,10 +436,6 @@ function gradeMaterial(lut: THREE.Data3DTexture, lutMeta: { size: number; ev_min
       uTime: { value: 0 }, uSat: { value: P.sat }, uCool: { value: new THREE.Vector3(...CFG.cool) }, uFarHaze: { value: new THREE.Vector3(...CFG.far) },
       uLimb: { value: new THREE.Vector3(...CFG.limb) }, uGate: { value: new THREE.Vector2(...CFG.gate) },
       uCorona: { value: P.corona },
-      // Distances in the depth buffer are scaled by this to world metres (the headset's god's-eye rig is larger than life).
-      uZScale: { value: 1 },
-      // Stereo only: this eye's viewport in the two-eye framebuffer, and the framebuffer's size (pixels).
-      uEyeVp: { value: new THREE.Vector4(0, 0, 1, 1) }, uFrame: { value: new THREE.Vector2(1, 1) },
       // The match's cinematic moments (web/src/scene/moments): neutral unless the engine hands a grade over.
       ...momentUniforms(),
     },
@@ -448,15 +443,7 @@ function gradeMaterial(lut: THREE.Data3DTexture, lutMeta: { size: number; ev_min
     fragmentShader: /* glsl */ `
       precision highp float; precision highp sampler3D;
       varying vec2 vUv;
-      uniform float uZScale; uniform vec4 uEyeVp; uniform vec2 uFrame;
-      ${stereo ? `
-        vec2 cfEyeUv() { return (gl_FragCoord.xy - uEyeVp.xy) / uEyeVp.zw; }
-        #define vUv cfEyeUv()
-        vec2 sceneUv(vec2 uv) {
-          vec2 pixel = clamp(uv * uEyeVp.zw, vec2(0.5), uEyeVp.zw - 0.5);
-          return (uEyeVp.xy + pixel) / uFrame;
-        }
-      ` : 'vec2 sceneUv(vec2 uv) { return uv; }'}
+      vec2 sceneUv(vec2 uv) { return uv; }
       uniform sampler2D tScene, tDepth, tDepthPano, tGlare, tRays, tPillarRays; uniform sampler3D tLut, tFilmLut; uniform float uGlare;
       uniform vec3 uRays, uPillarRays; uniform float uRayHaze, uRayOn, uFilmLut, uFilmLutSize;
       uniform float uLutSize, uEvMin, uEvMax, uExposure, uGrade, uNear, uFar, uAspect, uPx, uEclR, uEclRadiusM, uTime, uSat;
@@ -486,7 +473,7 @@ function gradeMaterial(lut: THREE.Data3DTexture, lutMeta: { size: number; ev_min
         vec3 fwd = normalize((uCamWorld * vec4(0.0, 0.0, -1.0, 0.0)).xyz);
         bool sky = depth >= 0.999999;
         // Blender's Depth pass is the distance along the view axis; the sky's comes from the depth panorama
-        float z = sky ? texture2D(tDepthPano, panoUv(dir)).r * max(dot(dir, fwd), 0.05) : viewZ(depth) * 2.3 * uZScale;
+        float z = sky ? texture2D(tDepthPano, panoUv(dir)).r * max(dot(dir, fwd), 0.05) : viewZ(depth) * 2.3;
         ${hooked("scene")}
         // The light shafts: light added to the scene's like the glare, by the depth of air in front of the surface, so
         // the sky and the far ruins take them and the board and the figures near the camera take little.
@@ -1028,9 +1015,6 @@ async function main() {
   // The arena keeps the match's own time when it is given it (SceneEngine.frame's delta), so its sorcerer, lava and
   // embers slow with a fatality's slow motion; on its own it keeps the wall clock.
   let frames = 0, last = performance.now(), elapsed = 0, matchTime = 0, lookTime = 0;
-  // The arena's own animation for a frame (sorcerer, lava, embers, wyverns, the shaders' clocks and the camera-relative
-  // sky), shared by the desktop draw below and the headset draw (renderXR). In a headset the camera rides a rig, so the
-  // sky and the grade's camera terms follow its world position, not its local one.
   const viewPosition = new THREE.Vector3();
   const update = (delta?: number) => {
     if (typeof delta === 'number' && Number.isFinite(delta)) matchTime += Math.max(0, delta);
@@ -1057,17 +1041,6 @@ async function main() {
     gu.uEclDir.value.copy(eclPos).sub(viewPosition.clone().multiplyScalar(2.3)).normalize();
     gu.uEclR.value = Math.asin(Math.min(1, eclRad / eclPos.distanceTo(viewPosition.clone().multiplyScalar(2.3))));
     gu.uTime.value = t % 100;
-  };
-  /** The flat frame (scene, bloom, grade) into `target` instead of the screen: the opening on a headset's cinema screen. */
-  const renderTo = (target: THREE.WebGLRenderTarget, delta?: number) => {
-    update(delta);
-    renderer.setRenderTarget(sceneRT);
-    renderer.clear();
-    renderer.render(scene, camera);
-    bloom?.update(renderer, sceneRT, 0);
-    updateRays();
-    renderer.setRenderTarget(target);
-    quad.render(renderer);
   };
   const frame = (delta?: number) => {
     update(delta);
@@ -1146,81 +1119,9 @@ async function main() {
   // the match tells the arena's parts when its opening is over, or that there is none (the wyverns fly higher meanwhile)
   const opening = (state: "none" | "over") => { for (const feature of features) feature.opening?.(state); };
   // `disturb`: the match tells the arena's air what happens on the board (a step, a blow, a body falling, a spell)
-  // The headset draw: the desktop pipeline, for two eyes. The scene is drawn by three's stereo camera into an HDR
-  // target laid out like the headset's framebuffer (both eyes side by side), the look's bloom runs over it, and the
-  // grade (exposure, saturation, the AgX LUT, split tone, haze, the darkened sky, the backdrop behind the creature, the
-  // eclipse's disc and limb, mist, depth of field and the lava's heat shimmer) is drawn into each eye with that eye's
-  // own camera and sampling is clamped to that eye's viewport.
-  type StereoLook = { rt: THREE.WebGLRenderTarget; bloom: BloomEffect | null; material: THREE.ShaderMaterial; scene: THREE.Scene; mesh: THREE.Mesh };
-  let stereo: StereoLook | null = null;
-  const stereoSize = new THREE.Vector2(), eyePosition = new THREE.Vector3(), eyeScale = new THREE.Vector3(), eyeRotation = new THREE.Quaternion();
-  // The light shafts stay off in the headset (their textures are the flat frame's): uRayOn keeps the stereo grade's 0.
-  const perEye = new Set(['tScene', 'tDepth', 'tGlare', 'tRays', 'tPillarRays', 'uRayOn', 'uProjInv', 'uCamWorld', 'uCamPos', 'uAspect', 'uPx', 'uNear', 'uFar', 'uZScale', 'uEyeVp', 'uFrame', 'uMoCentre']);
-  const disposeStereo = () => {
-    if (!stereo) return;
-    stereo.rt.dispose(); stereo.bloom?.dispose(); stereo.material.dispose(); stereo.mesh.geometry.dispose(); stereo = null;
-  };
-  const makeStereo = (width: number, height: number): StereoLook => {
-    const rt = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: Q.msaa, depthTexture: new THREE.DepthTexture(width, height) });
-    const hooks = features.flatMap(f => f.grade ? [f.grade] : []);
-    const material = gradeMaterial(lut, lutMeta, hooks, filmLut, true);
-    // Everything not tied to one eye is the desktop grade's own uniform, so brightness, moments and time follow it.
-    for (const key of Object.keys(gu)) if (!perEye.has(key) && key in material.uniforms) material.uniforms[key] = gu[key];
-    const u = material.uniforms;
-    u.tScene.value = rt.texture; u.tDepth.value = rt.depthTexture; u.uFrame.value.set(width, height);
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
-    mesh.frustumCulled = false;
-    // Called once per eye: that eye's projection, pose, viewport and the rig's scale.
-    mesh.onBeforeRender = (_renderer, _scene, eye) => {
-      const view = (eye as THREE.PerspectiveCamera & { viewport?: THREE.Vector4 }).viewport;
-      if (view) u.uEyeVp.value.copy(view);
-      u.uProjInv.value.copy(eye.projectionMatrixInverse);
-      u.uCamWorld.value.copy(eye.matrixWorld);
-      eye.matrixWorld.decompose(eyePosition, eyeRotation, eyeScale);
-      u.uCamPos.value.copy(eyePosition).multiplyScalar(2.3);
-      u.uZScale.value = eyeScale.x;
-      u.uNear.value = camera.near; u.uFar.value = camera.far;
-      const h = view ? view.w : height, w = view ? view.z : width / 2;
-      u.uAspect.value = w / Math.max(1, h);
-      u.uPx.value = 2 * Math.atan(1 / Math.max(1e-6, eye.projectionMatrix.elements[5])) / Math.max(1, h);
-      const centre = u.uMoCentre.value, desktopCentre = gu.uMoCentre.value;
-      centre[0] = desktopCentre[0]; centre[1] = desktopCentre[1];
-      centre[2] = u.uAspect.value; centre[3] = desktopCentre[3];
-      lavaPart.updateGradeView(eye, eyeScale.x);
-      material.uniformsNeedUpdate = true;
-    };
-    const quadScene = new THREE.Scene(); quadScene.add(mesh);
-    const glare = Q.bloom ? makeGlare(width, height) : null;
-    u.tGlare.value = glare?.texture ?? null;
-    return { rt, bloom: glare, material, scene: quadScene, mesh };
-  };
-  const renderXR = (delta?: number) => {
-    // Three binds the headset framebuffer before calling the frame loop. It is
-    // distinct from the canvas framebuffer and can have a different size.
-    const headset = renderer.getRenderTarget();
-    update(delta);
-    if (headset) stereoSize.set(headset.width, headset.height);
-    else renderer.getDrawingBufferSize(stereoSize);
-    if (!stereo || stereo.rt.width !== stereoSize.x || stereo.rt.height !== stereoSize.y || !!stereo.bloom !== Q.bloom) { disposeStereo(); stereo = makeStereo(stereoSize.x, stereoSize.y); }
-    // The scene, through three's stereo camera, into the two-eye HDR target.
-    renderer.setRenderTarget(stereo.rt); renderer.clear(); renderer.render(scene, camera);
-    // The glare's own passes run outside the headset camera, over the whole two-eye image (the grade samples it per eye).
-    if (stereo.bloom) {
-      renderer.xr.enabled = false;
-      try { stereo.bloom.update(renderer, stereo.rt, 0); } finally { renderer.xr.enabled = true; }
-    }
-    // The grade, once per eye, into the headset.
-    renderer.setRenderTarget(headset); renderer.render(stereo.scene, camera);
-    // Then what the match shows over the arena in a headset (xrHud.ts): on its own layer, ungraded and in front.
-    const layers = camera.layers.mask, autoClear = renderer.autoClear, background = scene.background;
-    camera.layers.set(XR_HUD_LAYER); renderer.autoClear = false; scene.background = null;
-    try { renderer.render(scene, camera); }
-    finally { camera.layers.mask = layers; renderer.autoClear = autoClear; scene.background = background; }
-  };
   // A burning sun pillar this frame (SceneEngine: SpellStage.shaft), for its light shafts.
   const setShaft = (light: ShaftLight | null) => { shaftLight = light; };
-  return { render: frame, renderXR, renderTo, resize, stats, setQuality, setMoment, setShaft, compile, opening, disturb: arenaPhysics(context).disturb, board: board?.scene ?? null, sorcerer, exposure: () => gu.uExposure.value, setBrightness(value: number) { gu.uExposure.value = Math.pow(2, P.exposure) * value; }, setResolutionScale(value: number) { maxScale = Math.max(.5, Math.min(1, value / 100)); scale = QNAME === 'auto' || lite() ? Math.min(scale, maxScale) : maxScale; resize(); }, dispose() {
-    disposeStereo();
+  return { render: frame, resize, stats, setQuality, setMoment, setShaft, compile, opening, disturb: arenaPhysics(context).disturb, board: board?.scene ?? null, sorcerer, exposure: () => gu.uExposure.value, setBrightness(value: number) { gu.uExposure.value = Math.pow(2, P.exposure) * value; }, setResolutionScale(value: number) { maxScale = Math.max(.5, Math.min(1, value / 100)); scale = QNAME === 'auto' || lite() ? Math.min(scale, maxScale) : maxScale; resize(); }, dispose() {
     sorcerer?.dispose();
     for (const feature of features) feature.dispose?.();
     if (lookHook) delete lookHook.__crownfallLook;

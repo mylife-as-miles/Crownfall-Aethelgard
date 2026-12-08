@@ -12,11 +12,10 @@ import { ENCYCLOPEDIA_SHELVES, loadEncyclopediaArticle, shelfNation } from "../.
 import {
   categoryTitle, ENCYCLOPEDIA_COPY as COPY, ENCYCLOPEDIA_ERAS, SHELF_DESCRIPTIONS, SHELF_TITLES, subcategoryTitle,
 } from "../../../shared/chronicles/encyclopedia/interface";
-import { ENCYCLOPEDIA_KEYPAD, typeKey } from "../../../shared/chronicles/encyclopedia/keypad";
 import { isBookmarked, marksOf, progressOf, type EncyclopediaMark, type MarkColor } from "../../../shared/chronicles/encyclopedia/library";
 import type { EncyclopediaPage } from "../../../shared/chronicles/encyclopedia/navigation";
 import { readingPassages, resolveAnchor, trimSelection, type MarkAnchor, type ReadingPassage } from "../../../shared/chronicles/encyclopedia/passages";
-import { formatSpan, screenPage, readingMinutes } from "../../../shared/chronicles/encyclopedia/text";
+import { formatSpan, readingMinutes } from "../../../shared/chronicles/encyclopedia/text";
 import type { EncyclopediaArticle, EncyclopediaShelf, EncyclopediaSummary } from "../../../shared/chronicles/encyclopedia/types";
 import { ENCYCLOPEDIA_REPLAYS, type EncyclopediaReplayId } from "../../../shared/chronicles/encyclopedia/replays";
 import { CHRONICLES_CONTENT_POLICY, getCanonMarker } from "../../../shared/chronicles/status";
@@ -45,21 +44,8 @@ export interface EncyclopediaHandle {
 interface EncyclopediaProps {
   readonly controller: EncyclopediaController;
   readonly reducedMotion: boolean;
-  /**
-   * Shown in a headset, drawn onto a panel that a ray or pinch presses (the Quest app's desktop
-   * screen). A pinch cannot scroll and there is no keyboard, so the full page turns a screen at
-   * a time, search has an on-screen keypad, a paragraph is marked by pressing its number, and
-   * type and targets are larger.
-   */
-  readonly projected?: boolean;
   /** Play the game an article carries (`replay`) on the board, in Showcase; Back returns to the article. */
   readonly onWatch?: (replay: EncyclopediaReplayId, articleId: string) => void;
-  /**
-   * In a headset with the Quest's immersive library around the visitor: "Show on the shelf" asks the room to show the
-   * book (it turns to the book's section and marks it); true when the room took it. Absent, or false, and the reader
-   * opens the book's shelf in its own bookcase with the book marked.
-   */
-  readonly showInRoom?: (articleId: string) => boolean;
 }
 
 const POLICY = CHRONICLES_CONTENT_POLICY;
@@ -113,7 +99,7 @@ const download = (name: string, text: string) => {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encyclopedia({ controller, reducedMotion, projected = false, onWatch, showInRoom }, ref) {
+export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encyclopedia({ controller, reducedMotion, onWatch }, ref) {
   const { catalogue, state, library, article: load, send, back } = controller;
   const { page } = state;
   const settings = library.settings;
@@ -133,22 +119,17 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
   // The real-time hall, once the entrance has brought the visitor into it (library/LibraryWalk.tsx).
   const walk = useWalk();
   const walkRef = useRef<LibraryWalkHandle>(null);
-  const walking = !!walk.hall && !walk.list && page.kind === "portal" && !projected;
+  const walking = !!walk.hall && !walk.list && page.kind === "portal";
   const hallStatus = useHallStatus();
   const walkHere = () => {
     if (walk.hall) { showList(false); return; }
     if (shelf) walkWhenReady((hall) => hall.sectionPose(shelf));
   };
-  // "Show on the shelf" (search results and the indexes): in the hall, the visitor goes to the book (LibraryWalk's
-  // `find`); in a headset with the Quest's immersive room, the room shows it (`showInRoom`, over the bridge); without
-  // either (not built, refused, or the projected reader with no room), the reader's own bookcase opens at the book's
-  // shelf with the book found on it.
   const [find, setFind] = useState<{ id: string; at: number } | null>(null);
   const seek = useRef<string | null>(null);
   const showOnShelf = (item: EncyclopediaSummary) => {
     closePen();
-    if (projected && showInRoom?.(item.id)) return;
-    if (walk.hall && !projected) {
+    if (walk.hall) {
       showList(false);
       setFind({ id: item.id, at: performance.now() });
     } else {
@@ -164,30 +145,8 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
   const resume = useRef<string | null>(null);
   /** A mark to bring into view once its article has drawn. */
   const pendingMark = useRef<string | null>(null);
-  const cap = <T,>(items: readonly T[], limit: number) => (projected ? items.slice(0, limit) : items);
   const book = page.kind === "article" && page.mode === "book";
   const layout = book ? "book" : page.kind === "portal" || page.kind === "category" || page.kind === "bookmarks" ? "wide" : "reader";
-
-  // The projected full page turns a screen at a time.
-  const [sheet, setSheet] = useState({ page: 0, pages: 1 });
-  const measureSheet = () => {
-    const main = mainRef.current;
-    if (!main) return;
-    const { page, pages } = screenPage(main.scrollTop, main.scrollHeight, main.clientHeight);
-    setSheet((value) => (value.page === page && value.pages === pages ? value : { page, pages }));
-  };
-  const turnSheet = (direction: 1 | -1) => {
-    const main = mainRef.current;
-    if (!main) return;
-    const { page, step, end } = screenPage(main.scrollTop, main.scrollHeight, main.clientHeight);
-    main.scrollTo({ top: Math.max(0, Math.min(end, (page + direction) * step)), behavior: "auto" });
-    measureSheet();
-  };
-  const press = (key: string) => {
-    const next = typeKey(query, key);
-    setQuery(next);
-    send({ type: page.kind === "search" ? "replace" : "go", page: { kind: "search", query: next } });
-  };
 
   const go = (next: EncyclopediaPage) => send({ type: "go", page: next });
   const showButton = (item: EncyclopediaSummary) => <button type="button" className="enc-chip enc-show-shelf" data-show-shelf={item.id}
@@ -259,12 +218,10 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
     });
     return () => cancelAnimationFrame(frame);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (projected && !book) measureSheet(); });
-  useEffect(() => { if (page.kind === "search" && !projected) searchRef.current?.focus({ preventScroll: true }); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (page.kind === "search") searchRef.current?.focus({ preventScroll: true }); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Reading progress on the full page follows the scroll.
   const onScroll = () => {
-    if (projected) measureSheet();
     const main = mainRef.current;
     if (!main || !ready || book) return;
     const room = main.scrollHeight - main.clientHeight;
@@ -459,7 +416,7 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
     {BOOK_SORTS.map((option) => <button key={option.key} type="button" className={`enc-chip${sort === option.key ? " is-on" : ""}`} aria-pressed={sort === option.key} onClick={() => setSort(option.key)}>{option.label}</button>)}
     <span className="lib-tools-label">{COPY.show}</span>
     {BOOK_FILTERS.map((option) => <button key={option.key} type="button" className={`enc-chip${filter === option.key ? " is-on" : ""}`} aria-pressed={filter === option.key} onClick={() => setFilter(option.key)}>{option.label}</button>)}
-    {!projected && ((walk.hall && walk.list) || (!walk.hall && hallStatus !== "failed")) && <button type="button" className="enc-chip lib-walk-back"
+    {((walk.hall && walk.list) || (!walk.hall && hallStatus !== "failed")) && <button type="button" className="enc-chip lib-walk-back"
       aria-busy={!walk.hall && hallStatus === "preparing" ? true : undefined} onClick={walkHere}>{COPY.walkHall}</button>}
   </div>;
 
@@ -573,7 +530,7 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
   const connections = (id: string) => {
     const list = (title: string, items: readonly EncyclopediaSummary[]) => items.length > 0 && <section className="enc-aside-block">
       <h3>{title}</h3>
-      <ul>{cap(items, 6).map((item) => <li key={item.id}><button type="button" className="enc-aside-link" onClick={() => open(item.id)}>{item.title}</button></li>)}</ul>
+      <ul>{items.map((item) => <li key={item.id}><button type="button" className="enc-aside-link" onClick={() => open(item.id)}>{item.title}</button></li>)}</ul>
     </section>;
     return <>
       {list(COPY.related, catalogue.related(id))}
@@ -628,7 +585,7 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
         {articleTools(id)}
       </header>
       {!ready ? <p className="enc-status" aria-busy="true">{COPY.loading}</p>
-        : <FlipBook ref={bookRef} article={ready} passages={passages} marks={paints} settings={settings} projected={projected} reducedMotion={reducedMotion}
+        : <FlipBook ref={bookRef} article={ready} passages={passages} marks={paints} settings={settings} reducedMotion={reducedMotion}
           page={resume.current === id ? null : page.kind === "article" ? page.page : 0} resume={progressOf(library, id)}
           related={catalogue.related(id)} visible={visible} titleOf={titleOf}
           onPage={(leaf, share) => {
@@ -657,12 +614,6 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
       <h2 className="enc-page-title">{COPY.search}</h2>
       <p className="enc-page-lede" role="status">{query.trim() ? COPY.results(results.length) : COPY.searchHint}{!controller.fullText && query.trim() ? ` ${(controller.fullTextFailed ? COPY.searchUnavailable : COPY.searchLoading)}` : ""}</p>
     </header>
-    {projected && <div className="enc-keypad" role="group" aria-label={COPY.search}>
-      <output className="enc-keypad-query" aria-live="polite">{query || " "}<span aria-hidden="true">_</span></output>
-      {ENCYCLOPEDIA_KEYPAD.map((item) => <button key={item} type="button" className={`enc-key enc-key--${item.length > 1 ? "wide" : "letter"}`} data-key={item} onClick={() => press(item)}>
-        {item === "space" ? COPY.space : item === "delete" ? COPY.delete : item === "clear" ? COPY.clear : item.toUpperCase()}
-      </button>)}
-    </div>}
     {query.trim() && results.length === 0 && controller.fullText && <p className="enc-status">{COPY.searchEmpty}</p>}
     <div className="enc-entries">{results.map((hit) => { const item = catalogue.summary(hit.id); return item ? entryButton(item, <span className="enc-entry-summary">{hit.excerpt}</span>) : null; })}</div>
   </>;
@@ -721,7 +672,7 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
         <p className="enc-kicker">{COPY.library}</p>
         <h2 className="enc-page-title">{COPY.notebook}</h2>
         <p className="enc-page-lede">{[COPY.marksCount(visibleMarkCount), `${visibleBookmarks.length} ${COPY.bookmarked.toLowerCase()}`].join(" · ")}</p>
-        {!projected && entries.length > 0 && <button type="button" className="enc-chip" onClick={() => download("crownfall-notebook.md", notebookMarkdown(entries, POLICY))}>{COPY.exportNotebook}</button>}
+        {entries.length > 0 && <button type="button" className="enc-chip" onClick={() => download("crownfall-notebook.md", notebookMarkdown(entries, POLICY))}>{COPY.exportNotebook}</button>}
       </header>
       {visibleBookmarks.length > 0 && <section className="enc-group"><h3 className="enc-group-title">{COPY.bookmarks}</h3>
         <Bookcase runs={[{ group: { key: "bookmarks", label: COPY.bookmarks }, books: visibleBookmarks }]} library={library} openId={inHand?.item.id ?? null} onOpen={takeDown} reducedMotion={reducedMotion} />
@@ -766,10 +717,10 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
   const cardMark = card ? markById(card.articleId, card.markId) : undefined;
   const notebookCount = visibleBookmarks.length + visibleMarkCount;
 
-  return <div ref={rootRef} className={`enc-room${reducedMotion ? " enc-room--still" : ""}${projected ? " enc-room--projected" : ""}`}
+  return <div ref={rootRef} className={`enc-room${reducedMotion ? " enc-room--still" : ""}`}
     data-page={page.kind} data-layout={layout} data-shelf={shelf ?? ""} data-nation={nation ?? ""} data-theme={settings.theme} data-size={settings.size}
     data-holding={inHand ? "" : undefined} data-walk={walking ? "" : undefined} role="region" aria-label={COPY.title}>
-    {walk.hall && !projected && <LibraryWalk ref={walkRef} hall={walk.hall} active={walking && (!inHand || readInHall)} shelf={shelf} catalogue={catalogue} library={library}
+    {walk.hall && <LibraryWalk ref={walkRef} hall={walk.hall} active={walking && (!inHand || readInHall)} shelf={shelf} catalogue={catalogue} library={library}
       reducedMotion={reducedMotion} holding={inHand?.item.id ?? null} find={find} onTake={takeFromHall}
       reading={readInHall} loadArticle={loadForHall} onProgress={controller.setProgress} />}
     <div className="enc-bar">
@@ -783,7 +734,7 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
           : <span aria-current={index === crumb.length - 1 ? "page" : undefined}>{part.label}</span>}</li>)}</ol>
       </nav>
       <form className="enc-search" role="search" onSubmit={(event) => { event.preventDefault(); const first = results[0]; if (first) open(first.id); }}>
-        <input ref={searchRef} type="search" value={query} placeholder={COPY.searchPlaceholder} aria-label={COPY.search} readOnly={projected}
+        <input ref={searchRef} type="search" value={query} placeholder={COPY.searchPlaceholder} aria-label={COPY.search}
           onFocus={() => { if (page.kind !== "search") go({ kind: "search", query }); }}
           onChange={(event) => { setQuery(event.target.value); send({ type: page.kind === "search" ? "replace" : "go", page: { kind: "search", query: event.target.value } }); }}
           onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); focusables(mainRef.current).find((item) => item.classList.contains("enc-entry"))?.focus(); } }} />
@@ -798,7 +749,7 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
         <button type="button" className={`enc-shelf${item === shelf ? " is-current" : ""}`} data-shelf={item} aria-current={item === shelf ? "true" : undefined} onClick={() => go({ kind: "portal", shelf: item })}>
           <span>{SHELF_TITLES[item]}</span><small>{catalogue.shelf(item).length}</small>
         </button>
-        {item === shelf && !projected && <ul className="enc-categories">{catalogue.categories(item).map((group) => {
+        {item === shelf && <ul className="enc-categories">{catalogue.categories(item).map((group) => {
           const current = (page.kind === "category" && page.category === group.category) || (page.kind === "article" && catalogue.summary(page.id)?.category === group.category);
           return <li key={group.category}><button type="button" className={`enc-category${current ? " is-current" : ""}`} onClick={() => go({ kind: "category", shelf: item, category: group.category })}>
             {categoryTitle(group.category)}<small>{group.articles.length}</small>
@@ -817,28 +768,22 @@ export default forwardRef<EncyclopediaHandle, EncyclopediaProps>(function Encycl
       {page.kind === "bookmarks" && notebookPage()}
     </main>
 
-    {projected && !book && <div className="enc-pager">
-      <button type="button" className="enc-chip enc-pager-turn" disabled={sheet.page <= 0} onClick={() => turnSheet(-1)}>{COPY.previousPage}</button>
-      <span className="enc-pager-label">{COPY.page(sheet.page, sheet.pages)}</span>
-      <button type="button" className="enc-chip enc-pager-turn" disabled={sheet.page >= sheet.pages - 1} onClick={() => turnSheet(1)}>{COPY.nextPage}</button>
-    </div>}
-
     {layout === "reader" && <aside className="enc-aside" aria-label={COPY.related}>
       {page.kind === "article" ? articleAside(page.id) : <section className="enc-aside-block">
         <h3>{COPY.recent}</h3>
         {library.recent.length === 0 ? <p className="enc-aside-note">{COPY.searchHint}</p>
-          : <ul>{cap(library.recent, 8).map((id) => catalogue.summary(id)).filter((item): item is EncyclopediaSummary => !!item).map((item) => <li key={item.id}>
+          : <ul>{library.recent.map((id) => catalogue.summary(id)).filter((item): item is EncyclopediaSummary => !!item).map((item) => <li key={item.id}>
             <button type="button" className="enc-aside-link" onClick={() => open(item.id)}>{item.title}</button></li>)}</ul>}
       </section>}
     </aside>}
 
-    {selection && ready?.id === selection.articleId && <SelectionBar anchor={selection.at} room={rootRef.current} projected={projected} onMark={(color) => makeMark(color, false)} onNote={() => makeMark("gold", true)} />}
-    {card && cardMark && catalogue.visible(card.articleId) && <MarkCard key={card.markId} mark={cardMark} anchor={card.at} room={rootRef.current} projected={projected} editing={card.editing}
+    {selection && ready?.id === selection.articleId && <SelectionBar anchor={selection.at} room={rootRef.current} onMark={(color) => makeMark(color, false)} onNote={() => makeMark("gold", true)} />}
+    {card && cardMark && catalogue.visible(card.articleId) && <MarkCard key={card.markId} mark={cardMark} anchor={card.at} room={rootRef.current} editing={card.editing}
       onColor={(color) => controller.updateMark(card.articleId, card.markId, { color })}
       onNote={(note) => controller.updateMark(card.articleId, card.markId, { note })}
       onRemove={() => { controller.removeMark(card.articleId, card.markId); setCard(null); }}
       onClose={() => setCard(null)} />}
     {inHand && !inHand.hall && catalogue.visible(inHand.item.id) && rootRef.current && <BookInHand ref={handRef} item={inHand.item} spine={inHand.spine} room={rootRef.current} library={library}
-      reducedMotion={reducedMotion} projected={projected} onClose={() => setInHand(null)} onRead={readBook} onBookmark={controller.toggleBookmark} onWatch={watchFor(inHand.item.id)} />}
+      reducedMotion={reducedMotion} onClose={() => setInHand(null)} onRead={readBook} onBookmark={controller.toggleBookmark} onWatch={watchFor(inHand.item.id)} />}
   </div>;
 });

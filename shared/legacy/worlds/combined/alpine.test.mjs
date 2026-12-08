@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import * as DesktopThree from '../../../../main game/node_modules/three/build/three.module.js';
-import * as QuestThree from '../../../../main-game-vr/node_modules/three/build/three.module.js';
 import { CROWNFALL_WATER_SOURCE,createCrownfallEstateWater,createAlpineWater,ALPINE_COMMON_GLSL,ALPINE_WATER_GLSL } from './alpine.js';
 
 test('public original water uses each consumer namespace and has no restricted source payload',async()=>{
@@ -11,7 +10,7 @@ test('public original water uses each consumer namespace and has no restricted s
   assert.deepEqual(CROWNFALL_WATER_SOURCE.files,{});
   const code=await readFile(new URL('./alpine.js',import.meta.url),'utf8');
   assert.doesNotMatch(code,/waterNormalA|waterGust|W_ABS|W_SCA|7\.28e-5|float gnoised|uint hashu/);
-  for(const [profile,T]of [['desktop',DesktopThree],['quest',QuestThree]]){
+  for(const [profile,T]of [['desktop',DesktopThree]]){
     const water=createCrownfallEstateWater({THREE:T,profile,waterLevel:.55}),mesh=water.root.children[0];
     assert.ok(mesh instanceof T.Mesh);assert.ok(mesh.material instanceof T.MeshPhysicalMaterial);
     assert.equal(mesh.geometry.index.count,6);assert.equal(mesh.geometry.boundingBox.max.x-mesh.geometry.boundingBox.min.x,profile==='quest'?176:1000);

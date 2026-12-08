@@ -109,44 +109,6 @@ const ControllerInput = forwardRef<SettingsPageHandle, InputDiagramProps>(functi
 });
 
 export const InputDiagram = forwardRef<SettingsPageHandle, InputDiagramProps>(function InputDiagram(props, ref) {
-  const { device, vr } = useInputPrompts();
-  if (vr) return <VrInput {...props} ref={ref} />;
+  const { device } = useInputPrompts();
   return device === 'keyboard' ? <KeyboardInput {...props} ref={ref} /> : <ControllerInput {...props} ref={ref} />;
-});
-
-const VrInput = forwardRef<SettingsPageHandle, InputDiagramProps>(function VrInput({ onBack }, ref) {
-  const { vr } = useInputPrompts();
-  const { t } = useMenuLocale();
-  const back = useRef<HTMLButtonElement>(null);
-  useImperativeHandle(ref, () => ({
-    move() {}, activate: onBack, reset() {}, focus: () => back.current?.focus({ preventScroll: true }), cancel: () => false,
-  }), [onBack]);
-  const rows = vr?.input === "controllers"
-    ? [["Trigger", "Select the control you’re pointing at"], ["Left stick", "Navigate or adjust"], ["Right stick", "Scroll settings and records"], ["Right B", "Back"], ["Left X / Right A", "Previous tab / next tab"]]
-    : [["Point + pinch", "Select the control you’re pointing at"], ["Touch", "Press a nearby control"], ["Pinch Back", "Return one level"]];
-  return <section className="settings-detail input-detail" aria-label={t("VR input")}>
-    <div className="input-diagram-wrap">
-      <h1 className="settings-description-title">{t(vr?.input === "controllers" ? "VR controllers" : "Hand tracking")}</h1>
-      {vr?.input === "controllers" && <svg className="input-diagram vr-controller-diagram" viewBox="0 0 540 180" role="img" aria-label={t("Left and right VR controllers")}>
-        <g fill="#282217" stroke="#a1814c" strokeWidth="2">
-          <path d="M161 28c32 0 54 18 54 44 0 19-11 33-29 41l-10 41c-2 9-10 15-19 15-13 0-20-9-18-22l5-38c-20-7-33-20-33-38 0-24 20-43 50-43Z" />
-          <path d="M379 28c-32 0-54 18-54 44 0 19 11 33 29 41l10 41c2 9 10 15 19 15 13 0 20-9 18-22l-5-38c20-7 33-20 33-38 0-24-20-43-50-43Z" />
-          <circle cx="149" cy="72" r="13" /><circle cx="391" cy="72" r="13" />
-          <circle cx="179" cy="61" r="10" /><circle cx="182" cy="86" r="10" />
-          <circle cx="361" cy="61" r="10" /><circle cx="358" cy="86" r="10" />
-        </g>
-        <g fill="#dec08a" textAnchor="middle" fontSize="13">
-          <text x="179" y="66">Y</text><text x="182" y="91">X</text><text x="361" y="66">B</text><text x="358" y="91">A</text>
-          <text x="163" y="19">{t("Left controller")}</text><text x="377" y="19">{t("Right controller")}</text>
-        </g>
-      </svg>}
-      <div className="controller-action-grid">
-        {rows.map(([control, action]) => <p key={control}><strong>{t(control)}</strong><span>{t(action)}</span></p>)}
-      </div>
-      <p className="input-connection-status" role="status">{t("Prompts follow your active input device.")}</p>
-    </div>
-    <footer className="settings-detail-footer">
-      <button ref={back} type="button" className="settings-footer-button" onClick={onBack}><span className="settings-footer-key" aria-hidden="true"><InputPrompt action="back" /></span>{t("Back")}</button>
-    </footer>
-  </section>;
 });

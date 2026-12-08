@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, statSync, rmSync } from 'node:fs';
 const M = '/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/lessons-ui/media';
 const OUT = '/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/game-lessons-wt/web/src/assets/lessons-media';
-const font = readFileSync('/home/user/Crownfall/main-game-vr/public/fonts/7cHqv4kjgoGqM7E3_-gc4A.ttf').toString('base64');
+const font = readFileSync(new URL('../../../../../main game/public/fonts/7cHqv4kjgoGqM7E3_-gc4A.ttf', import.meta.url)).toString('base64');
 mkdirSync(`${M}/plates`, { recursive: true });
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true });
 try {

@@ -11,8 +11,8 @@
 .match-experience .lesson-card.lc .lc-how { font-size: 16px; }
 /* The pieces' own subtitles make room above the card while a lesson is on; the lesson's mate is answered by its own last
    step (Begin the battle), not by the match's result panel. */
-.match-experience .match-xr-overlay:has(.lesson-card) .match-subtitles { bottom: 17rem; }
-.match-experience .match-xr-overlay:has(.lesson-card) .match-result { display: none; }
+.match-experience .match-overlay:has(.lesson-card) .match-subtitles { bottom: 17rem; }
+.match-experience .match-overlay:has(.lesson-card) .match-result { display: none; }
 /* On a wide screen the card keeps to the lower left, clear of the centre files the lesson plays on. */
 @media (min-width: 1000px) {
   .match-experience .lesson-card.lc { left: clamp(12px, 1.1cqw, 18px); transform: none; width: min(28rem, 36%); --lc-from: -18px; }

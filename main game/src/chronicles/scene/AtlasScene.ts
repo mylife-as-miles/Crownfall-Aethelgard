@@ -33,7 +33,6 @@ export interface AtlasSceneOptions {
   renderScale: number;
   frameLimit: FrameLimit;
   reducedMotion: boolean;
-  projected?: boolean;
   /** The first frame is on screen. */
   onReady(): void;
   /** WebGL failed or was lost; the screen shows the flat painting instead. */
@@ -112,7 +111,7 @@ export function createAtlasScene(options: AtlasSceneOptions): AtlasScene {
   const { host, quality } = options;
   const frameLimit = normalizeFrameLimit(options.frameLimit);
   // Throws where WebGL is unavailable; the caller then shows the flat painting.
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: options.projected });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   const canvas = renderer.domElement;
   renderer.setPixelRatio(scaledPixelRatio(window.devicePixelRatio, options.renderScale));
   renderer.setClearColor(TABLE_COLOR, 1);
@@ -124,7 +123,6 @@ export function createAtlasScene(options: AtlasSceneOptions): AtlasScene {
   // The light and the relief never move, so the shadow is drawn once.
   renderer.shadowMap.autoUpdate = false;
   canvas.className = "chronicles-stage-canvas";
-  if (options.projected) canvas.dataset.domVrCanvas = "";
   canvas.setAttribute("aria-hidden", "true");
   host.appendChild(canvas);
 

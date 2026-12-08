@@ -83,10 +83,9 @@ test('absolute public bases preserve subpath deployments and return independent 
   assert.throws(() => resolveCrownfallSoundtrack('/relative-base/'), TypeError);
 });
 
-test('both generated audio sets preserve the supplied MP3 sizes and SHA-256 hashes', async () => {
+test('desktop audio files preserve the supplied MP3 sizes and SHA-256 hashes', async () => {
   const root = new URL('../../', import.meta.url);
   const source = new URL('main%20game/public/', root);
-  const native = new URL('main-game-vr/public/', root);
   const provenance = JSON.parse(await readFile(new URL('audio/soundtrack/provenance.json', source), 'utf8'));
   assert.equal(provenance.tracks.length, CROWNFALL_SOUNDTRACK.length);
   for (const [index, track] of CROWNFALL_SOUNDTRACK.entries()) {
@@ -96,7 +95,7 @@ test('both generated audio sets preserve the supplied MP3 sizes and SHA-256 hash
     assert.equal(recorded.title, track.title);
     assert.equal(recorded.artist, track.artist);
     assert.equal(recorded.durationSeconds, track.durationSeconds);
-    for (const publicRoot of [source, native]) {
+    for (const publicRoot of [source]) {
       const path = new URL(track.src, publicRoot);
       assert.equal((await lstat(path)).isSymbolicLink(), false);
       const bytes = await readFile(path);

@@ -59,11 +59,11 @@ export function createElementsRuntime(host: ElementsHost): ElementsRuntime {
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 
   const tierOf = (tier?: QualityTier) => tier ?? host.tier();
-  const blocked = () => disposed || host.reducedMotion() || (host.inXR?.() ?? false) || (compositor?.failed ?? false);
+  const blocked = () => disposed || host.reducedMotion() || (compositor?.failed ?? false);
 
   const client = {
     wants(camera: THREE.Camera) {
-      if (!world || camera !== host.camera || host.inXR?.()) return false;
+      if (!world || camera !== host.camera) return false;
       const on = world.liveCasts() > 0 || performance.now() < settleUntil;
       // nothing left to draw: the object leaves the frame until the next cast
       if (!on) compositor.mesh.visible = false;

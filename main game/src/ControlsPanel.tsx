@@ -32,10 +32,10 @@ const descriptions: Record<BindingAction, string> = {
 const allowedCode = /^(Arrow(?:Left|Right|Up|Down)|Key[A-Z]|Digit[0-9]|Enter|Space|Escape|Home|End|Backspace|Delete|PageUp|PageDown)$/;
 
 export const ControlsPanel = forwardRef<SettingsPageHandle, ControlsPanelProps>(function ControlsPanel({ bindings, onChange, onBack, onRequestReset, saveStatus }, ref) {
-  const { device, vr, vrMenu } = useInputPrompts();
+  const { device } = useInputPrompts();
   const { t } = useMenuLocale();
-  const keyboard = device === 'keyboard' && !vr;
-  const displayedBinding = (action: BindingAction) => keyboard ? keyLabel(bindings[action]) : promptLabel(action, device, bindings, vr?.input);
+  const keyboard = device === 'keyboard';
+  const displayedBinding = (action: BindingAction) => keyboard ? keyLabel(bindings[action]) : promptLabel(action, device, bindings);
   const [selected, setSelected] = useState(0);
   const [capturing, setCapturing] = useState<BindingAction | null>(null);
   const [message, setMessage] = useState("");
@@ -53,7 +53,6 @@ export const ControlsPanel = forwardRef<SettingsPageHandle, ControlsPanelProps>(
   };
   const reset = () => { if (keyboard) onRequestReset(applyReset); };
   const beginCapture = (action: BindingAction) => {
-    if (vr) return;
     if (!keyboard) { setMessage(t('Standard controller buttons are fixed. Use the keyboard to edit keyboard bindings.')); return; }
     setCapturing(action);
     setMessage("Press a key. Escape cancels.");
@@ -125,13 +124,9 @@ export const ControlsPanel = forwardRef<SettingsPageHandle, ControlsPanelProps>(
       <aside className="settings-detail-info">
         <div key={actions[selected]} className="settings-description-swap">
         <h1 className="settings-description-title">{t(BINDING_LABELS[actions[selected]])}</h1>
-        <p id="controls-row-description">{t(vr && actions[selected] === "select" ? "Point at a control and press the trigger or pinch." : vr && actions[selected] === "back" ? "Use the Back control, or press B on the right VR controller." : descriptions[actions[selected]])}</p>
-        <p className="controls-binding-instructions">{t(vr ? "Prompts switch when you use a VR controller or tracked hands." : keyboard ? 'Select a binding, then press its new key. These controls apply to the Crownfall menu.' : 'Standard controller buttons are fixed. Use the keyboard to edit keyboard bindings.')}</p>
-        {vr ? !vr.playing && <div className="settings-value">
-          <button type="button" className="settings-toggle" onClick={() => vrMenu?.command("recenter")}>{t("Recenter Menu")}</button>
-          <button type="button" className="settings-toggle" onClick={() => vrMenu?.command("pause")}>{t("Pause")}</button>
-          <button type="button" className="settings-toggle" onClick={() => vrMenu?.command("exit")}>{t("Exit VR")}</button>
-        </div> : <p className="controls-binding-instructions">{t('You can also use a compatible Xbox, PlayStation or Nintendo controller. Connect it by USB or Bluetooth, then press a button. Prompts switch automatically.')}</p>}
+        <p id="controls-row-description">{t(descriptions[actions[selected]])}</p>
+        <p className="controls-binding-instructions">{t(keyboard ? 'Select a binding, then press its new key. These controls apply to the Crownfall menu.' : 'Standard controller buttons are fixed. Use the keyboard to edit keyboard bindings.')}</p>
+        <p className="controls-binding-instructions">{t('You can also use a compatible Xbox, PlayStation or Nintendo controller. Connect it by USB or Bluetooth, then press a button. Prompts switch automatically.')}</p>
         </div>
         <p id="controls-binding-status" className="controls-binding-status" role="status" aria-live="polite">{message}{message ? " · " : ""}{saveStatus}</p>
       </aside>

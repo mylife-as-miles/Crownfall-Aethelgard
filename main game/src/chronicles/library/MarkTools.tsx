@@ -32,11 +32,11 @@ const Swatches = ({ current, onPick }: { current?: MarkColor; onPick: (color: Ma
     aria-label={COPY.color(COPY.colors[color])} aria-pressed={current === color} onMouseDown={(event) => event.preventDefault()} onClick={() => onPick(color)} />)}
 </span>;
 
-export function SelectionBar({ anchor, room, onMark, onNote, projected }: { anchor: Anchor; room: HTMLElement | null; onMark: (color: MarkColor) => void; onNote: () => void; projected: boolean }) {
+export function SelectionBar({ anchor, room, onMark, onNote }: { anchor: Anchor; room: HTMLElement | null; onMark: (color: MarkColor) => void; onNote: () => void }) {
   const { ref, style, below } = usePlace(anchor, room);
   return <div ref={ref} className={`pen-bar${below ? " is-below" : ""}`} style={style} role="toolbar" aria-label={COPY.mark}>
     <Swatches onPick={onMark} />
-    {!projected && <button type="button" className="pen-act" onMouseDown={(event) => event.preventDefault()} onClick={onNote}>{COPY.addNote}</button>}
+    <button type="button" className="pen-act" onMouseDown={(event) => event.preventDefault()} onClick={onNote}>{COPY.addNote}</button>
   </div>;
 }
 
@@ -44,7 +44,6 @@ export interface MarkCardProps {
   readonly mark: EncyclopediaMark;
   readonly anchor: Anchor;
   readonly room: HTMLElement | null;
-  readonly projected: boolean;
   readonly editing: boolean;
   readonly onColor: (color: MarkColor) => void;
   readonly onNote: (note: string) => void;
@@ -52,10 +51,10 @@ export interface MarkCardProps {
   readonly onClose: () => void;
 }
 
-export function MarkCard({ mark, anchor, room, projected, editing, onColor, onNote, onRemove, onClose }: MarkCardProps) {
+export function MarkCard({ mark, anchor, room, editing, onColor, onNote, onRemove, onClose }: MarkCardProps) {
   const { ref, style, below } = usePlace(anchor, room);
   const [note, setNote] = useState(mark.note);
-  const [writing, setWriting] = useState(editing && !projected);
+  const [writing, setWriting] = useState(editing);
   const field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => setNote(mark.note), [mark.id, mark.note]);
   useEffect(() => { if (writing) field.current?.focus({ preventScroll: true }); }, [writing]);
@@ -75,7 +74,7 @@ export function MarkCard({ mark, anchor, room, projected, editing, onColor, onNo
       <button type="button" className="pen-act" onClick={keep}>{COPY.saveNote}</button>
     </div> : <>
       {mark.note && <p className="pen-note">{mark.note}</p>}
-      {!projected && <button type="button" className="pen-act is-quiet" onClick={() => setWriting(true)}>{mark.note ? COPY.editNote : COPY.addNote}</button>}
+      <button type="button" className="pen-act is-quiet" onClick={() => setWriting(true)}>{mark.note ? COPY.editNote : COPY.addNote}</button>
     </>}
   </div>;
 }

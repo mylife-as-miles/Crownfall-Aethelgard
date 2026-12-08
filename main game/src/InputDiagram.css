@@ -32,7 +32,6 @@
 .controller-action-grid { display:flex;justify-content:center;flex-wrap:wrap;gap:.5cqw; }
 .controller-action-grid :is(button,p) { display:grid;gap:.3cqh;padding:.5cqh .7cqw;margin:0;border:1px solid #8f795250;border-radius:.25cqw;background:#252019aa;color:#c5b99f;font-size:clamp(9px,.8cqw,15px); }
 .controller-action-grid strong { color:#d7ad64;font-weight:500; }
-.vr-controller-diagram { max-height: 28cqh; }
 .input-detail:not(:has(.keyboard-diagram)) .input-diagram { height:calc(100% - 15cqh); }
 @media(max-height:450px) { .keyboard-key { height:6cqh; }.input-device-visual h1 { margin-bottom:1.5cqh; }.input-action-info p { font-size:10px; } }
 .controller-outline {

@@ -1,11 +1,8 @@
 /**
  * Play -> Online Duel: create a room (its code shown large, to be read out), join one (a code field and a large letter
- * keypad, pressable by hand on the Quest panel), the waiting room, and leaving. The match begins for both players when
+ * keypad or physical keyboard), the waiting room, and leaving. The match begins for both players when
  * the host begins it; PlayRoute then mounts the match with this room's link.
  *
- * In the headset this very screen is shown on the Quest menu's panel (main-game-vr/src/play/desktop-screen-panel.ts),
- * so every control here is a large target and nothing needs a keyboard: the name is chosen from a list, the code is
- * typed on the keypad (a physical keyboard types it too on desktop).
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { useMenuLocale } from "../../MenuLocale";

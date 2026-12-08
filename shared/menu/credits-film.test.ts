@@ -100,14 +100,3 @@ test('film copy names the creator, the studio mark and accessible labels', () =>
   for (const value of Object.values(CREDITS_FILM_COPY.status)) assert.match(value, /^[\x20-\x7e]+$/, 'status lines render in the Quest ASCII atlas');
   assert.match(CREDITS_FILM_COPY.row.description, /^[\x20-\x7e]+$/);
 });
-
-test('the Quest plays a 720p encode of the same cut, recorded beside the original', async () => {
-  const { CREDITS_FILM_QUEST } = await import('./credits-film');
-  const { QUEST_CREDITS_FILM_PATH } = await import('./derived-assets');
-  assert.equal(CREDITS_FILM_QUEST.src, QUEST_CREDITS_FILM_PATH);
-  assert.deepEqual([CREDITS_FILM_QUEST.width, CREDITS_FILM_QUEST.height, CREDITS_FILM_QUEST.framesPerSecond], [1280, 720, 24]);
-  assert.ok(Math.abs(CREDITS_FILM_QUEST.durationSeconds - CREDITS_FILM.durationSeconds) < 0.05, 'same cut, same length');
-  assert.equal(CREDITS_FILM_QUEST.sourceSha256, CREDITS_FILM.sha256);
-  assert.match(CREDITS_FILM_QUEST.sha256, /^[0-9a-f]{64}$/);
-  assert.notEqual(CREDITS_FILM_QUEST.sha256, CREDITS_FILM.sha256);
-});

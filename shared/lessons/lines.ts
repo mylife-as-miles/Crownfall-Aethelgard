@@ -111,46 +111,6 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "そして*大きな地図*が、この地のすべてを一度に見せてくれます。",
     "And di *big map* go show you di whole land at once.",
   ],
-  "ealdholt.tray": [
-    "Your *tray* rests beside your hand. Every power over the village is there.",
-    "Tu *bandeja* descansa junto a tu mano. Todo tu poder sobre la aldea está ahí.",
-    "Votre *plateau* repose près de votre main. Tout votre pouvoir sur le village s’y trouve.",
-    "*托盘*就在你手边。你掌控村庄的一切力量都在这里。",
-    "*トレイ*はあなたの手元にあります。村を治める力はすべてそこに。",
-    "Your *tray* dey near your hand. All your power over di village dey there.",
-  ],
-  "ealdholt.eagle-seat": [
-    "Choose *Eagle*, to watch from on high.",
-    "Elige *Eagle* para observar desde lo alto.",
-    "Choisissez *Eagle*, pour veiller depuis les hauteurs.",
-    "选择 *Eagle*，从高处守望。",
-    "*Eagle*を選んで、高みから見守りましょう。",
-    "Choose *Eagle*, make you watch from up.",
-  ],
-  "ealdholt.perch": [
-    "Pick a perch: the village, the western fort, the temple, the riverside, or the whole land.",
-    "Elige una atalaya: la aldea, el fuerte del oeste, el templo, la ribera o toda la tierra.",
-    "Choisissez un perchoir : le village, le fort de l’ouest, le temple, la rive, ou toutes les terres.",
-    "选一处栖所：村庄、西边的要塞、神庙、河畔，或整片土地。",
-    "止まり場所を選んでください。村、西の砦、神殿、川辺、あるいはこの地全体。",
-    "Pick where you go sit: di village, di western fort, di temple, di riverside, or di whole land.",
-  ],
-  "ealdholt.teleport": [
-    "Stand among your people at full size. Point where you would go, and let go to arrive.",
-    "Camina entre tu gente a tamaño real. Señala adónde quieres ir y suelta para llegar.",
-    "Tenez-vous parmi vos gens, en grandeur réelle. Visez où aller, puis relâchez pour y être.",
-    "以真实大小置身村民之间。指向想去的地方，松开即可到达。",
-    "等身大で村人たちの間に立ちましょう。行きたい場所を指し、離せばそこへ着きます。",
-    "Stand with your people for full size. Point where you wan go, leave am, you go reach there.",
-  ],
-  "ealdholt.comfort": [
-    "Turn, and the edges of your view darken to keep you steady. The tray holds these choices.",
-    "Al girar, los bordes de tu vista se oscurecen para darte firmeza. La bandeja guarda estas opciones.",
-    "Tournez : les bords de votre vue s’assombrissent pour vous garder stable. Le plateau garde ces choix.",
-    "转身时，视野边缘会变暗，帮你保持平稳。这些选项都在托盘上。",
-    "向きを変えると視界の端が暗くなり、体を安定させます。設定はトレイにあります。",
-    "When you turn, di side of your eye go dark make you steady. Di tray get all dis choices.",
-  ],
   // Play setup
   "play-setup.field": [
     "Every battle needs a *field*. Choose where yours is fought.",
@@ -323,54 +283,6 @@ export const LESSONS_LINES: Readonly<Record<string, Six>> = {
     "*Comfort* and *sound* dey wait for di other pages, anytime you need dem.",
   ],
   // Milestone 2 (vr-mr, vr-hands, vr-online): captions; not voiced in this branch.
-  "mixed-reality.enter": [
-    "Bring the battle into your own room.",
-    "Trae la batalla a tu propia habitación.",
-    "Faites entrer la bataille dans votre pièce.",
-    "把战斗带进你自己的房间。",
-    "戦いをあなたの部屋に呼び込みましょう。",
-    "Bring di battle enter your own room.",
-  ],
-  "mixed-reality.table": [
-    "Look at a table, and let the board find it.",
-    "Mira una mesa y deja que el tablero la encuentre.",
-    "Regardez une table, et laissez l’échiquier la trouver.",
-    "看向一张桌子，让棋盘找到它。",
-    "テーブルを見てください。盤がそれを見つけます。",
-    "Look one table, make di board find am.",
-  ],
-  "mixed-reality.place": [
-    "Set the board down where you want it.",
-    "Deja el tablero donde lo quieras.",
-    "Posez l’échiquier où vous le souhaitez.",
-    "把棋盘放在你想要的位置。",
-    "盤を好きな場所に置いてください。",
-    "Put di board down where you want am.",
-  ],
-  "hand-menu.palm": [
-    "Turn your *palm* toward you, and your menu opens in your hand.",
-    "Vuelve la *palma* hacia ti, y tu menú se abrirá en tu mano.",
-    "Tournez votre *paume* vers vous, et votre menu s’ouvre dans votre main.",
-    "把*掌心*转向自己，菜单就会在手中打开。",
-    "*手のひら*を自分に向けると、手の中にメニューが開きます。",
-    "Turn your *palm* face you, and your menu go open for your hand.",
-  ],
-  "hand-menu.choose": [
-    "Touch a choice with a fingertip.",
-    "Toca una opción con la punta del dedo.",
-    "Touchez un choix du bout du doigt.",
-    "用指尖点选一项。",
-    "指先で項目に触れてください。",
-    "Touch one choice with your finger tip.",
-  ],
-  "hand-menu.close": [
-    "Turn your hand away, and it closes.",
-    "Aparta la mano, y se cerrará.",
-    "Détournez la main, et il se ferme.",
-    "把手转开，菜单就会关闭。",
-    "手を返すと閉じます。",
-    "Turn your hand away, and e go close.",
-  ],
   "online-duel.create": [
     "To play a friend far away, create a room.",
     "Para jugar con un amigo lejano, crea una sala.",
@@ -408,8 +320,6 @@ export const LESSONS_TITLES: Readonly<Record<LessonId, Six>> = {
   chronicles: ["Chronicles", "Crónicas", "Chroniques", "编年史", "年代記", "Chronicles"],
   showcase: ["Showcase", "Exhibición", "Vitrine", "展示", "ショーケース", "Showcase"],
   settings: ["Settings", "Ajustes", "Paramètres", "设置", "設定", "Settings"],
-  "mixed-reality": ["Mixed Reality", "Realidad mixta", "Réalité mixte", "混合现实", "複合現実", "Mixed Reality"],
-  "hand-menu": ["The hand menu", "El menú de la mano", "Le menu de la main", "手部菜单", "ハンドメニュー", "Di hand menu"],
   "online-duel": ["Online Duel", "Duelo en línea", "Duel en ligne", "在线对战", "オンライン対戦", "Online Duel"],
 };
 
@@ -485,22 +395,6 @@ export const LESSONS_SUMMARIES: Readonly<Record<LessonId, Six>> = {
     "语言、舒适度、声音，以及所有课程。",
     "言語、快適さ、音、そしてすべてのレッスン。",
     "Language, comfort, sound, and every lesson.",
-  ],
-  "mixed-reality": [
-    "Set the board on a table in your own room.",
-    "Coloca el tablero sobre una mesa de tu habitación.",
-    "Posez l’échiquier sur une table de votre pièce.",
-    "把棋盘放在你房间的桌子上。",
-    "部屋のテーブルに盤を置く。",
-    "Put di board for table inside your room.",
-  ],
-  "hand-menu": [
-    "Your menu, in the palm of your hand.",
-    "Tu menú, en la palma de la mano.",
-    "Votre menu, au creux de la main.",
-    "你的菜单，就在掌心。",
-    "手のひらの中のメニュー。",
-    "Your menu, inside your palm.",
   ],
   "online-duel": [
     "Create a room, share its code, and play a friend far away.",
@@ -599,18 +493,6 @@ export const LESSONS_HOW: Readonly<Record<string, Readonly<Partial<Record<Lesson
     mouse: ["Press {key:M}, or the corner of the small map.", "Pulsa {key:M}, o la esquina del mapa pequeño.", "Appuyez sur {key:M}, ou sur le coin de la petite carte.", "按 {key:M}，或点击小地图的角。", "{key:M}キーか、小さな地図の角を押してください。", "Press {key:M}, or di corner of di small map."],
     gamepad: ["Choose the corner of the small map.", "Elige la esquina del mapa pequeño.", "Choisissez le coin de la petite carte.", "选择小地图的角。", "小さな地図の角を選んでください。", "Choose di corner of di small map."],
   },
-  "ealdholt.perch": {
-    hands: ["Touch a perch on the tray with a fingertip.", "Toca una atalaya en la bandeja con la punta del dedo.", "Touchez un perchoir sur le plateau du bout du doigt.", "用指尖触碰托盘上的一处栖所。", "トレイの止まり場所に指先で触れてください。", "Touch one perch for di tray with your finger tip."],
-    controllers: ["Point at a perch on the tray and pull the trigger.", "Apunta a una atalaya en la bandeja y pulsa el gatillo.", "Visez un perchoir sur le plateau et appuyez sur la gâchette.", "指向托盘上的一处栖所并扣下扳机。", "トレイの止まり場所を指してトリガーを引いてください。", "Point one perch for di tray and press di trigger."],
-  },
-  "ealdholt.teleport": {
-    hands: ["Touch Walk, then hold a pinch and let go where the arc turns gold.", "Toca Walk; luego mantén el pellizco y suelta donde el arco se vuelva dorado.", "Touchez Walk, puis maintenez un pincement et relâchez là où l’arc devient doré.", "触碰 Walk，然后保持捏合，在弧线变成金色处松开。", "Walkに触れ、つまんだまま、弧が金色になった所で離してください。", "Touch Walk, then hold pinch, leave am where di arc turn gold."],
-    controllers: ["Choose Walk, then push the right stick forward and let go where the arc turns gold.", "Elige Walk; luego empuja el stick derecho hacia delante y suelta donde el arco se vuelva dorado.", "Choisissez Walk, puis poussez le stick droit vers l’avant et relâchez là où l’arc devient doré.", "选择 Walk，然后向前推右摇杆，在弧线变成金色处松开。", "Walkを選び、右スティックを前に倒し、弧が金色になった所で離してください。", "Choose Walk, then push di right stick go front, leave am where di arc turn gold."],
-  },
-  "ealdholt.comfort": {
-    hands: ["Touch Turn left or Turn right; Vignette and Snap turn change the comfort.", "Toca Turn left o Turn right; Vignette y Snap turn cambian la comodidad.", "Touchez Turn left ou Turn right ; Vignette et Snap turn règlent le confort.", "触碰 Turn left 或 Turn right；Vignette 和 Snap turn 可调整舒适度。", "Turn leftかTurn rightに触れてください。VignetteとSnap turnで快適さを変えられます。", "Touch Turn left or Turn right; Vignette and Snap turn go change how e take feel."],
-    controllers: ["Flick the right stick to turn; Vignette and Snap turn on the tray change the comfort.", "Mueve el stick derecho para girar; Vignette y Snap turn en la bandeja cambian la comodidad.", "Poussez le stick droit pour tourner ; Vignette et Snap turn sur le plateau règlent le confort.", "拨动右摇杆转身；托盘上的 Vignette 和 Snap turn 可调整舒适度。", "右スティックを倒して向きを変えます。トレイのVignetteとSnap turnで快適さを変えられます。", "Flick di right stick to turn; Vignette and Snap turn for di tray go change how e take feel."],
-  },
   "play-setup.field": { any: ["Choose a battlefield.", "Elige un campo de batalla.", "Choisissez un champ de bataille.", "选择一个战场。", "戦場を選んでください。", "Choose battlefield."] },
   "play-setup.clock": { any: ["Under Clock, choose a time, or no clock.", "En Reloj, elige un tiempo o sin reloj.", "Sous Pendule, choisissez une durée, ou sans pendule.", "在“计时”下选择时长，或不计时。", "「持ち時間」で時間か無制限を選んでください。", "For Clock, choose time, or no clock."] },
   "play-setup.computer": { any: ["Under Computer, choose its strength.", "En Ordenador, elige su fuerza.", "Sous Ordinateur, choisissez sa force.", "在“电脑”下选择强度。", "「コンピューター」で強さを選んでください。", "For Computer, choose how strong e go be."] },
@@ -629,11 +511,6 @@ export const LESSONS_HOW: Readonly<Record<string, Readonly<Partial<Record<Lesson
   "chronicles.record": { any: ["Choose a record.", "Elige un registro.", "Choisissez un récit.", "选择一则记录。", "記録を選んでください。", "Choose one record."] },
   "showcase.choose": { any: ["Move along the choices.", "Recorre las opciones.", "Parcourez les choix.", "浏览各个选项。", "項目を見てまわってください。", "Move along di choices."] },
   "showcase.open": { any: ["Open AI Battles, Arenas or Match Replays.", "Abre Batallas de IA, Arenas o Repeticiones.", "Ouvrez Batailles d’IA, Arènes ou Rediffusions.", "打开电脑对战、竞技场或对局回放。", "AI対戦、アリーナ、対局リプレイのどれかを開いてください。", "Open Computer battles, Arenas or Watch matches again."] },
-  "mixed-reality.table": { any: ["Look at a clear table.", "Mira una mesa despejada.", "Regardez une table dégagée.", "看向一张空着的桌子。", "何も置いていないテーブルを見てください。", "Look one table wey dey clear."] },
-  "mixed-reality.place": { hands: ["Pinch where the board should stand.", "Pellizca donde deba quedar el tablero.", "Pincez là où l’échiquier doit se poser.", "在棋盘该放的位置捏合。", "盤を置きたい場所でつまんでください。", "Pinch where di board go stand."], controllers: ["Point where the board should stand and pull the trigger.", "Apunta donde deba quedar el tablero y pulsa el gatillo.", "Visez l’endroit voulu et appuyez sur la gâchette.", "指向棋盘该放的位置并扣下扳机。", "盤を置きたい場所を指してトリガーを引いてください。", "Point where di board go stand, press di trigger."] },
-  "hand-menu.palm": { any: ["Turn your palm toward your face.", "Gira la palma hacia tu cara.", "Tournez votre paume vers votre visage.", "把掌心转向你的脸。", "手のひらを顔に向けてください。", "Turn your palm face your face."] },
-  "hand-menu.choose": { any: ["Touch a choice in your palm.", "Toca una opción en tu palma.", "Touchez un choix dans votre paume.", "点选掌心里的一项。", "手のひらの項目に触れてください。", "Touch one choice for your palm."] },
-  "hand-menu.close": { any: ["Turn your palm away.", "Aparta la palma.", "Détournez la paume.", "把掌心转开。", "手のひらを返してください。", "Turn your palm away."] },
   "online-duel.share": { any: ["Read the code to your friend.", "Lee el código a tu amigo.", "Lisez le code à votre ami.", "把代码念给朋友。", "コードを友人に伝えてください。", "Read di code give your friend."] },
 };
 
@@ -667,7 +544,7 @@ export function controlName(target: string | null, translateName: (source: strin
   return source ? translateName(source) : "";
 }
 
-const HOW_KIND = (demo: LessonDemo): HowKind => demo.hand === "poke" ? "poke" : demo.pointer === "key" ? "key" : demo.pointer === "hover" ? "hover" : "press";
+const HOW_KIND = (demo: LessonDemo): HowKind => demo.pointer === "key" ? "key" : demo.pointer === "hover" ? "hover" : "press";
 
 /**
  * The line under the caption: the step's own line for `input` (or for any input), else the template for its gesture

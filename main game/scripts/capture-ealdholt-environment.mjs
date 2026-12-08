@@ -7,7 +7,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { tsImport } from '../../main-game-vr/node_modules/tsx/dist/esm/api/index.mjs';
+import { tsImport } from 'tsx/esm/api';
 
 const [{ INHERITED_SESSION_STORAGE_KEY }, { parseInheritedSession }] = await Promise.all([
   tsImport('../../shared/legacy/aethelgard/inherited-storage.ts', import.meta.url),

@@ -16,8 +16,6 @@ import { LibraryEntrance, type LibraryEntranceHandle } from "./chronicles/librar
 import { ENCYCLOPEDIA_COPY, SHELF_TITLES } from "../../shared/chronicles/encyclopedia/interface";
 import type { EncyclopediaPage } from "../../shared/chronicles/encyclopedia/navigation";
 import type { EncyclopediaReplayId } from "../../shared/chronicles/encyclopedia/replays";
-import { encyclopediaCommandEvent } from "../../shared/chronicles/encyclopedia/embedded-commands";
-import type { EmbeddedVrMenu } from "../../shared/play/embedded-vr-menu";
 import type { EntranceAudioOutput } from "./chronicles/library/entrance-audio";
 import "./Chronicles.css";
 import { quietNowPlaying } from "./now-playing-state";
@@ -34,8 +32,6 @@ interface ChroniclesProps {
   quality: Quality;
   renderScale: number;
   frameLimit: FrameLimit;
-  projected?: boolean;
-  active?: boolean;
   /** The menu's key bindings: Backspace also goes back here unless a binding claims it. */
   bindings?: MenuBindings;
   /** Whether the Prologue has been watched: it opens the encyclopedia's Year 12 articles. */
@@ -46,14 +42,6 @@ interface ChroniclesProps {
   reopenArticle?: string | null;
   /** The menu's sound-effects bus (useMenuAudio's `effectsOutput`): the library's doors, ambience, steps and books. */
   effectsOutput?: EntranceAudioOutput;
-  /**
-   * In a headset: the Quest app's bridge (shared/play/embedded-vr-menu.ts). While this screen is mounted it answers
-   * the Quest's immersive library: a book taken down opens its article, List a shelf's list, Return to the Atlas
-   * closes the reader; and it plays the room's book sounds on this app's bus.
-   */
-  vrBridge?: EmbeddedVrMenu | null;
-  /** The Quest app draws the library's doors and room around the visitor: the reader skips its own doors. */
-  immersiveLibrary?: boolean;
 }
 
 // Focus sits on the collection tabs or inside the shown collection. Up from the
@@ -90,7 +78,7 @@ function CanonMarker({ entry }: { entry: ChronicleEntry }) {
   return marker ? <p className="chronicles-canon-marker">{marker}</p> : null;
 }
 
-export default forwardRef<ChroniclesHandle, ChroniclesProps>(function Chronicles({ onBack, reducedMotion, quality, renderScale, frameLimit, bindings, projected, active = true, prologueWatched = false, onWatchReplay, reopenArticle = null, effectsOutput, vrBridge = null, immersiveLibrary = false }, ref) {
+export default forwardRef<ChroniclesHandle, ChroniclesProps>(function Chronicles({ onBack, reducedMotion, quality, renderScale, frameLimit, bindings, prologueWatched = false, onWatchReplay, reopenArticle = null, effectsOutput }, ref) {
   const { state, entry, collections, send, unwind } = useChroniclesScene();
   const { collection, focus, load } = state;
   // The encyclopedia opens over the archive: its own reducer, history and library.
@@ -106,24 +94,6 @@ export default forwardRef<ChroniclesHandle, ChroniclesProps>(function Chronicles
   // Nor does the music's "Now playing" land on the doors.
   useEffect(() => { quietNowPlaying("library-entrance", entrancePlaying); return () => quietNowPlaying("library-entrance", false); }, [entrancePlaying]);
   const openEncyclopedia = (page?: EncyclopediaPage) => encyclopedia.send({ type: "open", page });
-  // The Quest's immersive library asks the reader for an article, a shelf's list, or the archive (a command it cannot
-  // honour, such as a hidden article, does nothing), and has this app's bus play its book sounds.
-  const encyclopediaLatest = useRef(encyclopedia);
-  encyclopediaLatest.current = encyclopedia;
-  useEffect(() => {
-    if (!vrBridge?.connect) return;
-    return vrBridge.connect({
-      encyclopedia(command) {
-        const controller = encyclopediaLatest.current;
-        const event = encyclopediaCommandEvent(command, { open: controller.state.open, page: controller.state.page, visible: (id) => controller.catalogue.visible(id) });
-        if (event) controller.send(event);
-      },
-      librarySound(sound) { entranceRef.current?.librarySound(sound); },
-    });
-  }, [vrBridge]);
-  // "Show on the shelf" in a headset with the Quest's immersive room: the room shows the book (it checks the article
-  // against its own catalogue); an older Quest page without the request, or a room that declines, leaves it to the reader.
-  const showInRoom = projected && immersiveLibrary && vrBridge?.library ? (id: string) => vrBridge.library!({ show: id }) === true : undefined;
   // Back from an article's game: the article again, where its Watch control was pressed.
   const reopened = useRef(false);
   useEffect(() => {
@@ -306,7 +276,7 @@ export default forwardRef<ChroniclesHandle, ChroniclesProps>(function Chronicles
     };
     if (!host) return;
     createChroniclesStage({
-      host, quality, renderScale, frameLimit, projected,
+      host, quality, renderScale, frameLimit,
       reducedMotion: reducedMotionRef.current,
       onProgress: progress,
       onReady: () => { if (!cancelled) send({ type: "loaded", result: "ready" }); },
@@ -324,17 +294,17 @@ export default forwardRef<ChroniclesHandle, ChroniclesProps>(function Chronicles
       created?.dispose();
       created = null;
     };
-  }, [quality, renderScale, frameLimit, projected, send]);
+  }, [quality, renderScale, frameLimit, send]);
 
   // The stage follows the scene state: the collection, the focus, the highlight and the open entry.
   const open = collection === "atlas" ? hotspotIndexOf(state.entryId) : -1;
   const emphasized = collection === "atlas" && zone === "content" ? index : -1;
   useEffect(() => {
     if (!stage) return;
-    stage.setActive(active && !reading && !entrancePlaying);
+    stage.setActive(!reading && !entrancePlaying);
     stage.setReducedMotion(reducedMotion);
     stage.setView({ collection, focus, emphasized, open });
-  }, [stage, active, reading, entrancePlaying, reducedMotion, collection, focus, emphasized, open]);
+  }, [stage, reading, entrancePlaying, reducedMotion, collection, focus, emphasized, open]);
 
   // The view frames itself in the stage the header, footer and record leave clear.
   useLayoutEffect(() => {
@@ -551,9 +521,9 @@ export default forwardRef<ChroniclesHandle, ChroniclesProps>(function Chronicles
       </article>}
     </div>
 
-    {reading && <Encyclopedia ref={encyclopediaRef} controller={encyclopedia} reducedMotion={reducedMotion} projected={projected} onWatch={onWatchReplay} showInRoom={showInRoom} />}
-    <LibraryEntrance ref={entranceRef} reading={reading} page={encyclopedia.state.page} catalogue={encyclopedia.catalogue} screen={screenRef} reducedMotion={reducedMotion} projected={!!projected}
-      quality={quality} renderScale={renderScale} onPlaying={setEntrancePlaying} effectsOutput={effectsOutput} active={active} immersive={!!projected && immersiveLibrary} />
+    {reading && <Encyclopedia ref={encyclopediaRef} controller={encyclopedia} reducedMotion={reducedMotion} onWatch={onWatchReplay} />}
+    <LibraryEntrance ref={entranceRef} reading={reading} page={encyclopedia.state.page} catalogue={encyclopedia.catalogue} screen={screenRef} reducedMotion={reducedMotion}
+      quality={quality} renderScale={renderScale} onPlaying={setEntrancePlaying} effectsOutput={effectsOutput} />
 
     <footer ref={footerRef} className="chronicles-footer" aria-label="Menu controls">
       <button className="chronicles-footer-button" type="button" aria-label="Select" onClick={activate}><span className="controller-key" aria-hidden="true"><InputPrompt action="select" /></span>Select</button>

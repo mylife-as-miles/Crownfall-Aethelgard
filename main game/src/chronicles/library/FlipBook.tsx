@@ -35,7 +35,6 @@ export interface FlipBookProps {
   readonly passages: readonly ReadingPassage[];
   readonly marks: ReadonlyMap<string, readonly MarkPaint[]>;
   readonly settings: ReaderSettings;
-  readonly projected: boolean;
   readonly reducedMotion: boolean;
   /** The page to open at; null opens where the reader stopped (`resume`, a share of the text). */
   readonly page: number | null;
@@ -53,12 +52,12 @@ export interface FlipBookProps {
 
 interface Geometry { w: number; h: number; pad: number; spread: boolean }
 
-function measure(box: HTMLElement, settings: ReaderSettings, projected: boolean): Geometry {
+function measure(box: HTMLElement, settings: ReaderSettings): Geometry {
   const vw = box.clientWidth, vh = box.clientHeight;
   // Two leaves face each other only when each can still hold a comfortable measure.
   const spread = settings.spread && (vw - 130) / 2 >= 340;
   const room = Math.max(240, vh - 74);
-  const h = Math.round(Math.min(room, projected ? 640 : 820));
+  const h = Math.round(Math.min(room, 820));
   const w = Math.round(spread ? Math.min(h * 0.72, (vw - 130) / 2) : Math.min(h * 0.7, vw - 110));
   const pad = Math.round(Math.max(20, Math.min(42, w * 0.09)));
   return { w, h, pad, spread };
@@ -121,7 +120,7 @@ function retire(flip: PageFlipApi | undefined): void {
 
 // ------------------------------------------------------------------ the book
 export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipBook(props, ref) {
-  const { article, passages, marks, settings, projected, reducedMotion, related, visible, titleOf } = props;
+  const { article, passages, marks, settings, reducedMotion, related, visible, titleOf } = props;
   const boxRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [geometry, setGeometry] = useState<Geometry | null>(null);
@@ -132,14 +131,14 @@ export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipB
     if (!box) return;
     let timer = 0;
     const set = () => setGeometry((value) => {
-      const next = measure(box, settings, projected);
+      const next = measure(box, settings);
       return value && value.w === next.w && value.h === next.h && value.spread === next.spread && value.pad === next.pad ? value : next;
     });
     set();
     const observer = new ResizeObserver(() => { window.clearTimeout(timer); timer = window.setTimeout(set, 140); });
     observer.observe(box);
     return () => { observer.disconnect(); window.clearTimeout(timer); };
-  }, [settings, projected]);
+  }, [settings]);
 
   // The leaves are measured in the real type once the book face has loaded.
   useLayoutEffect(() => {
@@ -310,12 +309,12 @@ export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipB
           <h3 className="flip-cover-title bk-end-title">{article.title}</h3>
         </div>
         {related.length > 0 && <div className="bk-end-related"><p className="flip-kicker">{COPY.related}</p>
-          <ul className="bk-end-list">{related.slice(0, projected ? 3 : 5).map((item) => <li key={item.id}><button type="button" className="pg-link" data-link={item.id}>{item.title}</button></li>)}</ul></div>}
+          <ul className="bk-end-list">{related.slice(0, 5).map((item) => <li key={item.id}><button type="button" className="pg-link" data-link={item.id}>{item.title}</button></li>)}</ul></div>}
         <button type="button" className="flip-end-link bk-end-full" onClick={onFull}>{COPY.readFull}</button>
       </div>
     </Leaf>);
     return out;
-  }, [leaves, geometry, article, marks, relatedKey, projected, headingOf, byKey, visible, titleOf, onFull]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [leaves, geometry, article, marks, relatedKey, headingOf, byKey, visible, titleOf, onFull]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ------------------------------------------------------------------ the count and presses
   const open = leaves ? shown(page) : [];
@@ -330,7 +329,7 @@ export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipB
     const sideOf = target.closest<HTMLElement>(".bk-page");
     if (!sideOf) return;
     // On the desktop page-flip turns for a press outside the text block; in a headset it takes no presses.
-    if (!projected && !target.closest(".bk-text")) return;
+    if (!target.closest(".bk-text")) return;
     // The outer half of a page turns it; on a single leaf, its left and right halves.
     const box = sideOf.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width;
@@ -340,7 +339,7 @@ export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipB
   };
 
   const ready = geometry && leaves && pages && mount;
-  return <div ref={boxRef} className={`bk-stage${spread ? " is-spread" : ""}${projected ? " is-projected" : ""}`} data-size={settings.size}>
+  return <div ref={boxRef} className={`bk-stage${spread ? " is-spread" : ""}`} data-size={settings.size}>
     <div ref={hostRef} className="bk-probe-host" aria-hidden="true" />
     {!ready ? <p className="enc-status" aria-busy="true">{COPY.loading}</p> : <div className="bk-row">
       <button type="button" className="bk-turn is-prev" aria-label={COPY.previousPage} disabled={page <= 0} onClick={() => go(-1)}>‹</button>
@@ -371,9 +370,9 @@ export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipB
           clickEventForward
           // A finger or a mouse turns the leaves by a margin or a corner: drag, swipe or click. In a
           // headset presses come from the panel as clicks, and the buttons turn.
-          useMouseEvents={!projected}
+          useMouseEvents
           swipeDistance={36}
-          showPageCorners={!projected && !reducedMotion}
+          showPageCorners={!reducedMotion}
           disableFlipByClick={false}
           onFlip={onFlip}
           onChangeState={onChangeState}

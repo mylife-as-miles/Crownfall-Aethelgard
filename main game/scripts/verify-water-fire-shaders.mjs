@@ -11,11 +11,11 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const origin=new URL(process.env.CROWNFALL_TEST_URL??'http://127.0.0.1:4191');
 assert.ok(['localhost','127.0.0.1','[::1]'].includes(origin.hostname));
 const names=['open-water-runtime','procedural-fire-runtime','village-fire','water-look'];
-const adapters={}, hashes={}, nativeFiles=Object.fromEntries(['three.module.js','three.core.js'].map(name=>[name,readFileSync(resolve(root,'main-game-vr/node_modules/three/build',name),'utf8')]));
-for(const [platform,app,three]of[['desktop','main game','/node_modules/three/build/three.module.js'],['native-installed-renderer','main-game-vr','/__water-fire-native/three.module.js']]){
+const adapters={}, hashes={};
+for(const [platform,app,three]of[['desktop','main game','/node_modules/three/build/three.module.js']]){
  for(const name of names){const file=resolve(root,app,'src/legacy/aethelgard',name+'.ts'),source=readFileSync(file,'utf8');hashes[app+'/'+name]=createHash('sha256').update(source).digest('hex');
   const rewritten=source.replace(/\bfrom\s*(['"])([^'"]+)\1/g,(all,q,id)=>{
-   if(id==='three'||id==='@iwsdk/core')return 'from '+JSON.stringify(three);
+   if(id==='three')return 'from '+JSON.stringify(three);
    if(id.startsWith('.')){const key=basename(id).replace(/\.(?:js|ts)$/,'');if(names.includes(key)&&/^\.\/[^/]+$/.test(id))return 'from '+JSON.stringify('/__water-fire/'+platform+'/'+key+'.js');return 'from '+JSON.stringify('/@fs/'+resolve(dirname(file),id.replace(/\.js$/,''))+'.ts');}return all;});
   adapters['/__water-fire/'+platform+'/'+name+'.js']=ts.transpileModule(rewritten,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
  }
@@ -28,7 +28,6 @@ try{
  const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!==origin.origin)return route.abort();
   if(adapters[url.pathname])return route.fulfill({contentType:'text/javascript',body:adapters[url.pathname]});
-  if(url.pathname.startsWith('/__water-fire-native/'))return route.fulfill({contentType:'text/javascript',body:nativeFiles[basename(url.pathname)]});
   if(url.pathname==='/__water-fire-check.html')return route.fulfill({contentType:'text/html',body:'<!doctype html><link rel="icon" href="data:,"><canvas></canvas>'});
   if(/\.(glb|hdr|webp|png|jpg|mp3|mp4|woff2)$/.test(url.pathname))return route.abort();return route.continue();});
  await page.goto(new URL('/__water-fire-check.html',origin).href,{timeout:15000});
@@ -37,7 +36,7 @@ try{
   const shared='/@fs/'+root+'/shared/legacy/aethelgard/environment/';
   const {patchWorldEnvironmentMaterial}=await import(shared+'environment-material-shader.ts');
   const {patchVoxelMaterial}=await import(shared+'voxel-radiance-shaders.ts');
-  for(const [platform,three]of[['desktop','/node_modules/three/build/three.module.js'],['native-installed-renderer','/__water-fire-native/three.module.js']]){
+  for(const [platform,three]of[['desktop','/node_modules/three/build/three.module.js']]){
    const T=await import(three),base='/__water-fire/'+platform+'/';
    const {createEaldholtOpenWater}=await import(base+'open-water-runtime.js');
    const {createEaldholtVillageFire}=await import(base+'village-fire.js');

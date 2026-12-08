@@ -9,9 +9,7 @@ import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 import { MeshoptSimplifier } from 'meshoptimizer';
 
-const coreRoot = new URL('../main-game-vr/node_modules/@iwsdk/core/', import.meta.url);
-const corePackage = JSON.parse(await readFile(new URL('package.json', coreRoot), 'utf8'));
-const { Matrix4, Matrix3, Quaternion, Vector3, Box3, BufferGeometry, Float32BufferAttribute } = await import(new URL(corePackage.exports['.'].import, coreRoot).href);
+import { Matrix4, Matrix3, Quaternion, Vector3, Box3, BufferGeometry, Float32BufferAttribute } from "../main game/node_modules/three/build/three.module.js";
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 async function absent(path) { try { await lstat(path);return false; } catch (error) { if (error.code === 'ENOENT') return true;throw error; } }
@@ -530,7 +528,7 @@ function posedGeometry(g, time) {
   const geometry = new BufferGeometry();geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));geometry.setIndex(indices);return geometry;
 }
 export async function measureStewardLodError(full, lod) {
-  const bvhRoot = new URL('../main-game-vr/node_modules/three-mesh-bvh/', import.meta.url), metadata = JSON.parse(await readFile(new URL('package.json', bvhRoot), 'utf8'));
+  const bvhRoot = new URL('../main game/node_modules/three-mesh-bvh/', import.meta.url), metadata = JSON.parse(await readFile(new URL('package.json', bvhRoot), 'utf8'));
   const { MeshBVH } = await import(new URL(metadata.exports['.'].import, bvhRoot).href), duration = accessor(full, full.json.animations[0].samplers[0].input).at(-1), samples = [];
   function compare(source, destination) {
     const tree = new MeshBVH(destination, { targetLeafSize: 10 }), p = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3(), target = { point: new Vector3() }, positions = source.getAttribute('position'), ids = source.index;

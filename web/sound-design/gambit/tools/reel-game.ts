@@ -3,7 +3,7 @@
  * rules (shared/play/gambit-barks.ts and gambit-sound.ts) with the mixer's gains, the voices' floor and the moments of
  * each move as the scene has them, every chance forced to pass so each kind of moment is heard once.
  *
- *   node main-game-vr/node_modules/tsx/dist/cli.mjs web/sound-design/gambit/tools/reel-game.ts <timeline.json>
+ *   node node_modules/tsx/dist/cli.mjs web/sound-design/gambit/tools/reel-game.ts <timeline.json>
  *
  * Act one: Aethelgard against Solforiz from the start (murmurs, steps, a threat and its escape, kills with their pleas
  * and cries, a witness, an avenger, a castling, a piece in danger, a check). Act two: Korvenia against Kwind-09 in an

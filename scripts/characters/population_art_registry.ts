@@ -4,7 +4,7 @@
 // measured budgets), placement scale, clip library (or the household set's own clips), actor motions, props with their
 // kit file and node, face tier and calibration. Deterministic: the same published files give the same output.
 //
-//   main-game-vr/node_modules/.bin/tsx scripts/characters/population_art_registry.ts [--check]
+//   npx tsx scripts/characters/population_art_registry.ts [--check]
 //
 // --check exits non-zero when the committed data file differs from what the published files give (no write).
 // Run after scripts/characters/crowd_publish.py. Working placeholder: role labels only.

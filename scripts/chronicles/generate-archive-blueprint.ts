@@ -1,8 +1,8 @@
 // Generates docs/chronicles/ARCHIVE_BLUEPRINT.md and the plan and section
 // drawings (SVG, rasterised to PNG with sharp) from the archive blueprint data.
 //
-//   cd main-game-vr && npx tsx ../scripts/chronicles/generate-archive-blueprint.ts          # write
-//   cd main-game-vr && npx tsx ../scripts/chronicles/generate-archive-blueprint.ts --check  # compare, exit 1 on drift
+//   npx tsx scripts/chronicles/generate-archive-blueprint.ts          # write
+//   npx tsx scripts/chronicles/generate-archive-blueprint.ts --check  # compare, exit 1 on drift
 //
 // Never edit the outputs by hand: change shared/chronicles/archive/blueprint.ts
 // and regenerate.
@@ -23,8 +23,8 @@ import { textureMemory } from "../../shared/chronicles/archive/materials.ts";
 import type { ArchitecturalElement, DesktopViewpoint, Vec3 } from "../../shared/chronicles/archive/types.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const requireFromQuest = createRequire(join(root, "main-game-vr/package.json"));
-const sharp = requireFromQuest("sharp") as typeof import("sharp");
+const requireFromRoot = createRequire(join(root, "package.json"));
+const sharp = requireFromRoot("sharp") as typeof import("sharp");
 
 const OUT = {
   doc: join(root, "docs/chronicles/ARCHIVE_BLUEPRINT.md"),
@@ -346,7 +346,7 @@ function document(hashes: { plan: string; section: string }): string {
     "# Archive blueprint",
     "",
     "*Generated from `shared/chronicles/archive/blueprint.ts` by `scripts/chronicles/generate-archive-blueprint.ts`. Do not edit by hand:*",
-    "*change the data and run `cd main-game-vr && npx tsx ../scripts/chronicles/generate-archive-blueprint.ts` (add `--check` to compare).*",
+    "*change the data and run `npx tsx scripts/chronicles/generate-archive-blueprint.ts` (add `--check` to compare).*",
     "",
     "The annotated spatial blueprint of the Archive of Ash & Aether (working presentation title) for M1. Both renderers build from",
     "this one description, and `shared/chronicles/archive/blueprint.test.ts` encodes its composition, comfort, occlusion and canon rules.",
@@ -572,7 +572,7 @@ async function main() {
       } else if (!(await pixels(readFileSync(path))).equals(await pixels(content))) stale.push(`${name} differs from a fresh rasterisation`);
     }
     if (stale.length) {
-      console.error(`FAIL archive blueprint outputs are stale:\n  ${stale.join("\n  ")}\nRun: cd main-game-vr && npx tsx ../scripts/chronicles/generate-archive-blueprint.ts`);
+      console.error(`FAIL archive blueprint outputs are stale:\n  ${stale.join("\n  ")}\nRun: npx tsx scripts/chronicles/generate-archive-blueprint.ts`);
       process.exitCode = 1;
       return;
     }

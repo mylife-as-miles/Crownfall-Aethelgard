@@ -7,18 +7,17 @@ const artwork = BOOT_ARTWORK;
 const fonts = ["300 16px Barlow", "400 16px Barlow", "500 16px Barlow", "600 16px Barlow", '300 16px "Barlow Condensed"', '400 16px "Barlow Condensed"', '500 16px "Barlow Condensed"'];
 const firstModel: CreatureLoadState = { status: "loading", phase: "download" };
 
-export default function useBootLoading(reducedMotion: boolean, alreadyReady = false) {
+export default function useBootLoading(reducedMotion: boolean) {
   const [model, setModel] = useState<CreatureLoadState>(firstModel);
   const [attempt, setAttempt] = useState(0);
   const [assets, setAssets] = useState({ completed: 0, failures: [] as string[] });
-  const [phase, setPhase] = useState<"loading" | "leaving" | "complete">(alreadyReady ? "complete" : "loading");
+  const [phase, setPhase] = useState<"loading" | "leaving" | "complete">("loading");
   const [slow, setSlow] = useState(false);
   const [typeReady, setTypeReady] = useState(false);
   const totalAssets = artwork.length + 1;
   const onModelState = useCallback((state: CreatureLoadState) => setModel(state), []);
 
   useEffect(() => {
-    if (alreadyReady) return;
     let active = true;
     const cleanup: (() => void)[] = [];
     const settle = (name: string, success: boolean) => {
@@ -52,12 +51,12 @@ export default function useBootLoading(reducedMotion: boolean, alreadyReady = fa
     void Promise.all(fontJobs).then(() => finishFonts(true), () => finishFonts(false));
     cleanup.push(() => { fontSettled = true; clearTimeout(fontTimeout); });
     return () => { active = false; cleanup.forEach(cancel => cancel()); };
-  }, [alreadyReady]);
+  }, []);
 
   // Once the menu is shown, warm the cache for Home, Chronicles and the illustrated fallback. Failures here are
   // not boot failures: those screens load their own images again and handle a missing one themselves.
   useEffect(() => {
-    if (phase !== "complete" || alreadyReady) return;
+    if (phase !== "complete") return;
     const images = DEFERRED_ARTWORK.map(url => {
       const image = new Image();
       image.decoding = "async";
@@ -65,7 +64,7 @@ export default function useBootLoading(reducedMotion: boolean, alreadyReady = fa
       return image;
     });
     return () => images.forEach(image => { image.src = ""; });
-  }, [phase, alreadyReady]);
+  }, [phase]);
 
   const settledModel = model.status !== "loading";
   const failures = assets.failures;

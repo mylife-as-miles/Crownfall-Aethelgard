@@ -44,8 +44,8 @@ export async function measureGuardWatch(argv=process.argv.slice(2)){
   generator:{file:'scripts/characters/measure-guard-watch-addon.mts',sha256:sha(fs.readFileSync(fileURLToPath(import.meta.url)))},
   sources:{...provenance.sources},addon:{file:provenance.output.file,sha256:sha(raw),bytes:raw.length},seconds,fadeSeconds,platforms:{},contactsOnlyDiagnostic:values['contacts-only'],
   exactSourceSiteCapsule:'not-written-or-inferred; runtime compares measured bounds against its existing certificate',completed:false};
- for(const platform of ['desktop','quest'] as const){
-  budget();const prefix=platform==='desktop'?'main game':'main-game-vr';
+ for(const platform of ['desktop'] as const){
+  budget();const prefix='main game';
   const THREE:any=await import(new URL('../../'+prefix+'/node_modules/three/build/three.module.js',import.meta.url).href);
   const {GLTFLoader}=await import(new URL('../../'+prefix+'/node_modules/three/examples/jsm/loaders/GLTFLoader.js',import.meta.url).href);
   const adapter=await import(new URL('../../'+prefix+'/src/legacy/aethelgard/characters/crowd-residents.ts',import.meta.url).href);

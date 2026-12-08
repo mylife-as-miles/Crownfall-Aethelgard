@@ -105,7 +105,7 @@ async function estimatedGpuBytes(g:Glb,sharp:any){
 }
 
 export async function bakeGroundTexture(desktopPath:string,questPath:string,metadataPath:string,boundsPath:string,outputDir:string){
-  const sharp=createRequire(new URL('../main-game-vr/package.json',import.meta.url))('sharp');
+  const sharp=createRequire(new URL('../package.json',import.meta.url))('sharp');
   const desktop=await readGlb(desktopPath),quest=await readGlb(questPath),desktopGround=terrain(desktop),questGround=terrain(quest);
   const nativeBefore=await estimatedGpuBytes(quest,sharp);
   const bounds:GroundBounds={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity};

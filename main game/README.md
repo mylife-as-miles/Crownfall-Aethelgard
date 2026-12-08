@@ -29,13 +29,13 @@ node scripts/sync-gameport-assets.mjs "C:\Users\MILES\Documents\Codex\2026-10-23
 
 The installer copies and verifies the eight GLB/EXR files into `public/gameport/scene-01/` and `scene-02/`. These large binaries are local and excluded from Git; rerun after the artist replaces the source files. The game supplies the pieces and procedural lava/atmosphere; the board is the arena's own baked Blender board from the look package (`look/board/board.glb`, see `docs/PLAY_LOOK_PORT.md`), with the procedural board as the fallback. Board square indexing is unchanged. Baked scenery uses the supplied lightmaps and vertex lighting without environment lighting. MossShell overlays remain hidden pending a corrected bake; zero-valued black regions remain in the supplied lightmaps. Geometry and textures still need web compression and polygon reduction before a production release.
 
-Desktop mouse and keyboard are supported in the match: click pieces/squares, or use arrows and Enter/Space; Q/R/B/N chooses promotion. Match controls include Undo, Flip board, Resign and Rematch. This gameplay port is desktop only; Quest mode previews state that immersive chess is unavailable.
+Desktop mouse and keyboard are supported in the match: click pieces/squares, or use arrows and Enter/Space; Q/R/B/N chooses promotion. Match controls include Undo, Flip board, Resign and Rematch.
 
 `node scripts/verify-play.mjs` runs real-asset browser checks for both settings, legal local turns and a computer response. Run with the desktop dev server available on port 5173.
 
-## Desktop and Quest updates
+## Desktop checks
 
-This folder is the desktop/landscape adapter. Shared menu data, modal copy, typography/palette and geometry come from `../shared/menu/`. The native hands-first Quest adapter lives in `../main-game-vr/`. Build both through the repository-root `npm run build`; run `npm run check:sync` to catch stale generated UI or asset copies. Desktop settings remain mouse/keyboard/controller based; Quest uses separate hand/comfort preferences and headset-managed frame timing.
+From the repository root, run `npm run setup`, `npm run build`, and `npm run check:sync`. The desktop menu uses shared content, typography, colors, and geometry from `shared/menu/`.
 
 ## Loading and readiness
 

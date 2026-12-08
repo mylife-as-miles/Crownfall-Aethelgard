@@ -239,7 +239,7 @@ def main():
 # The resident JSONs copied above come from the kit build and lack the motion publisher's blocks; a republish must be
 # followed by the motion publisher, and the character tests are run here because npm run test:legacy does not glob the
 # characters folders until Codex applies characters-03-test-globs.patch (motion and runtime fixer, 8 November).
-TSX = os.path.join(REPO, "main-game-vr", "node_modules", ".bin", "tsx")
+TSX = os.path.join(REPO, "node_modules", ".bin", "tsx")
 CHARACTER_TESTS = ["shared/legacy/aethelgard/characters/*.test.ts", "scripts/characters/crowd-assets.test.ts"]
 
 

@@ -7,7 +7,6 @@ import type { Faction, GameResult, GameSnapshot, MoveEvent, PieceKind, SquareId 
 import { audio, type FootstepTimbre, type Heard, type PleaHandle } from "../audio/audioManager";
 import { captureLayers, pleaWait, type FleshFamily } from "../../../shared/play/gambit-sound";
 import * as gambitSound from "../../../shared/play/gambit-sound";
-import { connectExistingXRInputs, releaseXRSession, trackXRRenderer } from "../../../shared/play/xr-session-lease";
 import type { ArenaTheme } from "./arena";
 import { ARENA_LOOKS, DEFAULT_ARENA } from "./arena";
 import type { GradeLut } from "./arenaGrade";
@@ -111,10 +110,6 @@ import { VFX_RECIPES, type VfxEffectId } from "./vfx/library";
 import { finishPrograms, materialsOf } from "./programWarm";
 /** The longest a graphics change holds the frame on screen while its new programs are built (then they build as drawn). */
 const PROGRAM_HOLD_MS = 8000;
-import { XR_CINEMA, XR_HUD_LAYER, type XrPanel } from "./xrHud";
-import { MixedRealityStage, offerMoveBoard } from "./xr/mixed-reality/mixed-reality-stage"; // [vr-mr]
-import { isMixedRealitySession, MIXED_REALITY_DEPTH_SENSING, MIXED_REALITY_OPTIONAL_FEATURES, type MixedRealityCopy } from "../../../shared/play/xr-display-mode"; // [vr-mr]
-import { XRHandsKit, type XRHandsHost } from "./xr/hands/xrHands"; // [vr-hands]
 import { solidProgramKeeper } from "./vfx/spells/shared/solids";
 import { missingClips, pawnCombatant } from "./combat/pawnDuel";
 import { CombatFeel } from "./combat/feelLayer";
@@ -1109,10 +1104,7 @@ function hipsTurn(hips: { bone: THREE.Object3D; rest: THREE.Matrix4; mesh: THREE
   return Math.atan2(Math.sin(now - rest), Math.cos(now - rest));
 }
 
-/** The VR viewer as a giant over the life-size arena (enterImmersiveXR): how many times larger than life, how high
- * the board top sits in the player's own space (metres, from the floor), and how far ahead its centre is. */
-const XR_GOD = { scale: 9, tableHeight: 0.82, boardDistance: 0.8, minScale: 1, maxScale: 16 } as const;
-/** The scene whose camera (or head) 3D sound last listened from: only it takes the listener away when it goes. */
+/** The scene whose camera 3D sound last listened from: only it takes the listener away when it goes. */
 let listening: SceneEngine | null = null;
 
 export class SceneEngine {
@@ -1120,7 +1112,7 @@ export class SceneEngine {
    * The arena's look pipeline (main game/src/play/battlefield-look.ts), when it draws the frame. `exposure` is what
    * it shows the frame at: it turns the renderer's tone mapping off, draws the scene untoned and grades it at that.
    */
-  private battlefieldRenderer: { render(delta: number): void; renderXR?(delta: number): void; renderTo?(target: THREE.WebGLRenderTarget, delta: number): void; resize(): void; dispose(): void; exposure(): number; setBrightness(value: number): void; setResolutionScale(scale: number): void; setQuality(quality: 'auto' | 'low' | 'medium' | 'high' | 'ultra'): void; compile?(object: THREE.Object3D): Promise<unknown>; disturb?: AirSink; setMoment?(grade: MomentGrade): void; setShaft?(light: ShaftLight | null): void } | null = null;
+  private battlefieldRenderer: { render(delta: number): void; resize(): void; dispose(): void; exposure(): number; setBrightness(value: number): void; setResolutionScale(scale: number): void; setQuality(quality: 'auto' | 'low' | 'medium' | 'high' | 'ultra'): void; compile?(object: THREE.Object3D): Promise<unknown>; disturb?: AirSink; setMoment?(grade: MomentGrade): void; setShaft?(light: ShaftLight | null): void } | null = null;
   getBattlefieldContext() { return { renderer: this.renderer, scene: this.scene, camera: this.camera, host: this.canvas.parentElement! }; }
   setBattlefieldRenderer(pipeline: NonNullable<SceneEngine['battlefieldRenderer']>) {
     this.battlefieldRenderer?.dispose(); this.battlefieldRenderer = pipeline;
@@ -1286,36 +1278,6 @@ export class SceneEngine {
     this.programsPending = pending;
   }
   private renderer: THREE.WebGLRenderer;
-  private xrSession: XRSession | null = null;
-  private xrRig: THREE.Group | null = null;
-  /** [vr-mr] Mixed Reality: the board on the player's real table (xr/mixed-reality), while the session is alpha-blend. */
-  private mixedReality: MixedRealityStage | null = null;
-  private mixedRealityMenu: (() => void) | null = null;
-  /**
-   * The match opening in a headset (renderXRCinema): its camera's flight drawn flat with the arena's whole look into a
-   * picture, shown on a cinema screen ahead of the still viewer (XR_CINEMA) in the dark.
-   */
-  private xrCinema: { camera: THREE.PerspectiveCamera; target: THREE.WebGLRenderTarget; scene: THREE.Scene; holder: THREE.Group; screen: THREE.Mesh; restPosition: THREE.Vector3; restQuaternion: THREE.Quaternion } | null = null;
-  /** The match's headset panel (xrHud.ts), carried by the VR rig while it is set. */
-  private xrPanel: XrPanel | null = null;
-  private readonly xrPanelPresses = new Map<THREE.Group, XrPanel>();
-  private xrControllers: THREE.Group[] = [];
-  /**
-   * Moving the arena by hand in a headset (the viewer stays put and the world moves, as the god's-eye view suggests):
-   * one hand grabs and drags it 1:1, two hands scale it between the god's-eye tabletop and life-size and twist it.
-   * A grab starts on the trigger or a pinch off the panel (a quick press still selects a square) or on the grip.
-   */
-  private readonly xrGrabs = new Map<THREE.Group, { from: THREE.Vector3; dragged: boolean; grip: boolean }>();
-  private xrNavStart: { world: THREE.Vector3; local: THREE.Vector3; scale: number; yaw: number; distance: number; angle: number } | null = null;
-  private xrTurnArmed = true;
-  /** The tracked hands (renderer.xr.getHand), in the rig like the controllers. */
-  private readonly xrHands: THREE.Group[] = [];
-  /** A piece pinched up by a hand: the square it was taken from, until the pinch opens over its destination. */
-  private readonly xrCarry = new Map<THREE.Group, SquareId>();
-  /** [vr-hands] Hand play made visible and felt: hands, hover, carry with its arc, haptics, palm menu (xr/hands). */
-  private xrHandsKit: XRHandsKit | null = null;
-  private xrCameraRest: { position: THREE.Vector3; quaternion: THREE.Quaternion } | null = null;
-  private xrEnded: (() => void) | null = null;
   private renderScale: number | null = null;
   private scene = new THREE.Scene();
   private camera: THREE.PerspectiveCamera;
@@ -1907,7 +1869,7 @@ export class SceneEngine {
       shake: amount => { if (!this.reducedMotion) this.shake.add(amount); },
     });
     this.scene.add(this.spells.object);
-    // [elements] The element moments, ticked on the scene's clock; none under reduced motion, on the map, the menu's board or in a headset.
+    // [elements] The element moments, ticked on the scene's clock; none under reduced motion, on the map, the menu's board.
     this.elements = new ElementMoments({
       allowed: () => this.elementsAllowed(),
       tier: () => this.preset, reduced: () => false,
@@ -2081,7 +2043,7 @@ export class SceneEngine {
   }
 
   private desktopFrame = (now: number): void => {
-    if (!this.running || this.xrSession) return;
+    if (!this.running) return;
     this.frameId = requestAnimationFrame(this.desktopFrame);
     // A frame limit skips animation frames between draws; time still flows, as frame() reads the real clock.
     const drawAt = nextRenderTimestamp(now, this.lastDrawnAt, this.frameLimit);
@@ -2102,378 +2064,6 @@ export class SceneEngine {
       if (this.frameErrors === 3) this.postfx.forceDirect("repeated frame errors");
     }
   };
-
-  /** Run the original Play engine in a headset, with the same armies, combat and battlefield objects. */
-  /**
-   * Enters VR: in `shared`'s session (the Quest menu's, handed over in one page: shared/play/xr-session-lease.ts) or a
-   * new one, requested from the player's press.
-   */
-  async enterImmersiveXR(overlayRoot: HTMLElement, onEnd?: () => void, shared?: XRSession, options: { mode?: 'immersive-vr' | 'immersive-ar'; copy?: Partial<MixedRealityCopy> } = {}): Promise<void> {
-    if (this.disposed || !this.running || this.xrSession) throw new Error('The match must be running before entering VR.');
-    if (!navigator.xr) throw new Error('This browser does not support immersive VR.');
-    // Requesting a session happens directly in the button's user gesture. The DOM overlay, when supported,
-    // keeps the original React match HUD in the headset rather than replacing it with a second Quest UI.
-    // [vr-mr] Mixed Reality asks for immersive-ar with hit-test, planes and anchors, all optional.
-    const mixed = options.mode === 'immersive-ar';
-    const session = shared ?? await navigator.xr.requestSession(mixed ? 'immersive-ar' : 'immersive-vr', {
-      requiredFeatures: ['local-floor'], optionalFeatures: mixed ? ['dom-overlay', ...MIXED_REALITY_OPTIONAL_FEATURES.filter(feature => feature !== 'local-floor')] : ['dom-overlay', 'hand-tracking'], domOverlay: { root: overlayRoot },
-      ...(mixed ? { depthSensing: { usagePreference: [...MIXED_REALITY_DEPTH_SENSING.usagePreference], dataFormatPreference: [...MIXED_REALITY_DEPTH_SENSING.dataFormatPreference] } } : {}),
-    } as XRSessionInit);
-    if (this.disposed) {
-      if (!shared) await session.end();
-      throw new Error('The match closed before VR started.');
-    }
-    this.xrCameraRest = { position: this.camera.position.clone(), quaternion: this.camera.quaternion.clone() };
-    // The god's-eye view: the arena stays life-size and the viewer becomes a giant above it. The rig scales the
-    // player's whole tracked space (eyes, hands, rays) by XR_GOD.scale, so the 8.16 m board reads as a tabletop about
-    // 0.9 m across, its near edge a short reach in front and its top at about table height, with the whole arena
-    // around it in miniature; the figures go on fighting at their own scale, unaware of the watcher.
-    const rig = new THREE.Group(); rig.name = 'Original Play VR viewer';
-    rig.scale.setScalar(XR_GOD.scale);
-    rig.position.set(0, BOARD_TOP - XR_GOD.tableHeight * XR_GOD.scale, XR_GOD.boardDistance * XR_GOD.scale);
-    this.xrRig = rig; this.scene.add(rig); rig.add(this.camera); this.camera.position.set(0, 0, 0); this.camera.quaternion.identity();
-    if (this.xrPanel) rig.add(this.xrPanel.object);
-    this.controls.enabled = false;
-    this.renderer.xr.enabled = true;
-    this.renderer.xr.setReferenceSpaceType('local-floor');
-    if (shared) trackXRRenderer(session, this.renderer.domElement);
-    try { await this.renderer.xr.setSession(session); }
-    catch (error) {
-      cancelAnimationFrame(this.frameId);
-      // The Quest menu can take its session back if the match cannot attach its own rendering layer.
-      if (shared) releaseXRSession(session);
-      else await session.end();
-      this.leaveImmersiveXR();
-      throw error;
-    }
-    this.xrSession = session; this.xrEnded = onEnd ?? null;
-    this.xrCinema = this.makeXRCinema();
-    session.addEventListener('end', this.leaveImmersiveXR, { once: true });
-    for (let index = 0; index < 2; index++) {
-      const controller = this.renderer.xr.getController(index);
-      const geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -12)]);
-      const material = new THREE.LineBasicMaterial({ color: 0xd6ae69, transparent: true, opacity: 0.75 });
-      controller.add(new THREE.Line(geometry, material));
-      controller.addEventListener('select' as never, this.onXRSelect as never);
-      controller.addEventListener('selectstart' as never, this.onXRGrabStart as never);
-      controller.addEventListener('selectend' as never, this.onXRGrabEnd as never);
-      controller.addEventListener('squeezestart' as never, this.onXRGrabStart as never);
-      controller.addEventListener('squeezeend' as never, this.onXRGrabEnd as never);
-      rig.add(controller); this.xrControllers.push(controller);
-      const hand = this.renderer.xr.getHand(index);
-      rig.add(hand); this.xrHands.push(hand);
-    }
-    if (isMixedRealitySession(session)) this.attachMixedReality(session, rig, options.copy); // [vr-mr]
-    this.xrHandsKit = new XRHandsKit(this.xrHandsHost()); // [vr-hands] before the inputs connect, so it hears them
-    if (shared) connectExistingXRInputs(session);
-    cancelAnimationFrame(this.frameId);
-    this.lastFrameTime = performance.now();
-    this.renderer.setAnimationLoop(() => {
-      if (!this.running || !this.xrSession) return;
-      try { this.navigateXR(); this.frame(); }
-      catch (error) {
-        this.frameErrors++;
-        if (this.frameErrors <= 3) console.error('[scene] immersive frame failed', error);
-      }
-    });
-  }
-
-  /** Sets the headset panel over the match (or removes it): it rides the VR rig and takes selection rays first. */
-  setXRPanel(panel: XrPanel | null): void {
-    if (this.xrPanel === panel) return;
-    this.xrPanel?.object.removeFromParent();
-    this.xrPanel = panel;
-    if (panel && this.xrRig) this.xrRig.add(panel.object);
-  }
-
-  /**
-   * Where a tracked hand pinches, in world space: between its thumb and index fingertips (the approach of
-   * dmvrg/webxr-ar-demos HandTracking.js, MIT), or null for a controller or an untracked hand.
-   */
-  private pinchPoint(controller: THREE.Group): THREE.Vector3 | null {
-    const hand = this.xrHands[this.xrControllers.indexOf(controller)] as (THREE.Group & { joints?: Record<string, THREE.Object3D> }) | undefined;
-    const thumb = hand?.joints?.['thumb-tip'], index = hand?.joints?.['index-finger-tip'];
-    if (!thumb?.visible || !index?.visible) return null;
-    const a = thumb.getWorldPosition(new THREE.Vector3()), b = index.getWorldPosition(new THREE.Vector3());
-    return a.add(b).multiplyScalar(0.5);
-  }
-
-  /** The square a pinch is over, when it is close enough to the board to reach a figure (up to a figure's height above it). */
-  private pinchSquare(point: THREE.Vector3 | null): SquareId | null {
-    if (!point || point.y < BOARD_TOP - 0.4 || point.y > BOARD_TOP + 3.2) return null;
-    return worldToSquare(point.x, point.z);
-  }
-
-  private onXRGrabStart = (event: THREE.Event<'selectstart' | 'squeezestart', THREE.Group>): void => {
-    const controller = event.target;
-    if (this.mixedReality?.press(controller, event.type, (event as { data?: XRInputSource }).data)) return; // [vr-mr] placing the board
-    if (event.type === 'selectstart') {
-      const panel = this.xrPanel;
-      if (panel?.contains?.(this.aimXRRay(controller))) {
-        this.xrPanelPresses.set(controller, panel);
-        return;
-      }
-      // A hand pinching at the board takes the figure there instead of grabbing the arena.
-      const square = this.xrHandsKit ? this.xrHandsKit.pinchSquare(controller) : this.pinchSquare(this.pinchPoint(controller)); // [vr-hands] the square lit under it
-      if (square && this.interactive && !this.held) {
-        if (this.xrHandsKit) this.xrHandsKit.beginPinch(controller, square); // [vr-hands] the figure picked up is carried
-        else this.performTap(this.readTap(square));
-        this.xrCarry.set(controller, square);
-        return;
-      }
-    }
-    this.xrGrabs.set(controller, { from: controller.position.clone(), dragged: event.type === 'squeezestart', grip: event.type === 'squeezestart' });
-    this.restartXRNavigation();
-  };
-
-  private onXRGrabEnd = (event: THREE.Event<'selectend' | 'squeezeend', THREE.Group>): void => {
-    if (this.mixedReality?.release(event.target)) return; // [vr-mr]
-    if (event.type === 'selectend' && this.xrPanelPresses.delete(event.target)) return;
-    // A carried figure is set down on the square the pinch opens over (a tap there plays the move, if it is legal).
-    const carried = event.type === 'selectend' ? this.xrCarry.get(event.target) : undefined;
-    if (carried) {
-      this.xrCarry.delete(event.target);
-      if (this.xrHandsKit) { this.xrHandsKit.endPinch(event.target); return; } // [vr-hands] set down, returned or let go
-      const square = this.pinchSquare(this.pinchPoint(event.target));
-      if (square && square !== carried && this.interactive && !this.held) this.performTap(this.readTap(square));
-      return;
-    }
-    const grab = this.xrGrabs.get(event.target);
-    // A trigger release ends only a trigger grab, a grip release only a grip grab.
-    if (!grab || grab.grip !== (event.type === 'squeezeend')) return;
-    this.xrGrabs.delete(event.target);
-    this.restartXRNavigation();
-  };
-
-  /** Freezes where the grab holds the world: the point under one hand, or under both hands' middle, and their spread. */
-  private restartXRNavigation(): void {
-    const rig = this.xrRig;
-    const hands = [...this.xrGrabs.keys()];
-    this.mixedReality?.regrip(hands); // [vr-mr] in Mixed Reality the grab acts on the board on the table
-    if (!rig || !hands.length) { this.xrNavStart = null; return; }
-    rig.updateMatrixWorld(true);
-    const a = hands[0].position, b = hands[1]?.position ?? a;
-    const local = a.clone().add(b).multiplyScalar(0.5);
-    this.xrNavStart = { world: rig.localToWorld(local.clone()), local, scale: rig.scale.x, yaw: rig.rotation.y,
-      distance: Math.max(0.02, a.distanceTo(b)), angle: Math.atan2(b.x - a.x, b.z - a.z) };
-  }
-
-  /** Each headset frame: the grab (1:1 drag; with two hands, scale and twist) and the right thumbstick (zoom and turn). */
-  private navigateXR(): void {
-    const rig = this.xrRig, session = this.xrSession;
-    if (!rig || !session) return;
-    const hands = [...this.xrGrabs.entries()];
-    for (const [controller, grab] of hands) if (!grab.dragged && controller.position.distanceTo(grab.from) > 0.03) grab.dragged = true;
-    if (this.mixedReality?.navigate(this.xrGrabs)) return; // [vr-mr] in Mixed Reality the grab moves the board on the table
-    const start = this.xrNavStart;
-    if (start && hands.some(([, grab]) => grab.dragged)) {
-      const a = hands[0][0].position, b = hands[1]?.[0].position ?? a;
-      const local = a.clone().add(b).multiplyScalar(0.5);
-      let scale = start.scale, yaw = start.yaw;
-      if (hands.length > 1) {
-        // Hands apart: the world grows (the viewer shrinks toward life-size); together: back toward the god's view.
-        scale = THREE.MathUtils.clamp(start.scale * start.distance / Math.max(0.02, a.distanceTo(b)), XR_GOD.minScale, XR_GOD.maxScale);
-        yaw = start.yaw - (Math.atan2(b.x - a.x, b.z - a.z) - start.angle);
-      }
-      this.placeXRRig(start.world, local, scale, yaw);
-    }
-    // The right thumbstick: forward and back zoom about the head, a flick left or right turns 45 degrees.
-    for (const source of session.inputSources) {
-      if (source.handedness !== 'right' || !source.gamepad) continue;
-      const x = source.gamepad.axes[2] ?? 0, y = source.gamepad.axes[3] ?? 0;
-      const head = this.camera.position.clone();
-      rig.updateMatrixWorld(true);
-      const world = rig.localToWorld(head.clone());
-      if (Math.abs(y) > 0.15 && !this.xrGrabs.size) {
-        const scale = THREE.MathUtils.clamp(rig.scale.x * Math.exp(y * 0.025), XR_GOD.minScale, XR_GOD.maxScale);
-        this.placeXRRig(world, head, scale, rig.rotation.y);
-      }
-      if (Math.abs(x) < 0.3) this.xrTurnArmed = true;
-      else if (this.xrTurnArmed && Math.abs(x) > 0.75 && !this.xrGrabs.size) {
-        this.xrTurnArmed = false;
-        this.placeXRRig(world, head, rig.scale.x, rig.rotation.y - Math.sign(x) * Math.PI / 4);
-      }
-    }
-    this.xrHandsKit?.update(); // [vr-hands] after the rig has moved this frame
-  }
-
-  // [vr-hands] What hand play may see of the board and do with it (xr/hands/xrHands.ts): the board's own presses.
-  private xrHandsHost(): XRHandsHost {
-    const canUndo = () => { const snapshot = this.controller.getSnapshot(); return !snapshot.result && snapshot.canUndo && !snapshot.busy && !snapshot.thinking; };
-    return {
-      scene: this.scene, rig: this.xrRig!, camera: this.camera, session: this.xrSession!, controllers: this.xrControllers, hands: this.xrHands,
-      tile: TILE, boardTop: BOARD_TOP,
-      playable: () => this.interactive && !this.held && !this.promotionGroup,
-      pieceAt: (square) => this.pieces.get(square) ?? null,
-      touchable: (square) => { const snapshot = this.controller.getSnapshot(); return this.inputPhase(snapshot) !== "closed" && this.pieces.get(square)?.color === this.inputMover(snapshot); },
-      inHand: () => this.selected ?? this.heldTap?.square ?? null,
-      droppable: (square) => this.selected ? this.destinationOf(square) !== null : !!this.heldTap && square !== this.heldTap.square && this.heldReach().has(square),
-      droppables: () => this.selected ? [...this.legalTargets.keys(), ...this.passingVictims.keys()] : this.heldReach(),
-      tap: (square) => this.performTap(this.readTap(square)).type,
-      cancel: () => this.cancelKeyboardSelection(),
-      setHover: (square) => this.board.setHover(square),
-      setPieceHover: (piece, hovered, crest) => {
-        if (hovered || piece !== this.heldTap?.piece) piece.setHovered(hovered);
-        // A hand's fingertips are where the crest hangs: it waits until the hand moves on.
-        piece.setBadgeEnabled(this.rankBadges && !this.menuPresentation && !this.badgesHiddenForShot && crest);
-      },
-      describe: (square) => { const piece = this.pieces.get(square); return piece ? { kind: piece.kind, moves: this.controller.legalTargets(square).length } : null; },
-      rayOnPanel: (controller) => !!this.xrPanel?.contains?.(this.aimXRRay(controller)),
-      grabbingWorld: (controller) => this.xrGrabs.has(controller),
-      blip: (kind) => audio.blip(kind),
-      resetView: () => this.resetXRView(),
-      undo: () => { if (canUndo()) this.controller.undo(); },
-      canUndo,
-      reducedMotion: () => this.reducedMotion,
-    };
-  }
-
-  /** Places the rig so the local point (the viewer's own space) sits on the world point at this scale and turn. */
-  private placeXRRig(world: THREE.Vector3, local: THREE.Vector3, scale: number, yaw: number): void {
-    const rig = this.xrRig;
-    if (!rig) return;
-    rig.scale.setScalar(scale);
-    rig.rotation.set(0, yaw, 0);
-    rig.position.copy(world).sub(local.clone().multiplyScalar(scale).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
-  }
-
-  /** Back to the god's-eye view the headset starts in. */
-  resetXRView(): void {
-    const rig = this.xrRig;
-    if (!rig) return;
-    if (this.mixedReality) { this.xrGrabs.clear(); this.xrNavStart = null; this.mixedReality.restorePlacement(); return; } // [vr-mr]
-    this.xrGrabs.clear(); this.xrNavStart = null;
-    rig.rotation.set(0, 0, 0); rig.scale.setScalar(XR_GOD.scale);
-    rig.position.set(0, BOARD_TOP - XR_GOD.tableHeight * XR_GOD.scale, XR_GOD.boardDistance * XR_GOD.scale);
-  }
-
-  private aimXRRay(controller: THREE.Group): THREE.Ray {
-    controller.updateWorldMatrix(true, false);
-    const ray = this.raycaster.ray;
-    ray.origin.setFromMatrixPosition(controller.matrixWorld);
-    ray.direction.set(0, 0, -1).transformDirection(controller.matrixWorld);
-    return ray;
-  }
-
-  private onXRSelect = (event: THREE.Event<'select', THREE.Group>): void => {
-    const controller = event.target;
-    if (this.mixedReality?.swallows(controller)) return; // [vr-mr]
-    const panel = this.xrPanelPresses.get(controller);
-    if (panel) {
-      if (panel === this.xrPanel) panel.select(this.aimXRRay(controller));
-      return;
-    }
-    // A press that moved the arena is not also a tap on the board, and a pinch that carried a figure has played already.
-    if (this.xrGrabs.get(controller)?.dragged || this.xrCarry.has(controller)) return;
-    const ray = this.aimXRRay(controller);
-    if (this.xrPanel?.select(ray)) return;
-    if (!this.interactive || this.held) return;
-    const square = this.squareUnderRay();
-    if (square) this.performTap(this.readTap(square));
-  };
-
-  private leaveImmersiveXR = (): void => {
-    if (!this.xrSession && !this.xrRig) return;
-    if (this.xrCinema) { this.xrCinema.target.dispose(); this.xrCinema.screen.geometry.dispose(); (this.xrCinema.screen.material as THREE.Material).dispose(); this.xrCinema = null; }
-    this.renderer.setAnimationLoop(null);
-    this.xrSession = null;
-    this.xrHandsKit?.dispose(); this.xrHandsKit = null; // [vr-hands]
-    for (const controller of this.xrControllers) {
-      controller.removeEventListener('select' as never, this.onXRSelect as never);
-      for (const type of ['selectstart', 'squeezestart']) controller.removeEventListener(type as never, this.onXRGrabStart as never);
-      for (const type of ['selectend', 'squeezeend']) controller.removeEventListener(type as never, this.onXRGrabEnd as never);
-      controller.traverse(object => { if (object instanceof THREE.Line) { object.geometry.dispose(); (object.material as THREE.Material).dispose(); } });
-      controller.removeFromParent();
-    }
-    this.xrControllers.length = 0;
-    this.xrGrabs.clear(); this.xrNavStart = null; this.xrCarry.clear();
-    this.xrPanelPresses.clear();
-    this.mixedRealityMenu?.(); this.mixedRealityMenu = null; this.mixedReality?.dispose(); this.mixedReality = null; // [vr-mr]
-    for (const hand of this.xrHands) hand.removeFromParent();
-    this.xrHands.length = 0;
-    if (this.xrRig) {
-      this.scene.add(this.camera);
-      if (this.xrCameraRest) { this.camera.position.copy(this.xrCameraRest.position); this.camera.quaternion.copy(this.xrCameraRest.quaternion); }
-      this.xrRig.removeFromParent(); this.xrRig = null;
-    }
-    this.xrCameraRest = null;
-    this.renderer.xr.enabled = false;
-    this.controls.enabled = this.interactive && !this.introPlaying && !this.attract && !this.menuPresentation;
-    this.lastFrameTime = performance.now();
-    if (this.running && !this.disposed) this.frameId = requestAnimationFrame(this.desktopFrame);
-    this.xrEnded?.(); this.xrEnded = null;
-  };
-
-  async exitImmersiveXR(): Promise<void> { await this.xrSession?.end(); }
-
-  // [vr-mr] Mixed Reality (web/src/scene/xr/mixed-reality): the board, figures and effects over the player's room.
-  /** True while the headset session shows the player's room (its blend mode is alpha-blend). */
-  isMixedReality(): boolean { return !!this.mixedReality; }
-  /** Places the board on a real table again (the HUD's Move board, the hand menu's action); nothing outside Mixed Reality. */
-  placeBoardAgain(): void { this.mixedReality?.placeAgain(); }
-  private attachMixedReality(session: XRSession, rig: THREE.Group, copy?: Partial<MixedRealityCopy>): void {
-    this.mixedReality = new MixedRealityStage({
-      renderer: this.renderer, scene: this.scene, camera: this.camera, rig, board: this.board.group, boardTop: BOARD_TOP, playingWidth: TILE * 8,
-      hudLayer: XR_HUD_LAYER, shadowSize: this.preset === 'low' ? 512 : 1024,
-      arenaRoots: [this.bakedWorld, this.hall?.group, this.battlefield?.group, this.jungle?.group], standDownLights: [this.cameraLamp, this.ambientFallback],
-      panel: () => this.xrPanel?.object ?? null, cinema: () => !!(this.matchOpening && this.xrCinema),
-      flipped: () => { const snapshot = this.controller.getSnapshot(); return snapshot.mode === 'ai' ? snapshot.playerColor === 'b' : this.cameraFlipped; }, reducedMotion: () => this.reducedMotion,
-    }, session, copy);
-    this.mixedRealityMenu = offerMoveBoard(this, copy?.moveBoard);
-  }
-
-  private makeXRCinema(): NonNullable<SceneEngine['xrCinema']> {
-    const height = Math.round(1600 / XR_CINEMA.aspect);
-    const target = new THREE.WebGLRenderTarget(1600, height, { depthBuffer: false });
-    target.texture.colorSpace = THREE.SRGBColorSpace;
-    const camera = new THREE.PerspectiveCamera(this.camera.fov, XR_CINEMA.aspect, this.camera.near, this.camera.far);
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(XR_CINEMA.width, XR_CINEMA.width / XR_CINEMA.aspect), new THREE.MeshBasicMaterial({ map: target.texture, toneMapped: false }));
-    screen.name = 'Match opening cinema screen';
-    screen.position.set(0, XR_CINEMA.centreY, -XR_CINEMA.distance);
-    // The screen keeps to the viewer's rig (its own scale and turn), so it stays where the player sees it.
-    const holder = new THREE.Group(); holder.matrixAutoUpdate = false; holder.add(screen);
-    const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.add(holder);
-    return { camera, target, scene, holder, screen, restPosition: new THREE.Vector3(), restQuaternion: new THREE.Quaternion() };
-  }
-
-  /**
-   * The headset frame while the match opening plays: the opening's camera flight, drawn flat with the arena's whole
-   * look, on the cinema screen in the dark, and the opening's own titles (its HUD layer panel) over it.
-   */
-  private renderXRCinema(delta: number): void {
-    const cinema = this.xrCinema!, rig = this.xrRig!, camera = this.camera, renderer = this.renderer;
-    const headset = renderer.getRenderTarget();
-    const fov = camera.fov, aspect = camera.aspect;
-    cinema.restPosition.copy(camera.position); cinema.restQuaternion.copy(camera.quaternion);
-    // The flat frame, from the opening's camera, with the headset's own camera set aside for it.
-    rig.remove(camera);
-    camera.position.copy(cinema.camera.position); camera.quaternion.copy(cinema.camera.quaternion);
-    camera.fov = cinema.camera.fov; camera.aspect = XR_CINEMA.aspect; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
-    renderer.xr.enabled = false;
-    try {
-      if (this.battlefieldRenderer?.renderTo) this.battlefieldRenderer.renderTo(cinema.target, delta);
-      else { renderer.setRenderTarget(cinema.target); renderer.clear(); renderer.render(this.scene, camera); }
-    } finally {
-      renderer.xr.enabled = true;
-      rig.add(camera); camera.position.copy(cinema.restPosition); camera.quaternion.copy(cinema.restQuaternion);
-      camera.fov = fov; camera.aspect = aspect; camera.updateProjectionMatrix();
-    }
-    // The screen, in the headset.
-    rig.updateMatrixWorld(true); cinema.holder.matrix.copy(rig.matrixWorld); cinema.holder.updateMatrixWorld(true);
-    renderer.setRenderTarget(headset); renderer.render(cinema.scene, camera);
-    const layers = camera.layers.mask, autoClear = renderer.autoClear;
-    const background = this.scene.background;
-    camera.layers.set(XR_HUD_LAYER); renderer.autoClear = false; this.scene.background = null;
-    try { renderer.render(this.scene, camera); }
-    finally { camera.layers.mask = layers; renderer.autoClear = autoClear; this.scene.background = background; }
-  }
-
-  /** Lets go of the VR session without ending it (the Quest menu takes it back) and returns it; null outside VR. */
-  releaseImmersiveXR(): XRSession | null {
-    const session = this.xrSession;
-    if (session) releaseXRSession(session);
-    return session;
-  }
 
   private frame(): void {
     const now = performance.now();
@@ -2537,10 +2127,8 @@ export class SceneEngine {
     if (this.scorch) { this.scorch.setGlow(vfxGlow(this.displayExposure())); this.scorch.update(delta); }
     // After the pieces have animated: a ragdoll's bones are written over the clip's. A menu board never fetches Jolt.
     this.deathPhysics?.update(delta, !this.menuPresentation && !this.attract && ragdollWanted(this.goreIntensity, this.reducedMotion));
-    // Then the jiggle, on the pose the clips and a ragdoll have left. Where motion is reduced there is none; the cloth
-    // runs on the desktop only until the Quest has been measured with a rig that has cloth bones (none has yet).
+    // The jiggle follows the pose left by animation and ragdoll physics when motion is enabled.
     this.jiggle.enabled = !this.reducedMotion;
-    this.jiggle.cloth = !this.xrSession;
     this.jiggle.update(delta, this.allPieces());
     // The rituals over the fallen run on the fight's clock too: a skipped fight hurries its claim.
     this.claiming.update(delta, this.camera, this.renderer.domElement.height, vfxGlow(this.displayExposure()));
@@ -2559,7 +2147,7 @@ export class SceneEngine {
     this.closeShotBadges(this.closeShotHolds());
     this.updateMatchOpening();
     this.boardReactions.update(delta);
-    this.npc.frame(); if (this.xrSession) this.npcPinch();   // [npc-brain] the hand's dwell, a carried piece's trance, the pinch
+    this.npc.frame();
     this.conclusion.update(delta, this.boardRevision);
     // A promotion's column: its light runs on the scene's clock (the sequence itself is a tween, see runPromotion).
     if (this.promotionStage) { this.promotionStage.landing.update(delta, this.camera, this.renderer.domElement.height); this.promotionStage.landing.setGain(vfxGlow(this.displayExposure())); }
@@ -2599,18 +2187,16 @@ export class SceneEngine {
 
     // The follow camera writes the camera itself, so `change` events fired by
     // the controls below must not be mistaken for the viewer grabbing the view.
-    if (!this.xrSession) {
-      this.cameraDriven = this.updateFollowCamera(delta);
-      this.controls.update();
-      this.cameraDriven = false;
-      this.confineCamera();
-    }
+    this.cameraDriven = this.updateFollowCamera(delta);
+    this.controls.update();
+    this.cameraDriven = false;
+    this.confineCamera();
     this.updateListener();
 
     // A fatality's close shot is a long lens held on the slowed blow: the blow's shake, made for the player's wide view
     // and lasting four times as long in the slow motion, would throw it about. It is held to a tremor.
     const shake = this.fatalityShake.copy(this.shake.offset).multiplyScalar(this.fatality?.holdsCamera ? FATALITY.shake : 1);
-    if (!this.xrSession) this.camera.position.add(shake);
+    this.camera.position.add(shake);
     // A killing blow's lens kick rides on the shot for this frame's drawing only (moments/), and the moment's grade
     // goes to whichever pipeline draws it, with the contact point where this camera sees it.
     const lens = this.kickMomentLens();
@@ -2621,17 +2207,14 @@ export class SceneEngine {
       if (this.battlefieldRenderer) this.battlefieldRenderer.setShaft?.(shaft); else this.postfx.setShaft(shaft);
       // The fluid's surface is made from the camera as it draws this frame.
       this.fluid?.prepare(this.camera);
-      // In a headset the arena's look draws its stereo-safe frame (renderXR): its animation, sky and exposure.
-      // The match opening plays on a cinema screen there (renderXRCinema): the player stays still while its camera flies.
-      if (this.xrSession) { if (this.matchOpening && this.xrCinema) this.renderXRCinema(delta); else if (this.mixedReality) this.mixedReality.render(); /* [vr-mr] */ else if (this.battlefieldRenderer?.renderXR) this.battlefieldRenderer.renderXR(delta); else this.renderer.render(this.scene, this.camera); }
-      else if (this.battlefieldRenderer) this.battlefieldRenderer.render(delta);
+      if (this.battlefieldRenderer) this.battlefieldRenderer.render(delta);
       else this.postfx.render(delta);
     } finally {
       if (lens !== null) { this.camera.fov = lens; this.camera.updateProjectionMatrix(); }
     }
-    if (!this.xrSession) this.camera.position.sub(shake);
+    this.camera.position.sub(shake);
 
-    if (!this.xrSession) this.guardAgainstBlackFrames();
+    this.guardAgainstBlackFrames();
     // Frames, not the board's clock: a hit-stop would read as a burst of thousands of frames a second.
     this.sampleFps(real);
   }
@@ -6695,7 +6278,7 @@ export class SceneEngine {
     if (typeof wanted !== "string" || !wanted) return null;
     if (!(ELEMENT_SPELL_IDS as readonly string[]).includes(wanted)) { console.warn(`[elements] no element spell "${wanted}" to force`); return null; }
     const id = wanted as ElementSpellId;
-    if (!this.elements?.canMake(id)) { console.warn(`[elements] "${id}" cannot be made now (not warm, over budget at ${this.preset}, Low, reduced motion or a headset): the draw plays`); return null; }
+    if (!this.elements?.canMake(id)) { console.warn(`[elements] "${id}" cannot be made now (not warm, over budget at ${this.preset}, Low or reduced motion): the draw plays`); return null; }
     return id;
   }
 
@@ -6718,9 +6301,9 @@ export class SceneEngine {
 
   // ------------------------------------------------------------------ [elements] (docs/play/ELEMENTS.md)
 
-  /** Element spells may be drawn now: not under reduced motion, on the map, on the menu's board or in a headset. */
+  /** Element spells may be drawn now: not under reduced motion, on the map, on the menu's board. */
   private elementsAllowed(): boolean {
-    return !this.reducedMotion && !this.tactical && !this.menuPresentation && !this.attract && !this.silentBoard() && !this.xrSession && !this.disposed;
+    return !this.reducedMotion && !this.tactical && !this.menuPresentation && !this.attract && !this.silentBoard() && !this.disposed;
   }
 
   /** The runtime has loaded in this match (its spells may still be cold: elements.canMake asks each). */
@@ -6730,12 +6313,12 @@ export class SceneEngine {
 
   /** Loads the runtime (once) and warms the two kingdoms' spells, in the background; never on the menu's board. */
   private prepareElements(): void {
-    // None on the menu's board, at Low (the runtime builds no world there), under reduced motion or in a headset.
-    if (!this.elements || this.menuPresentation || this.attract || this.silentBoard() || this.preset === "low" || this.reducedMotion || this.xrSession) return;
+    // None on the menu's board, at Low (the runtime builds no world there), under reduced motion.
+    if (!this.elements || this.menuPresentation || this.attract || this.silentBoard() || this.preset === "low" || this.reducedMotion) return;
     const skins = this.factory.getSkins();
     this.elements.prepare({
       renderer: this.renderer, scene: this.scene, camera: this.camera, tier: () => this.preset, reducedMotion: () => this.reducedMotion,
-      inXR: () => this.xrSession !== null, boardTop: BOARD_TOP, tile: TILE,
+      boardTop: BOARD_TOP, tile: TILE,
       // The two pieces standing nearest a point (Chain Arc hops to them, a storm strikes them), not the one on it.
       standsNear: at => [...this.pieces.values()].filter(view => !view.isSlain && view.container.position.distanceToSquared(at) > (0.3 * TILE) ** 2)
         .sort((a, b) => a.container.position.distanceToSquared(at) - b.container.position.distanceToSquared(at)).slice(0, 2)
@@ -8285,18 +7868,12 @@ export class SceneEngine {
     return { pan: this.stereoPan(position), at: [position.x, position.y, position.z] };
   }
 
-  /**
-   * 3D sound's listener: the camera, or the tracked head in a headset, as drawn this frame. Its forward and up are the
-   * camera's own (-Z and +Y of its world matrix), so a sound is placed as the picture shows it.
-   */
+  /** Update positional audio to match the camera's view. */
   private updateListener(): void {
-    const xr = this.renderer.xr;
-    const presenting = !!this.xrSession && xr.isPresenting;
-    const eye = presenting ? xr.getCamera() : this.camera;
-    if (!presenting) eye.updateMatrixWorld();
+    this.camera.updateMatrixWorld();
     listening = this;
-    const m = eye.matrixWorld.elements;
-    audio.setListener([m[12], m[13], m[14]], [-m[8], -m[9], -m[10]], [m[4], m[5], m[6]], presenting ? "head" : "screen");
+    const m = this.camera.matrixWorld.elements;
+    audio.setListener([m[12], m[13], m[14]], [-m[8], -m[9], -m[10]], [m[4], m[5], m[6]], "screen");
   }
 
   /** Rigid topple for sculpts with no skeleton: knocked over, face down. */
@@ -8373,7 +7950,7 @@ export class SceneEngine {
   }
 
   private async rejectMove(square: SquareId): Promise<void> {
-    this.callbacks.onMoveRefused?.(square); // [vr-tutorial]
+    this.callbacks.onMoveRefused?.(square);
     const piece = this.pieces.get(square);
     audio.blip("deny");
     // The refusal is heard either way; the shake is motion, and is left out where motion is reduced.
@@ -8838,8 +8415,6 @@ export class SceneEngine {
    * from the opponent's side. Works from any preset or hand-dragged angle.
    */
   flipCamera(): void {
-    // In a headset the board turns: the arena swings half round about its centre, under the viewer.
-    if (this.xrRig) { const rig = this.xrRig; rig.updateMatrixWorld(true); const head = this.camera.position.clone(); const centre = new THREE.Vector3(0, BOARD_TOP, 0); const world = rig.localToWorld(head.clone()); const turned = world.clone().sub(centre).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI).add(centre); this.placeXRRig(turned, head, rig.scale.x, rig.rotation.y + Math.PI); return; }
     if (this.flipWaiting) return;
     const under = this.orbitRun;
     if (under) {
@@ -8884,7 +8459,6 @@ export class SceneEngine {
    * on, after the player has turned or pulled it away. It swings there; where motion is reduced it is simply there.
    */
   resetView(): void {
-    if (this.xrRig) { this.resetXRView(); return; }
     // Not while a move is on stage: a duel's swing to the next player must not find the view already turning.
     if (!this.viewFree || this.tactical || this.movesInFlight > 0) return;
     // What is left of a drag's momentum is spent now (the controls drop it when they are not damping), so the view
@@ -9083,11 +8657,9 @@ export class SceneEngine {
       // player's limits back).
       this.controls.minDistance = 0.2; this.controls.maxDistance = 400;
       this.controls.minPolarAngle = 0.01; this.controls.maxPolarAngle = Math.PI - 0.01;
-      // In a headset the flight drives the cinema screen's camera (renderXRCinema), never the player's own view.
-      const shot = this.xrSession && this.xrCinema ? this.xrCinema.camera : this.camera;
+      const shot = this.camera;
       shot.position.set(sample.position[0], sample.position[1], sample.position[2]);
       this.controls.target.set(sample.target[0], sample.target[1], sample.target[2]);
-      if (shot !== this.camera) shot.lookAt(this.controls.target);
       if (sample.fov !== shot.fov) { shot.fov = sample.fov; shot.updateProjectionMatrix(); }
       this.setOpeningExposure(sample.exposure);
       this.postfx.setCinematic(sample.focus !== null, sample.focus ?? undefined);
@@ -10417,7 +9989,7 @@ export class SceneEngine {
       this.board.setHighlight(snapshot.lastMove.from, "last");
       this.board.setHighlight(snapshot.lastMove.to, "last");
     }
-    for (const mark of this.lessonMarks) this.board.setHighlight(mark.square, mark.kind, true); // [vr-tutorial]
+    for (const mark of this.lessonMarks) this.board.setHighlight(mark.square, mark.kind, true);
     this.applyCheckHighlight(snapshot);
   }
 
@@ -10549,28 +10121,6 @@ export class SceneEngine {
   private npcPutBack(): void {
     const square = this.selected, piece = square ? this.pieces.get(square) : undefined;
     if (square && piece) this.npc.putBack(piece, square);
-  }
-
-  private readonly npcPinchAt = new THREE.Vector3();
-  private readonly npcThumb = new THREE.Vector3();
-  private npcPinchKey = -1;
-  private npcPinchSquare: SquareId | null = null;
-  /** Where a tracked hand pinches over the board, each headset frame, for the hand's presence: nothing allocated but on a new square. */
-  private npcPinch(): void {
-    let key = -1;
-    for (let i = 0; i < this.xrHands.length && key < 0; i += 1) {
-      const joints = (this.xrHands[i] as THREE.Group & { joints?: Record<string, THREE.Object3D> }).joints;
-      const thumb = joints?.['thumb-tip'], index = joints?.['index-finger-tip'];
-      if (!thumb?.visible || !index?.visible) continue;
-      thumb.getWorldPosition(this.npcThumb);
-      index.getWorldPosition(this.npcPinchAt).add(this.npcThumb).multiplyScalar(0.5);
-      const at = this.npcPinchAt;
-      if (at.y < BOARD_TOP - 0.4 || at.y > BOARD_TOP + 3.2) continue;
-      const file = Math.round(at.x / TILE + 3.5), rank = Math.round(3.5 - at.z / TILE);
-      if (file >= 0 && file < 8 && rank >= 0 && rank < 8) key = rank * 8 + file;
-    }
-    if (key !== this.npcPinchKey) { this.npcPinchKey = key; this.npcPinchSquare = key < 0 ? null : worldToSquare(this.npcPinchAt.x, this.npcPinchAt.z); }
-    this.npc.pinch(this.npcPinchSquare, this.npcPinchSquare ? this.npcPinchAt : null);
   }
 
   /** Each fall's meaning as its body comes down, and each vengeance: for the voices. Returns the unsubscribe. */
@@ -11496,8 +11046,6 @@ export class SceneEngine {
     event.preventDefault();
     this.running = false;
     cancelAnimationFrame(this.frameId);
-    if (this.xrSession) void this.xrSession.end();
-    this.leaveImmersiveXR();
     this.callbacks.onContextLost();
   };
 
@@ -11513,8 +11061,6 @@ export class SceneEngine {
     // 3D sound: the halls go back to the synthetic ones with the arena, and nobody is listening from here any more.
     if (this.bakedWorld) audio.setRoom(null);
     if (listening === this) { listening = null; audio.clearListener(); }
-    if (this.xrSession) void this.xrSession.end();
-    this.leaveImmersiveXR();
     // Left from the pause menu: the timed waits are shared by every scene, so the next one must not find them held.
     this.setHeld(false);
     // An opening still on stage ends here, so whoever awaits it is let go.

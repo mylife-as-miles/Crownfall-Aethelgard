@@ -2,11 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { Chess } from "chess.js";
 import { SUPPORTED_LOCALES } from "../../menu/localization";
-import { originalPlayEntry, readOriginalPlayEntry } from "../original-play-link";
 import { LESSON_HOW, LESSON_LINES, LESSON_LOCALES, LESSON_UI, lessonHow, lessonLine, lessonUi, spokenCharacters, type Six } from "./lines";
 import { ANSWER_FEN, LESSON_STEPS, MATE_FEN, START_FEN, lessonAllows, lessonPlan, lessonReply, lessonStep, positionOf, samePosition } from "./script";
 import { currentStep, gateOpens, hintDue, looksAt, reduceLesson, startLesson, viewGateOpens, type LessonState, type LessonViewSample } from "./machine";
-import { LESSON_MATCH, LESSON_MEMORY_KEY, battleAfterLesson, findHandMenu, narrationLocale, readLessonFlag, readLessonMemory, shouldOfferLesson, writeLessonMemory } from "./support";
+import { LESSON_MATCH, LESSON_MEMORY_KEY, battleAfterLesson, narrationLocale, readLessonMemory, shouldOfferLesson, writeLessonMemory } from "./support";
 
 const rows = (record: Readonly<Record<string, Six>>): [string, Six][] => Object.entries(record);
 
@@ -251,32 +250,10 @@ test("the offer is made once, and the device remembers the lesson", () => {
   assert.ok(!writeLessonMemory(refusing, "skipped"));
 });
 
-test("the lesson travels through the Quest's launch link, and only for Classic", () => {
-  const url = originalPlayEntry("https://quest.example/app/", LESSON_MATCH);
-  assert.equal(url.searchParams.get("lesson"), "first");
-  const read = readOriginalPlayEntry(url.search, "https://quest.example");
-  assert.equal(read?.lesson, "first");
-  assert.equal(read?.mode, "classic");
-  const plain = readOriginalPlayEntry(originalPlayEntry("https://quest.example/app/", { ...LESSON_MATCH, lesson: undefined }).search, "https://quest.example");
-  assert.equal(plain?.lesson, undefined);
-  const duel = new URL(url); duel.searchParams.set("mode", "local-duel");
-  assert.equal(readOriginalPlayEntry(duel.search, "https://quest.example")?.lesson, undefined);
-  assert.equal(readLessonFlag("?lesson=first"), "first");
-  assert.equal(readLessonFlag("?lesson=other"), null);
-});
-
 test("the real battle after the lesson is a normal Classic game on the same field", () => {
   const battle = battleAfterLesson({ ...LESSON_MATCH, setting: "scene-02" });
   assert.equal(battle.lesson, undefined);
   assert.equal(battle.mode, "classic");
   assert.equal(battle.setting, "scene-02");
   assert.equal(battle.clockMinutes, null);
-});
-
-test("the palm step's hand menu is looked up guardedly", () => {
-  assert.equal(findHandMenu({}), null);
-  assert.equal(findHandMenu(null), null);
-  assert.equal(findHandMenu({ __crownfallXRHandMenu: { open: "no" } }), null);
-  const menu = { open: false, subscribe: () => () => {} };
-  assert.equal(findHandMenu({ __crownfallXRHandMenu: menu }), menu);
 });

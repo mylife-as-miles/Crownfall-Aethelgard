@@ -45,7 +45,7 @@ test('real additive bytes retain every original loop body track and exact body s
 test('both actual-platform full-skin/held-spear/fade proofs fit the unchanged capsule; a smaller capsule still holds',()=>{
  const spec=published!,proof=JSON.parse(pinned('crowd-v1/addons/guard-watch-compact-v1/measurement.json').toString());assert.equal(proof.pass,true);
  const site={capsule:{radius:.85,height:3.5}} as VillageSiteLayout;
- for(const profile of ['desktop','quest'] as const){const p=proof.platforms[profile];assert.equal(p.ownerMatrixError,0);assert.ok(p.vertexSamples>20_000_000);assert.ok(p.blendSamples>=5670);
+ for(const profile of ['desktop'] as const){const p=proof.platforms[profile];assert.equal(p.ownerMatrixError,0);assert.ok(p.vertexSamples>20_000_000);assert.ok(p.blendSamples>=5670);
   assert.ok(p.maximumHandGapMetres<.001);assert.ok(p.maximumGripAngleDegrees<.01);assert.ok(p.blends.minimumBodyYMetres>=0);
   assert.ok(p.maximumFootCorrectionMetres>.06&&p.maximumFootCorrectionMetres<.07);
   assert.equal(qualifyGuardWatchMotion(spec.residentId,site,profile).presentable,true);
@@ -55,8 +55,8 @@ test('both actual-platform full-skin/held-spear/fade proofs fit the unchanged ca
 test('both real presenter callers retain one spear/actor across walk-watch, ground after mixing, restore without drift and release on hide',async()=>{
  // CPU caller fixture, not an added village placement or a rendered scene.
  const spec=published!,resident=population.residents.find(r=>r.id===spec.residentId)!,position=[0,0,-2] as const;
- for(const platform of ['desktop','quest'] as const){
-  const prefix=platform==='desktop'?'main game':'main-game-vr';
+ for(const platform of ['desktop'] as const){
+  const prefix='main game';
   const THREE=await import(new URL('../../'+prefix+'/node_modules/three/build/three.module.js',import.meta.url).href);
   const {GLTFLoader}=await import(new URL('../../'+prefix+'/node_modules/three/examples/jsm/loaders/GLTFLoader.js',import.meta.url).href);
   const adapter=await import(new URL('../../'+prefix+'/src/legacy/aethelgard/characters/crowd-residents.ts',import.meta.url).href);

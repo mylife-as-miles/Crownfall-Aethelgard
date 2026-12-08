@@ -19,25 +19,18 @@ test("desktop without the village: Basics, The Battle, Chronicles and Story; no 
   assert.deepEqual(ids(placeOf("desktop", [])), ["basics", "battle", "story"]);
 });
 
-test("My Legacy is House Ealdholt only, and only where the village is installed; its walk is under Headset", () => {
+test("My Legacy is House Ealdholt only, and only where the village is installed", () => {
   const desktop = codexCategories(placeOf("desktop", ["ealdholt"]));
   const legacy = desktop.find(category => category.id === "legacy")!;
   assert.ok(legacy.entries.every(entry => entry.lesson === "ealdholt"));
   assert.deepEqual(legacy.entries.map(entry => entry.step), ["time", "weather", "follow", "overview", "eagle", "map"]);
-  assert.ok(!desktop.some(category => category.id === "headset"));
-  const quest = codexCategories(placeOf("quest", ["ealdholt", "ealdholt-walk"]));
-  assert.deepEqual(quest.find(category => category.id === "legacy")!.entries.map(entry => entry.step), ["tray", "eagle-seat", "perch"]);
-  assert.deepEqual(quest.find(category => category.id === "headset")!.entries.map(entry => entry.id), ["ealdholt.teleport", "ealdholt.comfort"]);
-  for (const category of [...desktop, ...quest]) for (const entry of category.entries) assert.doesNotMatch(entry.id, /banner/i);
+  for (const category of desktop) for (const entry of category.entries) assert.doesNotMatch(entry.id, /banner/i);
 });
 
-test("Headset holds Mixed Reality and the hand menu where their capabilities are; Online needs online", () => {
-  const quest = codexCategories(placeOf("quest", ["immersive-ar", "mr-table", "hand-menu", "hands", "online"]));
-  assert.deepEqual(quest.find(category => category.id === "headset")!.entries.map(entry => entry.id),
-    ["mixed-reality.enter", "mixed-reality.table", "mixed-reality.place", "hand-menu.palm", "hand-menu.choose", "hand-menu.close"]);
-  assert.deepEqual(quest.find(category => category.id === "online")!.entries.map(entry => entry.step), ["create", "share", "join"]);
-  assert.deepEqual(ids(placeOf("desktop", ["online"])), ["basics", "battle", "story", "online"]);
-  assert.ok(!ids(placeOf("quest", ["immersive-ar"])).includes("headset"), "Mixed Reality needs the table placement too");
+test("Online needs the online capability", () => {
+  const place = placeOf("desktop", ["online"]);
+  assert.deepEqual(ids(place), ["basics", "battle", "story", "online"]);
+  assert.deepEqual(codexCategories(place).find(category => category.id === "online")!.entries.map(entry => entry.step), ["create", "share", "join"]);
 });
 
 test("entries: one per step played here, both setups listed, the First Lesson as one entry", () => {
@@ -46,9 +39,6 @@ test("entries: one per step played here, both setups listed, the First Lesson as
     "play-setup.field", "play-setup.clock", "play-setup.computer", "play-setup.rival", "play-setup.armies", "play-setup.start",
     "match.view", "match.move", "match.flip", "match.pause", "match.replays", "first",
   ]);
-  const basics = codexCategories(placeOf("quest", [])).find(category => category.id === "basics")!;
-  assert.ok(!basics.entries.some(entry => entry.id === "welcome.lessons"), "a desktop-only step is not in the Quest codex");
-  assert.ok(!codexCategories(placeOf("quest", [])).some(category => category.entries.some(entry => entry.lesson === "match")), "In the battle is desktop only");
 });
 
 test("every step has a title, and every word is in six languages", () => {

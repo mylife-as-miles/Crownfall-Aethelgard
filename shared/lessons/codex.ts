@@ -1,9 +1,9 @@
 /**
  * The Tutorials codex: every lesson, looked up at any time (main game/src/lessons/codex). The lessons are grouped in
- * tabs (Basics, The Battle, My Legacy, Chronicles and Story, Headset, Online); a tab holds one entry per lesson step,
+ * tabs (Basics, The Battle, My Legacy, Chronicles and Story, Online); a tab holds one entry per lesson step,
  * with the step's title (here, in the six languages) and George's line for it (lines.ts). What the codex shows here is
  * what the lessons offer here: the same capability checks as the Lessons list (plan.ts `listedLessons`), so a build
- * without the village has no My Legacy tab, and the Headset tab is there only on Quest (or where its capabilities are).
+ * without the village has no My Legacy tab.
  * My Legacy is House Ealdholt, and only House Ealdholt.
  *
  * "Seen" is remembered per entry in the lessons' own storage key, `crownfall.lessons`, under its `codex` field (the
@@ -19,20 +19,17 @@ import { plainText, type RichInput } from "./rich-text";
 import { lessonOffered, LISTING_ASSUMED, stepPlayed, type LessonPlace } from "./plan";
 import { lessonById, lineKey, type LessonId, type LessonInput } from "./registry";
 
-export type CodexCategoryId = "basics" | "battle" | "legacy" | "story" | "headset" | "online";
+export type CodexCategoryId = "basics" | "battle" | "legacy" | "story" | "online";
 
 /** Which of a lesson's steps a tab holds: all of them, only these, or all but these. */
 interface CodexSource { readonly lesson: LessonId; readonly only?: readonly string[]; readonly except?: readonly string[] }
 
-/** The walk at life size is taught in the headset: its two steps live under Headset, not My Legacy. */
-const WALK_STEPS = ["teleport", "comfort"] as const;
 
 export const CODEX_CATEGORIES: readonly { readonly id: CodexCategoryId; readonly sources: readonly CodexSource[] }[] = Object.freeze([
   { id: "basics", sources: [{ lesson: "welcome" }, { lesson: "settings" }] },
   { id: "battle", sources: [{ lesson: "play-setup" }, { lesson: "match" }, { lesson: "first" }] },
-  { id: "legacy", sources: [{ lesson: "ealdholt", except: WALK_STEPS }] },
+  { id: "legacy", sources: [{ lesson: "ealdholt" }] },
   { id: "story", sources: [{ lesson: "chapters" }, { lesson: "chronicles" }, { lesson: "showcase" }] },
-  { id: "headset", sources: [{ lesson: "mixed-reality" }, { lesson: "hand-menu" }, { lesson: "ealdholt", only: WALK_STEPS }] },
   { id: "online", sources: [{ lesson: "online-duel" }] },
 ]);
 
@@ -99,7 +96,6 @@ export const CODEX_CATEGORY_NAMES: Readonly<Record<CodexCategoryId, Six>> = {
   battle: ["The Battle", "La batalla", "La bataille", "战斗", "戦い", "Di battle"],
   legacy: ["My Legacy", "Mi legado", "Mon héritage", "我的传承", "我が遺産", "My Legacy"],
   story: ["Chronicles and Story", "Crónicas e historia", "Chroniques et histoire", "编年史与故事", "年代記と物語", "Chronicles and Story"],
-  headset: ["Headset", "Visor", "Casque", "头显", "ヘッドセット", "Headset"],
   online: ["Online", "En línea", "En ligne", "在线", "オンライン", "Online"],
 };
 
@@ -146,11 +142,6 @@ export const CODEX_STEP_TITLES: Readonly<Record<string, Six>> = {
   "ealdholt.overview": ["Overview", "Overview", "Overview", "Overview", "Overview", "Overview"],
   "ealdholt.eagle": ["The eagle", "El águila", "L’aigle", "雄鹰", "鷲", "Di eagle"],
   "ealdholt.map": ["The great map", "El gran mapa", "La grande carte", "大地图", "大きな地図", "Di big map"],
-  "ealdholt.tray": ["The tray", "La bandeja", "Le plateau", "托盘", "トレイ", "Di tray"],
-  "ealdholt.eagle-seat": ["Eagle", "Eagle", "Eagle", "Eagle", "Eagle", "Eagle"],
-  "ealdholt.perch": ["Perches", "Atalayas", "Les perchoirs", "栖所", "止まり場所", "Where to sit"],
-  "ealdholt.teleport": ["Walk and teleport", "Caminar y teletransportarse", "Marcher et se téléporter", "行走与传送", "歩く・テレポート", "Walk and teleport"],
-  "ealdholt.comfort": ["Turning and comfort", "Girar y comodidad", "Tourner et confort", "转向与舒适度", "向きと快適さ", "Turning and comfort"],
   "play-setup.field": ["The battlefield", "El campo de batalla", "Le champ de bataille", "战场", "戦場", "Di battlefield"],
   "play-setup.clock": ["The clock", "El reloj", "La pendule", "计时", "持ち時間", "Di clock"],
   "play-setup.computer": ["The computer's strength", "La fuerza del ordenador", "La force de l’ordinateur", "电脑强度", "コンピューターの強さ", "How strong computer go be"],
@@ -172,12 +163,6 @@ export const CODEX_STEP_TITLES: Readonly<Record<string, Six>> = {
   "settings.general": ["General", "General", "Général", "常规", "一般", "General"],
   "settings.language": ["Language", "Idioma", "Langue", "语言", "言語", "Language"],
   "settings.back": ["Leaving Settings", "Salir de Ajustes", "Quitter les Paramètres", "离开设置", "設定を出る", "Comot from Settings"],
-  "mixed-reality.enter": ["Entering Mixed Reality", "Entrar en realidad mixta", "Entrer en réalité mixte", "进入混合现实", "複合現実に入る", "Enter Mixed Reality"],
-  "mixed-reality.table": ["Finding a table", "Encontrar una mesa", "Trouver une table", "找一张桌子", "テーブルを探す", "Find table"],
-  "mixed-reality.place": ["Placing the board", "Colocar el tablero", "Poser l’échiquier", "放置棋盘", "盤を置く", "Put di board"],
-  "hand-menu.palm": ["Opening the hand menu", "Abrir el menú de la mano", "Ouvrir le menu de la main", "打开手部菜单", "ハンドメニューを開く", "Open di hand menu"],
-  "hand-menu.choose": ["Choosing", "Elegir", "Choisir", "选择", "選ぶ", "Choose"],
-  "hand-menu.close": ["Closing it", "Cerrarlo", "Le fermer", "关闭", "閉じる", "Close am"],
   "online-duel.create": ["Creating a room", "Crear una sala", "Créer un salon", "创建房间", "ルームを作る", "Create room"],
   "online-duel.share": ["Sharing the code", "Compartir el código", "Partager le code", "分享代码", "コードを伝える", "Share di code"],
   "online-duel.join": ["Joining a room", "Unirse a una sala", "Rejoindre un salon", "加入房间", "ルームに入る", "Join room"],

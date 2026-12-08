@@ -2,7 +2,7 @@
 // (shared/legacy/aethelgard/characters/village-population.ts) into one build recipe per crowd resident for
 // scripts/characters/crowd_build.py. Deterministic: the same population gives byte-identical recipes.
 //
-//   main-game-vr/node_modules/.bin/tsx scripts/characters/crowd_recipes.ts OUT_DIR [--only id,id,...]
+//   npx tsx scripts/characters/crowd_recipes.ts OUT_DIR [--only id,id,...]
 //
 // Writes OUT_DIR/<resident-id>.json for every crowd resident (the four built smithy residents keep their own
 // household recipes) and OUT_DIR/population.json (archetypes, kits, dyes, props, the resident index and a hash of

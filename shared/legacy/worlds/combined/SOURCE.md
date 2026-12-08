@@ -27,7 +27,7 @@ Both platform adapters provide their actual uploaded static worker meshes throug
 CPU verification:
 
 ```sh
-node --import ./main-game-vr/node_modules/tsx/dist/loader.mjs \
+node --import ./node_modules/tsx/dist/loader.mjs \
   --loader ./shared/legacy/worlds/golden-temple/cpu-loader.mjs \
   ./shared/legacy/worlds/combined/verify-cpu.mjs
 ```

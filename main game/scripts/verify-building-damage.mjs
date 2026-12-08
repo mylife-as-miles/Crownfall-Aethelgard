@@ -8,18 +8,16 @@ const origin=new URL(process.env.CROWNFALL_TEST_URL??'http://127.0.0.1:4191');
 assert.ok(['localhost','127.0.0.1','[::1]'].includes(origin.hostname),'GPU check accepts loopback only.');
 const hooks=['shared/legacy/aethelgard/observer/building-damage-shader.ts','shared/legacy/aethelgard/environment/environment-material-shader.ts','shared/legacy/aethelgard/environment/voxel-radiance-shaders.ts'];
 const digest=path=>createHash('sha256').update(readFileSync(resolve(root,path))).digest('hex');const before=Object.fromEntries(hooks.map(path=>[path,digest(path)]));
-const nativeFiles=Object.fromEntries(['three.module.js','three.core.js'].map(name=>[name,readFileSync(resolve(root,'main-game-vr/node_modules/three/build',name),'utf8')]));
-const nativeModuleSha256=Object.fromEntries(Object.entries(nativeFiles).map(([name,code])=>[name,createHash('sha256').update(code).digest('hex')]));
 let browser=null,result=null,failure=null,closed=false,expired=false;const errors=[];
 const deadline=setTimeout(()=>{expired=true;void browser?.close().catch(()=>{});},50_000);
 try{
  browser=await chromium.launch({headless:true,timeout:10_000,executablePath:process.env.CHROMIUM_PATH??'/usr/bin/chromium',args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
  const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
- await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==origin.origin)return route.abort();if(u.pathname.startsWith('/__building-native-three/')){const name=u.pathname.split('/').at(-1);return nativeFiles[name]?route.fulfill({contentType:'text/javascript',body:nativeFiles[name]}):route.abort();}if(u.pathname==='/__building-damage-gpu.html')return route.fulfill({contentType:'text/html',body:'<!doctype html><link rel="icon" href="data:,"><canvas></canvas>'});return route.continue();});
+ await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==origin.origin)return route.abort();if(u.pathname==='/__building-damage-gpu.html')return route.fulfill({contentType:'text/html',body:'<!doctype html><link rel="icon" href="data:,"><canvas></canvas>'});return route.continue();});
  await page.goto(new URL('/__building-damage-gpu.html',origin).href,{timeout:10_000});
  result=await page.evaluate(async({root})=>{
   const shared='/@fs/'+root+'/shared/legacy/aethelgard/',{patchBuildingDamageShader,BUILDING_DAMAGE_PROGRAM_KEY}=await import(shared+'observer/building-damage-shader.ts'),{patchWorldEnvironmentMaterial}=await import(shared+'environment/environment-material-shader.ts'),{patchVoxelMaterial}=await import(shared+'environment/voxel-radiance-shaders.ts');
-  const rows=[],links=[],shaderErrors=[],runtimes=[{name:'desktop',url:'/node_modules/three/build/three.module.js'},{name:'native-installed-renderer',url:'/__building-native-three/three.module.js'}];
+  const rows=[],links=[],shaderErrors=[],runtimes=[{name:'desktop',url:'/node_modules/three/build/three.module.js'}];
   for(const runtime of runtimes){
    const T=await import(runtime.url),canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false});renderer.setSize(32,32);renderer.setPixelRatio(1);renderer.setClearColor(0x000000,0);renderer.toneMapping=T.NoToneMapping;renderer.outputColorSpace=T.LinearSRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
    const gl=renderer.getContext(),target=new T.WebGLRenderTarget(32,32,{depthBuffer:true}),textures=[];
@@ -62,7 +60,7 @@ try{
  for(const row of result.rows){assert.ok(row.cpuUnchanged&&row.restoredExact&&row.programsStable,JSON.stringify(row));assert.ok(row.rest.count>100&&row.rest.mean>10,JSON.stringify(row));assert.ok(row.rest.clipped<row.rest.count*.05&&row.burned.clipped<row.burned.count*.05,'Numeric lighting must remain unsaturated: '+JSON.stringify(row));if(row.bypass){assert.deepEqual(row.burned,row.rest,'Bypass must remain intact: the numeric test must require the actual damage hook.');continue;}
   assert.ok(Math.abs(row.burned.count/row.rest.count-.5)<.12,JSON.stringify(row));assert.ok(row.burned.centre[1]<row.rest.centre[1]-2,JSON.stringify(row));assert.ok(row.burned.mean<row.rest.mean*.4,JSON.stringify(row));
  }
- assert.ok(result.links.length>=24);for(const p of result.links)assert.ok(p.linked&&p.slots<=16,JSON.stringify(p));for(const path of hooks)assert.equal(digest(path),before[path],'Production hook source changed during GPU verification.');
+ assert.ok(result.links.length>=12);for(const p of result.links)assert.ok(p.linked&&p.slots<=16,JSON.stringify(p));for(const path of hooks)assert.equal(digest(path),before[path],'Production hook source changed during GPU verification.');
 }catch(error){failure=error instanceof Error?error.stack:String(error);process.exitCode=1;}
 finally{clearTimeout(deadline);if(browser){await browser.close();closed=true;}}
-console.log(JSON.stringify({passed:!failure&&!expired&&closed,browserClosed:closed,expired,failure,errors,productionHookSha256:before,nativeModuleSha256,...result,scope:'Actual installed Desktop and Native Three WebGLRenderer PBR + directional/point shadow compile/link and32x32 numeric readback only. No game assets, screenshots, world, frame-rate, SDK ECS, headset or visual-quality acceptance.'}));
+console.log(JSON.stringify({passed:!failure&&!expired&&closed,browserClosed:closed,expired,failure,errors,productionHookSha256:before,...result,scope:'Actual installed Desktop and Native Three WebGLRenderer PBR + directional/point shadow compile/link and32x32 numeric readback only. No game assets, screenshots, world, frame-rate, SDK ECS, headset or visual-quality acceptance.'}));

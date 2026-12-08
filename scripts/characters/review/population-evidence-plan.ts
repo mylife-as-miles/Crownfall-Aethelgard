@@ -1,7 +1,7 @@
 // Evidence plan for the village population (original Crownfall code): writes a PLAN.json for
 // scripts/characters/review/render-population.mjs from the population data and the published files.
 //
-//   main-game-vr/node_modules/.bin/tsx scripts/characters/review/population-evidence-plan.ts CHARACTERS_DIR PLAN.json [--set a,b]
+//   npx tsx scripts/characters/review/population-evidence-plan.ts CHARACTERS_DIR PLAN.json [--set a,b]
 //
 // CHARACTERS_DIR is main game/public/assets/legacy/environment/aethelgard/characters (or a staging copy with the same
 // layout). Sets: overview (all 100 by household from the isometric overview angle, plus 12 m crops of each row),

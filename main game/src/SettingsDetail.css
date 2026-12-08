@@ -103,7 +103,7 @@
   gap: .5cqw;
   color: inherit;
 }
-.settings-value > select, .settings-choice-value, .settings-toggle, .settings-fullscreen {
+.settings-value > select, .settings-toggle, .settings-fullscreen {
   width: 100%;
   min-width: 0;
   padding: 0;

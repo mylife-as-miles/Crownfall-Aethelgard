@@ -90,18 +90,18 @@ household pipeline above.
 
 ```sh
 # recipes: one JSON per crowd resident, generated from the population data (deterministic)
-main-game-vr/node_modules/.bin/tsx scripts/characters/crowd_recipes.ts RECIPE_DIR
+npx tsx scripts/characters/crowd_recipes.ts RECIPE_DIR
 # residents (about 8 s each, single process; --only id,id for a subset) and the seven shared prop kits
 PY -I scripts/characters/crowd_build.py --sources PRIVATE/sources.json --recipes RECIPE_DIR --out BUILD_DIR [--only ...]
 PY -I scripts/characters/crowd_build.py --sources PRIVATE/sources.json --recipes RECIPE_DIR --out BUILD_DIR --props
 # publish into crowd-v1/ (gated; merges manifest.json and provenance.json, keeps the motion builder's entries)
 python3 scripts/characters/crowd_publish.py --sources PRIVATE/sources.json --recipes RECIPE_DIR --build BUILD_DIR [--only ...] [--props]
 # the population art registry (generated data behind shared/legacy/aethelgard/characters/village-population-art.ts)
-main-game-vr/node_modules/.bin/tsx scripts/characters/population_art_registry.ts [--check]
+npx tsx scripts/characters/population_art_registry.ts [--check]
 node scripts/sync-legacy-environment-assets.mjs     # the git-ignored Quest mirror, before npm run check:sync
-main-game-vr/node_modules/.bin/tsx --test scripts/characters/crowd-assets.test.ts shared/legacy/aethelgard/characters/village-population-art.test.ts
+npx tsx --test scripts/characters/crowd-assets.test.ts shared/legacy/aethelgard/characters/village-population-art.test.ts
 # review renders of many residents with their library clips and kit props (evidence outside the repository)
-main-game-vr/node_modules/.bin/tsx scripts/characters/review/population-evidence-plan.ts CHARACTERS_DIR PLAN.json [--set overview,lineups,closeups,quest,walks,poses,strips]
+npx tsx scripts/characters/review/population-evidence-plan.ts CHARACTERS_DIR PLAN.json [--set overview,lineups,closeups,quest,walks,poses,strips]
 node scripts/characters/review/render-population.mjs PLAN.json EVIDENCE_DIR
 ```
 
@@ -152,7 +152,7 @@ Pairing at runtime: `template = { scene: residentGltf.scene, animations: clipLib
 `placement.scale = placementScale` (the clip libraries are the motion builder's `crowd-clips-<archetype>-v1.glb`).
 
 After `crowd_publish.py` (which now runs it, and the character tests) or after `publish_clip_libraries.py`, run
-`main-game-vr/node_modules/.bin/tsx scripts/characters/crowd_motion_publish.ts` (motion and runtime fixer, 8 November):
+`npx tsx scripts/characters/crowd_motion_publish.ts` (motion and runtime fixer, 8 November):
 it writes into every published resident JSON the population's motion (role-loop variants included), the prop
 presentation the crowd adapters attach (`shared/.../crowd-presentation.ts`: grips per clip, workplace props and goods,
 the stool under seated clips, worn props at rest) and per-clip envelopes gated against the skinned mesh sampled at

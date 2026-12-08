@@ -73,7 +73,7 @@ test("every lesson line's plain text is the sentence George speaks, in all six l
     for (const input of ["mouse", "gamepad", "hands", "controllers"] as const) assert.equal(plainText(text, input), spoken, `${key} ${LESSONS_LOCALES[index]} (${input})`);
     checked += 1;
   });
-  assert.ok(checked >= 270, `${checked} lines checked`);
+  assert.equal(checked, Object.keys(LESSONS_LINES).length * LESSONS_LOCALES.length);
 });
 
 test("every First Lesson line's plain text is the sentence George speaks, in all six languages", () => {

@@ -10,7 +10,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { tsImport } from "../../main-game-vr/node_modules/tsx/dist/esm/api/index.mjs";
+import { tsImport } from "tsx/esm/api";
 import { waitForBootReady } from "./boot-helpers.mjs";
 
 // Import shared fixture factories/copy, rather than maintaining a second schema

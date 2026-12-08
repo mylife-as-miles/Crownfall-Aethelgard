@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createProceduralFireRuntime as desktopRuntime } from '../../../../main game/src/legacy/aethelgard/procedural-fire-runtime';
-import { createProceduralFireRuntime as nativeRuntime } from '../../../../main-game-vr/src/legacy/aethelgard/procedural-fire-runtime';
 import { createEaldholtVillageFire as desktopFire } from '../../../../main game/src/legacy/aethelgard/village-fire';
-import { createEaldholtVillageFire as nativeFire } from '../../../../main-game-vr/src/legacy/aethelgard/village-fire';
 import { EALDHOLT_FIRE_ANCHORS } from './village-fire';
 
-for(const [platform,create] of [['Desktop',desktopRuntime],['Native',nativeRuntime]] as const){
+for(const [platform,create] of [['Desktop',desktopRuntime]] as const){
   test(platform+' shares one actual field across materials, holds clocks/context, and disposes owned resources exactly once',()=>{
     let lost=false;const renderer={capabilities:{maxTextureSize:2048},getContext:()=>({isContextLost:()=>lost})};
     const runtime=create({renderer:renderer as never}),a=runtime.createFlame({width:1,height:2,intensity:.5}),b=runtime.createFlame({width:2,height:3,intensity:2});
@@ -42,7 +40,7 @@ for(const [platform,create] of [['Desktop',desktopRuntime],['Native',nativeRunti
     assert.equal(collapsed.diagnostics.atlasBytes,16*24*4);collapsed.dispose();
   });
 }
-for(const [platform,create,lightCount] of [['Desktop',desktopFire,4],['Native',nativeFire,0]] as const){
+for(const [platform,create,lightCount] of [['Desktop',desktopFire,4]] as const){
   test(platform+' replaces crossed hearth quads with four source-anchored cards, preserves lights and explicit extinguishing',()=>{
     const fire=create(),group=fire.rootObject3D;assert.equal(group.children.length,4);assert.equal(fire.triangleCount,8);
     let lights=0,meshes=0;group.traverse(object=>{if('isPointLight' in object)lights++;if('isMesh' in object)meshes++;});assert.equal(lights,lightCount);assert.equal(meshes,4);

@@ -8,10 +8,8 @@
 .play-route .match-primary { background: #76551e; color: #fff0cf; }
 .match-experience { position: absolute; inset: 0; }
 .match-experience > canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-.match-experience .match-xr-overlay { position: absolute; inset: 0; pointer-events: none; }
-.match-experience .match-xr-overlay :is(button, input) { pointer-events: auto; }
-.match-experience .match-enter-vr { position: absolute; z-index: 30; top: 4.25rem; right: 1.25rem; padding: .45rem .85rem; border: 1px solid #b68b54; background: #101315d9; color: #ead4b3; font: inherit; cursor: pointer; }
-.match-experience .match-xr-error { position: absolute; z-index: 30; top: 7rem; right: 1.25rem; max-width: 18rem; padding: .45rem .7rem; background: #270d0de8; color: #fff0e6; }
+.match-experience .match-overlay { position: absolute; inset: 0; pointer-events: none; }
+.match-experience .match-overlay :is(button, input) { pointer-events: auto; }
 .match-loading { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 2rem; background: #100f0d; text-align: center; }
 .match-loading h1 { font-size: 1.6rem; font-weight: 500; margin: 0; }
 .match-loading p { max-width: 36rem; line-height: 1.5; margin: 0; }

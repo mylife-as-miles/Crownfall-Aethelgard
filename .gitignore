@@ -9,15 +9,12 @@ main game/public/gameport/
 # Local verification captures, recordings and private inspection data.
 /artifacts/
 /main game/artifacts/
-/main-game-vr/artifacts/
 /private-assets/
 .env.*
 !.env.example
 
 # Installed look-port runtime scenery; see shared/play/look-assets.json.
 main game/public/gameport-look/
-main-game-vr/public/match-arenas/
-main-game-vr/public/original-play/
 
 # Review evidence (screenshots, films, archives) is kept out of Git: see docs/EVIDENCE_ARCHIVE.md.
 # The small JSON and text records beside it are still tracked.
@@ -37,11 +34,3 @@ main-game-vr/public/original-play/
 /main game/artifacts/**/*.webm
 /main game/artifacts/**/*.zip
 /main game/artifacts/**/*.pdf
-/main-game-vr/artifacts/**/*.png
-/main-game-vr/artifacts/**/*.jp*g
-/main-game-vr/artifacts/**/*.webp
-/main-game-vr/artifacts/**/*.gif
-/main-game-vr/artifacts/**/*.mp4
-/main-game-vr/artifacts/**/*.webm
-/main-game-vr/artifacts/**/*.zip
-/main-game-vr/artifacts/**/*.pdf

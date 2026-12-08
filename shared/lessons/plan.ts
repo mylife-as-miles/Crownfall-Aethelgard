@@ -51,8 +51,4 @@ export function listedLessons(place: LessonPlace): LessonDef[] {
 /** Capabilities that depend on the moment, not the build or device: assumed when listing. */
 export const LISTING_ASSUMED: readonly LessonCapability[] = ["classic", "local-duel"];
 
-/** The lessons the Quest app plays on its own screens (its menu, the village; the milestone-2 screens). The others are
- * played by the desktop screens it embeds (Play setup, Chapters, Chronicles, Settings, the match). */
-export const QUEST_NATIVE_LESSONS: readonly LessonId[] = ["welcome", "ealdholt", "mixed-reality", "hand-menu", "online-duel"];
-
 export function listedLessonIds(place: LessonPlace): LessonId[] { return listedLessons(place).map(lesson => lesson.id); }

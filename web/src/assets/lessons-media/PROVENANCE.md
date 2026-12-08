@@ -62,23 +62,12 @@ Total: 4.92 MB (24 clips with posters, 21 drawn plates).
 
 | File | Steps | Poster |
 |---|---|---|
-| `ealdholt-comfort` | `ealdholt.comfort` | 10 KB |
 | `ealdholt-eagle` | `ealdholt.eagle` | 12 KB |
-| `ealdholt-eagle-seat` | `ealdholt.eagle-seat` | 19 KB |
 | `ealdholt-follow` | `ealdholt.follow` | 13 KB |
 | `ealdholt-map` | `ealdholt.map` | 12 KB |
 | `ealdholt-overview` | `ealdholt.overview` | 15 KB |
-| `ealdholt-perch` | `ealdholt.perch` | 13 KB |
-| `ealdholt-teleport` | `ealdholt.teleport` | 13 KB |
 | `ealdholt-time` | `ealdholt.time` | 14 KB |
-| `ealdholt-tray` | `ealdholt.tray` | 20 KB |
 | `ealdholt-weather` | `ealdholt.weather` | 14 KB |
-| `hands-choose` | `hand-menu.choose` | 15 KB |
-| `hands-close` | `hand-menu.close` | 13 KB |
-| `hands-palm` | `hand-menu.palm` | 14 KB |
-| `mr-enter` | `mixed-reality.enter` | 12 KB |
-| `mr-place` | `mixed-reality.place` | 14 KB |
-| `mr-table` | `mixed-reality.table` | 14 KB |
 | `online-create` | `online-duel.create` | 10 KB |
 | `online-join` | `online-duel.join` | 13 KB |
 | `online-share` | `online-duel.share` | 12 KB |

@@ -53,7 +53,6 @@ export interface TutorialsCodexProps {
   /** Which lessons Show me can play here (inside the Quest app, only those its screens play). All when absent. */
   replayable?(lesson: LessonId): boolean;
   /** Mixed Reality: the room shows through, so no dark veil round the panel. */
-  passthrough?: boolean;
   /** Where to open: a lesson (and step); the first tab otherwise. */
   initial?: OpenTutorialsDetail;
   onClose(): void;
@@ -69,12 +68,11 @@ const padButtons = Array.from({ length: 17 }, (_, index) => index);
 const storage = (): Storage | null => { try { return window.localStorage; } catch { return null; } };
 
 export default function TutorialsCodex(props: TutorialsCodexProps) {
-  const { locale, platform, capabilities, reducedMotion, volume, translateName, onShowMe, showMeBlocked, replayable, passthrough, initial, onClose } = props;
+  const { locale, platform, capabilities, reducedMotion, volume, translateName, onShowMe, showMeBlocked, replayable, initial, onClose } = props;
   const prompts = useInputPrompts();
   const categories = useMemo(() => codexCategories(placeOf(platform, capabilities)), [platform, capabilities]);
-  const vr = prompts.vr?.input;
   const [device, setDevice] = useState<InputDevice>(prompts.device);
-  const input: LessonInput = vr ?? (device === "keyboard" ? props.input === "gamepad" ? "mouse" : props.input : "gamepad");
+  const input: LessonInput = device === "keyboard" ? props.input === "gamepad" ? "mouse" : props.input : "gamepad";
 
   const start = useMemo(() => {
     const wanted = initial?.lesson ? findCodexEntry(placeOf(platform, capabilities), initial.lesson, initial.step) : null;
@@ -253,11 +251,11 @@ export default function TutorialsCodex(props: TutorialsCodexProps) {
   const playsVideo = !!media?.video && !reducedMotion && platform === "desktop";
   const title = entry ? codexEntryTitle(entry, locale) : "";
   const how = entry ? codexEntryHow(entry, input, locale, translateName) : "";
-  const glyph = (which: PromptAction, fallback = "") => { const made = promptGlyph(which, device, prompts.bindings, vr); return made ? <CodexGlyph glyph={made} /> : <span className="codex-arrow" aria-hidden="true">{fallback}</span>; };
-  const shortcut = (pad: "X" | "Y", key: string) => vr ? null : <CodexGlyph glyph={device === "keyboard" ? { kind: "key", name: key, label: key, worded: false } : { kind: "pad", name: pad, label: pad, worded: false }} />;
+  const glyph = (which: PromptAction, fallback = "") => { const made = promptGlyph(which, device, prompts.bindings); return made ? <CodexGlyph glyph={made} /> : <span className="codex-arrow" aria-hidden="true">{fallback}</span>; };
+  const shortcut = (pad: "X" | "Y", key: string) => <CodexGlyph glyph={device === "keyboard" ? { kind: "key", name: key, label: key, worded: false } : { kind: "pad", name: pad, label: pad, worded: false }} />;
   const groups = groupByLesson(entries);
 
-  return <div ref={root} className={`codex${reducedMotion ? " is-reduced-motion" : ""}${passthrough ? " is-passthrough" : ""}${platform === "quest" ? " is-panel" : ""}`}
+  return <div ref={root} className={`codex${reducedMotion ? " is-reduced-motion" : ""}`}
     role="dialog" aria-modal="true" aria-labelledby="codex-heading" data-codex data-codex-tabs={categories.length} data-codex-tab={category?.id} data-codex-entry-id={entry?.id} data-codex-zone={zone}>
     <div className="codex-veil" aria-hidden="true" />
     <div className="codex-frame">
@@ -341,10 +339,8 @@ function groupByLesson(entries: readonly CodexEntry[]): { lesson: LessonId; entr
 
 /** A menu prompt as a glyph: a keycap for the player's key, the pad's button (drawn in the lessons' pad style), a hand
  * gesture or a headset controller's button; null where the input has none (the tabs' arrows then show). */
-function promptGlyph(action: PromptAction, device: InputDevice, bindings: Parameters<typeof promptLabel>[2], vr?: Parameters<typeof promptLabel>[3]): RichGlyph | null {
+function promptGlyph(action: PromptAction, device: InputDevice, bindings: Parameters<typeof promptLabel>[2]): RichGlyph | null {
   const made = (kind: RichGlyph["kind"], name: string): RichGlyph => ({ kind, name, label: name, worded: false });
-  if (vr === "hands") return action === "select" ? made("hand", "pinch") : action === "back" ? made("hand", "palm") : null;
-  if (vr) return ({ select: made("pad", "trigger"), back: made("pad", "B"), previousTab: made("pad", "X"), nextTab: made("pad", "A") } as Partial<Record<PromptAction, RichGlyph>>)[action] ?? null;
   if (device === "keyboard") return made("key", promptLabel(action, device, bindings));
   return ({ select: made("pad", "A"), back: made("pad", "B"), previousTab: made("pad", "LB"), nextTab: made("pad", "RB"), reset: made("pad", "Y") } as Partial<Record<PromptAction, RichGlyph>>)[action] ?? null;
 }

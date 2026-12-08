@@ -33,11 +33,6 @@ export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.f
   "ealdholt.overview": drawn("ealdholt-overview", "A drawn plate: Views is open and a finger chooses Overview.", [0.7, 0.5]),
   "ealdholt.eagle": drawn("ealdholt-eagle", "A drawn plate: the G key sends the view up as the eagle, and G again brings it back.", [0.5, 0.45]),
   "ealdholt.map": drawn("ealdholt-map", "A drawn plate: the M key opens the large map of the land.", [0.55, 0.5]),
-  "ealdholt.tray": drawn("ealdholt-tray", "A drawn plate: the tray floats beside an open hand, and a fingertip touches Views.", [0.6, 0.5]),
-  "ealdholt.eagle-seat": drawn("ealdholt-eagle-seat", "A drawn plate: a fingertip touches Eagle on the near-hand tray.", [0.7, 0.45]),
-  "ealdholt.perch": drawn("ealdholt-perch", "A drawn plate: five perches across the land, and a fingertip picks the temple.", [0.5, 0.5]),
-  "ealdholt.teleport": drawn("ealdholt-teleport", "A drawn plate: with Walk lit, a pinch aims a gold arc at a ring on the ground.", [0.55, 0.6]),
-  "ealdholt.comfort": drawn("ealdholt-comfort", "A drawn plate: a turn darkens the edges of the view; Vignette is lit beside Snap turn.", [0.5, 0.5]),
 
   "play-setup.field": clip("setup-field", "The pointer picks a battlefield in the setup.", [0.5, 0.4]),
   "play-setup.clock": clip("setup-clock", "The pointer picks a clock for the match.", [0.5, 0.5]),
@@ -66,13 +61,7 @@ export const LESSON_MEDIA: Readonly<Record<string, LessonMediaEntry>> = Object.f
   "settings.language": clip("settings-language", "The pointer changes the menu's language in Settings.", [0.5, 0.5]),
   "settings.back": clip("settings-back", "The pointer presses Back to leave Settings.", [0.1, 0.1]),
 
-  "mixed-reality.enter": drawn("mr-enter", "A drawn plate: in the outline of a room, a pinch on Mixed Reality.", [0.5, 0.55]),
-  "mixed-reality.table": drawn("mr-table", "A drawn plate: a hand points at a real table, outlined in light.", [0.5, 0.6]),
-  "mixed-reality.place": drawn("mr-place", "A drawn plate: a pinch sets the board down on the table.", [0.5, 0.6]),
 
-  "hand-menu.palm": drawn("hands-palm", "A drawn plate: a palm turned up opens the hand menu above it.", [0.5, 0.5]),
-  "hand-menu.choose": drawn("hands-choose", "A drawn plate: a fingertip pokes a choice on the hand menu.", [0.5, 0.5]),
-  "hand-menu.close": drawn("hands-close", "A drawn plate: the palm turns away and the hand menu closes.", [0.5, 0.5]),
 
   "online-duel.create": drawn("online-create", "A drawn plate: a door to a new room, and the pointer on its button.", [0.5, 0.6]),
   "online-duel.share": drawn("online-share", "A drawn plate: the room's code, shown large to tell a friend.", [0.5, 0.5]),

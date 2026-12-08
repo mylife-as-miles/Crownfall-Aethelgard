@@ -24,20 +24,15 @@ function cpuBytes(raw){
 }
 
 export async function verifyRealisticReleasedSource(file,profile){
- if(!['desktop','quest'].includes(profile))throw Error('Use exact released Desktop or Quest source profile.');
- const app=profile==='quest'?'main-game-vr':'main game',path=relative=>resolve(repository,app,relative);
- const runtime=profile==='quest'?'node_modules/three/build/three.module.js':'node_modules/three/build/three.module.js';
+ if(profile!=='desktop')throw Error('Use the exact released Desktop source profile.');
+ const path=relative=>resolve(repository,'main game',relative);
+ const runtime='node_modules/three/build/three.module.js';
  const [three,{GLTFLoader},sourceAdapter,river,bank,continuity,outer,woodlandAdapter,farAdapter,farWoodland,villageAdapter]=await Promise.all([
   load(path(runtime)),load(path('node_modules/three/examples/jsm/loaders/GLTFLoader.js')),
-  ...['realistic-tree-source','river-valley','bank-landform','coastal-continuity','outer-continuation','river-woodland','far-surround','far-woodland','regional-village-source'].map(name=>profile==='quest'&&name==='far-woodland'?Promise.resolve(null):load(path('src/legacy/aethelgard/'+name+'.ts'))),
+  ...['realistic-tree-source','river-valley','bank-landform','coastal-continuity','outer-continuation','river-woodland','far-surround','far-woodland','regional-village-source'].map(name=>load(path('src/legacy/aethelgard/'+name+'.ts'))),
  ]);
  const bytes=fs.readFileSync(file),sha=digest(bytes);assert.equal(sha,sourceAdapter.REALISTIC_TREE_SOURCES[profile]);
  const json=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString()),prototype=json.nodes.find(node=>node.extras?.crownfallWoodlandPrototype?.family===sourceAdapter.REALISTIC_TREE_FAMILY);
- if(!prototype&&profile==='quest'){
-  const ordinary=json.nodes.find(node=>node.name===sourceAdapter.REALISTIC_TREE_FAMILY);assert.ok(ordinary);const triangles=json.meshes[ordinary.mesh].primitives.reduce((n,p)=>n+json.accessors[p.indices].count/3,0);assert.equal(triangles,525);
-  assert.equal(sourceAdapter.borrowRealisticTreeSource({borrowedPrototype:undefined},sha),null);
-  return{profile,sourceSha256:sha,status:'held-missing-complete-prototype',sourceFamily:sourceAdapter.REALISTIC_TREE_FAMILY,ordinarySourceTriangles:triangles,requiredCompleteTriangles:9883,reason:'The exact Quest release contains only the original 525-triangle family, with no qualified hidden complete ExteriorPrototype. Existing Native forest visuals and 32 MiB regional derivative budget are retained.',decodedImagePixels:0,renderedVisualVerification:false};
- }
  assert.ok(prototype);const primitives=json.meshes[prototype.mesh].primitives;assert.equal(primitives.length,3);
  for(const primitive of primitives){const m=json.materials[primitive.material];assert.equal(m.alphaMode,'MASK');assert.ok(Math.abs(m.alphaCutoff-.3333)<1e-6);assert.ok(m.pbrMetallicRoughness.baseColorTexture&&m.pbrMetallicRoughness.metallicRoughnessTexture&&m.normalTexture&&m.occlusionTexture&&m.extensions.KHR_materials_specular.specularTexture);assert.ok(primitive.attributes.TANGENT!==undefined&&primitive.attributes.TEXCOORD_2!==undefined);}
  globalThis.self=globalThis;const gltf=await new GLTFLoader().parseAsync(cpuBytes(bytes),''),model=gltf.scene;
@@ -53,9 +48,9 @@ export async function verifyRealisticReleasedSource(file,profile){
  const woodland=woodlandAdapter.createEaldholtRiverWoodland(model,valley.object,{profile});model.add(woodland.object);
  const borrowed=sourceAdapter.borrowRealisticTreeSource(woodland,sha);assert.ok(borrowed,'The complete released family must pass actual source qualification.');
  const source=sourceAdapter.normalizeRealisticTreeSource(borrowed);assert.ok(source,'The complete family must fit existing broadleaf envelopes.');
- const far=profile==='quest'?farAdapter.createEaldholtFarSurroundBridge(model,valley.object,{profile}):farAdapter.createEaldholtFarSurround(model,valley.object,{profile,layeredMainland:true,coverage:{farDistance:11000}});model.add(far.object);
+ const far=farAdapter.createEaldholtFarSurround(model,valley.object,{profile,layeredMainland:true,coverage:{farDistance:11000}});model.add(far.object);
  const geography=far.projectionPacket.geography,geometryProfile='quest',horizon=createEaldholtRegionalHorizon(geography,geometryProfile),village=villageAdapter.collectRegionalVillageSource(model);
- const land=profile==='quest'?[createRegionalProjectedGround(geography),horizon]:[...farWoodland.collectEaldholtWoodlandSurfaces(model,[valley.object,far.object],'terrain'),horizon];
+ const land=[...farWoodland.collectEaldholtWoodlandSurfaces(model,[valley.object,far.object],'terrain'),horizon];
  const input={geography,land,prototypes,...village},baseline=createRegionalWorldLayout(input),qualified=createRegionalWorldLayout({...input,realisticTreeSource:{variant:source.variant,height:source.height,canopyRadius:source.canopyRadius,contact:source.contact,sourceSha256:source.sourceSha256,walkingTriangles:source.walkingTriangles}});
  for(const key of ['placements','rocks','groundcover'])assert.deepEqual(qualified[key],baseline[key],key+' must remain byte-identical');assert.equal(qualified.version,baseline.version);assert.deepEqual(qualified.cells,baseline.cells);assert.deepEqual(qualified.landmarks,baseline.landmarks);
  assert.ok(qualified.realisticTrees.ids.length>0,'A source path with no actual qualified regional actors cannot be reported as working coverage.');
@@ -65,6 +60,6 @@ export async function verifyRealisticReleasedSource(file,profile){
  far.dispose();woodland.dispose();extension.dispose();coastal.dispose();landform.dispose();valley.dispose();cpuMaps.dispose();return report;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- const [profile,file]=process.argv.slice(2);if(!file)throw Error('Usage: tsx scripts/environment/verify-realistic-tree-source.mts desktop|quest PRIVATE_RELEASED_GLB');
+ const [profile,file]=process.argv.slice(2);if(!file)throw Error('Usage: tsx scripts/environment/verify-realistic-tree-source.mts desktop PRIVATE_RELEASED_GLB');
  console.log(JSON.stringify(await verifyRealisticReleasedSource(resolve(file),profile),null,2));
 }

@@ -5,8 +5,8 @@ import { CHRONICLES_MAP } from '../chronicles/content';
 import { HOME_CONTENT, PLAY_CARDS } from './content';
 import { MENU_ASSETS } from './theme';
 import {
-  DERIVED_ASSETS_MANIFEST, MENU_TTF_FONTS, PLAY_CARD_ARTWORK, QUEST_DERIVED_ROOT, QUEST_MENU_ART_SOURCES,
-  derivedAssetPlan, playCardArt, questMenuArt, woff2Copy,
+  DERIVED_ASSETS_MANIFEST, MENU_TTF_FONTS, PLAY_CARD_ARTWORK,
+  derivedAssetPlan, playCardArt, woff2Copy,
 } from './derived-assets';
 
 test('boot waits only for the art of the first screen (Play)', () => {
@@ -22,20 +22,11 @@ test('Home, Chronicles and the illustrated sorcerer load behind the menu, not be
   for (const source of DEFERRED_ARTWORK) assert.ok(!BOOT_ARTWORK.some(([url]) => url === source));
 });
 
-test('Quest menu art maps to its small copies and leaves every other image alone', () => {
-  assert.equal(questMenuArt('/assets/environments/card-new.webp'), `/${QUEST_DERIVED_ROOT}assets/environments/card-new.webp`);
-  assert.equal(questMenuArt('/assets/home/herald-board.webp'), '/quest/assets/home/herald-board.webp');
-  assert.equal(questMenuArt(CHRONICLES_MAP.src), CHRONICLES_MAP.src, 'the Atlas diorama drapes the full map');
-  assert.equal(questMenuArt('/assets/play/scene-01-selection.webp'), '/assets/play/scene-01-selection.webp');
-  for (const artwork of PLAY_CARD_ARTWORK) assert.ok(QUEST_MENU_ART_SOURCES.includes(`/assets/environments/card-${artwork}.webp`));
-});
-
-test('the derived plan writes each copy once, desktop copies outside quest/ and Quest copies inside it', () => {
+test('the derived plan writes each desktop copy once', () => {
   const plan = derivedAssetPlan();
   assert.equal(new Set(plan.map((entry) => entry.path)).size, plan.length);
   for (const entry of plan) {
     assert.notEqual(entry.path, entry.source, `${entry.path} must not overwrite its original`);
-    assert.equal(entry.path.startsWith(QUEST_DERIVED_ROOT), entry.app === 'quest', entry.path);
     assert.ok(!entry.path.startsWith('/') && !entry.source.startsWith('/'));
   }
   assert.deepEqual(plan.filter((entry) => entry.kind === 'woff2').map((entry) => entry.path), MENU_TTF_FONTS.map(woff2Copy));

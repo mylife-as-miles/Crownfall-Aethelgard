@@ -22,8 +22,6 @@ const DEVICES: Record<LessonId, ReactNode> = {
   chapters: <g {...line}><path d="M50 32c-8-6-20-8-32-6v52c12-2 24 0 32 6 8-6 20-8 32-6V26c-12-2-24 0-32 6z" /><path d="M50 32v52" /><path d="M26 40c7-1 13 0 18 3M26 50c7-1 13 0 18 3M56 43c5-3 11-4 18-3M56 53c5-3 11-4 18-3" opacity=".55" /></g>,
   chronicles: <g {...line}><path d="M30 16h40M30 84h40" /><path d="M34 16c0 18 32 22 32 34S34 66 34 84M66 16c0 18-32 22-32 34s32 16 32 34" /><path d="M43 76c2-5 12-5 14 0z" fill="currentColor" opacity=".7" /></g>,
   showcase: <g {...line}><path d="M50 14l7 25 25 11-25 11-7 25-7-25-25-11 25-11z" /><circle cx="50" cy="50" r="6" /><path d="M24 24l8 8M76 24l-8 8M24 76l8-8M76 76l-8-8" opacity=".55" /></g>,
-  "mixed-reality": <g {...line}><path d="M14 64h72M22 64v22M78 64v22" /><path d="M50 36l26 12-26 12-26-12z" /><path d="M37 42l26 12M63 42L37 54" opacity=".55" /><path d="M50 16v12M44 22h12" /></g>,
-  "hand-menu": <g {...line}><path d="M36 86V50l-6-10a4 4 0 0 1 7-4l6 9V20a4 4 0 0 1 8 0v24-28a4 4 0 0 1 8 0v28-22a4 4 0 0 1 8 0v26-18a4 4 0 0 1 8 0v34c0 14-8 22-20 22H44z" /><circle cx="56" cy="62" r="5" opacity=".7" /></g>,
   "online-duel": <g {...line}><path d="M14 86V48h20v38M14 48v-8h5v4h4v-4h2v4h4v-4h5v8" /><path d="M66 86V48h20v38M66 48v-8h5v4h4v-4h2v4h4v-4h5v8" /><path d="M30 38c8-22 32-22 40 0" strokeDasharray="3 5" /><path d="M8 86h84" /></g>,
 };
 

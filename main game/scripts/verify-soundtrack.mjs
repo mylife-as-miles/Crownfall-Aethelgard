@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { tsImport } from '../../main-game-vr/node_modules/tsx/dist/esm/api/index.mjs';
+import { tsImport } from 'tsx/esm/api';
 import { installCrownfallAudioProbe } from '../../scripts/audio-playback-probe.mjs';
 import { waitForBootReady } from './boot-helpers.mjs';
 import { openCategory, leaveSettings } from './settings-helpers.mjs';

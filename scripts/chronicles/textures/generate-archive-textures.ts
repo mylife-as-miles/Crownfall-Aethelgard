@@ -2,8 +2,8 @@
 // from seeded periodic noise and the shared oculus-screen function. Nothing is
 // downloaded and nothing is drawn from third-party sources.
 //
-//   cd main-game-vr && npx tsx ../scripts/chronicles/textures/generate-archive-textures.ts          # write
-//   cd main-game-vr && npx tsx ../scripts/chronicles/textures/generate-archive-textures.ts --check  # regenerate in memory, compare hashes
+//   npx tsx scripts/chronicles/textures/generate-archive-textures.ts          # write
+//   npx tsx scripts/chronicles/textures/generate-archive-textures.ts --check  # regenerate in memory, compare hashes
 //
 // Outputs: main game/public/assets/chronicles/textures/*.webp and
 // main game/public/assets/chronicles/provenance.json (every file under
@@ -21,11 +21,11 @@ import { ARCHIVE_MATERIALS, ARCHIVE_TEXTURES, textureFile, type TextureDescripto
 import { CHRONICLES_MAP } from "../../../shared/chronicles/content.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const sharp = createRequire(join(root, "main-game-vr/package.json"))("sharp") as typeof import("sharp");
+const sharp = createRequire(join(root, "package.json"))("sharp") as typeof import("sharp");
 const ASSETS = join(root, "main game/public/assets/chronicles");
 const OUT = join(ASSETS, "textures");
 const GENERATOR = "scripts/chronicles/textures/generate-archive-textures.ts";
-const COMMAND = "cd main-game-vr && npx tsx ../scripts/chronicles/textures/generate-archive-textures.ts";
+const COMMAND = "npx tsx scripts/chronicles/textures/generate-archive-textures.ts";
 const BASE = 1024;
 
 // ---------------------------------------------------------------------------

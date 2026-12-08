@@ -6,7 +6,7 @@ after a fix.
 
 ## `match/`: chess match rules (no browser)
 
-Run with `main-game-vr/node_modules/.bin/tsx scripts/audit/match/<file>`. They load the real
+Run with `npx tsx scripts/audit/match/<file>`. They load the real
 `web/src/core/gameController.ts` with a stand-in Worker.
 
 | Script | Shows | Finding |

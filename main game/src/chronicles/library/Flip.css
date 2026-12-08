@@ -102,9 +102,3 @@
 .bk-end-related { display: grid; gap: 8px; }
 .bk-end-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-family: "Geist Serif", Georgia, serif; font-size: 15px; }
 .bk-end-list .pg-link { color: var(--cloth-ink) !important; text-decoration-color: color-mix(in srgb, var(--cloth-ink) 45%, transparent); }
-
-/* ---------------------------------------------------------------- in a headset */
-.enc-room--projected .bk-turn { width: 64px; height: 64px; font-size: 34px; }
-.enc-room--projected .bk-text .pg-link { padding: .12em 0 !important; }
-.enc-room--projected .bk-end-full { min-height: 44px; font-size: 16px; }
-.enc-room--projected .bk-end-list .pg-link { display: inline-block !important; min-height: 32px; line-height: 32px; }

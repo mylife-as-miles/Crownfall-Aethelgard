@@ -1,6 +1,5 @@
 import { readStoryProgress, saveStoryProgress, completePrologue, hasWatchedPrologue, storyChapters } from '../../shared/menu/story-progress';
-import { readOriginalDesktopScreen, readOriginalPlayEntry, readOriginalPlaySetup } from '../../shared/play/original-play-link';
-import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type SetStateAction } from "react";
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Atmosphere from "./Atmosphere";
 import CreatureStage from "./CreatureStage";
 import HomeGrid from "./HomeGrid";
@@ -29,7 +28,7 @@ import CreditsFilm, { type CreditsFilmHandle } from "./CreditsFilm";
 import OpeningFilm, { type OpeningFilmHandle } from "./OpeningFilm";
 import { OPENING_FILM_CLOSED, ealdholtFromLegacy, ealdholtOpeningClosed, ealdholtOpeningSeen, ealdholtOpeningShouldPlay, markEaldholtOpeningSeen, markOpeningSeen, openingAtStartup, openingFilmIsOpen, openingFilmStatus, openingSeen, openingStartupFinished, openingStartupSeen, prologueFinished, prologueFromChapters, reduceOpeningFilm, type OpeningFilmEvent, type OpeningFilmState } from "../../shared/menu/opening-film";
 import { CREDITS_FILM_CLOSED, creditsEntry, creditsFilmIsOpen, creditsFilmStatus, reduceCreditsFilm, type CreditsFilmEvent, type CreditsFilmState } from "../../shared/menu/credits-film";
-import { DEFAULT_BINDINGS, normalizePreferences, type BindingAction, type Direction, type Preferences, type SettingsCategory, type SettingsPageHandle, threeLevelQuality } from "./settings-types";
+import { normalizePreferences, type BindingAction, type Direction, type Preferences, type SettingsCategory, type SettingsPageHandle, threeLevelQuality } from "./settings-types";
 import { HOME_CONTENT, getNextHomeTile, type HomeDirection } from "./home-content";
 import { publishMatchAudioPreferences } from "./play/match-audio-settings";
 import { PLAY_CARDS as cards, NAV_TABS as tabs, getModalContent } from "../../shared/menu/content";
@@ -39,7 +38,6 @@ import { lessonsListRows, lessonsPlace, type LessonsListRow } from "./lessons/le
 import type { LessonReplay } from "./lessons/LessonHost";
 import { promptLabel } from "./input-prompts";
 import type { LessonId } from "../../shared/lessons/registry";
-import { QUEST_NATIVE_LESSONS } from "../../shared/lessons/plan";
 import type { LegacyScreenHandle } from "./legacy/legacy-handle";
 import type { DesktopEnvironmentQuality } from "./legacy/environment-contract";
 import "./styles.css";
@@ -72,13 +70,6 @@ const LessonHost = lazy(() => import("./lessons/LessonHost"));
 const LegacyLayerView = memo(LegacyLayer);
 
 const preferencesKey = "crownfall.main-game.preferences";
-/** A match opened by link (Quest's original-play/), read when the app mounts: the Quest page can close and reopen it with new settings. */
-const readExternalPlayLaunch = () => typeof window === 'undefined' ? null : readOriginalPlayEntry(window.location.search);
-/** The desktop's match setup opened by link (the Quest menu's Play cards, main-game-vr/src/play/embedded-original-play.ts). */
-const readExternalPlaySetup = () => typeof window === 'undefined' ? null : readOriginalPlaySetup(window.location.search);
-/** Set by the Quest page that embeds this app (main-game-vr/src/play/embedded-original-play.ts): Back to Play returns there, in VR. */
-type EmbeddedBack = () => void;
-
 /** The pad list, or null where the browser refuses the Gamepad API (a gamepad Permissions-Policy, or a frame without allow="gamepad", throws). */
 function readGamepads(): ReturnType<Navigator["getGamepads"]> | null {
   try { return navigator.getGamepads?.() ?? null; }
@@ -124,9 +115,6 @@ function getPreferences(): Preferences {
   catch { return normalizePreferences(null); }
 }
 
-const noSubscription = () => () => {};
-const noVrSnapshot = () => null;
-
 export default function App() {
   const [inputDevice, setInputDevice] = useState<InputDevice>('keyboard');
   useEffect(() => {
@@ -152,15 +140,12 @@ export default function App() {
       setActiveTab(2); setTransitionDirection(1); setReplayToOpen(entry); setShowcaseView("replays"); setScreen("showcase");
     }, error => console.error("[Chronicles] The game could not be opened.", error));
   };
-  const [externalPlayLaunch] = useState(readExternalPlayLaunch);
-  const [externalPlaySetup] = useState(readExternalPlaySetup);
-  const [desktopScreen] = useState(() => readOriginalDesktopScreen(window.location.search));
-  const [playMode, setPlayMode] = useState<PlayMode | "online-duel">(externalPlayLaunch?.mode ?? externalPlaySetup?.mode ?? "classic"); // [vr-online]
+  const [playMode, setPlayMode] = useState<PlayMode | "online-duel">("classic"); // [vr-online]
   const [lessonWanted, setLessonWanted] = useState<false | "first" | "knights">(false); // [vr-tutorial] a lesson opens the match on its board
   const [lessonReplay, setLessonReplay] = useState<LessonReplay | null>(null); // [game-lessons] a lesson asked for in Settings
   const [lessonsRevision, setLessonsRevision] = useState(0);
   const [selected, setSelected] = useState<number>(1);
-  const [screen, setScreen] = useState<Screen>(externalPlayLaunch || externalPlaySetup ? "match" : desktopScreen === "credits" ? "settings" : desktopScreen ?? "play");
+  const [screen, setScreen] = useState<Screen>("play");
   const [homeSelected, setHomeSelected] = useState(0);
   const [storyProgress, setStoryProgress] = useState(() => readStoryProgress(menuStorage()));
   const chapters = useMemo(() => storyChapters(storyProgress), [storyProgress]);
@@ -171,26 +156,10 @@ export default function App() {
   const [transitionDirection, setTransitionDirection] = useState(1);
   const [systemReducedMotion, setSystemReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [settingsSelected, setSettingsSelected] = useState(0);
-  const [settingsCategory, setSettingsCategory] = useState<SettingsCategory | null>(desktopScreen === "credits" ? "credits" : null);
-  const [activeTab, setActiveTab] = useState<number>(desktopScreen === "chronicles" ? 0 : desktopScreen === "settings" || desktopScreen === "credits" ? 3 : 1);
+  const [settingsCategory, setSettingsCategory] = useState<SettingsCategory | null>(null);
+  const [activeTab, setActiveTab] = useState<number>(1);
   const [panel, setPanel] = useState<Panel>(null);
-  const [vrMenu] = useState(() => window.__crownfallVrMenu);
-  const vr = useSyncExternalStore(vrMenu?.subscribe ?? noSubscription, vrMenu?.snapshot ?? noVrSnapshot);
-  const [desktopPreferences, setDesktopPreferences] = useState<Preferences>(getPreferences);
-  const preferences = useMemo(() => vr ? normalizePreferences({
-    ...vr.preferences, fullscreen: false, bindings: DEFAULT_BINDINGS,
-    renderScale: { low: 75, medium: 90, high: 100 }[vr.preferences.quality],
-  }) : desktopPreferences, [vr?.preferences, desktopPreferences]);
-  const setPreferences = useCallback((action: SetStateAction<Preferences>) => {
-    if (!vrMenu) { setDesktopPreferences(action); return; }
-    const next = typeof action === "function" ? action(preferences) : action;
-    vrMenu.apply({
-      locale: next.locale, quality: threeLevelQuality(next.quality), motion: next.motion,
-      showHints: next.showHints, violence: next.violence, subtitles: next.subtitles, subtitleSize: next.subtitleSize,
-      volume: next.volume, music: next.music, musicVolume: next.musicVolume, soundEffects: next.soundEffects, sfxVolume: next.sfxVolume,
-      spatialSound: next.spatialSound,
-    });
-  }, [vrMenu, preferences]);
+  const [preferences, setPreferences] = useState<Preferences>(getPreferences);
   const t = (text: string) => translate(text, preferences.locale);
   const [preferencesSaved, setPreferencesSaved] = useState(true);
   const [legacyAudioPaused, setLegacyAudioPaused] = useState(false);
@@ -213,11 +182,11 @@ export default function App() {
   const anyFilmOpen = filmOpen || openingOpen;
   const resetAction = useRef<(() => void) | null>(null);
   const reducedMotion = !preferences.motion || systemReducedMotion;
-  const boot = useBootLoading(reducedMotion, !!vrMenu && (desktopScreen === "chronicles" || desktopScreen === "settings"));
+  const boot = useBootLoading(reducedMotion);
   const continueBoot = boot.continueToMenu;
   const retryBoot = boot.retry;
   const gameplayShowcase = screen === "showcase" && (showcaseView === "battles" || showcaseView === "arenas");
-  const audioBlocked = !!vr?.paused || !openingOpen && (boot.blocking || screen === "match" || gameplayShowcase || screen === "legacy" && legacyAudioPaused);
+  const audioBlocked = !openingOpen && (boot.blocking || screen === "match" || gameplayShowcase || screen === "legacy" && legacyAudioPaused);
   const audio = useMenuAudio(preferences, audioBlocked);
   const rememberWindowed = useCallback(() => setPreferences(current => ({ ...current, fullscreen: false })), []);
   usePreferredFullscreen(preferences.fullscreen, rememberWindowed);
@@ -312,10 +281,6 @@ export default function App() {
   const skipOpening = useCallback(() => openingEvent({ type: "skip" }), [openingEvent]);
   const openTab = useCallback((index: number, direction?: number) => {
     if (boot.blocking) return;
-    if (vrMenu && (desktopScreen === "settings" || desktopScreen === "chronicles") && index !== 3 && index >= 0 && index < 3) {
-      vrMenu.navigate((["home", "play", "showcase"] as const)[index]);
-      return;
-    }
     setTransitionDirection(direction ?? (index >= activeTab ? 1 : -1));
     setActiveTab(index);
     setPanel(null);
@@ -334,7 +299,7 @@ export default function App() {
       setScreen("settings");
       setSettingsCategory(null);
     }
-  }, [screen, activeTab, boot.blocking, desktopScreen, vrMenu]);
+  }, [screen, activeTab, boot.blocking]);
   const confirmPanel = useCallback(() => {
     if (panel === "settings-reset") {
       const reset = resetAction.current;
@@ -423,8 +388,6 @@ export default function App() {
   const replayLesson = useCallback((id: LessonId, step?: string) => { // [lessons-ui] optional step: start the lesson there
     if (boot.blocking) return;
     setPanel(null);
-    // Inside the Quest app, its own screens' lessons (the menu, the village) are played there.
-    if (vrMenu?.lesson && QUEST_NATIVE_LESSONS.includes(id)) { vrMenu.lesson(id); return; }
     if (id === "first") { setPlayMode("classic"); setLessonWanted("first"); setScreen("match"); setLessonsRevision(value => value + 1); return; }
     if (id === "welcome") openTab(1, -1);
     else if (id === "ealdholt") openLegacy();
@@ -434,7 +397,7 @@ export default function App() {
     else if (id === "showcase") openTab(2);
     else if (id === "settings") setSettingsCategory(null);
     setLessonReplay({ id, nonce: Date.now(), ...(step ? { step } : {}) });
-  }, [boot.blocking, openTab, openLegacy, vrMenu]);
+  }, [boot.blocking, openTab, openLegacy]);
   const activateHome = useCallback((index: number) => {
     if (boot.blocking) return;
     const item = HOME_CONTENT[index];
@@ -460,19 +423,9 @@ export default function App() {
       return;
     }
     setTransitionDirection(-1);
-    if ((desktopScreen === "chapters" && screen === "chapters")
-      || (desktopScreen === "settings" && screen === "settings" && !settingsCategory)
-      || (desktopScreen === "credits" && screen === "settings" && settingsCategory === "credits")) {
-      const embeddedBack = (window as unknown as { __crownfallEmbeddedBack?: EmbeddedBack }).__crownfallEmbeddedBack;
-      if (embeddedBack) { embeddedBack(); return; }
-    }
     if (screen === "chapters") { openTab(1, -1); return; }
     if (screen === "chronicles") {
-      if (!chroniclesRef.current?.cancel()) {
-        const embeddedBack = (window as unknown as { __crownfallEmbeddedBack?: EmbeddedBack }).__crownfallEmbeddedBack;
-        if (desktopScreen === "chronicles" && embeddedBack) embeddedBack();
-        else openTab(0, -1);
-      }
+      if (!chroniclesRef.current?.cancel()) openTab(0, -1);
       return;
     }
     if (screen === "showcase") {
@@ -492,7 +445,7 @@ export default function App() {
     else if (screen === "settings") openTab(settingsOrigin.current === "home" ? 0 : 1);
     else if (screen === "home") openTab(1);
     else setPanel("quit");
-  }, [panel, screen, settingsCategory, showcaseView, closePanel, openTab, desktopScreen, boot.blocking, filmOpen, filmEvent, openingOpen, openingEvent]);
+  }, [panel, screen, settingsCategory, showcaseView, closePanel, openTab, boot.blocking, filmOpen, filmEvent, openingOpen, openingEvent]);
   const activateSelected = useCallback(() => {
     if (boot.blocking) return;
     if (screen === "home") activateHome(homeSelected);
@@ -535,13 +488,10 @@ export default function App() {
   useEffect(() => {
     if (startupOpening.current) return;
     startupOpening.current = true;
-    if (desktopScreen === "credits" && creditsEntry({ reducedMotion }) === "film") filmEvent({ type: "open" });
-    // The Quest menu already handled startup. The desktop route begins at the requested screen.
-    if (desktopScreen || externalPlayLaunch || externalPlaySetup) return;
     const cut = openingAtStartup({ seen: openingSeen(menuStorage()), reducedMotion });
     if (!cut) return;
     openingEvent({ type: "open", cut, origin: "startup" });
-  }, [boot.blocking, boot.leaving, reducedMotion, openingEvent, filmEvent, desktopScreen, externalPlayLaunch, externalPlaySetup]);
+  }, [boot.blocking, boot.leaving, reducedMotion, openingEvent]);
 
   // Once the startup opening is skipped or ends, this player has started Crownfall: later starts show the title
   // sequence. A film that could not play records nothing, so the next start tries the whole film again.
@@ -630,7 +580,6 @@ export default function App() {
   }, [screen, reducedMotion]);
 
   useEffect(() => {
-    if (vrMenu) return;
     let written = false;
     const write = () => {
       if (written) return;
@@ -653,15 +602,14 @@ export default function App() {
       window.removeEventListener("pagehide", write);
       document.removeEventListener("visibilitychange", leaving);
     };
-  }, [preferences, vrMenu]);
+  }, [preferences]);
 
   const retrySave = useCallback(() => {
-    if (vrMenu) { vrMenu.retrySave(); return; }
     try { localStorage.setItem(preferencesKey, JSON.stringify(preferences)); setPreferencesSaved(true); }
     catch { setPreferencesSaved(false); }
-  }, [preferences, vrMenu]);
+  }, [preferences]);
   // The match's pause menu shows these same Settings pages, on these preferences, saved the same way.
-  const saved = vr?.saved ?? preferencesSaved;
+  const saved = preferencesSaved;
   const matchSettings = useMemo<MatchSettings>(() => ({ preferences, onChange: setPreferences, preferencesSaved: saved, onRetrySave: retrySave }), [preferences, saved, retrySave, setPreferences]);
   const requestReset = useCallback((apply: () => void) => {
     resetAction.current = apply;
@@ -912,12 +860,11 @@ export default function App() {
     return () => cancelAnimationFrame(frame);
   }, [gamepadConnected, panel, screen, settingsCategory, selected, activateSelected, back, changeTab, moveHome, moveSettings, selectCard, moveDialogFocus, activateDialogSelection, closePanel, boot.blocking, boot.canContinue, boot.degraded, continueBoot, retryBoot, audio.play, audio.unlock, filmOpen, filmEvent, openingOpen, openingEvent]);
 
-  // [game-lessons] Where lessons are played: on desktop, or inside the Quest app (its embedded desktop screens).
-  const lessonsPlatform = vrMenu ? "quest" as const : "desktop" as const;
-  const lessonsInput = vr?.input ?? (inputDevice === "keyboard" ? "mouse" as const : "gamepad" as const);
-  const lessonsCapabilities = useMemo(() => lessonsPlace(lessonsPlatform, ealdholtInstalled(), vr?.input === "hands"), [lessonsPlatform, vr?.input]);
+  const lessonsPlatform = "desktop" as const;
+  const lessonsInput = inputDevice === "keyboard" ? "mouse" as const : "gamepad" as const;
+  const lessonsCapabilities = useMemo(() => lessonsPlace(ealdholtInstalled()), []);
   const lessonsRows = useMemo<LessonsListRow[]>(() => screen === "settings" && settingsCategory === "general"
-    ? lessonsListRows(lessonsPlatform, lessonsCapabilities, preferences.locale, !!vrMenu?.lesson) : [],
+    ? lessonsListRows(lessonsCapabilities, preferences.locale) : [],
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [screen, settingsCategory, lessonsPlatform, lessonsCapabilities, preferences.locale, lessonsRevision, lessonReplay]);
   useEffect(() => { // [game-lessons] the Settings list follows what the lessons remember
@@ -941,10 +888,9 @@ export default function App() {
 
   return (
     <MenuLocaleProvider locale={preferences.locale} onChange={locale => setPreferences(current => ({ ...current, locale }))}>
-    <InputPromptContext.Provider value={{ device: inputDevice, bindings: preferences.bindings, vr: vr ?? undefined, vrMenu }}>
+    <InputPromptContext.Provider value={{ device: inputDevice, bindings: preferences.bindings }}>
     <main
-      data-input-kind={vr?.input ?? inputDevice}
-      data-vr-contrast={vr?.preferences.contrast}
+      data-input-kind={inputDevice}
       onClickCapture={(event) => {
         if (screen === "match" || anyFilmOpen || !event.nativeEvent.isTrusted) return;
         const control = event.target instanceof Element ? event.target.closest("button,select,input[type=range]") : null;
@@ -1022,7 +968,7 @@ export default function App() {
 
         <MenuTransition viewKey={viewKey} reducedMotion={reducedMotion} direction={transitionDirection}>
         {screen === "match" ? (
-          <MatchSettingsContext.Provider value={matchSettings}><ShowcaseBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab(1, -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onWatchReplay={watchMatchReplay} onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => { const embeddedBack = (window as unknown as { __crownfallEmbeddedBack?: EmbeddedBack }).__crownfallEmbeddedBack; if (embeddedBack) embeddedBack(); else if (externalPlayLaunch?.back) window.location.assign(externalPlayLaunch.back); else openTab(1, -1); }} /></Suspense></ShowcaseBoundary></MatchSettingsContext.Provider>
+          <MatchSettingsContext.Provider value={matchSettings}><ShowcaseBoundary key="match" title="The match could not be opened" message="The rest of the menu is available. Reload to try the match again." onBack={() => openTab(1, -1)}><Suspense fallback={<div role="status">Preparing match setup…</div>}><PlayRoute onWatchReplay={watchMatchReplay} onLowerGraphics={next => setPreferences(current => ({ ...current, quality: next.quality, renderScale: next.renderScale, automaticGraphics: next.automaticGraphics }))} mode={playMode} lesson={lessonWanted} onLessonTaken={() => setLessonWanted(false)} quality={preferences.quality} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} reducedMotion={reducedMotion} onBack={() => openTab(1, -1)} /></Suspense></ShowcaseBoundary></MatchSettingsContext.Provider>
         ) : screen === "legacy" ? null : screen === "home" ? (
           <HomeGrid
             selected={homeSelected}
@@ -1035,7 +981,7 @@ export default function App() {
         ) : screen === "showcase" ? (
           <ShowcaseBoundary key="showcase" onBack={back}><Suspense fallback={<div role="status" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: "#cdb98d" }}>Preparing Showcase…</div>}><Showcase replayToOpen={replayToOpen} onReplayOpened={() => setReplayToOpen(null)} ref={showcaseRef} view={showcaseView} onViewChange={changeShowcaseView} onBackRoot={back} reducedMotion={reducedMotion} quality={threeLevelQuality(preferences.quality)} automaticGraphics={preferences.automaticGraphics} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} /></Suspense></ShowcaseBoundary>
         ) : screen === "chronicles" ? (
-          <Chronicles ref={chroniclesRef} onBack={back} reducedMotion={reducedMotion} quality={threeLevelQuality(preferences.quality)} renderScale={preferences.renderScale} frameLimit={vrMenu ? 30 : preferences.frameLimit} bindings={preferences.bindings} projected={!!vrMenu} active={!vr?.paused} prologueWatched={hasWatchedPrologue(storyProgress)} onWatchReplay={watchArticleReplay} reopenArticle={chroniclesReturn} effectsOutput={audio.effectsOutput} vrBridge={vrMenu} immersiveLibrary={!!vr?.immersiveLibrary} />
+          <Chronicles ref={chroniclesRef} onBack={back} reducedMotion={reducedMotion} quality={threeLevelQuality(preferences.quality)} renderScale={preferences.renderScale} frameLimit={preferences.frameLimit} bindings={preferences.bindings} prologueWatched={hasWatchedPrologue(storyProgress)} onWatchReplay={watchArticleReplay} reopenArticle={chroniclesReturn} effectsOutput={audio.effectsOutput} />
         ) : screen === "settings" ? (
           settingsCategory ? <SettingsDetail
             ref={detailRef}
@@ -1139,7 +1085,7 @@ export default function App() {
           onReplayTaken={() => setLessonReplay(null)} translateName={t} /></Suspense>
         {/* [lessons-ui] The Tutorials codex, opened from Settings, the pause menu or a lesson's "?" (lessons/codex/open.ts). */}
         <TutorialsMount locale={preferences.locale} platform={lessonsPlatform} capabilities={lessonsCapabilities} input={lessonsInput} reducedMotion={reducedMotion}
-          volume={preferences.volume / 100} translateName={t} onShowMe={replayLesson} inMatch={screen === "match"} questNative={!!vrMenu?.lesson} />
+          volume={preferences.volume / 100} translateName={t} onShowMe={replayLesson} inMatch={screen === "match"} />
         {boot.visible && !openingOpen && <LaunchArtwork leaving={boot.leaving} onContinue={boot.canContinue ? boot.continueToMenu : undefined} />}
       </div>
       {/* Outside the 16:9 stage so the film fills the whole viewport, letterboxed in black. */}

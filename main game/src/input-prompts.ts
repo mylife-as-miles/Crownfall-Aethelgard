@@ -1,5 +1,4 @@
 import { keyLabel, type BindingAction, type MenuBindings } from './settings-types';
-import type { VrMenuInput } from '../../shared/play/embedded-vr-menu';
 
 export type InputDevice = 'keyboard' | 'xbox' | 'playstation' | 'nintendo';
 export type PromptAction = BindingAction | 'reset';
@@ -10,12 +9,7 @@ export function controllerDevice(id: string): InputDevice {
   return 'xbox';
 }
 
-export function promptLabel(action: PromptAction, device: InputDevice, bindings: MenuBindings, vr?: VrMenuInput): string {
-  if (vr) {
-    if (vr === "hands") return "Pinch";
-    return ({ select: "Trigger", back: "B", reset: "Trigger", previousTab: "X", nextTab: "A",
-      left: "Stick ←", right: "Stick →", up: "Stick ↑", down: "Stick ↓", first: "Unassigned", last: "Unassigned" } as const)[action];
-  }
+export function promptLabel(action: PromptAction, device: InputDevice, bindings: MenuBindings): string {
   if (device === 'keyboard') return action === 'reset' ? 'F9' : keyLabel(bindings[action]);
   const labels = device === 'playstation'
     ? { select: '×', back: '○', reset: '△', previousTab: 'L1', nextTab: 'R1' }

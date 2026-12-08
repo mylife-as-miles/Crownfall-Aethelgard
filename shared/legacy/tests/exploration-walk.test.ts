@@ -8,7 +8,6 @@ import { combineWalkAreas, convexHullWalkArea, createFollowCamera, createRouteCo
 import type { WalkCharacter, WalkWorld } from "../exploration/walk";
 import { placementWalkBoxes, routeWalkSource } from "../exploration/walk-source";
 import { proceduralWalkFigure, walkFigurePose } from "../exploration/walk-figure";
-import { comfortVignette, createSnapTurn, headsetWalkIntent, teleportTarget, traceTeleportArc } from "../exploration/walk-xr";
 import { compileRouteNetwork } from "../exploration/navigation";
 import { environmentFixture } from "../environment/fixtures";
 import { buildBannerhold } from "../environment/build/buildBannerhold";
@@ -273,54 +272,6 @@ test("the walking figure is driven only through WalkFigure: pose, gait and groun
   assert.deepEqual(calls[0], { x: pose.x, y: pose.y, z: pose.z, yaw: pose.yaw, speed: pose.speed, distance: pose.distance });
   assert.equal(calls[1], null, "route travel again when walk mode is off");
   assert.equal(calls[2], "disposed");
-});
-
-test("headset comfort: head-relative sticks, snap turns, vignette and teleport onto walkable ground only", () => {
-  const forward = headsetWalkIntent(0, -1, 0, false);
-  assert.ok(Math.abs(forward.z + 1) < 1e-9, "stick forward walks where the head looks");
-  const turn = createSnapTurn(30);
-  assert.ok(Math.abs(turn.update(1) + Math.PI / 6) < 1e-9);
-  assert.equal(turn.update(1), 0, "held: one step per flick");
-  assert.equal(turn.update(0.1), 0);
-  assert.ok(turn.update(-0.9) > 0);
-  assert.equal(comfortVignette(3, 0, false), 0);
-  assert.equal(comfortVignette(0, 0, true), 0);
-  assert.ok(comfortVignette(3.6, 0, true) > 0.5);
-  const world = syntheticWorld();
-  assert.deepEqual(teleportTarget(world, area, { x: 0, y: 0.5, z: 8 }), { x: 0, y: 0.30000001192092896, z: 8 }, "lands on the step top");
-  assert.equal(teleportTarget(world, area, { x: 6, y: 1, z: 4 }), null, "never inside a wall");
-  assert.equal(teleportTarget(world, area, { x: 12, y: 1.5, z: 4 }), null, "never on a steep slope");
-  assert.equal(teleportTarget(world, area, { x: 0, y: 0, z: 18 }), null, "never outside the area");
-});
-
-test("headset teleport: the arc meets the first surface, and the controller moves a walker only onto walkable ground", () => {
-  const world = syntheticWorld();
-  const points = new Float32Array(60 * 3), hit = { x: 0, y: 0, z: 0, hit: false };
-  // From lane B, aimed at its wall (face at z 3.8): the arc stops on the wall, not beyond it.
-  traceTeleportArc(world, { x: 6, y: 1.5, z: 0 }, { x: 0, y: 0.1, z: 1 }, points, hit);
-  assert.ok(hit.hit && Math.abs(hit.z - 3.8) < 0.05, `meets the wall (z ${hit.z})`);
-  assert.equal(teleportTarget(world, area, hit), null, "a wall face is no landing");
-  const state = environmentFixture("founded");
-  const build = buildBannerhold({ state, quality: "desktop-low" });
-  const routes = bannerholdRoutes(state, build.colliders);
-  const source = routeWalkSource({ graph: routes.graph, groundAt: routes.sampleGround!, colliders: build.colliders })!;
-  const controller = new SceneExplorationController(state);
-  controller.configure(state, routes);
-  controller.configureWalk({ world: createBvhWalkWorld(T, MeshBVH, source.geometry)!, area: source.area });
-  controller.setEnabled(true);
-  assert.equal(controller.teleportWalk({ x: 0, y: 0, z: 0 }), false, "not walking");
-  assert.equal(controller.enterWalk(1), true);
-  const at = controller.getWalkState()!;
-  assert.equal(controller.teleportWalk({ x: 1e4, y: 0, z: 1e4 }), false, "outside the area");
-  assert.deepEqual(controller.getWalkState()!.position, at.position, "a refused teleport changes nothing");
-  const walkWorld = createBvhWalkWorld(T, MeshBVH, source.geometry)!;
-  const node = routes.graph.nodes.find(n => Math.hypot(n.position.x - at.position.x, n.position.z - at.position.z) > 5 && teleportTarget(walkWorld, source.area, n.position) !== null)!;
-  assert.ok(node, "some authored node is open walkable ground");
-  assert.equal(controller.teleportWalk(node.position), true);
-  const landed = controller.getWalkState()!;
-  assert.ok(Math.abs(landed.position.x - node.position.x) < 1e-9 && Math.abs(landed.position.z - node.position.z) < 1e-9);
-  assert.ok(Math.abs(landed.yaw - at.yaw) < 1e-9, "facing kept");
-  controller.dispose();
 });
 
 test("placed buildings are solid walk boxes standing on the ground; arches and pavilions stay passable", () => {

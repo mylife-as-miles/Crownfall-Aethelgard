@@ -1,7 +1,4 @@
 import { graphicsRecovery, type GraphicsRecovery, type MatchGraphicsSettings } from "../../../shared/play/graphics-recovery";
-import { createDomVrPanel } from "./dom-vr-panel";
-import { XR_CINEMA } from "../../../web/src/scene/xrHud";
-import { mixedRealityCopy } from "../../../shared/play/xr-display-mode"; // [vr-mr]
 import { useMenuLocale } from "../MenuLocale";
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ARMY_KINGDOMS, matchArmies, matchOptions, type MatchConfig } from "../../../shared/play/match";
@@ -29,8 +26,6 @@ import { buildMatchOpening, type MatchOpeningBeatId, type MatchOpeningCut, type 
 import MatchOpening from "./MatchOpening";
 import MatchHud, { type MatchHudActions } from "./MatchHud";
 import { queuedAnnouncement, tapAnnouncement } from "./match-hud-model";
-import { registerXRHandMenuAction } from "../../../web/src/scene/xr/hands/handMenuRegistry"; // [vr-edge]
-import { MENU_GLYPH, menuText } from "../../../web/src/scene/xr/hands/handLabels"; // [vr-edge]
 // [vr-tutorial] The First Lesson (shared/play/tutorial, ./tutorial): played on this match when config.lesson is set.
 import LessonOverlay from "./tutorial/LessonOverlay";
 import type { LessonRuntime, LessonSnapshot } from "./tutorial/LessonRuntime";
@@ -150,7 +145,6 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
   const [replayNotice, setReplayNotice] = useState("");
   const [savingReplay, setSavingReplay] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const xrOverlay = useRef<HTMLDivElement>(null);
   const controller = useRef<GameController | null>(null);
   const engine = useRef<SceneEngine | null>(null);
   const motion = useRef(reducedMotion);
@@ -158,24 +152,6 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
   useEffect(() => { motion.current = reducedMotion; engine.current?.setReducedMotion(reducedMotion); }, [reducedMotion]);
   const [snapshot, setSnapshot] = useState<GameSnapshot | null>(null);
   const [ready, setReady] = useState(false);
-  const [xrCapable, setXrCapable] = useState(false);
-  const [xrActive, setXrActive] = useState(false);
-  const embeddedInQuest = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embedded") === "1";
-  const embeddedSessionStarted = useRef(false);
-  const releaseEmbeddedOpening = useRef<(() => void) | null>(null);
-  const [xrPending, setXrPending] = useState(false);
-  const [xrError, setXrError] = useState("");
-  // [vr-mr] Mixed Reality: offered beside Enter VR where the headset has immersive-ar; the board then stands on a real table.
-  const [arCapable, setArCapable] = useState(false);
-  const [xrMixed, setXrMixed] = useState(false);
-  const mrCopy = mixedRealityCopy(locale);
-  const mrCopyRef = useRef(mrCopy); mrCopyRef.current = mrCopy;
-  useEffect(() => {
-    let live = true;
-    void navigator.xr?.isSessionSupported('immersive-vr').then(supported => { if (live) setXrCapable(supported); }).catch(() => {});
-    void navigator.xr?.isSessionSupported('immersive-ar').then(supported => { if (live) setArCapable(supported); }).catch(() => {}); // [vr-mr]
-    return () => { live = false; };
-  }, []);
   // `staged`: the scene is on screen (the opening, then the match). `ready`: the match itself has begun.
   const [staged, setStaged] = useState(false);
   const [opening, setOpening] = useState<{ plan: MatchOpeningPlan; beat: MatchOpeningBeatId } | null>(null);
@@ -349,9 +325,7 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
           scene.holdMatchOpening(false);
           if (scene.matchOpeningActive) audio.openingCue(0);
         };
-        // Give the headset its first cinema frame before starting the existing desktop opening.
-        if (embeddedInQuest && !embeddedSessionStarted.current) releaseEmbeddedOpening.current = playOpening;
-        else playOpening();
+        playOpening();
         setStaged(true);
         await played;
         // Replaced by a rematch meanwhile, the new game's opening has its own sounds: they are left alone.
@@ -534,7 +508,6 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
     return () => {
       cancelled = true; sorcerer = null; legacyRecorder?.dispose(); detachOnline?.(); game?.dispose();
       lessonRef.current?.dispose(); lessonRef.current = null; // [vr-tutorial]
-      releaseEmbeddedOpening.current = null;
       rematchInPlace.current = null;
       loads.abort();
       // The arena first, while the renderer still knows its textures and buffers: disposed after the engine (which
@@ -670,97 +643,13 @@ function ActiveMatchExperience({ config, quality, automaticGraphics = false, ren
     resume: closePause,
     testSound: () => audio.blip("press"),
   };
-  // The match HUD in the headset: the desktop's own HUD (this overlay: MatchHud, its dialogs, the promotion picker,
-  // the pause menu, the result and the subtitles), drawn by the browser onto a panel ahead of the board while in VR,
-  // with presses passed to its real buttons (dom-vr-panel.ts). Nothing is redrawn by hand.
-  useEffect(() => {
-    const root = xrOverlay.current;
-    if (!xrActive || !root) return;
-    const stage = root.closest<HTMLElement>(".menu-stage");
-    const panel = createDomVrPanel(stage ?? root, {
-      width: 1.8, position: [0, 1.36, -0.95], rotation: [-0.14, 0, 0],
-      content: stage ? ".match-xr-overlay, .match-pause" : undefined,
-    });
-    engine.current?.setXRPanel(panel);
-    return () => { engine.current?.setXRPanel(null); panel.dispose(); };
-    // The overlay comes once the opening is over (VR may begin during the opening, handed over from the Quest menu).
-  }, [xrActive, ready, opening]);
-  // The desktop opening's own titles lie over the cinema screen (XR_CINEMA).
-  const openingShown = !!opening;
-  useEffect(() => {
-    const element = document.querySelector<HTMLElement>(".match-opening");
-    if (!xrActive || !openingShown || !element) return;
-    const panel = createDomVrPanel(element.parentElement ?? element, {
-      width: XR_CINEMA.width, position: [0, XR_CINEMA.centreY, -XR_CINEMA.distance + 0.01], rotation: [0, 0, 0],
-      allowSurfacePress: true, content: element.parentElement ? ".match-opening, .match-subtitles" : undefined,
-    });
-    engine.current?.setXRPanel(panel);
-    releaseEmbeddedOpening.current?.();
-    releaseEmbeddedOpening.current = null;
-    return () => { engine.current?.setXRPanel(null); panel.dispose(); };
-  }, [xrActive, openingShown]);
-  // Embedded in the Quest app's page (main-game-vr/src/play/embedded-original-play.ts): report how the battlefield is
-  // coming along (its loading screen is shown in the headset from there), and once it is staged take the Quest menu's
-  // VR session (shared/play/xr-session-lease.ts) so the opening and the match follow in the same session, with no
-  // press of its own; Back to Play hands the session back.
-  useEffect(() => {
-    if (!embeddedInQuest || !staged) return;
-    const api = {
-      enterVR: (session: XRSession) => {
-        const view = engine.current, root = xrOverlay.current ?? document.body;
-        if (!view) return Promise.reject(new Error("The battlefield is not ready yet."));
-        return view.enterImmersiveXR(root, () => {
-          embeddedSessionStarted.current = false;
-          setXrActive(false); setXrMixed(false);
-        }, session, { copy: mrCopyRef.current }).then(() => {
-          embeddedSessionStarted.current = true;
-          setXrActive(true); setXrMixed(view.isMixedReality());
-        }).catch(error => {
-          setError(error instanceof Error ? error.message : String(error));
-          throw error;
-        });
-      },
-      releaseVR: () => engine.current?.releaseImmersiveXR() ?? null,
-    };
-    (window as unknown as { __crownfallEmbeddedMatch?: typeof api }).__crownfallEmbeddedMatch = api;
-    return () => { delete (window as unknown as { __crownfallEmbeddedMatch?: typeof api }).__crownfallEmbeddedMatch; };
-  }, [embeddedInQuest, staged]);
-  // Listeners can call enterVR synchronously, so publish readiness after installing the match API.
-  useEffect(() => {
-    if (!embeddedInQuest) return;
-    const phase = error ? "failed" : staged ? "ready" : "loading";
-    window.dispatchEvent(new CustomEvent("crownfall-embedded-match", { detail: { phase, progress: progress ?? 0, status: error ?? loading } }));
-  }, [embeddedInQuest, error, staged, progress, loading]);
-  // [vr-tutorial] The lesson begins once the board is up; inside the Quest page, once the match holds the headset (its
-  // welcome is not spoken under the Quest menu's loading view).
-  useEffect(() => { if (ready && (!embeddedInQuest || xrActive)) lessonRef.current?.run(); }, [ready, xrActive, lesson !== null, embeddedInQuest]);
-  // [vr-edge] Leave match in the headset's palm menu (vr-hands); the menu asks for a second press before it runs.
-  const onBackRef = useRef(onBack); onBackRef.current = onBack;
-  useEffect(() => xrActive ? registerXRHandMenuAction({
-    id: "leave", label: () => menuText("Leave match"), confirm: menuText("Leave the match?"), order: 90,
-    icon: MENU_GLYPH.leave, run: () => onBackRef.current(),
-  }) : undefined, [xrActive]);
-  const toggleXR = (mode: 'immersive-vr' | 'immersive-ar' = 'immersive-vr') => {
-    const view = engine.current, root = xrOverlay.current;
-    if (!view || !root || xrPending) return;
-    setXrError("");
-    if (xrActive) { void view.exitImmersiveXR().catch(error => setXrError(String(error))); return; }
-    setXrPending(true);
-    void view.enterImmersiveXR(root, () => { setXrActive(false); setXrMixed(false); }, undefined, { mode, copy: mrCopy })
-      .then(() => { setXrActive(true); setXrMixed(view.isMixedReality()); })
-      .catch(error => setXrError(error instanceof Error ? error.message : String(error)))
-      .finally(() => setXrPending(false));
-  };
+  useEffect(() => { if (ready) lessonRef.current?.run(); }, [ready, lesson !== null]);
+
   return <section className="match-experience" aria-label={`${config.mode === "ai-battle" ? "AI Battle" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel"} match`} data-match-mode={snapshot?.mode} data-match-setting={config.setting} data-match-ready={ready} data-match-opening={opening?.beat ?? "none"} data-match-plies={snapshot?.sanList.length ?? 0} data-match-busy={snapshot?.busy ?? false} data-match-conclusion={conclusion} data-match-paused={pauseOpen} onPointerDown={() => void audio.unlock()}>
     <canvas ref={canvas} tabIndex={ready ? 0 : -1} onKeyDown={keyDown} role="application" aria-label="Crownfall chessboard" aria-describedby="match-keys" />
     <p id="match-keys" className="match-sr">{t('Use arrow keys to explore squares. Enter or Space selects a piece and a destination. Escape clears selection. For promotion press Q, R, B or N, or Escape to take the Pawn back in hand.')} {t('While a move is being played or the computer is thinking, Enter on one of your pieces and then on a square queues that move for when the board is free, and Enter anywhere else hurries a piece that is walking.')} {t('U takes a move back, F flips the board, M turns the sound on or off.')} {t('Shift with the arrow keys turns and tilts the view, plus and minus bring it closer and farther, and R puts it back.')} {t('With nothing selected, Escape opens the pause menu.')}</p>
     <div aria-live="polite" className="match-sr">{announcement}</div>
-    {!staged || error ? <LoadingScreen progress={error ? null : progress} status={error ?? loading} ready={false} leaving={false} reducedMotion={reducedMotion} degraded={!!error} onRetry={error ? onRetry : undefined} onLowerGraphics={error && recovery?.next && onLowerGraphics ? () => onLowerGraphics(recovery.next!) : undefined} lowerGraphicsLabel={recovery?.action ?? undefined} onBack={embedded ? undefined : onSetup} progressLabel="Preparing battlefield" /> : opening ? <><MatchOpening plan={opening.plan} beat={opening.beat} onSkip={() => engine.current?.skipMatchOpening()} />{subtitleLog}</> : !ready ? null : !embedded ? <div ref={xrOverlay} className="match-xr-overlay">
-      {xrCapable && <button type="button" className="match-enter-vr" onClick={() => toggleXR()} disabled={xrPending}>{xrPending ? "Entering VR..." : xrActive ? (xrMixed ? mrCopy.exitMr : "Exit VR") : "Enter VR"}</button>}
-      {/* [vr-mr] Enter MR beside Enter VR; in Mixed Reality, Move board places it on a table again. */}
-      {arCapable && !xrActive && <button type="button" className="match-enter-vr" style={{ right: "7.4rem" }} onClick={() => toggleXR('immersive-ar')} disabled={xrPending}>{mrCopy.enterMr}</button>}
-      {xrActive && xrMixed && <button type="button" className="match-enter-vr" style={{ right: "7.4rem" }} onClick={() => engine.current?.placeBoardAgain()}>{mrCopy.moveBoard}</button>}
-      {xrError && <p role="alert" className="match-xr-error">{xrError}</p>}
+    {!staged || error ? <LoadingScreen progress={error ? null : progress} status={error ?? loading} ready={false} leaving={false} reducedMotion={reducedMotion} degraded={!!error} onRetry={error ? onRetry : undefined} onLowerGraphics={error && recovery?.next && onLowerGraphics ? () => onLowerGraphics(recovery.next!) : undefined} lowerGraphicsLabel={recovery?.action ?? undefined} onBack={embedded ? undefined : onSetup} progressLabel="Preparing battlefield" /> : opening ? <><MatchOpening plan={opening.plan} beat={opening.beat} onSkip={() => engine.current?.skipMatchOpening()} />{subtitleLog}</> : !ready ? null : !embedded ? <div className="match-overlay">
       <MatchHud key={gameNumber} config={config} armies={armies} snapshot={snapshot} clocks={snapshot?.clock.enabled ? { w: time(snapshot.clock.whiteMs), b: time(snapshot.clock.blackMs) } : null}
         reducedMotion={reducedMotion} conclusion={conclusion} fighting={fighting} promotion={promotion} promotionFocus={promotionFocus} muted={muted} brightness={brightness}
         replayReady={!!replay} savingReplay={savingReplay} replayNotice={replayNotice} legacyNotice={legacyNotice} chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}

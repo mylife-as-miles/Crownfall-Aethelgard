@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { distanceFromProtectedSamples, exteriorSurfaceAlbedo, rebakeElderbloomExteriorSurface } from '../../../scripts/rebake-elderbloom-exterior-surface';
-const sharp=createRequire(new URL('../../../main-game-vr/package.json',import.meta.url))('sharp');
+const sharp=createRequire(new URL('../../../package.json',import.meta.url))('sharp');
 const hash=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 async function fixture(badUv=false){
   const j:any={asset:{version:'2.0',extras:{crownfallExteriorDisplayCandidate:{version:2,protectedVillageAndPond:true}}},buffers:[{}],bufferViews:[],accessors:[],materials:[],meshes:[],nodes:[],images:[],textures:[{source:0,sampler:0}],samplers:[{magFilter:9729,minFilter:9987,wrapS:33071,wrapT:33071}],scenes:[{nodes:[0,1,2,3,4]}],scene:0};

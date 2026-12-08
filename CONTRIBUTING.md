@@ -1,26 +1,16 @@
 # Contributing
 
-Thanks for taking an interest in King's Gambit. This document covers the workflow, the coding
-conventions and — importantly for this repository — the **commit message format**.
+The Crownfall desktop app is in `main game/`. From the repository root, use:
 
-## Getting set up
-
-```bash
-cd web
-bun install
-bun run dev
+```sh
+npm run setup
+npm run dev
+npm run build
+npm run check:sync
+npm run test:all
 ```
 
-Before opening a pull request:
-
-```bash
-bun run lint
-bun run build     # type-checks as part of the build
-bun run test
-```
-
-All three must pass. The project is strict TypeScript — no `any`, no `@ts-ignore` without a
-one-line justification.
+The match engine and its tests are in `web/`. Install its dependencies with `npm --prefix web ci` and run the test command from that directory.
 
 ## Commit messages
 

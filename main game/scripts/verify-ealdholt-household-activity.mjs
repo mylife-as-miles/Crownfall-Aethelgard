@@ -10,7 +10,7 @@ import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { tsImport } from "../../main-game-vr/node_modules/tsx/dist/esm/api/index.mjs";
+import { tsImport } from "tsx/esm/api";
 
 const shared = path => tsImport(`../../shared/legacy/${path}.ts`, import.meta.url);
 const [state, reducer, heraldry, persistence, archive, entryStorage, entry, householdStorage, simulation, runtimeCopy, copy, previewCopy] = await Promise.all([
