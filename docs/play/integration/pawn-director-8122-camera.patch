@@ -1,0 +1,160 @@
+diff --git a/shared/play/combat-wiring.test.ts b/shared/play/combat-wiring.test.ts
+index 4b90f65..9fb688c 100644
+--- a/shared/play/combat-wiring.test.ts
++++ b/shared/play/combat-wiring.test.ts
+@@ -391,6 +391,8 @@ test("the engine keeps one strike, one body fall and one witness path, and non-d
+   // The fight runs on the pair's session clock and is reachable by cancel and skip.
+   assert.match(directed, /clock: \{ now: \(\) => pair\.elapsedSeconds, wait: seconds => pair\.wait\(seconds\) \}/);
+   assert.match(scene, /this\.boardRevision \+= 1;\n\s*this\.combatControl\?\.cancel\(\);\n\s*this\.combatDirector\.cancelAll\(\);/);
+-  assert.match(scene, /this\.disposed = true;\n\s*this\.combatControl\?\.cancel\(\);/);
++  const disposal = scene.slice(scene.indexOf("  dispose(): void {"));
++  assert.match(disposal, /this\.disposed = true;[\s\S]*?this\.combatControl\?\.cancel\(\);/,
++    "dispose cancels the directed fight even with subscription cleanup between the calls");
+   assert.match(scene, /skipCombat\(\): void \{\n\s*this\.combatControl\?\.skip\(\);/);
+ });
+diff --git a/web/src/scene/directedCameraLifecycle.test.ts b/web/src/scene/directedCameraLifecycle.test.ts
+new file mode 100644
+index 0000000..526b9a5
+--- /dev/null
++++ b/web/src/scene/directedCameraLifecycle.test.ts
+@@ -0,0 +1,104 @@
++import * as THREE from "three";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { SceneEngine } from "./sceneEngine";
++import { PairedCombatDirector } from "./pairedCombat";
++import { TweenManager } from "./tween";
++import { audio } from "../audio/audioManager";
++import { directCombat } from "./combat/director";
++import { pawnDuelInput } from "./combat/pawnDuel";
++import { CATALOG } from "./combat/sequences";
++import { readFileSync } from "node:fs";
++
++const metadata = JSON.parse(readFileSync(new URL("../assets/chess/combat-v1/wp.json", import.meta.url), "utf8")) as {
++  clips: { id: string; duration: number; markers: { name: string; time: number }[] }[];
++};
++
++/** Actual SceneEngine camera/timeline adapters, observed figures and real
++ * session/tween clocks. No WebGL, rendered-scene or animation-art claim. */
++function fixture(options: { preparation?: Promise<void> } = {}) {
++  vi.spyOn(audio, "cue").mockReturnValue(true);
++  vi.spyOn(audio, "bladeWhoosh").mockImplementation(() => {});
++  vi.spyOn(audio, "bodyFall").mockImplementation(() => {});
++  const clips = new Map(metadata.clips.map(clip => [clip.id, {
++    id: clip.id, duration: clip.duration,
++    events: Object.fromEntries(clip.markers.map(marker => [marker.name, marker.time])),
++  }]));
++  function figure(x: number) {
++    const container = new THREE.Group(); container.position.set(x, 0, 0);
++    return {
++      container, kind: "p", color: x < 0 ? "w" : "b", hasAnimations: false, isMarching: false, isSlain: false,
++      hasCombatVariant: (id: string) => clips.has(id), combatClipInfo: (id: string) => clips.get(id) ?? null,
++      preferredContactReach: () => .5, hasClip: () => false, startMarch: () => false,
++      playCombatClip: vi.fn(), clearCombatTargets: vi.fn(), setStrikeTilt: vi.fn(), setTravelling: vi.fn(),
++      braceForImpact: vi.fn(), faceTowards: vi.fn(), turnTowards: vi.fn(async () => {}),
++      stopMarch: vi.fn(), setContactAim: vi.fn(), flinch: vi.fn(), holdContact: vi.fn(), dispose: vi.fn(),
++      weaponContact: (out: THREE.Vector3) => out.copy(container.position).add(new THREE.Vector3(0, .4, 0)),
++      shieldContact: (out: THREE.Vector3) => out.copy(container.position).add(new THREE.Vector3(0, .4, 0)),
++      combatPoint: (out: THREE.Vector3) => out.copy(container.position).add(new THREE.Vector3(0, .4, 0)),
++    };
++  }
++  const attacker = figure(-1), defender = figure(0), director = new PairedCombatDirector(), tweens = new TweenManager();
++  const scene = Object.assign(Object.create(SceneEngine.prototype), {
++    camera: new THREE.PerspectiveCamera(50), lensFov: 50, boardRevision: 1, conclusionCameraRevision: 0,
++    combatDirector: director, tweens, disposed: false, preset: "low", menuPresentation: false,
++    pieces: new Map(), motion: new Set([attacker, defender]), captured: [], legalTargets: new Map(),
++    board: { clearHighlights: vi.fn() }, factory: { isReady: false },
++    boardReactions: { reset: vi.fn(), setQuality: vi.fn() },
++    cancelEndFraming: vi.fn(), lensPunch: (fov: number) => fov, stereoPan: () => 0, silentBoard: () => false,
++    armStride: vi.fn(() => options.preparation ?? Promise.resolve()), focusPoint: vi.fn(), wake: vi.fn(), letThemBeg: vi.fn(async () => {}),
++    strikeSound: vi.fn(), meleeContact: vi.fn(),
++    effects: { spawnFlash: vi.fn(), spawnBurst: vi.fn(), spawnSmoke: vi.fn() }, shake: { add: vi.fn() },
++    banish: vi.fn(async () => {}), glide: vi.fn(async () => {}), crumble: vi.fn(async () => {}),
++  });
++  const pair = director.begin(attacker, defender, () => scene.boardRevision === 1 && !scene.disposed);
++  scene.slay = vi.fn(async () => { defender.isSlain = true; await pair.wait(1.7); });
++  const plan = directCombat(pawnDuelInput({ color: "w", from: "e4", to: "d5", victim: "d5",
++    armies: { w: "ivory", b: "sun" }, sanMoves: ["e4", "d5", "exd5"] }),
++    [CATALOG.find(sequence => sequence.id === "pawn.thrust-block")!]);
++  if (plan.kind !== "sequence") throw new Error(plan.reason);
++  const result = Reflect.apply(Reflect.get(SceneEngine.prototype, "playDirectedCombat"), scene,
++    [plan, attacker, defender, attacker.container.position.clone(), defender.container.position.clone(), "d5", pair, 1]) as Promise<boolean>;
++  const finished = result.then(() => "completed", error => error.name);
++  async function advance(seconds: number) {
++    for (let remaining = seconds; remaining > 1e-8; remaining -= 1 / 60) {
++      const dt = Math.min(1 / 60, remaining); tweens.update(dt); director.update(dt);
++      for (let i = 0; i < 8; i++) await Promise.resolve();
++    }
++  }
++  return { scene, attacker, defender, director, finished, advance };
++}
++
++describe("directed combat camera ownership", () => {
++  afterEach(() => vi.restoreAllMocks());
++
++  it("cancels the real stage through board rebuild without an old lens reset changing the new board", async () => {
++    const f = fixture(); await f.advance(2.5);
++    expect(f.attacker.clearCombatTargets).toHaveBeenCalledOnce();
++    Reflect.apply(Reflect.get(SceneEngine.prototype, "rebuildPieces"), f.scene, []);
++    f.scene.camera.fov = 70; await f.advance(.6);
++    expect(await f.finished).toBe("CombatCancelled");
++    expect(f.scene.camera.fov).toBe(70);
++  });
++
++  it("retains a user-selected camera while the remaining fight cues run", async () => {
++    const f = fixture(); await f.advance(.15);
++    f.scene.conclusionCameraRevision += 1; f.scene.camera.fov = 70;
++    const shots = f.scene.focusPoint.mock.calls.length;
++    await f.advance(1.0);
++    expect(f.scene.camera.fov).toBe(70);
++    expect(f.scene.focusPoint).toHaveBeenCalledTimes(shots);
++    f.scene.boardRevision += 1; f.director.cancelAll(); await f.finished;
++  });
++
++  it("never starts old camera or voice cues when stride preparation finishes after a reset", async () => {
++    let release!: () => void;
++    const preparation = new Promise<void>(resolve => { release = resolve; });
++    const f = fixture({ preparation });
++    Reflect.apply(Reflect.get(SceneEngine.prototype, "rebuildPieces"), f.scene, []);
++    f.scene.camera.fov = 70; release(); await f.advance(.1);
++    expect(await f.finished).toBe("CombatCancelled");
++    expect(f.scene.focusPoint).not.toHaveBeenCalled();
++    expect(f.scene.wake).not.toHaveBeenCalled();
++    expect(f.scene.letThemBeg).not.toHaveBeenCalled();
++  });
++});
+diff --git a/web/src/scene/sceneEngine.ts b/web/src/scene/sceneEngine.ts
+index 9cb3065..df6a94c 100644
+--- a/web/src/scene/sceneEngine.ts
++++ b/web/src/scene/sceneEngine.ts
+@@ -2207,7 +2207,12 @@ export class SceneEngine {
+     const base = STRIKES[attacker.kind];
+     const profile: StrikeProfile = { ...base, power: plan.power, hold: Math.max(base.hold, (plan.power - .65) * .14) };
+     const blow = direction.clone();
+-    const lens = (fov: number) => { this.camera.fov = fov; this.camera.updateProjectionMatrix(); };
++    const cameraRevision = this.conclusionCameraRevision;
++    const ownsCamera = () => !this.isStale(revision) && cameraRevision === this.conclusionCameraRevision;
++    const lens = (fov: number) => {
++      if (!ownsCamera()) return;
++      this.camera.fov = fov; this.camera.updateProjectionMatrix();
++    };
+     // Browser checks may leave an array here to be told what the fight did, and when on its own clock.
+     const sink = (globalThis as { __crownfallCombatTrace?: unknown[] & { clock?: () => number } }).__crownfallCombatTrace;
+     let began = 0;
+@@ -2240,6 +2245,7 @@ export class SceneEngine {
+       },
+       phase: (phase, marker) => { pair.phase = phase; trace("marker", marker); },
+       camera: (point, tightness, fov, duration, live) => {
++        if (!ownsCamera()) return;
+         this.focusPoint(vector(point), tightness);
+         const start = this.camera.fov, end = this.lensFov + this.lensPunch(fov);
+         if (duration <= 0) lens(end);
+@@ -2278,7 +2284,8 @@ export class SceneEngine {
+     };
+     // Both strides in hand before the fight's clock starts, as glide would fetch them.
+     await Promise.all([this.armStride(attacker, "run"), this.armStride(attacker, "walk")]);
+-    this.focusPoint(focus, .68);
++    if (this.isStale(revision)) throw new CombatCancelled();
++    if (ownsCamera()) this.focusPoint(focus, .68);
+     victim.braceForImpact(standoff);
+     // The defender wakes as its killer comes for it, and begs; the fight gives it
+     // until the killing blow, and the killer holds a moment longer if it needs it.

@@ -1,0 +1,62 @@
+{
+  "verifiedAtUTC": "2026-11-08T23:59:16.615506+00:00",
+  "checks": [
+    {
+      "command": "npm run test:quest",
+      "passed": true,
+      "tests": 989
+    },
+    {
+      "scope": "Desktop cache/voxel/prototype/HLOD focused suite",
+      "passed": true,
+      "tests": 24
+    },
+    {
+      "scope": "Final coastal adapters/topology and cache hardening suite",
+      "passed": true,
+      "tests": 22
+    },
+    {
+      "command": "npm run build",
+      "passed": true,
+      "targets": [
+        "Desktop",
+        "Quest"
+      ]
+    },
+    {
+      "command": "npm run check:sync",
+      "passed": true
+    },
+    {
+      "command": "node \"main game/scripts/verify-world-bake-cache.mjs\"",
+      "passed": true,
+      "evidence": "browser-storage-verification.json"
+    },
+    {
+      "scope": "Actual full Desktop scene cold/warm cache capture",
+      "passed": true,
+      "evidence": "verification.json"
+    }
+  ],
+  "countsOverlap": true,
+  "sourceSha256": {
+    "shared/legacy/aethelgard/environment/world-bake-cache.ts": "b4422eaca524fabe71bdbd3ce9b7e0a0b1728936ca3c968badb4a2637ba4f637",
+    "shared/legacy/aethelgard/environment/world-bake-idb.ts": "2d95aa89626373d99e920e98f09735f798cadee5cdb1f3cd62a0370b29daeeaf",
+    "shared/legacy/aethelgard/environment/voxel-bake.ts": "eae13b9bb9127ba8f9ca79c0d98ade5974983d80d9a6937c663e6fb612720ec1",
+    "shared/legacy/aethelgard/environment/vegetation-bake.ts": "eb60fff51bf8c8760b9f77f937dcb3823bf2166297e645ac3597fb71d3590d71",
+    "shared/legacy/aethelgard/environment/coastal-valley.ts": "ad6c7767882bd26f5171992fdf0cb1b5faf9d9ef5bf902d31b4692c8efd55bf3",
+    "main game/src/legacy/aethelgard/vegetation-prototype.ts": "df856e7ec43efa4207e15f853e09d87b0fa3fe510d68490a1ef50c16c7ca347d",
+    "main game/src/legacy/aethelgard/vegetation-bake-identity.ts": "1683ed0c12f6fdd064ec4e1d148259b247c46ef15b46309b1756e2ec2a1662e7",
+    "main game/src/legacy/aethelgard/voxel-prepare.worker.ts": "7eb99456fd278eaef0f79f2b773df38e37c1a0bdad8759618b3e138506237ea9",
+    "main game/src/legacy/aethelgard/village-view.ts": "7599dff1fb7ddecd3607d1ee0d093719e9b77827bd181975b3c9bc802f96947c",
+    "main-game-vr/src/legacy/aethelgard/vegetation-prototype.ts": "aa33d32a749b966bf9440a09f58a1f954e099c3aeeedc0615784ba7b2e95e771",
+    "main-game-vr/src/legacy/aethelgard/preview-experience.ts": "539da26718f0f61522b36105f7dd8688d1e3d907def3ff45fcb0a58197bbfae3"
+  },
+  "limits": [
+    "Software-rendered browser correctness; no hardware FPS claim",
+    "No physical Quest verification",
+    "Warm scene material programs still warming at its cache checkpoint",
+    "Remaining world-clock/weather, population routes/workplaces and cache consumers documented"
+  ]
+}

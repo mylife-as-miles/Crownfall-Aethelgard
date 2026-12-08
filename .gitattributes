@@ -1,0 +1,37 @@
+# Text is stored and checked out with LF on every system. A Windows checkout with core.autocrlf=true wrote CRLF,
+# and the generator hashes (combat libraries) and the source scans in the tests then failed there.
+* text=auto eol=lf
+# (This covers scripts/chess/build_combat_library.py, which had its own LF rule before.)
+
+# Binary assets, named outright (auto-detection would find most of them too).
+*.glb binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ktx2 binary
+*.basis binary
+*.exr binary
+*.hdr binary
+*.vdb binary
+*.drc binary
+*.wasm binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.mp4 binary
+*.webm binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.pdf binary
+*.blend binary
+*.fbx binary
+
+# Vendor licence texts kept byte for byte as shipped (they were committed with CRLF).
+**/licenses/JangaFX-EmberGen-VDB-CC0.txt -text

@@ -1,0 +1,655 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-09T12:19:24.653Z",
+  "views": [
+    {
+      "id": "overview",
+      "registered": 100,
+      "drawn": 0,
+      "ready": 0,
+      "selected": 15,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 33,
+        "unmapped": 67,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 82,
+        "motion-resident-evidence-missing": 3
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "d6ae977f6bb5431a731737cf225a302225bd153e00b1b7782c9fcdef67d9c354",
+      "renderFrames": "14",
+      "renderTriangles": 15287528,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 200,
+        "qualityActors": 100,
+        "visibleActors": 17,
+        "culledActors": 83,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 23,
+        "viewerHeldActors": 0,
+        "instanceUploads": 2,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 16,
+        "visibleActors": 0,
+        "culledActors": 16,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 0,
+        "viewerHeldActors": 0,
+        "instanceUploads": 2,
+        "cpuMatrixSnapshotBytes": 9216
+      },
+      "treeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          17,
+          1,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "farTreeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "sourceVegetationHlod": {
+        "cells": 1035,
+        "ready": 1035,
+        "errors": [],
+        "levels": [
+          4,
+          3,
+          2808,
+          2
+        ]
+      },
+      "grassGroundField": {
+        "status": "ready",
+        "error": "",
+        "patches": 45935,
+        "texturesBytes": 3844780,
+        "materials": 4
+      },
+      "vegetationResources": {
+        "entries": 139,
+        "bytes": 42437612,
+        "reservedBytes": 0,
+        "hits": 10347,
+        "builds": 139,
+        "evictions": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "persistent": {
+          "available": true,
+          "hits": 26,
+          "misses": 0,
+          "writes": 0,
+          "invalid": 0,
+          "evicted": 0,
+          "bytes": 16565170,
+          "entries": 43,
+          "warning": ""
+        }
+      },
+      "worldPreparation": {
+        "pending": 12,
+        "completed": 869,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 49938584,
+        "lastCpuMilliseconds": 0.8999999910593033
+      },
+      "worldGpuFrame": {
+        "pending": true,
+        "submitted": 14,
+        "completed": 13,
+        "deferred": 11,
+        "failures": 0
+      },
+      "terrainStreaming": {
+        "status": "indexing",
+        "sources": 191,
+        "tiles": 7,
+        "protectedTiles": 2,
+        "protectedAreas": 1842,
+        "publishedSources": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "workerBytes": 1838388,
+        "activeTriangles": 0,
+        "errors": [],
+        "bytes": 0,
+        "reservedBytes": 0,
+        "pages": 0,
+        "pending": 0,
+        "cancelled": 0,
+        "stale": 0,
+        "evictions": 0,
+        "rejected": 0
+      },
+      "worldEnvironment": {
+        "status": "ready",
+        "error": "",
+        "clock": "existing-persisted-village-clock",
+        "hour": 16,
+        "minute": 47,
+        "day": 0,
+        "weather": "clear",
+        "rain": 0,
+        "wetness": 0.03947286986814728,
+        "daylight": 1,
+        "cloudVolume": [
+          64,
+          24,
+          64
+        ],
+        "cloudBytes": 98304,
+        "cloudSteps": 12,
+        "cloudBackend": "persistent-density",
+        "cloudFallbackReason": "",
+        "cloudDensityBuilds": 0,
+        "cloudDensityRestores": 1,
+        "materials": 175,
+        "materialProgramsPending": 0,
+        "surfaceWeather": "global-lighting-fallback",
+        "surfaceWeatherError": "",
+        "nativeAmbientFallback": false,
+        "cache": {
+          "available": true,
+          "hits": 1,
+          "misses": 0,
+          "writes": 0,
+          "invalid": 0,
+          "evicted": 0,
+          "bytes": 16565170,
+          "entries": 43,
+          "warning": ""
+        }
+      },
+      "worldRain": {
+        "drops": 512,
+        "gpuAnimated": true,
+        "active": false,
+        "roofOcclusion": false
+      },
+      "regionalForest": {
+        "rocks": {
+          "status": "ready",
+          "error": "",
+          "placed": 4096,
+          "visible": 9,
+          "near": 0,
+          "far": 9,
+          "renderedRocks": 9,
+          "submittedRendererFrame": 63,
+          "drawCalls": 3,
+          "triangles": 6154
+        },
+        "forestFloor": {
+          "status": "ready",
+          "error": "",
+          "materials": 1,
+          "fieldBytes": 262144
+        },
+        "status": "ready",
+        "error": "",
+        "placementVersion": "ealdholt-solstice-woodland-v5-measured-village-edge",
+        "villageFootprint": {
+          "minX": -21.427578718051578,
+          "maxX": 82.40871298897653,
+          "minZ": -19.969437122002,
+          "maxZ": 77.13642795293566
+        },
+        "treesWithin20mOfVillage": 103,
+        "actors": 56287,
+        "shrubs": 8192,
+        "totalInstances": 64479,
+        "cells": 736,
+        "visibleActors": 3293,
+        "visibleTrees": 1438,
+        "visibleShrubs": 1855,
+        "renderedFarTrees": 1036,
+        "renderedFarShrubs": 1311,
+        "submittedRendererFrame": 63,
+        "detailCells": 2,
+        "sourceFallbackCells": 2,
+        "readyPrototypes": 15,
+        "readyCanopies": 0,
+        "canopyError": "",
+        "renderedCanopies": 0,
+        "nearPreparing": 2,
+        "levels": [
+          946,
+          0,
+          0,
+          2347
+        ],
+        "placementsBytes": 1547496,
+        "impostorBytes": 5242920,
+        "drawCalls": 12,
+        "species": [
+          3256,
+          7731,
+          6691,
+          2698,
+          5401,
+          4938,
+          2707,
+          6281,
+          5488,
+          1827,
+          4906,
+          4363,
+          2701,
+          2724,
+          2767
+        ],
+        "landmarks": [
+          {
+            "id": "western-fort",
+            "x": 103.5607681274414,
+            "y": 13.759013742907932,
+            "z": -810.3999977,
+            "yaw": 3.141592653589793,
+            "radius": 140,
+            "foundationDepth": 2
+          },
+          {
+            "id": "temple-ruins",
+            "x": 1931.7839352344893,
+            "y": 155.88363455891286,
+            "z": -690.3999977,
+            "yaw": 0.18,
+            "radius": 55,
+            "foundationDepth": 15.419561681606211
+          }
+        ],
+        "residentLimit": 3
+      },
+      "regionalLandmarks": {
+        "status": "loading",
+        "error": "",
+        "loaded": 1,
+        "rendered": [],
+        "submittedRendererFrame": -1,
+        "triangles": 12303,
+        "drawCalls": 13,
+        "lods": {
+          "far": 1,
+          "full": 0
+        },
+        "placements": [
+          {
+            "id": "western-fort",
+            "x": 103.5607681274414,
+            "y": 13.759013742907932,
+            "z": -810.3999977,
+            "yaw": 3.141592653589793,
+            "radius": 140,
+            "foundationDepth": 2
+          },
+          {
+            "id": "temple-ruins",
+            "x": 1931.7839352344893,
+            "y": 155.88363455891286,
+            "z": -690.3999977,
+            "yaw": 0.18,
+            "radius": 55,
+            "foundationDepth": 15.419561681606211
+          }
+        ]
+      },
+      "worldWebglErrors": [],
+      "voxelGI": {
+        "status": "low-ambient-fallback",
+        "error": "",
+        "sourceBytes": 27291644,
+        "sourceProxies": 122388,
+        "sourceTerrain": 192,
+        "staticBuilds": 0,
+        "relights": 0,
+        "obsolete": 0,
+        "gpuBytes": 0,
+        "materials": 0,
+        "materialProgramsPending": 0,
+        "materialBudgetFallbacks": 0,
+        "pending": false,
+        "sourceMaterialFallbacks": 2,
+        "nativeAmbientFallback": false,
+        "cache": null,
+        "restoredStaticVolumes": 0,
+        "lowAmbientFallback": true
+      },
+      "regionalWoodland": {
+        "sourceFamily": "SM_BlackAlder_Field_02_cell_4_4",
+        "canopyRadius": 7.8992784803053,
+        "placementVersion": "interlocking-canopies-v2",
+        "status": "ready",
+        "error": "",
+        "actors": 1024,
+        "activeActors": 0,
+        "counts": {
+          "low": 512,
+          "medium": 768,
+          "high": 1024
+        },
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readyMask": 15,
+        "geometryBytes": 73386564,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 224484,
+        "simplifiedTriangles": 184276,
+        "instanceBytes": 196608,
+        "groves": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "rejected": {
+          "water": 117,
+          "footprint": 49,
+          "crown": 634,
+          "support": 5
+        },
+        "bounds": {
+          "min": [
+            -38.41299385122669,
+            2.366322591234269,
+            -551.8676079650027
+          ],
+          "max": [
+            874.0994119079226,
+            30.764168334382394,
+            649.6003953776435
+          ]
+        },
+        "support": "actual-terrain-triangles",
+        "collision": "unchanged; scenery is not navigation authority"
+      },
+      "regionalHorizon": {
+        "status": "ready",
+        "error": "",
+        "triangles": 17152,
+        "bytes": 591924,
+        "drawCalls": 1,
+        "bounds": {
+          "min": [
+            1001.783935546875,
+            -0.6876552104949951,
+            -6474.30810546875
+          ],
+          "max": [
+            6301.78369140625,
+            1561.232421875,
+            5525.69189453125
+          ]
+        }
+      },
+      "camera": {
+        "position": [
+          25,
+          90,
+          90
+        ],
+        "target": [
+          25,
+          1,
+          25
+        ],
+        "yaw": 0,
+        "pitch": 0.630798
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "reducedActionabilityWaits": true,
+  "domActivatedControls": true,
+  "directCompositorCapture": true,
+  "quality": "low",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "renderScale": 50,
+  "environmentOnly": true,
+  "persistentCaptureProfile": true,
+  "extraCaptureTabsClosed": 1,
+  "graphicsMessages": [
+    "[.WebGL-0x4cc001cc800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4cc001cce00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4cc001cce00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4cc001cce00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "lastWorldEnvironment": {
+    "status": "ready",
+    "error": "",
+    "clock": "existing-persisted-village-clock",
+    "hour": 16,
+    "minute": 16,
+    "day": 0,
+    "weather": "clear",
+    "rain": 0,
+    "wetness": 0.046921635243828,
+    "daylight": 1,
+    "cloudVolume": [
+      64,
+      24,
+      64
+    ],
+    "cloudBytes": 98304,
+    "cloudSteps": 12,
+    "cloudBackend": "persistent-density",
+    "cloudFallbackReason": "",
+    "cloudDensityBuilds": 0,
+    "cloudDensityRestores": 1,
+    "materials": 163,
+    "materialProgramsPending": 0,
+    "surfaceWeather": "global-lighting-fallback",
+    "surfaceWeatherError": "",
+    "nativeAmbientFallback": false,
+    "cache": {
+      "available": true,
+      "hits": 1,
+      "misses": 0,
+      "writes": 0,
+      "invalid": 0,
+      "evicted": 0,
+      "bytes": 16565170,
+      "entries": 43,
+      "warning": ""
+    }
+  },
+  "villageEdge": {
+    "rocks": {
+      "status": "ready",
+      "error": "",
+      "placed": 4096,
+      "visible": 9,
+      "near": 0,
+      "far": 9,
+      "renderedRocks": 9,
+      "submittedRendererFrame": 60,
+      "drawCalls": 3,
+      "triangles": 6154
+    },
+    "forestFloor": {
+      "status": "ready",
+      "error": "",
+      "materials": 1,
+      "fieldBytes": 262144
+    },
+    "status": "ready",
+    "error": "",
+    "placementVersion": "ealdholt-solstice-woodland-v5-measured-village-edge",
+    "villageFootprint": {
+      "minX": -21.427578718051578,
+      "maxX": 82.40871298897653,
+      "minZ": -19.969437122002,
+      "maxZ": 77.13642795293566
+    },
+    "treesWithin20mOfVillage": 103,
+    "actors": 56287,
+    "shrubs": 8192,
+    "totalInstances": 64479,
+    "cells": 736,
+    "visibleActors": 3293,
+    "visibleTrees": 1438,
+    "visibleShrubs": 1855,
+    "renderedFarTrees": 1036,
+    "renderedFarShrubs": 1311,
+    "submittedRendererFrame": 60,
+    "detailCells": 2,
+    "sourceFallbackCells": 2,
+    "readyPrototypes": 15,
+    "readyCanopies": 0,
+    "canopyError": "",
+    "renderedCanopies": 0,
+    "nearPreparing": 2,
+    "levels": [
+      946,
+      0,
+      0,
+      2347
+    ],
+    "placementsBytes": 1547496,
+    "impostorBytes": 5242920,
+    "drawCalls": 12,
+    "species": [
+      3256,
+      7731,
+      6691,
+      2698,
+      5401,
+      4938,
+      2707,
+      6281,
+      5488,
+      1827,
+      4906,
+      4363,
+      2701,
+      2724,
+      2767
+    ],
+    "landmarks": [
+      {
+        "id": "western-fort",
+        "x": 103.5607681274414,
+        "y": 13.759013742907932,
+        "z": -810.3999977,
+        "yaw": 3.141592653589793,
+        "radius": 140,
+        "foundationDepth": 2
+      },
+      {
+        "id": "temple-ruins",
+        "x": 1931.7839352344893,
+        "y": 155.88363455891286,
+        "z": -690.3999977,
+        "yaw": 0.18,
+        "radius": 55,
+        "foundationDepth": 15.419561681606211
+      }
+    ],
+    "residentLimit": 3
+  },
+  "finishedAt": "2026-11-09T12:29:05.015Z"
+}

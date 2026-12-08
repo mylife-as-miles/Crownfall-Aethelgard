@@ -1,0 +1,10 @@
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/target.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/ref1_cathedral-a-12.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/ref2_cathedral-b-30.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/ref3_cathedral-b-52.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/X_full.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/Y_full.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/X_board.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/Y_board.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/X_pier.jpg
+/tmp/claude-0/-home-user-Crownfall/2f38c5dc-c320-5258-bcb2-d14ae31dbf95/scratchpad/wt-cathedral/docs/story/wyrdmark/judge/rounds/cathedral/AB-int_hero-t2c/Y_pier.jpg

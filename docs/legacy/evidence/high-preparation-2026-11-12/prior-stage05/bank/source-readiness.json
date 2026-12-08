@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "scope": "Frozen exact authored-bank material-lookup source readiness. Private CPU evidence, no browser/GPU/world image/device/performance claim. Root-owned actual and combined validations remain separate.",
+  "sourceCommit": "f43ae8b1ebfb8bbe12ea453cfa0148026a7d7d82",
+  "rootCherry": "f190f31330c6b356b321da15f7ff250de3c52c11",
+  "sourceFiles": [
+    {
+      "path": "docs/legacy/environment/RIVERSIDE_BANK_CONTACT.md",
+      "sha256": "014517051752bfdf1e152d0cec70b8268e1646bfe5a9fe62f4a90d8e63504886",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/environment-directional-cloud.gpu.test.ts",
+      "sha256": "7efd8de7d10170cd12d1f2c7ec43b4505ba7f3c7a820063783e189d10db5ea0e",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/river-valley.test.ts",
+      "sha256": "dd6b2072708adafbc5d1305dd2c725fcef498da95f33a71ba7aab6e16332c079",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/river-valley.ts",
+      "sha256": "1e7360a9c97398ba8bb26e6c90c80c2c0282b911d05e2c8fda360a6c6ebc89e5",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/river-valley.test.ts",
+      "sha256": "73e0e80378c5bdd43f16b4d0c33885a04d176483c5f31144c59de9c49e1afd2b",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/river-valley.ts",
+      "sha256": "b8525c0cd77cb3b46582f21f311d311ceaecb7597870d1c13ad720fedd214d65",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/authored-bank-knots.fixture.ts",
+      "sha256": "c16bae95ec51439063fc01b6b94f38196a6a5fc7ee7a227c2b0253324f3fd865",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/authored-bank-knots.test.ts",
+      "sha256": "603ef93a684b4ec5e3927fc8ee53a7230b6478771a75bf0cdd88d9b4c722d18e",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/authored-bank-knots.ts",
+      "sha256": "be144d03764f6afb48b5a59f207701c3236763922f06a937d84d7d7c8b988131",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/bank-material-diagnostics.test.ts",
+      "sha256": "ff4a378a71555e784a359d3b0478fc0b186dfe0bb6d8f0561d05fc06c6f72152",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/bank-material-diagnostics.ts",
+      "sha256": "75630f7b8cb90051bef8de39ad2e9a5e18c1a6be524b69752cca0ee74bd3ddc2",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/woodland-ground.test.ts",
+      "sha256": "d26d6f566de809db6282aca6459c6f72b1cfc4e736dfe4e6539d1ff73e9cb7e2",
+      "rootCherryBytesEqual": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/woodland-ground.ts",
+      "sha256": "a3b038bc919876c3237b75c59f8709f9e5dacc74ff3dc78d6a5d1fda13ea7a26",
+      "rootCherryBytesEqual": true
+    }
+  ],
+  "results": {
+    "focusedCpuPassed": 33,
+    "explicitGpuGateSkipped": 1,
+    "strictScopedTypecheck": "passed",
+    "oldUnchangedMaterialCpuTwin": "targeted exact-source regression fails; new source restored",
+    "gitDiffCheck": "passed",
+    "worktreeClean": true
+  },
+  "focusedCommand": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=1 shared/legacy/aethelgard/environment/authored-bank-knots.test.ts shared/legacy/aethelgard/environment/bank-material-diagnostics.test.ts shared/legacy/aethelgard/environment/bank-edge-surface.test.ts 'main game/src/legacy/aethelgard/river-valley.test.ts' main-game-vr/src/legacy/aethelgard/river-valley.test.ts 'main game/src/legacy/aethelgard/environment-directional-cloud.gpu.test.ts'",
+  "mandatoryGpuCommandForRoot": "CROWNFALL_VERIFY_DIRECTIONAL_CLOUD_GPU=1 node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=1 'main game/src/legacy/aethelgard/environment-directional-cloud.gpu.test.ts'",
+  "gpuFixtureScope": {
+    "previousPositiveVariantsPreserved": 22,
+    "genuineOldUnscopedControlsPreserved": 2,
+    "newRecorded54Variants": 2,
+    "totalExpectedPositiveVariants": 24,
+    "recordedKnots": 54,
+    "packedVectors": 41,
+    "packedFloatCount": 164,
+    "stageKnots": 2,
+    "lookupUniformVectors": 76,
+    "readback": "all packed/stage elements exact, signature equal",
+    "limitProof": "actual active-uniform vector upper bound <= min(224,device maximum), samplers <= min(16,device maximum)",
+    "notYetExecuted": true
+  },
+  "actualDrawDiagnosticContract": {
+    "reportVersion": "submitted-bank-program-v1",
+    "bankLookupVersion": ":authored-bank-knots-v1",
+    "requiredTrue": [
+      "bankAuthoredMarker",
+      "bankLookupVersionMatches",
+      "bankPackedCountMatches",
+      "bankUniformOwned"
+    ],
+    "bankSourceKnots": 54,
+    "expectedBankSourceKnots": 54,
+    "bankPackedVectors": 41,
+    "expectedBankPackedVectors": 41,
+    "bankUniformSignature": "actual bound packed-array bytes, all164Float32 incl padding",
+    "expectedBankUniformSignature": "directly current material owner crownfallRiverSurface.channelBankSignature",
+    "fixedReconstructionHashNotCanonical": true,
+    "preservePrior": [
+      "same actual main-draw/frame",
+      "linked",
+      "v5 identity",
+      "stage2 source ownership",
+      "map",
+      "floor ownership/guard",
+      "actual preset weather",
+      "High100/source proof"
+    ]
+  },
+  "physicalGeometry": "Original land edge stage minus6cm and nominal21.176cm intersection offset remain unchanged; western beach blend differs. No physical contact repair claim.",
+  "artifacts": [
+    {
+      "file": "scalar-audit.json",
+      "bytes": 5139,
+      "sha256": "d30c9a472b0a9571cd51e30cb424cb019f250672f0335bb998926b9b9285e3ea"
+    },
+    {
+      "file": "focused-cpu.log",
+      "bytes": 5342,
+      "sha256": "4597815c087e75f33206747793e774b7e9d300c18397abdd004420cc91e2f736"
+    },
+    {
+      "file": "old-source-negative-control.log",
+      "bytes": 1102,
+      "sha256": "6a2197885e0662c7dde86813ff10530367a63b22515d3f797de0a5f4d14df066"
+    },
+    {
+      "file": "scoped-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

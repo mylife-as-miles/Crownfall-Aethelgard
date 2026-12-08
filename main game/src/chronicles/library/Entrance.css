@@ -1,0 +1,195 @@
+/* The entrance to the Chronicles Library (LibraryEntrance.tsx): carved doors under a stone
+   lintel, a vaulted hall of bookcases lit lamp by lamp, the shelf asked for at its end. Only
+   transforms and opacity change from frame to frame; the art is SVG drawn in entrance-art.ts. */
+
+.ent {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Leaving never holds the archive's controls: the doors close over it while it is already live. */
+.ent--exit { pointer-events: none; }
+.ent-veil { position: absolute; inset: 0; background: #070504; }
+/* The still exit fades the reader's own ground away. */
+.ent--still .ent-veil { background: radial-gradient(ellipse 70% 60% at 50% 45%, #2a2016 0%, #18120c 60%, #0c0906 100%); }
+
+.ent-world { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; }
+.ent-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  background: radial-gradient(ellipse 50% 60% at 50% 46%, #1c130c 0%, #0a0705 70%);
+}
+.ent-view--front { background: none; }
+.ent-camera { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.ent-plane {
+  position: absolute;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ent-set { transform-style: preserve-3d; }
+
+/* Lamplight: every plane of a bay is shaded until its lamp is lit. */
+.ent-shade { position: absolute; inset: 0; background: #040201; opacity: .8; transition: opacity .55s ease-out; pointer-events: none; }
+.ent-plane.is-lit > .ent-shade { opacity: .06; }
+.ent-floor.is-lit > .ent-shade { opacity: .2; }
+
+/* Floor planes are laid out at half size: a red runner with gilt borders down a floor of stone squares. */
+.ent-floor {
+  background:
+    linear-gradient(90deg, #0000 calc(50% - 75px), #c79a4a50 calc(50% - 75px) calc(50% - 73.5px), #0000 calc(50% - 73.5px) calc(50% + 73.5px), #c79a4a50 calc(50% + 73.5px) calc(50% + 75px), #0000 calc(50% + 75px)),
+    linear-gradient(90deg, #0000 calc(50% - 93px), #9a7432 calc(50% - 93px) calc(50% - 89.5px), #4c1613 calc(50% - 89.5px) calc(50% + 89.5px), #9a7432 calc(50% + 89.5px) calc(50% + 93px), #0000 calc(50% + 93px)),
+    repeating-conic-gradient(#3d2f22 0 25%, #261c13 0 50%) 0 0 / 60px 60px;
+}
+.ent-end { box-shadow: 0 0 0 4000px #0a0705; }
+.ent-rose { background: radial-gradient(closest-side, #ffcf8a70, #ff9a4030 48%, #0000 76%); pointer-events: none; }
+
+/* Lamps: an amber lantern and the halo it throws, which flickers a little once lit. */
+.ent-halo, .ent-lantern { pointer-events: none; }
+.ent-halo {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffc77ac8, #ff9a4a4c 36%, #ff8a3a14 62%, #0000 82%);
+  opacity: 0; transition: opacity .4s ease-out;
+}
+.ent-halo.is-lit { opacity: 1; animation: ent-flicker 3.2s ease-in-out infinite; }
+.ent-halo.is-outside.is-lit { animation-duration: 2.6s; animation-delay: -1.1s; }
+@keyframes ent-flicker { 0%, 100% { opacity: 1; } 30% { opacity: .86; } 55% { opacity: 1; } 75% { opacity: .92; } }
+.ent-lamp-flame {
+  position: absolute; left: 22.5%; top: 30.5%; width: 55%; height: 47%;
+  background: radial-gradient(ellipse 50% 50% at 50% 55%, #fff6d6 0%, #ffcd6e 35%, #ff9a3a90 60%, #0000 80%);
+  opacity: 0; transition: opacity .3s ease-out;
+}
+.ent-lantern.is-lit .ent-lamp-flame { opacity: 1; }
+
+/* The front: the name on the frieze, the doors and the light at their seam. */
+.ent-lintel { display: grid; place-items: center; }
+.ent-lintel span {
+  padding-left: .3em;
+  font-family: "Geist Serif", Georgia, serif;
+  font-size: 34px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d8b465;
+  text-shadow: 0 -1px 0 #000d, 0 1px 0 #ffe2a03a, 0 0 22px #ffb45a2e;
+}
+.ent-door { position: absolute; transform-style: preserve-3d; }
+.ent-door-face, .ent-door-back { position: absolute; inset: 0; background-size: 100% 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ent-door-face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--swing, 0) * .55); }
+.ent-door-back { transform: rotateY(180deg) translateZ(22px); }
+.ent-door-edge {
+  position: absolute; top: 0; width: 22px; height: 100%;
+  background: linear-gradient(90deg, #160c05, #3c2514 50%, #160c05);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.ent-door-edge.is-left { left: calc(100% - 11px); transform: translateZ(-11px) rotateY(90deg); }
+.ent-door-edge.is-right { left: -11px; transform: translateZ(-11px) rotateY(-90deg); }
+.ent-seam {
+  pointer-events: none;
+  background: linear-gradient(90deg, #0000, #ffb45a60 30%, #ffe8c0 47%, #fff8e8 50%, #ffe8c0 53%, #ffb45a60 70%, #0000);
+  box-shadow: 0 0 46px 14px #ff9a3a40;
+}
+.ent-sill { pointer-events: none; background: linear-gradient(180deg, #0000, #ffd9a0e0 50%, #0000); box-shadow: 0 0 30px 6px #ff9a3a38; }
+
+/* Light from the doorway: a fan across the steps and a bloom. Screen space, over the scene. */
+.ent-spill, .ent-bloom { position: absolute; pointer-events: none; mix-blend-mode: screen; opacity: 0; }
+.ent-spill {
+  left: calc(50% - 560px); top: calc(50% + 428px); width: 1120px; height: 200px;
+  clip-path: polygon(27.7% 0, 72.3% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #ffc78acc, #ff9a4a40 55%, #0000);
+}
+.ent-bloom {
+  left: calc(50% - 700px); top: calc(50% - 520px); width: 1400px; height: 1200px;
+  background: radial-gradient(closest-side, #ffbe7a5c, #ff9a4a26 42%, #0000 78%);
+}
+.ent-dust { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; }
+.ent-dust span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff0cf 0%, #ffd49270 45%, #0000 72%);
+  transform: scale(2.4);
+  animation: ent-mote linear infinite;
+}
+@keyframes ent-mote {
+  0% { transform: translate3d(0, 0, 0) scale(2.4); opacity: 0; }
+  15% { opacity: .95; }
+  50% { transform: translate3d(var(--drift), -28px, 0) scale(2.4); }
+  85% { opacity: .75; }
+  100% { transform: translate3d(calc(var(--drift) * -.5), -64px, 0) scale(2.4); opacity: 0; }
+}
+
+/* The shelf asked for, on the end wall: a carved case with a brass plaque and its books. */
+/* The case's plane is laid out at twice its size (see place()); the case inside is zoomed to fill it. */
+.ent-case-plane > .ent-case { zoom: 2; }
+.ent-case {
+  display: flex; flex-direction: column; box-sizing: border-box;
+  padding: 0 26px;
+  background: linear-gradient(90deg, #22150a, #4a2f19 6%, #2e1d0f 50%, #4a2f19 94%, #22150a);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 0 0 2px #120a05, 0 40px 90px -10px #000;
+}
+.ent-case-crown {
+  position: relative; flex: none; height: 78px; margin: 0 -26px;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #6a4526 0, #4a2f19 18%, #2e1d0f 70%, #1a0f07 100%);
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 2px 0 #c08a5040, inset 0 -3px 0 #120a05;
+}
+.ent-plaque {
+  display: flex; align-items: center; gap: 12px;
+  padding: 7px 22px 7px 10px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f3d692 0%, #cfa65a 38%, #9c7432 58%, #dcb86c 100%);
+  box-shadow: 0 3px 6px #000b, inset 0 0 0 1px #6b4a18, inset 0 0 0 4px #f3d69240;
+  color: #2b1c0a;
+  font-family: "Geist Serif", Georgia, serif;
+  font-size: 26px;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #fbeac090;
+}
+.ent-plaque img { border-radius: 50%; box-shadow: 0 0 0 1px #6b4a18; }
+.ent-case-rows { flex: 1; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); padding-bottom: 30px; }
+.ent-case-row {
+  position: relative; display: flex; align-items: flex-end; overflow: hidden;
+  background: linear-gradient(180deg, #0b0704, #24170c);
+  border-bottom: 14px solid #5b3c22;
+  box-shadow: inset 0 14px 18px -8px #000, 0 1px 0 #a0764c66;
+}
+.ent-case-books { flex: none; display: flex; align-items: flex-end; gap: 3px; padding-left: 8px; transform-origin: 0 100%; }
+.ent-case-books .spine { flex: none; }
+.ent-bookend { flex: none; width: 30px; height: 62px; margin-left: 2px; background: #2a1c10; border-radius: 20px 3px 0 0; box-shadow: inset 4px 0 4px -2px #ffffff22, inset -5px 0 6px -2px #00000066; }
+
+.ent-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 78% 74% at 50% 48%, #0000 52%, #040201b8 100%); }
+.ent--still .ent-vignette { display: none; }
+.ent-skip {
+  position: absolute; left: 0; right: 0; bottom: max(3.4cqh, 18px); margin: 0;
+  display: flex; justify-content: center; align-items: center; gap: .7em;
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif;
+  font-size: max(.82cqw, 12px);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #cdb88f;
+  opacity: 0;
+  animation: ent-hint .5s ease .8s forwards;
+  pointer-events: none;
+}
+.ent--gentle .ent-skip { font-size: 18px; }
+@keyframes ent-hint { to { opacity: .7; } }
+
+/* The reader underneath while the entrance plays is styled inline by LibraryEntrance (opacity and
+   transforms on its own parts), and handed back untouched when the entrance ends. */
+
+/* The real-time hall (hall/LibraryHall.ts): its canvas fills the entrance over the veil. */
+.ent-hall { position: absolute; inset: 0; }
+.ent-hall-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

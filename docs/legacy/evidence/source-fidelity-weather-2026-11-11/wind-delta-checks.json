@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "46dbfb734b904f2fba61f50720d39ecb50dc1636",
+  "reviewedTestedCommit": "2b84b81306ca71e8608b13dc04b460efe8fc168b",
+  "gitTreesByteIdentical": true,
+  "treeSha1": "b5107c5e756fed20eff13e295bea38f88d18c1af",
+  "baselineFullChecks": "combined-checks.json",
+  "baselineFullSuiteSource": "410a5f1ebaca8301201c043d46e351bf247deb63",
+  "scope": "Only zero-wind shader guards and dynamic wind program keys changed after full combined suites. Reviewed/tested commit and integrated source have the exact same Git tree; both production builds/typechecks, sync and focused checks passed on that tree. No hardware or art acceptance.",
+  "focusedSummary": [
+    "ℹ tests 44",
+    "ℹ pass 44",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ duration_ms 9104.658769"
+  ],
+  "logs": {
+    "focused-tests.log": {
+      "bytes": 6218,
+      "source": "/workspace/scratch/wind-zero-fastpath-2026-11-11/focused-tests.log"
+    },
+    "desktop-build.log": {
+      "bytes": 28664,
+      "source": "/workspace/scratch/wind-zero-fastpath-2026-11-11/desktop-build.log"
+    },
+    "native-build.log": {
+      "bytes": 18649,
+      "source": "/workspace/scratch/wind-zero-fastpath-2026-11-11/native-build.log"
+    },
+    "sync.log": {
+      "bytes": 1690,
+      "source": "/workspace/scratch/wind-zero-fastpath-2026-11-11/sync.log"
+    },
+    "gpu-parity.log": {
+      "bytes": 1073,
+      "source": "/workspace/scratch/wind-zero-fastpath-2026-11-11/gpu-parity.log"
+    }
+  }
+}

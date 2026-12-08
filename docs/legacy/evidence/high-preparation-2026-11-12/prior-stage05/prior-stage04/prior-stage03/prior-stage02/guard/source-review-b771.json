@@ -1,0 +1,111 @@
+{
+  "pin": "b771c980e5ce54ea2d6e6cdaf1073feb25c6ef4d",
+  "scope": "Independent source and small pure-test review only",
+  "sourceReview": "Clear: no concrete source P1/P2 found. Full activation/measurement acceptance remains pending final exact-source dense CPU replay and central application/mirror checks.",
+  "independentChecks": {
+    "pass": 15,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 899.036661,
+    "prior239RegistryIdentitiesUnchanged": true,
+    "newRegistryEntries": 3,
+    "addon": {
+      "bytes": 98804,
+      "sha256": "3bcd07e9f86a1574e3ff139a37730f43fdbc91cff8f5e7e3a943ab612071cb0a"
+    }
+  },
+  "reviewed": [
+    "Watch presentation requires source/profile/paired allocation/person binding, certified exterior arrival, current routine patrol/dwell and current exact anchor plus all saved peer/whole swept-corridor clearance.",
+    "New patrolDwell is derived presentation metadata only; no journey/place/reservation/arrival/life occupation counters are written. Old sources/other residents keep existing holds.",
+    "Guard plan selects only the exact published body/library/addon/kit identity, preserves original body tracks and old hand-attached props on ordinary plans, and uses one actual spear on a unique helper.",
+    "Post-mixer leg correction derives sole supports from the real weighted shoe source and actual current rig pose; bounded two-bone rotations retain lengths/knee side and original actor/model/root position. Missing/unreachable or over12cm correction hides the body.",
+    "Base leg/helper TRS restores before each mixer call, preventing correction accumulation through cached/paused/cadence poses. Spear helper uses actual evaluated hand matrices and the published handoff overlap.",
+    "Only measured adjacent transitions from eligible phases may fade; cold, late, skipped/chained or already mixed stages cut to current clip. No skipped performance or activity completion is fabricated.",
+    "Cold paused initialization is a caller opt-in with zero delta and no fade, used only for an unpositioned qualified guard set. Ordinary paused owner calls remain unchanged.",
+    "ReducedMotion intentionally preserves the old representative-pose/time-ignore contract; correction uses actual evaluated action time. No exact authored requested phase is claimed in that comfort mode."
+  ],
+  "nativeAssetPath": {
+    "source": "preview-experience.ts passes BASE_URL/assets/legacy/environment/aethelgard/characters/",
+    "mirror": "scripts/sync-legacy-environment-assets.mjs recursively mirrors all canonical environment files, including addon folders; Native Vite startup/build invokes it.",
+    "isolatedGeneratedFileCurrentlyPresent": false,
+    "requiredBeforeBrowserClaim": "Central generated Native mirror must contain the additive GLB at matching98804bytes/SHA; Main-root CPU evidence alone does not prove Native browser fetch."
+  },
+  "pending": [
+    "Test/doc-only coldPaused+ReducedMotion case requested; production behavior intentionally preserved.",
+    "ONE independent nice19<=90s dense current-source CPU replay after author freezes final pin, no duplicate author run.",
+    "Old published measurement source hashes differ for both current crowd-residents and resident-actors modules; old proof is not final acceptance.",
+    "Dense replay covers sampled full skin/held prop/blends and one actual owner blend; real presenter cold/phase matrix remains separately tested, not represented as dense full presenter coverage.",
+    "Central both application types/builds/sync and actual scene/hardware remain open."
+  ],
+  "limits": [
+    "No heavy replay, browser/images, broad checks or application/source/save/asset edits by reviewer yet.",
+    "No9/10, visible guard motion, physical Quest, FPS or continuous collision proof."
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/guard-watch-dwell.ts",
+      "bytes": 8793,
+      "sha256": "137a5f82b691f30d3fe3671645e724394868ac17f8e5159ec3ecd820c68dc373"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/guard-watch-ik.ts",
+      "bytes": 1393,
+      "sha256": "aa3423b1fee8e609d67dd951a1dbc6e60cbeba045c522614e7b1f18eb8ab9ad3"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/guard-watch-transition.ts",
+      "bytes": 807,
+      "sha256": "844b770bc8b9e22bf293609e37ff882ab6b2b0720dbdea9d6d5bad9225c936e2"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/village-life-navigation.ts",
+      "bytes": 53640,
+      "sha256": "a924872f563ea6f3b93b2e1efd36965aaadae2f24e1a5ddb2257c23e7d2e4a18"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+      "bytes": 53299,
+      "sha256": "4bf644d9a6c4af42eed4c46f029a619ba999f5ebd60432aa495219178f361339"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+      "bytes": 39351,
+      "sha256": "a9430d18ee4f4a6055e996a260cfffb47c60b8ba939cbc3ab486d63ad83b7603"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main game/src/legacy/aethelgard/characters/crowd-residents.ts",
+      "bytes": 68661,
+      "sha256": "fcbda4dff7de5ca203507961a32a113b534ad58ac6dd4d83b41c18da67d054ae"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main-game-vr/src/legacy/aethelgard/characters/crowd-residents.ts",
+      "bytes": 69640,
+      "sha256": "35739979c9cb421eea88407ebfe1142a823794c297e4573576cc68c914d281af"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main game/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts",
+      "bytes": 5481,
+      "sha256": "0d037895c582d8ce47bd4c2ef1cb26c6926c80fb0ef651548d8f9d914db35e8a"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main-game-vr/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts",
+      "bytes": 5487,
+      "sha256": "9159a9715433b43458f1fef3c57d5e3b1b936adf84bf49237e720acbd3b48a20"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main game/src/legacy/aethelgard/resident-actors.ts",
+      "bytes": 38754,
+      "sha256": "8273c66d5bf5099b1087d9cee61db4636b23b693efd47ad1e48e3a936c525f67"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main-game-vr/src/legacy/aethelgard/resident-actors.ts",
+      "bytes": 38760,
+      "sha256": "4f2b511dd8bb8761831bb310e966757d5eb64d4181215c3b4a81844ca19dcd1a"
+    },
+    {
+      "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/pure-guard-source.log",
+      "bytes": 1943,
+      "sha256": "d00ff1470d961f00f8d00a9ee6de4bab2283c8f4c8b7d7271508ce6809bf7776"
+    }
+  ]
+}

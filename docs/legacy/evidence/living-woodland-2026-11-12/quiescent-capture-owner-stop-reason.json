@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-12T00:25:37.507487+00:00",
+  "sourceCommit": "3f83ceaaca7da881dcaa196c0f9edd284086fbca",
+  "scope": "Owner stops a quiescent stalled verification; no image accepted and no world/camera/pose/time input injected.",
+  "reason": "Reduced Motion completion does not schedule the follow-up optional-density admission pass; frame57 complete/clean, all primary owners settled, zero pending preparation,101qualified density IDs but no optional actor. Independent production regression requested.",
+  "progressSha256": "cd1327ff7179358631ee2e75b4a71d54a6bdf8d1072a6725c9cb0ded6d6e7abc",
+  "lastCanvasFrame": 57,
+  "gpu": {
+    "pending": false,
+    "submitted": 57,
+    "completed": 57,
+    "deferred": 1,
+    "failures": 0,
+    "preparationPolls": 1
+  },
+  "pump": {
+    "tasks": 2135,
+    "steps": 2460,
+    "gpuWaits": 0,
+    "timerPending": false,
+    "running": false,
+    "pending": false,
+    "active": true,
+    "allowed": true
+  },
+  "signal": "SIGTERM handled by the harness browser.close cleanup; no force kill."
+}

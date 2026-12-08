@@ -1,0 +1,238 @@
+# Article manifest. One article per line; fields separated by "|".
+# id|title|scope|category|subcategory|collection|label|spoiler|from|to|batch|brief
+# from/to: years relative to the Crownfall (negative = before the Fall); empty = no span.
+# batch: the writing batch that owns the article.
+aeth-overview|Aethelgard, the Blood-Throne|aethelgard|overview|nation|atlas|recorded|public|-480|33|A1|Hub. Quote the approved record verbatim under "Approved record". Land, the Seven, the Blood-Throne, the First-Born, where the realm stands in Year 33. Link every Great House.
+aeth-land|The Land of Aethelgard|aethelgard|geography|regions|atlas|recorded|public|||A2|Weir-Crags, fells, Deepwood, Barrow Downs, iron bogs, high moor, Fens, southern marches, the west bank; climate, harvests, settlement pattern (holds, halls, market towns).
+aeth-weir-crags|The Weir-Crags|aethelgard|geography|regions|atlas|recorded|public|||A2|Volcanic nesting escarpments; the Northern Rookery; who may climb; the villages below and what they pay.
+aeth-stanhyrst-barrow|Stanhyrst Barrow and the Barrow Downs|aethelgard|geography|settlements|atlas|recorded|public|-480|33|A2|The colossal stones, the barrow-hall, the Old Fire, pilgrimage to the Barrow-stones, the barley country.
+aeth-capital|The Capital of Aethelgard|aethelgard|geography|settlements|atlas|recorded|public|||A2|Unnamed. Walls, standing stones, falls, the Moot hall, the Muster grounds, quarters by blood-rank. Rebuilt after Year 12 (public record only).
+aeth-northern-marches|Holds of the Northern Marches|aethelgard|geography|settlements|atlas|recorded|public|||A2|Ealdholt under the fells, Hildmere Ford, Holtmere Market, Thornhallow: what each lives on, how they trade and quarrel. Village offices: reeve, elder, healer. No named Ealdholt people.
+aeth-fenfolk|The Fens and the Fenfolk|aethelgard|society|peoples|atlas|disputed|public|||A2|A people sworn to no house and owed nothing by any law. Eel-weirs, reed boats, their own reckoning of kin. Why the Rolls never held them; how houses use them as servants and guides.
+aeth-blood-throne|The Blood-Throne|aethelgard|politics|institutions|atlas|recorded|public|-480|33|A1|The old seat of the North-Ridge, held in common by the Seven since Year 1. The blooding oath. What "sharing" a throne means in practice; why each house reads it differently.
+aeth-high-seat|The High Seat and the King-upon-the-Cinder|aethelgard|politics|succession|atlas|disputed|adjacent|1|33|A1|The presiding place; the three holders of Years 1–12; why it has stood empty since; the ceremonial style. Year 12 in the public record's words only.
+aeth-moot-of-seven|The Moot of the Seven|aethelgard|politics|institutions|atlas|recorded|public|1|33|A1|Procedure, seals, the six-seal custom, who may speak, how the charges turn into vetoes (grain, roads, arms, rolls).
+aeth-stone-rolls|The Blood Registries|aethelgard|politics|law|atlas|recorded|public|-296|33|A1|The Stone Rolls at Thingstead: enrolment, wards, striking a name, forged entries, the clerks. How a line of text decides marriage, dwelling and testimony.
+aeth-blood-law|The Blood-Law|aethelgard|politics|law|laws|disputed|adjacent|-296|33|A1|The born, banner-folk, the unrecognized, un-cynn. Origins after the Kin-Strife. The reform proposed in Year 12 (public record) and why it has never been proposed again.
+aeth-house-sorn|House Sorn|aethelgard|houses|great-houses|atlas|disputed|adjacent|-480|33|A1|The eldest; wardens of the crags, then masters of the First-Born. The wyrm-geld. Withheld its seal in Year 12 (public record). Feared, needed, never thanked.
+aeth-house-stanhyrst|House Stanhyrst|aethelgard|houses|great-houses|atlas|recorded|adjacent|-480|33|A1|Barrow, Old Fire, grain. Oswyn's house; the cousin line since Year 12. Counts dues; hosts the pilgrimage.
+aeth-house-garmund|House Garmund|aethelgard|houses|great-houses|atlas|recorded|public|-480|33|A1|The armies. The Spearmoot, the levy rolls, the Marshalate; a war house that lost the sky to Sorn.
+aeth-house-ladwyn|House Ladwyn|aethelgard|houses|great-houses|atlas|recorded|public|-480|33|A1|The roads. Tolls, way-stations, news; the market towns; quarrels with Wardric over march roads.
+aeth-house-isenhald|House Isenhald|aethelgard|houses|great-houses|atlas|recorded|public|-480|33|A1|The weapons. Iron bogs, the Bloomery, debts owed by every house; who it arms in a quarrel among the Seven.
+aeth-house-bocland|House Bocland|aethelgard|houses|great-houses|atlas|recorded|public|-480|33|A1|Laws and the Rolls. Quiet power; the Keeper; accusations of bought entries; the house's own doubtful founding entry.
+aeth-house-wardric|House Wardric|aethelgard|houses|great-houses|atlas|recorded|public|-480|33|A1|The frontiers. Frostgate, the frost-wards, the passes; its banner houses; the cost of holding the Glass Winter line.
+aeth-lost-houses|The Lost Houses|aethelgard|houses|lost-houses|interregnum|disputed|public|-480|9|A1|From Twelve Hearth-Houses to Seven: Hengrave, Aescwine, Wulfrun (Kin-Strife); Eorlund (Year 0); Ceolmund (attainted Year 9, and whether justly). Who holds their lands.
+aeth-lesser-houses|Banner Houses and the Unrecognized|aethelgard|houses|lesser-houses|atlas|recorded|public|||A1|How a house is entered or refused; dues; what a banner house may and may not raise; the board-price. Ealdholt as the type of an unrecognized house.
+aeth-house-hildmere|House Hildmere|aethelgard|houses|lesser-houses|atlas|recorded|public|||A1|Frontier banner house at a cold ford; garrison, kennels, cattle; tests every new banner. Proposed as sworn to Wardric. Uses the repo's seat and temperament.
+aeth-first-born|The First-Born|aethelgard|arcana|first-born|atlas|disputed|public|-900|33|A2|Beasts as old as the mountains; the long sleep under the old order and the waking in Year 0; kinds and sizes; what villages remember. Rival accounts of why they slept.
+aeth-marrow-binding|The Marrow-Binding|aethelgard|arcana|bonding|atlas|disputed|public|3|33|A2|The Mearh-Gebind: the graft, the dual self, the shared death, graft rejection (ban-shame). What Sorn will not explain. Use of a shard as graft catalyst.
+aeth-vaer-kin|The Vaer-Kin and the Wyrm-Wards|aethelgard|society|class|atlas|recorded|public|3|33|A2|The bonded elite: who is chosen, training, marriage politics, how a bonded lord's vote weighs at the Moot.
+aeth-wyrm-geld|Rookeries and the Wyrm-Geld|aethelgard|economy|taxation|atlas|disputed|public|3|33|A2|What protection costs: cattle, grain, silver, hands. How the levy grew; who collects; villages that could not pay.
+aeth-un-mearod|The Un-mearod|aethelgard|society|class|atlas|testimony|public|3|33|A2|Riders who outlived their beasts. Stigma, law, livelihoods; one named survivor's account.
+aeth-kin-strife|The Kin-Strife|aethelgard|history|events|interregnum|disputed|public|-310|-296|A1|The fourteen-year house war before the Fall: causes, the three houses destroyed, the making of the Rolls and the Blood-Law afterwards.
+aeth-proclamation-of-the-crags|The Proclamation of the Crags|aethelgard|history|events|interregnum|disputed|public|3|3|A1|Year 3: Sorn announces it can master the First-Born. Rejoicing; first bonded riders; the questions no one asked.
+aeth-oswyn-of-stanhyrst|Oswyn of Stanhyrst|aethelgard|people|biographies|interregnum|recorded|adjacent|-25|12|A1|Biography from the public record only: grain-lord, war quartermaster, High Seat from Year 9, the reform, death in the Fall on the Capital. Reputation since: "the reckless lord".
+aeth-fall-on-the-capital|The Fall on the Capital|aethelgard|history|events|interregnum|recorded|adjacent|12|12|A1|Year 12, public record only: the northern bells, the First-Born, the deaths in the public account, and the proposed reform. Trace the vacancy and the later Board-Peace through their own records.
+aeth-reprisals|The Reprisals|aethelgard|history|events|interregnum|disputed|public|13|18|A1|Six years of accusation, execution and reprisal among the Seven; named incidents; why no house won; how it ended in the Board-Peace.
+aeth-aethelthryth-garmund|Aethelthryth Garmund, the War-Seat|aethelgard|people|biographies|interregnum|recorded|public|-30|4|A1|First holder of the High Seat (Years 1–4); held the realm together after the Fall; died of wounds after Vespreuil.
+aeth-leofric-bocland|Leofric Bocland|aethelgard|people|biographies|interregnum|disputed|public|-41|9|A1|High Seat Years 4–9; lawyer-king of the middle wars; the attainder of Ceolmund is his doing.
+aeth-seven-claims|The Seven Claims|aethelgard|politics|succession|atlas|disputed|public|33|33|A1|Year 33: each house's argument for the throne, set side by side; alliances; what each can withhold.
+aeth-levies-and-marshalate|Levies, Champions and the Marshalate|aethelgard|warfare|organization|atlas|recorded|public|||A2|Spear levies, house champions, shield companions, hounds; the Marshal; how riders sit outside the chain of command.
+aeth-frost-wards|The Frost-Wards|aethelgard|warfare|frontier|atlas|recorded|public|||A2|Pass garrisons, beacons, the march roads, winter service; relations with banner houses.
+aeth-national-muster|The National Muster of Aethelgard|aethelgard|gambit|practice|laws|recorded|public|19|33|A2|The yearly trials: who presents whom, the front rank, the galleries, clerks reading papers, knighting on the field. No protagonist; no named trial result.
+aeth-cyning-slieht|The Cyning-Slieht|aethelgard|gambit|law|laws|recorded|public|19|33|A2|The Gambit as Aethelgard keeps it: piece-right of the Seven, the lent queen, the board-price, the Wæl-Tafel; house quarrels settled on the board since the Board-Peace.
+aeth-barrow-church|The Old Fire and the Barrow Church|aethelgard|faith|religion|atlas|recorded|public|||A2|Barrow-rites grown into a church; the Old Fire at Stanhyrst; parish towers, candles, pilgrimage; what the church says of the First-Born.
+aeth-ban-sangers|Ban-Sangers and the Ealdsaga|aethelgard|culture|literature|atlas|recorded|public|||A2|Bone bards, alliterative memory as archive, mourning horns, the songs each house forbids.
+aeth-oath-law|Oath, Wyrd-Writ and the Kin-Slaying Suits|aethelgard|politics|law|laws|recorded|public|||A2|Oral oath law, fate-stone oaths, wergild; suits that turn on whether rider or beast began the act.
+aeth-economy|Grain, Roads and Iron|aethelgard|economy|trade|atlas|recorded|public|||A2|Barley, tolls, bog-iron, timber, wool, cattle, honey; dues in kind; what crosses to Vane and to Korvenia.
+aeth-daily-life|Hall, Hearth and Hold|aethelgard|society|daily-life|atlas|recorded|public|||A2|A year in a hold: work, food, feast days, betrothal, burial; how rank shows at table.
+aeth-languages|Old Aethel and High Drakonic|aethelgard|culture|language|atlas|recorded|public|||A2|From the Atlas: the dual, verb-second law speech, Marrowstaves, Skyscript, command as call and response.
+korv-overview|Korvenia, the Grand Duchy|korvenia|overview|nation|atlas|recorded|public|-402|33|K1|Hub. Quote the approved record verbatim. Eclipse, Archduke, bells, names, schools, houses, where the duchy stands in Year 33.
+korv-land|The Cliff City and the Duchy's Lands|korvenia|geography|regions|atlas|recorded|public|||K2|The capital on its cliffs, the falls, the black river, quarries, cloister hills, the fog-bound ridge, the Processional, Vespreuil.
+korv-eclipse|The Violet Eclipse|korvenia|arcana|phenomena|atlas|recorded|public|0|33|K1|What is seen: the fixed disc, the light, seasons under it, crops, sleep, what the bells are rung against. Observations only.
+korv-eclipse-explanations|Five Accounts of the Eclipse|korvenia|historiography|debates|contested|disputed|public|0|33|K1|Court doctrine (the Crown's shadow), Vaudrenne (a shard aloft), the abbeys (a door), Solforiz (a judgment), Kwind-09 (an optical fault). No account is endorsed.
+korv-veiled-archduke|The Veiled Archduke|korvenia|politics|offices|atlas|recorded|public|-398|33|K1|The office: powers, the veil, the two titles, the household, what the Archduke may not do without the Conclave.
+korv-veiled-succession|The Veiled Succession|korvenia|politics|succession|atlas|disputed|public|-371|33|K1|Inheritance of a title whose holder has no public name: confirmation by the Conclave, the sealed proof of blood, the two contested accessions (Years 17, 29).
+korv-the-veiling|The Veiling and the Grand Duchy|korvenia|history|events|interregnum|recorded|public|0|3|K1|First Ringing, the Archduke takes the veil (Year 2), the province becomes a Grand Duchy (Year 3).
+korv-archduke-closed-door|The Archduke of the Closed Door|korvenia|people|biographies|interregnum|disputed|public|-40|17|K1|The last viceroy and first sovereign duke; saviour or gaoler of the city.
+korv-conclave-of-masks|The Conclave of Masks|korvenia|politics|institutions|atlas|recorded|public|||K1|Assembly of noble personae: seating by bell number, registration of edicts, voting by token, factions.
+korv-true-names|True Names and the Name-Seal|korvenia|culture|customs|atlas|recorded|public|-121|33|K1|Why names are guarded; the nom-scel; naming a child; hook words; what theft of a name costs in law.
+korv-tarot-personae|Masks and Tarot Personae|korvenia|politics|law|atlas|recorded|public|||K1|The public legal persona; persona + office + bell number; masks as legal witness; inheritance and sale of a persona.
+korv-carillon|The Carillon|korvenia|arcana|institutions|atlas|recorded|public|0|33|K1|The ward-bell complex: towers, the hourly schedule, bell-time, counter-bell harmonics, what happens when a bell stops. The Cracked Hour (Year 31).
+korv-sonneurs|Sonneurs and Ringfoots|korvenia|society|professions|atlas|recorded|public|||K2|Bellkeepers and ward inspectors: recruitment, deafness, pay, pride, their strike that never was.
+korv-tithe-of-memory|The Tithe of Memory|korvenia|economy|taxation|atlas|disputed|public|5|33|K1|The levy: who pays, how it is taken, commutation to coin, the Tithier, what the state says it is for.
+korv-memory-trade|Souvenels and the Memory Trade|korvenia|economy|money|atlas|recorded|public|5|33|K2|Memory-tokens as collateral; Dravignac banking; memory debt in foreign trade; forgeries.
+korv-concoction|The Concoction and La Fêlure|korvenia|arcana|magic|atlas|recorded|public|0|33|K1|Blood-ink elixir, Virgin Ink, buvars; the porcelain-fracture corruption and its stages.
+korv-tribunals-of-fracture|The Tribunals of Fracture|korvenia|politics|law|laws|recorded|public|4|33|K1|Classing a person Lucid, Veiled or Fractured; consequences for name, property and voice; appeals.
+korv-four-schools|The Four Schools|korvenia|society|education|atlas|recorded|public|||K2|The academies and their rivalry; admission, patronage, the Archmagistra.
+korv-college-of-virgin-ink|The College of Virgin Ink|korvenia|society|education|atlas|recorded|public|||K2|Ink scholars and noctiscribes; licensing of buvars; its quarrel with the red hands.
+korv-orbe-vigil|The Orbe-Vigil|korvenia|society|education|atlas|recorded|public|0|33|K2|Ward observatory and eclipse study; astral marksmen; the annex lost in Year 7.
+korv-counter-bell-school|The Counter-Bell School|korvenia|society|education|atlas|recorded|public|||K2|Harmonics, saint-voix singers, the science of answering a bell; Vaudrenne patronage.
+korv-battery|The Battery|korvenia|warfare|organization|atlas|recorded|public|1|33|K2|Magisters of guns; powder and ward together; Morlaincourt patronage; its record in the wars.
+korv-army|The Ducal Army|korvenia|warfare|organization|atlas|recorded|public|||K2|Violet Fusiliers, Eclipse Cuirassiers, Astral Marksmen; recruitment by lane; why it fights best at home.
+korv-house-ombreval|House Ombreval|korvenia|houses|noble-houses|atlas|recorded|public|||K1|Quarries, cloister-estate, ceremony; uses the repo's seat and temperament.
+korv-house-vaudrenne|House Vaudrenne|korvenia|houses|noble-houses|atlas|recorded|public|||K1|Veiled scholars on the fog-bound ridge; the Commentaries; vows after every defeat.
+korv-house-morlaincourt|House Morlaincourt|korvenia|houses|noble-houses|atlas|recorded|public|1|33|K1|Powder and guns; a war fortune; despised and invited everywhere.
+korv-house-sevremont|House Sevremont|korvenia|houses|noble-houses|atlas|recorded|public|||K1|Glass, porcelain, masks; the house the Fêlure struck first; a divided line.
+korv-house-dravignac|House Dravignac|korvenia|houses|noble-houses|atlas|recorded|public|5|33|K1|Tithe-farmers and memory bankers; creditors of the court.
+korv-house-corvaille|House Corvaille|korvenia|houses|noble-houses|atlas|recorded|public|||K1|The black river, ferries, night messengers; the house that knows the dry lanes.
+korv-wet-and-dry-lanes|Wet Lanes and Dry Lanes|korvenia|society|class|atlas|disputed|public|0|33|K2|Ward coverage as the class line: who lives under the bells, who does not, and who decides.
+korv-red-hands|Red Hands and Bell-Killers|korvenia|society|crime|atlas|rumor|public|||K2|Unlicensed mixers and corruptors of wards; the law against them; why the poor shelter the first and fear the second.
+korv-secret-societies|The Cold Page, the Unrung and the Glass Processional|korvenia|society|secret-societies|contested|rumor|public|||K2|Three societies, what is said of each, what is proved.
+korv-shades|Shades|korvenia|society|professions|atlas|recorded|public|||K2|Street investigators of the occult; tolerated, unlicensed, indispensable; a working night.
+korv-vesper-schism|The Vesper Schism|korvenia|history|events|interregnum|disputed|public|-402|-398|K1|Bell-abbeys against scholastic colleges; why the Sovereign sent an Archduke.
+korv-night-of-hook-words|The Night of Hook Words|korvenia|history|events|interregnum|disputed|public|7|7|K1|Year 7: after the Audit of Vespers, named curses on Kwind officers whose handles were known. Reprisal or atrocity.
+korv-red-hour-riots|The Red Hour Riots|korvenia|history|events|interregnum|disputed|public|27|27|K1|Year 27: the lower city against the tithiers; the bells kept ringing; the settlement.
+korv-masque-scribes|Masque-Scribes and Korvenian Diplomacy|korvenia|diplomacy|embassies|atlas|recorded|public|||K2|The diplomatic corps, the legation at Vane, information control, the lie of record.
+korv-jeu-des-rois-morts|Le Jeu des Rois Morts|korvenia|gambit|ritual|laws|recorded|public|19|33|K2|The Gambit as liturgy: the Échiquier de Sang, officiants, whom the duchy musters, what is sung.
+korv-bell-abbeys|The Bell-Abbeys and the Sealed Liturgy|korvenia|faith|religion|atlas|recorded|public|-641|33|K2|The old abbeys, the cathedral, sealed liturgy, moonlight confession, sanctified singers.
+korv-wealth|Black Marble, Bronze and Ink|korvenia|economy|trade|atlas|recorded|public|||K2|What makes the duchy rich: stone, bell-metal, ink, glass, credit; what it must buy.
+korv-daily-life|Night Markets and the Dark Waltz|korvenia|culture|daily-life|atlas|recorded|public|||K2|Living under the eclipse: hours, food, lullabies, mourning, memorial gardens, the waltz.
+korv-languages|High Korvenic and Vesper-Cant|korvenia|culture|language|atlas|recorded|public|||K2|From the Atlas: avoidance of "I", noun classes, bell-time, memory evidentials, the cant.
+solf-overview|Solforiz, the Scorched Caliphate|solforiz|overview|nation|atlas|recorded|public|-455|33|S1|Hub. Quote the approved record verbatim. The pan, the Caliph and the Three Keys, Imams, navigators, rigs, water.
+solf-sulfur-pan|The Sulfur Pan|solforiz|geography|regions|atlas|recorded|public|0|33|S2|The glass floor of the dead sea; the Furnace Range, lava pools, eastern flats; travel and death on the pan.
+solf-sahir|The Sahir|solforiz|history|eras|interregnum|recorded|public|-641|0|S1|The inland sea before the Fall: sea-leagues, ports, leviathans, the Admiralty.
+solf-six-seconds|The Six Seconds|solforiz|history|events|interregnum|recorded|public|0|0|S1|The Sea-Boiling as Solforiz tells it: the fleets, the ports, the dead; the funeral line.
+solf-dry-harbours|The Dry Harbours|solforiz|geography|settlements|atlas|recorded|public|0|33|S2|Ports on cliffs above the pan: fortress cities, cistern terraces, stranded hulls built into walls.
+solf-capital|The Capital and the Furnace Gate|solforiz|geography|settlements|atlas|recorded|public|||S2|Unnamed. The road in, Qarathun's gate, the great engine, courts and courtyards.
+solf-ash-caliph|The Ash-Caliph|solforiz|politics|offices|atlas|recorded|public|2|33|S1|The office: temporal head, what he commands and what the Imams can stop.
+solf-three-keys|The Three Keys|solforiz|politics|succession|atlas|disputed|public|2|33|S1|Acclamation by Majlis, Diwan and Well-Trust; the three accessions and which key turned first each time.
+solf-oath-at-the-dry-harbour|The Oath at the Dry Harbour|solforiz|history|events|interregnum|recorded|public|2|2|S1|Year 2: admirals, engine clerics and well-keepers swear to one successor to the sea.
+solf-admiral-caliph|The Admiral-Caliph|solforiz|people|biographies|interregnum|disputed|public|-38|14|S1|First Ash-Caliph, Years 2–14: a fleet commander without a sea; wars, rigs, the Broken Water Oath.
+solf-ignition-imams|The Ignition Imams|solforiz|faith|clergy|atlas|recorded|public|0|33|S1|Clergy and engineers at once; training, ranks, the Imam of the First Engine.
+solf-majlis-of-ignition|The Majlis of Ignition|solforiz|politics|institutions|atlas|recorded|public|2|33|S1|The Imams in council; how nakhruq is declared; its quarrels with Caliph and Trust.
+solf-the-ignition|The Ignition|solforiz|faith|doctrine|atlas|recorded|public|0|33|S1|The engine faith: the five engine states, psalms, the fuel oath, burial on the pan.
+solf-sea-rememberers|Sea-Rememberers and Ash-Accepters|solforiz|faith|rival-interpretations|contested|disputed|public|0|33|S1|Two readings of the loss; where each is strong; what each wants from the shards.
+solf-navigators|The Navigators|solforiz|arcana|foresight|atlas|recorded|public|3|33|S1|The four-second sight: the dose, training, the House of Four Beats, burn-out and zaqir.
+solf-seen-and-mirage|Seen and Mirage in Law|solforiz|politics|law|laws|recorded|public|13|33|S1|Evidence, contracts and command built on a four-second certainty; the Seen Rolls.
+solf-fifth-second-heresy|The Fifth-Second Heresy|solforiz|history|events|interregnum|disputed|public|26|26|S1|Year 26: navigators who claimed a fifth second; the Mirage Trials; what the rigs lost.
+solf-ichor|Ichor-9|solforiz|arcana|resources|atlas|recorded|public|0|33|S2|The fuel: grades, the "9", refining with a shard as catalyst, burning, the dose.
+solf-leviathan-fields|The Leviathan Fields|solforiz|economy|resources|atlas|recorded|public|0|33|S2|Carcasses on the sea floor, the qatirah refineries, Sabbakh's hold, how long the carcasses will last.
+solf-iskhar|Iskhar: Water and the Ration|solforiz|economy|resources|atlas|recorded|public|0|33|S2|Wells, cisterns, the Diwan of Measures, ration seals, the water caravan oath.
+solf-ash-matriarchs|The Ash Matriarchs|solforiz|society|offices|atlas|recorded|public|2|33|S2|Senior women of the water lineages who hold the ration seals; their veto in famine.
+solf-cistern-gardens|Cistern Gardens and Shade-Courts|solforiz|economy|agriculture|atlas|recorded|public|||S2|Growing food on a dead sea: terraces, shade-cloth, wind-towers, salt-barley, ash-figs.
+solf-salt-road|The Salt Road|solforiz|geography|routes|atlas|recorded|public|-520|33|S2|A Sovereign Way that now moves: caravans, guides, tolls, the Burning (Year 10), the Passage (Year 21).
+solf-well-trust|The Well-Trust|solforiz|economy|trade|atlas|recorded|public|2|33|S2|Concession houses for water and fuel: how concessions are granted, pledged and fought over.
+solf-ziggurat-rigs|The Ziggurat-Rigs|solforiz|arcana|technology|atlas|recorded|public|3|33|S2|City-sized mobile fortresses: build, crew, engine, the Rig-Imam, the named rigs.
+solf-rolling-hosts|The Rolling Hosts|solforiz|warfare|doctrine|atlas|recorded|public|3|33|S2|Doctrine: rigs, fortress-rigs, outriders, scouts; four-beat command; water as the limit of every campaign.
+solf-siegecraft|Walls of Sulfur and Stone|solforiz|warfare|engineering|atlas|recorded|public|||S2|Fortress masonry and siegecraft: glacis, furnace gates, glass firewalls, sapping on the pan.
+solf-shurachrome|The Shurachrome|solforiz|warfare|caste|atlas|recorded|public|4|33|S2|Armoured zealots sworn to the Imams; chrome martyrs; a second army inside the first.
+solf-diwan-of-rig-lords|The Diwan of Rig-Lords|solforiz|politics|institutions|atlas|recorded|public|2|33|S1|Admiral lineages and commanders; sea ranks on dry land; rivalry with the Majlis.
+solf-house-qarathun|House Qarathun|solforiz|houses|lineages|atlas|recorded|public|||S1|Great House of the furnace gate; uses the repo's seat and temperament.
+solf-house-azhemar|House Azhemar|solforiz|houses|lineages|atlas|recorded|public|||S1|Well-keepers of the eastern flats; the Well Ledgers.
+solf-house-tarkhun|House Tarkhun|solforiz|houses|lineages|atlas|recorded|public|-455|33|S1|Admirals turned rig-lords; the Admiralty Logs.
+solf-house-sabbakh|House Sabbakh|solforiz|houses|lineages|atlas|recorded|public|0|33|S1|Refiners of the Leviathan Fields; the Ichor price; the Guttering happened in their works.
+solf-house-dhuraym|House Dhuraym|solforiz|houses|lineages|atlas|recorded|public|||S1|Caravan masters of the Salt Road.
+solf-house-nishaq|House Nishaq|solforiz|houses|lineages|atlas|recorded|public|3|33|S1|Glassmakers and patrons of the navigators.
+solf-three-admirals|The War of the Three Admirals|solforiz|history|events|interregnum|disputed|public|-455|-449|S1|Sea-lords against the Sovereign's fleet; the Admiralty Charter.
+solf-glassstorms|Glassstorms|solforiz|geography|climate|atlas|recorded|public|0|33|S2|Zajaj-Mawt: silica razor-storms, seasons, shelter knots, scouts, inverted-flame lanterns.
+solf-sahraq|The Sahraq|solforiz|historiography|mysteries|contested|disputed|public|||S2|Ruins on the sea floor older than the Admiralty: what gleaners bring up, who forbids digging, rival datings.
+solf-four-peoples|Rig-Born, Well-Born, Road-Born, Pan-Walkers|solforiz|society|class|atlas|recorded|public|0|33|S2|The four communities, marriage across them, who starves first.
+solf-qimar-al-malik|The Qimar al-Malik|solforiz|gambit|ritual|laws|recorded|public|19|33|S2|The Gambit as sovereign wager: the Mahraq, what a navigator may and may not say at the board, who is mustered.
+solf-daily-life|Courtyard, Clapper and Psalm|solforiz|culture|daily-life|atlas|recorded|public|||S2|Home, food, sea idioms without a sea, clapper signals, festivals.
+solf-kharzani|Kharzani and Ashstroke|solforiz|culture|language|atlas|recorded|public|||S2|From the Atlas: tri-roots, three vowels, Seen and Mirage, the script that survives sand.
+solf-lean-burn|The Lean Burn|solforiz|history|events|interregnum|disputed|public|29|33|S1|From the Guttering to Year 33: falling yields, shortened rations, parked rigs, the Walkout at Vane.
+kwind-overview|Kwind-09, the Kwind Zaibatsu|kwind-09|overview|nation|atlas|recorded|public|-512|33|W1|Hub. Quote the approved record verbatim. The Stack, the Board, the combines, Cloud-side and Sump-side, Sector 09.
+kwind-the-stack|The Stack|kwind-09|geography|regions|atlas|recorded|public|||W2|The vertical city tier by tier; lifts, rails, the Expressway, the Tailings, the river mouth.
+kwind-cloud-side|Cloud-Side|kwind-09|society|class|atlas|recorded|public|||W2|Life at altitude: air, light, euphemism, the fear of falling.
+kwind-sump-levels|The Sump-Levels|kwind-09|society|class|atlas|recorded|public|||W2|Life at and below the waterline: shifts, flooding, coil-rent, the markets in the tunnels.
+kwind-dock-nine|Dock Nine|kwind-09|geography|settlements|atlas|recorded|public|-377|33|W2|The old foundry harbour; Hoshino-Drake; the only gate that still opens outward.
+kwind-foundry-sector-09|Foundry Sector 09|kwind-09|historiography|mysteries|contested|disputed|public|-377|33|W1|The sealed sector: what is recorded, the two readings of "09", expeditions to the fog line, what the Board enters as NULL.
+kwind-nine-foundries|The Nine Imperial Foundries|kwind-09|history|eras|interregnum|recorded|public|-512|0|W1|The Foundry Coast under its governor: what each foundry made, the Foundry Office, the guild-ports.
+kwind-charter-of-shares|The Charter of Shares|kwind-09|history|events|interregnum|recorded|public|-190|-190|W1|190 BF: foundry-masters become heritable shareholders. The root of Board legitimacy.
+kwind-the-liquidation|The Liquidation|kwind-09|history|events|interregnum|disputed|public|0|2|W1|Event Zero to Year 2: blast doors locked, the governor liquidated, industrial orders become government.
+kwind-the-board|The Board|kwind-09|politics|institutions|atlas|recorded|public|1|33|W1|Nine seats, how a seat is held and lost, minutes, board-whispers, "every seat under contract".
+kwind-chairman-general|The Chairman-General|kwind-09|politics|offices|atlas|disputed|public|1|33|W1|The life-supported head: powers, the machinery, how often the holder has changed and how anyone would know.
+kwind-seat-nine|Seat Nine|kwind-09|politics|institutions|contested|disputed|public|0|33|W1|The empty chair of Sector 09 and its NULL vote; who profits from keeping it empty.
+kwind-charter-holders|Charter Holders|kwind-09|society|class|atlas|recorded|public|-190|33|W1|The share dynasties: inheritance, marriage by merger, dilution, disinheritance by audit.
+kwind-kanemura-lok|Kanemura-Lok|kwind-09|houses|combines|atlas|recorded|public|||W1|The exchange; two seats; old money; uses the repo's seat and temperament.
+kwind-takara-hui|Takara-Hui|kwind-09|houses|combines|atlas|recorded|public|||W1|Rail yards and field assets; treats the Muster as an audit.
+kwind-mizuhara-trent|Mizuhara-Trent|kwind-09|houses|combines|atlas|recorded|public|||W1|Boilers, pressure and the chit.
+kwind-shiraishi-cole|Shiraishi-Cole|kwind-09|houses|combines|atlas|recorded|public|||W1|Neural-valves, clinics, prosthetics.
+kwind-tsang-marlowe|Tsang-Marlowe|kwind-09|houses|combines|atlas|recorded|public|||W1|Audit and Ledgerline.
+kwind-hoshino-drake|Hoshino-Drake|kwind-09|houses|combines|atlas|recorded|public|||W1|Docks and shipping.
+kwind-ogawa-sterne|Ogawa-Sterne|kwind-09|houses|combines|atlas|recorded|public|||W1|Lifts and the Expressway.
+kwind-audit-office|The Audit Office and the Law of NULL|kwind-09|politics|law|laws|recorded|public|1|33|W1|Board-true, board-false, NULL: how a fact is made, and how responsibility is avoided without a lie.
+kwind-lift-law|Lift-Law and Altitude Credit|kwind-09|politics|law|laws|recorded|public|||W2|Height as property: entitlement, lift tolls, who may ride and how far.
+kwind-labour-contracts|Contracts, Debt and the Ledger|kwind-09|economy|labour|atlas|recorded|public|||W2|The labour contract, inherited debt, half-life slots, writeoff; a worker as an entry.
+kwind-money|Pressure-Chits, Gear-Scrip and Coil-Rent|kwind-09|economy|money|atlas|recorded|public|||W2|Energy-backed credit, machine-time paper, the rent on breath; a scrip-wind.
+kwind-neural-valves|Neural-Valves and Brass-Skin|kwind-09|arcana|technology|atlas|recorded|public|13|33|W2|Contract implants, prosthetic plating, ghost-lag and redline-fugue, the clinic.
+kwind-valve-runners|The Valve-Runners|kwind-09|politics|enforcement|atlas|recorded|public|1|33|W2|The Board's enforcers: remit, methods, the trench coat, who polices them.
+kwind-tier-examinations|Scholarship Seats and the Tier Examinations|kwind-09|society|education|atlas|recorded|public|||W2|The one ladder: who sits, who pays, what a scholarship owes afterwards.
+kwind-tierfall|Tierfall|kwind-09|society|class|atlas|recorded|public|||W2|Forced relocation downward: grounds, procedure, what a family loses floor by floor.
+kwind-ledger-ghosts|Ledger-Ghosts|kwind-09|society|class|contested|testimony|public|||W2|People struck from the record; how they live; one named account from the Ghost-Ledger.
+kwind-shift-bell-rising|The Shift-Bell Rising|kwind-09|history|events|interregnum|disputed|public|22|22|W1|Year 22: eleven days of stopped shifts; the Board's account and the Sump's.
+kwind-redline-accords|The Redline Accords|kwind-09|history|events|interregnum|disputed|public|23|23|W1|Year 23: what was conceded, what was not written down, how much still holds.
+kwind-hiss-saints|Hiss-Saints, Rail-Saints and Sump-Altars|kwind-09|faith|folklore|atlas|rumor|public|||W2|Organisers, folk heroes and the workers' memorials; a faith without a creed.
+kwind-coilkin-lodges|The Coilkin Lodges|kwind-09|society|labour-organisation|atlas|disputed|public|14|33|W2|Mutual aid, burial clubs, bargaining; legal as charities, watched as conspiracies.
+kwind-kuro-steam|Kuro-Steam, Slag and the River|kwind-09|economy|industry|atlas|recorded|public|||W2|Aether coal, smog, the Tailings, what the city puts into the River of Dead Kings and who complains.
+kwind-shard-research|Shard-Cells|kwind-09|arcana|technology|atlas|recorded|public|1|33|W2|Shards as computational substrate and collateral; accelerated research; the Dim Shifts.
+kwind-field-assets|Field Assets|kwind-09|warfare|organization|atlas|disputed|public|7|33|W2|Contracted soldiers and the heavily augmented; what Aethelgard calls Iren-Thralls; karoshi-overclock.
+kwind-security-doctrine|Security Doctrine|kwind-09|warfare|doctrine|atlas|recorded|public|||W2|War as cost control: columns, logistics by rail, write-down thresholds, why the Zaibatsu rarely holds ground.
+kwind-board-whispers|Board-Whispers|kwind-09|diplomacy|espionage|atlas|rumor|public|||W2|Industrial espionage between combines and against the other powers; handles against true names.
+kwind-k-gambit-09|Protocol K-GAMBIT.09|kwind-09|gambit|law|laws|recorded|public|19|33|W2|The Gambit as a numbered operation: the Giban-Grid, assets, referees, the arena audit, zero-royal.
+kwind-culture|Forge-Kabuki and the Port-Knell|kwind-09|culture|arts|atlas|recorded|public|||W2|Neon theatre, boiler-vows, the grid-wake, the kizu-cog, the death toll through shift sirens.
+kwind-languages|Kwind-Pidgin, Brass-Jargon and Ledgerline|kwind-09|culture|language|atlas|recorded|public|||W2|From the Atlas: status reports, the missing "I", RUN/LOG/QUEUE, the Sump's counter-register.
+kwind-a-sump-shift|A Sump Shift|kwind-09|society|daily-life|atlas|testimony|public|||W2|One working day below, told through a named worker's entries.
+kwind-dim-shifts|The Dim Shifts|kwind-09|history|events|interregnum|disputed|public|30|33|W1|Years 30–33: grid brown-outs, shortened pressure, lift stoppages, what the Board enters and what the Sump sees.
+shared-old-order|The Old Order|cross-kingdom|history|eras|interregnum|recorded|public|-641|0|X1|The Sovereignty: provinces, Assize, Ways, Common Imperial, what held it together. No explanation of the Crown.
+shared-high-sovereign|The High Sovereign|cross-kingdom|politics|offices|interregnum|disputed|public|-641|0|X1|The office and how each province addressed it. The last holder: no tomb, no acknowledged successor. No names, no fate.
+shared-sovereign-crown|The Sovereign Crown|cross-kingdom|arcana|crown|interregnum|disputed|public|-641|0|X1|An astral engine. What provinces recorded of it; four words for "crown"; nothing on how it worked.
+shared-four-provinces|The Four Provinces|cross-kingdom|geography|regions|interregnum|recorded|public|-600|0|X1|North-Ridge, Vesper See, Sahir Admiralty, Foundry Coast: charters, governors, what each owed.
+shared-unsealed-ages|The Unsealed Ages|cross-kingdom|history|eras|interregnum|disputed|public|-2000|-641|X1|Before the Crowning: thin sources, barrow-kings, bell-abbeys, sea-leagues, guild-ports; what cannot be known.
+shared-reckoning-the-years|Reckoning the Years|cross-kingdom|culture|calendar|interregnum|recorded|public|-641|33|X1|Crown Years, years of the Interregnum ("A.I."), BF; four numeral systems, one shared date.
+shared-crownfall|The Crownfall|cross-kingdom|history|events|interregnum|recorded|public|0|0|X1|Year 0 in four memories and four names. Effects as established. No cause.
+shared-crown-shards|The Crown-Shards|cross-kingdom|arcana|crown|interregnum|recorded|public|0|33|X1|Names in each tongue, the four uses, the belief that they were inexhaustible.
+shared-the-cinders|The Cinders|cross-kingdom|geography|regions|interregnum|recorded|public|0|33|X1|The shard-grounds: where they lie in general terms, gleaners, markers, why the Concord is named for them.
+shared-scavenger-wars|The Scavenger Wars|cross-kingdom|history|events|interregnum|recorded|public|1|12|X1|Overview of twelve years: phases, theatres, costs, why nobody won. Links every campaign.
+shared-the-gleaning|The Gleaning|cross-kingdom|history|campaigns|interregnum|disputed|public|1|1|X1|Year 1: the first rush; gleaner bands; the first killings.
+shared-war-of-the-dry-harbours|The War of the Dry Harbours|cross-kingdom|history|campaigns|interregnum|disputed|public|2|3|X1|Solforiz and Kwind-09 over stranded fleets and carcasses; the Stranded Fleet (Year 3).
+shared-raid-on-vespreuil|The Raid on Vespreuil|cross-kingdom|history|campaigns|contested|disputed|public|4|4|X1|The First Stoop to one side, the Silent Carillon to the other: convoy, bell-tower, the night after.
+shared-glass-winter|The Glass Winter|cross-kingdom|history|campaigns|contested|disputed|public|5|6|X1|The rig-host in Aethelgard's marches; the Raven Battle; the Broken Water Oath.
+shared-audit-of-vespers|The Audit of Vespers|cross-kingdom|history|campaigns|interregnum|disputed|public|7|7|X1|Valve-Runners take the Orbe-Vigil annex; bought memory; the answer in hook words.
+shared-iron-thrall-campaigns|The Iron-Thrall Campaigns|cross-kingdom|history|campaigns|interregnum|disputed|public|8|9|X1|Augmented columns up the river valley; riders against brass; the song.
+shared-burning-of-the-salt-road|The Burning of the Salt Road|cross-kingdom|history|campaigns|interregnum|disputed|public|10|10|X1|Korvenian batteries and Solforiz caravans; what burned.
+shared-thin-year|The Thin Year and the Cease of Arms|cross-kingdom|history|events|interregnum|recorded|public|11|12|X1|Famine, failed yields and a war that stopped without a treaty.
+shared-parley-years|The Parley Years|cross-kingdom|history|events|interregnum|recorded|public|13|18|X2|Six years of talks at Vane; interpreters; draft articles; near-collapses.
+shared-concord-of-cinders|The Concord of Cinders|cross-kingdom|diplomacy|treaties|interregnum|recorded|public|19|33|X2|The signing at Vane; who signed in what style; an uneasy armistice.
+shared-articles-of-the-concord|The Seven Articles|cross-kingdom|diplomacy|treaties|laws|recorded|public|19|33|X2|Article by article, with each nation's reading of the disputed words.
+shared-vane|Vane|cross-kingdom|geography|settlements|atlas|recorded|public|-520|33|X2|The spire and the enclave; never located beyond the approved sentence. Hall, legations, markets, law of the precinct.
+shared-four-legations|The Four Legations|cross-kingdom|diplomacy|embassies|atlas|recorded|public|19|33|X2|How each power keeps its house at Vane; the Walkout (Year 32).
+shared-sworn-tongues|The Sworn Tongues|cross-kingdom|society|professions|atlas|recorded|public|13|33|X2|The interpreters' college: oath, training, parallel texts, the price of a mistranslation.
+shared-free-companies|The Free Companies|cross-kingdom|warfare|mercenaries|atlas|recorded|public|12|33|X2|Multilingual mercenaries: veterans of four armies, contracts, escort work, the law they answer to.
+shared-kings-gambit|The King's Gambit|cross-kingdom|gambit|institution|laws|recorded|public|19|33|X2|Hub. Quote the three approved Laws records verbatim. Law, ritual, institution, experience. No reasons for the rules.
+shared-claim-muster-judgment|Claim, Muster, Judgment|cross-kingdom|gambit|procedure|laws|recorded|public|19|33|X2|How a claim is entered, answered, mustered and judged; the Register; what "the outcome decides the claim" covers.
+shared-arbiters|The Arbiters|cross-kingdom|gambit|offices|laws|disputed|public|19|33|X2|Who presides; the college at Vane (proposed); heralds and clerks; charges of partiality.
+shared-what-the-board-is-owed|What the Board Is Owed|cross-kingdom|gambit|stakes|contested|disputed|public|19|33|X2|Bout of honour, Muster conflict, sovereign claim; what becomes of the taken; where the nations will not agree.
+shared-origins-of-the-gambit|Origins of the Gambit|cross-kingdom|historiography|debates|contested|disputed|public|-641|19|X2|Five claims to its origin, with the evidence for and against each.
+shared-great-judgments|Great Judgments of the Concord|cross-kingdom|gambit|cases|laws|recorded|public|19|33|X2|The Salt Road Passage (21), the Twin Keys (24) and four lesser cases; result and aftermath.
+shared-knights-harrow|The Knight's Harrow|cross-kingdom|gambit|cases|laws|recorded|public|28|28|X3|The Lantern Fee claim of Year 28: one Reaver takes fifteen, eight levies raised, five given to the Mute King, a draw that settles nothing.
+shared-when-judgment-fails|When Judgment Fails|cross-kingdom|gambit|criticism|contested|disputed|public|19|33|X2|The board can only declare a victor: defiance, delay, re-litigation, and the cost to the levies.
+shared-river-of-dead-kings|The River of Dead Kings|cross-kingdom|geography|regions|atlas|disputed|public|-64|33|X2|The river and its name; the Suit of the Two Banks; the Iron-Thrall valley; what reaches the sea.
+shared-middle-ridge|The Middle Ridge|cross-kingdom|geography|regions|atlas|recorded|public|||X2|The wooded spine between the four: passes, hill people, shards found there, the Twin Keys.
+shared-roads-and-trade|Roads and Trade of the Concord|cross-kingdom|economy|trade|atlas|recorded|public|19|33|X2|The four open roads; what each power sells and must buy; marked caravans.
+shared-coin-chit-memory|Coin, Chit and Memory|cross-kingdom|economy|money|atlas|recorded|public|19|33|X2|Exchange between four moneys: silver and barley, souvenels, Ichor measures, pressure-chits.
+shared-unstable-shards|The Unstable Shards|cross-kingdom|arcana|crown|interregnum|recorded|public|29|33|X2|From the Guttering to now: four symptoms, four vocabularies, no agreed cause.
+shared-generation-without-the-old-order|The Generation Without the Old Order|cross-kingdom|society|generations|interregnum|recorded|public|0|33|X2|Adults born after the Fall: schooling, speech, what they believe about the Sovereign.
+shared-espionage|Espionage among the Four Powers|cross-kingdom|diplomacy|espionage|contested|rumor|public|12|33|X2|Bought memory, read rolls, counted water, copied ledgers; four services by reputation.
+shared-four-words-for-a-king|Four Words for a King|cross-kingdom|culture|language|atlas|recorded|public|||X2|From the Atlas's translation hazards: crown, shard, king, witness, sacrifice, death, time.
+shared-how-history-is-written|How the Four Powers Write History|cross-kingdom|historiography|debates|contested|disputed|public|||X1|Four historiographies and the Vane school; what each will not record.
+shared-five-scripts|Five Scripts|cross-kingdom|culture|language|atlas|recorded|public|13|19|X1|Bellhand, Ashstroke, Marrowstaves, Skyscript, Ledgerline: principle and why each survives.
+shared-older-than-the-crown|Older Than the Crown|cross-kingdom|historiography|mysteries|contested|disputed|public|||X1|Barrow-stones, the Sahraq, abbey crypts, the foundations under Foundry One: open questions, no answers.
+shared-failing-truce|The Failing Truce|cross-kingdom|history|events|interregnum|recorded|public|29|33|X2|Years 29–33: the second review due, the Walkout, defied judgments, four governments under strain.
+src-seven-that-remained|The Seven That Remained|aethelgard|historiography|sources|interregnum|disputed|adjacent|12|33|R1|The court chronicle of Aethelgard: compilers, redactions, what it omits by design.
+src-stone-rolls|The Stone Rolls|aethelgard|historiography|sources|interregnum|recorded|public|-296|33|R1|The registries as a historical source: reliability, erasures, how to read a struck name.
+src-barrow-roll|The Barrow Roll of Stanhyrst|aethelgard|historiography|sources|interregnum|testimony|public|-480|33|R1|House annals keyed to harvests; the oldest continuous northern record.
+src-crag-book|The Crag-Book|aethelgard|historiography|sources|contested|rumor|public|-480|33|R1|Sorn's rookery register, known only from extracts.
+src-tithier|The Tithier|korvenia|historiography|sources|interregnum|recorded|public|5|33|R1|The tithe register: exact on who and when, blank on what.
+src-carillon-daybooks|The Carillon Daybooks|korvenia|historiography|sources|interregnum|recorded|public|0|33|R1|Hourly bell logs; the best clock in the world and a poor witness.
+src-vaudrenne-commentaries|The Vaudrenne Commentaries|korvenia|historiography|sources|contested|testimony|public|0|33|R1|A noble house's critical history of its own duchy.
+src-ash-cylinders|The Ash Cylinders|solforiz|historiography|sources|interregnum|recorded|public|2|33|R1|Ritual and legal cylinders in Ashstroke; doctrine before chronology.
+src-seen-rolls|The Seen Rolls|solforiz|historiography|sources|interregnum|testimony|public|13|33|R1|Navigators' four-beat reports as evidence.
+src-well-ledgers|The Well Ledgers of Azhemar|solforiz|historiography|sources|interregnum|testimony|public|-238|33|R1|A water lineage's debts and deliveries across 271 years.
+src-admiralty-logs|The Admiralty Logs of the Sahir|solforiz|historiography|sources|interregnum|testimony|public|-449|0|R1|Partial logs of a fleet that has no sea.
+src-board-minutes|The Board Minutes|kwind-09|historiography|sources|interregnum|recorded|public|1|33|R1|The redacted issue; reading NULL as a historian.
+src-ghost-ledger|The Ghost-Ledger|kwind-09|historiography|sources|contested|testimony|public|14|33|R1|The Sump's counter-record of the struck-out.
+src-vane-register|The Vane Register|cross-kingdom|historiography|sources|laws|recorded|public|19|33|R1|Claims and judgments under the Concord.
+src-parallel-glosses|The Parallel Glosses|cross-kingdom|historiography|sources|interregnum|recorded|public|16|33|R1|The interpreters' four-language commentary.
+src-assize-fragments|The Assize Fragments|cross-kingdom|historiography|sources|contested|disputed|public|-520|0|R1|Surviving rolls of the Sovereign Assize and the fight over what they show.

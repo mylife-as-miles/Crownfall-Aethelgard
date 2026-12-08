@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-11T19:05:07.706135+00:00",
+  "reviewedCodeCommit": "4a6d8396b4e8f5799a967c653f9849ae12d92d0e",
+  "reviewedReadbackCommit": "52617f603358f724d7b914b8ddfa465a74e47c83",
+  "result": "clear",
+  "blockers": [],
+  "findings": [
+    "Source-owned callbacks remain unchanged. Each clone-owned SkinnedMesh chains its copied onAfterRender and records actual body renderer/camera/frame/source placement; disposal clears camera/frame references.",
+    "Existing actual resolver/site-motion/workstation qualification is reused before camera/crowd culling. A known source point or ready body cannot become a submitted resident by selection, pose update or aggregate counts.",
+    "The integrated normal renderer bracket completes drawDiagnostics.end/report before writing worldResidentFollow. The trace uses renderer.info.render.frame separately from renders+1; later normal renderFrames increment matches canvasFrame.",
+    "Canvas readback parses residentFollow/drawAttribution/regionalForest synchronously inside the existing renderFrames MutationObserver; wrong canvasFrame rejects. Later DOM metadata mutation cannot alter its already-captured evidence. No render or app internals are invoked by the extension.",
+    "Desktop all100 shared roster labels/IDs, ordinary Watch controls and raid/away wording are retained. Reduce Motion snaps equal target/camera translation; ordinary Follow uses elapsed time and held/unknown/pending sources do not move the camera.",
+    "Native retains the shared read-only availability semantics and actual eye-camera observation; no automatic head/camera or new hand UI added.",
+    "Life/store/navigation/site/roster files have no changes across reviewed integration. Later patrol integration remains separate and must retain its presentation.patrol field."
+  ],
+  "validation": [
+    {
+      "log": "root-4a6d839-integration-tests.log",
+      "tests": 93,
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "log": "root-52617f6-readback-tests.log",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "readOnly": true,
+  "noBrowserOrImages": true,
+  "limits": [
+    "Unit/CPU review only; actual skinned submission in a real captured canvas remains to be observed by root.",
+    "Submission identity does not prove unobscured pixels.",
+    "No Native hardware or100-drawn-body assertion."
+  ],
+  "sourceIdentities": [
+    {
+      "path": "docs/legacy/characters/RESIDENT_LIVES.md",
+      "bytes": 16297,
+      "sha256": "543e5a28bc0702de664bee7e79d5de4f45aa606e447aa6b7ecce39753b3ddb97",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/characters/crowd-residents.ts",
+      "bytes": 62313,
+      "sha256": "60c937ae7e230ec8911d66e3654deb9b70d4823b80cd20c9dae80a1f5702fda6",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/ObserverHud.tsx",
+      "bytes": 36789,
+      "sha256": "09bcc2abdbd4ad701a97f277fc3c23cbb015c07ca530857cb5d0226c19dbf1e5",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/ResidentWatchList.test.tsx",
+      "bytes": 3198,
+      "sha256": "409ea52291cc1c067c244302de90374ae5cb8b8fd5b0b8e6423314d808423aa2",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/ResidentWatchList.tsx",
+      "bytes": 1673,
+      "sha256": "b752c9cb7e51bb579cf9f3a5d03033236568fffee39d02727b483ceeee5ee0da",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/resident-follow-camera.test.ts",
+      "bytes": 2605,
+      "sha256": "4873995e31371aff80966000cce23589d129b26485b8f819c305216d72d071ae",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/resident-follow-camera.ts",
+      "bytes": 1380,
+      "sha256": "8d1dcbe6812ed559a06c28cce849ea21bddafae1402f53f8b3b52c76e8c288ad",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/resident-follow-trace.test.ts",
+      "bytes": 2266,
+      "sha256": "c870714f721d05e68a5ff9910da0b94c8f0df539fa3923ef6e0b179ab633287a",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/observer/resident-follow-trace.ts",
+      "bytes": 1331,
+      "sha256": "58770baf0a8471da356d7e16a5c86ea6e878695487d02149c0c57c79656435ba",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/resident-actors.test.ts",
+      "bytes": 28992,
+      "sha256": "275f4052d7370953c99434fad3afc8d60e08d8ba3973d0c33767e48b85f68747",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/resident-actors.ts",
+      "bytes": 38382,
+      "sha256": "c9188c38963bc46a291a9e2629dab2ed701b523d391ec89df3214568b7bfe55d",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/village-population-view.test.ts",
+      "bytes": 18271,
+      "sha256": "bdc961fae450a2b82b15d07a4dee0211df539718796e7e5472d5413da33fdbe4",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/village-population-view.ts",
+      "bytes": 24174,
+      "sha256": "35652c75b2eea9a22c8c935403add78ae34d44d3cc1c901b5fcfca02b972513b",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/village-view.ts",
+      "bytes": 146402,
+      "sha256": "d4f4ffdf89b74b78b07c9f30807c90f11421ee13da72950565a6a1268e84002a",
+      "sameAsFrozen": false
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/characters/crowd-residents.ts",
+      "bytes": 63292,
+      "sha256": "bbed010a633166d6a7544d424aa79a1aa85ef19921397f29a0daee372375701f",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/resident-actors.test.ts",
+      "bytes": 28998,
+      "sha256": "ba344beb5991b252b2bd2f02d25e8a5a68e0a2bed1204999d88ede9a0ce1b252",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/resident-actors.ts",
+      "bytes": 38388,
+      "sha256": "bf09c958f0b4ce109d5cfc066d3ea4d2b9ecddef246647363cdea5b374bfa306",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/village-population-view.test.ts",
+      "bytes": 17821,
+      "sha256": "c502963f4513e5f3ae6f98160b63b3c66596d545d4f4351381e2fe7370a51d57",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/village-population-view.ts",
+      "bytes": 23866,
+      "sha256": "d409d9097a6c25e146bed785c9aceee6a591b84655b48dc8591b3eab2d5183ac",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/characters/village-resident-availability.test.ts",
+      "bytes": 9153,
+      "sha256": "51d21ebc3a2081e7f510392a0d3ae16b510ccd88f7d09155a00300e395ec5dd9",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/characters/village-resident-availability.ts",
+      "bytes": 3786,
+      "sha256": "10824e283887db58289a410f0821af7a5a8abe24b2b51583404251d0e53ecae5",
+      "sameAsFrozen": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/observer/resident-watch.ts",
+      "bytes": 1687,
+      "sha256": "1999f44e8a9259478ada37a7233ec09eaeef161fd5ffbe6bc7b166dfa13e393c",
+      "sameAsFrozen": true
+    }
+  ]
+}

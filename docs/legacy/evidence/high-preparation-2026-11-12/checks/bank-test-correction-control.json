@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "85a697d36ec83b8e92c33126f28b9d45414080cf",
+  "scope": "Two test-only corrections. Production remains exact f43 source; no browser/GPU/world/image/asset/profile operations. All remainder assertions in the long valley twin body execute, unskipped.",
+  "changedFiles": [
+    {
+      "path": "shared/legacy/aethelgard/environment/woodland-ground.test.ts",
+      "sha256": "9659bd513d46e69934b89ff4e1f4d5e1bcee8872cc15b2c29f4209b3663e7663"
+    },
+    {
+      "path": "shared/legacy/tests/river-surface.test.ts",
+      "sha256": "ac0cf2703131768b872b8f02be6a5988e94e1dc3d862301f83844fcc3c1113af"
+    }
+  ],
+  "baselineCommit": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "baselineModuleSha256": "1c88bd24f28995d882c8524bc2babe28dcdb56cecdba359e158edc549b0e8e0c",
+  "currentModuleSha256": "a3b038bc919876c3237b75c59f8709f9e5dacc74ff3dc78d6a5d1fda13ea7a26",
+  "unchangedProductionRegions": {
+    "bandConstants": {
+      "sha256": "d97449809c6f16f66d164a47b2ee46cda7e5a95dac614c322938f79c98039cc6",
+      "baselineAndCurrentEqual": true
+    },
+    "widthAndGroundFunctions": {
+      "sha256": "9546a3ac571f73128ca4f3e2fbe8daa2a8f134b1d4e5c1c6e8425d46ef39106c",
+      "baselineAndCurrentEqual": true
+    }
+  },
+  "baselineOriginalTest": "Fails exact original v4 outer-bank width assertion with unchanged e1f module; retained negative log.",
+  "correctedTestOnBaseline": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "correctedFrozenFocused": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "expectedV5PhysicalWidthsMetres": {
+    "innerNeutral": 0.2275,
+    "outerNeutral": 1.17,
+    "outerHighField": 2.07,
+    "outerLowField": 0.27,
+    "maximumOuterSlopeAddition": 1.2,
+    "innerHighFieldMuddyBreak": 1.5025
+  },
+  "uniformAssertionCorrection": "Explicit bank/meadow dispatch compares packed exposure and original packed bank positions separately, plus unchanged stage data, existing source-contact marker and exact-knot live key. All prior shader/map/canopy/weights/idempotency checks remain.",
+  "restorationByteIdentical": true,
+  "worktreeClean": true,
+  "targetedCommand": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=1 --test-name-pattern '^valley twin v5:|explicit bank/meadow|photo RGB survives|source palette classification|derivative filtering|legacy river wetness|optional actual grass|verified grass physical|explicit woodland' shared/legacy/aethelgard/environment/woodland-ground.test.ts shared/legacy/tests/river-surface.test.ts",
+  "artifacts": [
+    {
+      "path": "baseline-original-v4-failure.log",
+      "sha256": "84e1cb2e70d8a11fc753e78007a05bbd0bba6b8e785a28a29a53a4b2a6dd03ac"
+    },
+    {
+      "path": "baseline-original-v4-failure.json",
+      "sha256": "37f4cb05e4a877669373750359baa6e0106e65083a00ea10b0b899386650d527"
+    },
+    {
+      "path": "corrected-v5-on-baseline.log",
+      "sha256": "8276ac4fd29858a36234d79737b97e84c7e35cb3527853aeaa137c9ab42ce230"
+    },
+    {
+      "path": "corrected-frozen-targeted.log",
+      "sha256": "00d80854901d3d6d9254e0f2096db3ecc6a4fc4aaf4da31ab20574ee62350c1e"
+    }
+  ],
+  "correctedBaselineCommand": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=1 --test-name-pattern '^valley twin v5:' shared/legacy/aethelgard/environment/woodland-ground.test.ts"
+}

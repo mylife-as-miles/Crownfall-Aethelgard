@@ -1,0 +1,1289 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-11T21:33:44.879Z",
+  "sourceCommit": "cd9ce5a9b91b691052b1c659dd0f4bb315847907",
+  "url": "http://127.0.0.1:4192/?ealdholt-house=1&ealdholtWorldTrace=1",
+  "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+  "browserLaunched": true,
+  "browserClosed": true,
+  "preferencesMode": "preserved-visible-Low50",
+  "quality": "low",
+  "renderScale": 50,
+  "reducedMotion": "OS reduce",
+  "sourcePins": {
+    "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "desktopSite": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "questSite": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+    "manifest": "0f2f6a6d8227011cf8af6167d916fdf7cdcdd44113faf65d78d360cc050446ee",
+    "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+    "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+    "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+  },
+  "uiActions": [
+    {
+      "label": "Settings tab",
+      "selector": "[role=\"tab\"][aria-label=\"Settings\"]",
+      "at": "2026-11-11T21:33:58.930Z"
+    },
+    {
+      "label": "Video settings",
+      "selector": ".settings-grid button[aria-label=\"Video\"]",
+      "at": "2026-11-11T21:33:58.971Z"
+    },
+    {
+      "label": "Back from Video settings",
+      "selector": ".settings-footer-button[aria-label=\"Back\"]",
+      "at": "2026-11-11T21:33:59.049Z"
+    },
+    {
+      "label": "Home tab",
+      "selector": "[role=\"tab\"][aria-label=\"Home\"]",
+      "at": "2026-11-11T21:33:59.116Z"
+    },
+    {
+      "label": "My Legacy",
+      "selector": ".home-tile[data-home-slot=\"feature\"][aria-label=\"My Legacy\"]",
+      "at": "2026-11-11T21:33:59.149Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T21:36:19.476Z"
+    },
+    {
+      "label": "Views",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"views\"]",
+      "at": "2026-11-11T21:36:40.806Z"
+    },
+    {
+      "label": "Well before acceleration",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-view=\"well\"]",
+      "at": "2026-11-11T21:37:02.265Z"
+    },
+    {
+      "label": "Ordinary16× toward next actual patrol period",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"16\"]",
+      "at": "2026-11-11T21:40:48.632Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T21:41:21.071Z"
+    },
+    {
+      "label": "Watch",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"watch\"]",
+      "at": "2026-11-11T21:42:03.220Z"
+    }
+  ],
+  "stages": [
+    {
+      "label": "launch-exact-preserved-task-profile",
+      "at": "2026-11-11T21:33:45.693Z"
+    },
+    {
+      "label": "read-only-preserved-profile-identity",
+      "at": "2026-11-11T21:33:47.663Z"
+    },
+    {
+      "label": "ordinary-menu",
+      "at": "2026-11-11T21:33:47.835Z"
+    },
+    {
+      "label": "verify-existing-visible-video-preferences",
+      "at": "2026-11-11T21:33:58.880Z"
+    },
+    {
+      "label": "normal-inherited-entry",
+      "at": "2026-11-11T21:33:59.151Z"
+    },
+    {
+      "label": "reach13-to16-through-preserved-clock",
+      "at": "2026-11-11T21:37:18.766Z"
+    },
+    {
+      "label": "preserved-offset-deferred-catchup",
+      "at": "2026-11-11T21:37:18.769Z"
+    },
+    {
+      "label": "preserved-offset-deferred-catchup",
+      "at": "2026-11-11T21:41:21.088Z"
+    },
+    {
+      "label": "all100-Watch-and-real-moving-patrol",
+      "at": "2026-11-11T21:42:03.121Z"
+    }
+  ],
+  "attempts": [],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x262401241e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2624001b8200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2624001b8200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2624001b8200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "limits": "Actual Desktop software-rendered canvas submission and source movement only. Reduce Motion can hold animation cadence; no walking-cycle, unobscured-pixel,100-drawn-body or Quest hardware claim.",
+  "servedSourceBefore": {
+    "commit": "cd9ce5a9b91b691052b1c659dd0f4bb315847907",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "adb0db1bd1811cb8dcaff82408d949ad2cdb5be050782c5462dc1f2d20b956ef",
+        "transformedBytesSha256": "143c2bf2091d759feac8ae1f0d39971f4f05952dc16b9942cef695ac5929c2db",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "b1b83bc623b6f971dca28040d68ecbc1fed9d448cce8d4870314538ce87a1595",
+        "transformedBytesSha256": "43de078805092886dbd9ea0c6a601b9e073356964bb95374ba7c2355d5e98c83",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "canvasHelper": {
+    "path": "/workspace/Crownfall-resident-lives/main game/scripts/actual-world-canvas-readback.mjs",
+    "sha256": "a4afccb4116c475defe9749d733c5dadf635a1309afe1bc27ec34fa890aa136a"
+  },
+  "ownerMarkerSha256": "a2018bb3ceb64217998a8787aa5927755a6f7b2fce21c7b6c425fdaca7efc37c",
+  "stage": "all100-Watch-and-real-moving-patrol",
+  "priorContinuationIdentity": {
+    "populationSha256": "289e1675662940ebe8d075d32d1f9d6fa49830e0dfc07e1da9bb6c683bbc7904",
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 1608.59375,
+        "journeyCount": 100
+      }
+    ],
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "generation": 1443,
+    "offsetMilliseconds": 5124396
+  },
+  "resumePreflight": {
+    "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "populationKeySha256": "b621e4d97089641e6e749788feb29033db480284c87d465a1958b6e1c326b1fb",
+    "populationBytes": 1134603,
+    "populationSha256": "289e1675662940ebe8d075d32d1f9d6fa49830e0dfc07e1da9bb6c683bbc7904",
+    "observerSha256": "cd4e0de7bb6762c3c987d7c156107b4a7da6c68e9af55fec1a739cb21944ade2",
+    "offsetMilliseconds": 5124396,
+    "speed": 1,
+    "generation": 1443,
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 1608.59375,
+        "journeyCount": 100
+      }
+    ],
+    "allStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0,
+    "blankRequests": [
+      {
+        "url": "http://127.0.0.1:4192/__crownfall_readonly_resume_preflight",
+        "navigation": true
+      }
+    ]
+  },
+  "lastState": {
+    "step": "village",
+    "busy": "false",
+    "drawer": "watch",
+    "modelReady": "true",
+    "modelProfile": "desktop",
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "populationStatus": "ready",
+    "populationError": "",
+    "registered": 100,
+    "renderFrames": 60,
+    "selectedView": "well",
+    "reducedMotion": true,
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 15,
+      "minute": 36,
+      "day": 2,
+      "weather": "clear",
+      "rain": 0,
+      "wetness": 0.211744110016017,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudLayout": "density-occurrence-rg8-v3",
+      "cloudBytes": 196608,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 0,
+      "cloudOffset": [
+        0,
+        0
+      ],
+      "windStrength": 0,
+      "windDirection": [
+        0.8433310282826192,
+        0.5373944331082898
+      ],
+      "windProgramsReady": 117,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 117,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 83,
+      "activeWindReadyMaterialSlots": 83,
+      "materials": 226,
+      "materialProgramsPending": 0,
+      "surfaceWeather": "wind-only-lighting-fallback",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 34499507,
+        "entries": 93,
+        "warning": ""
+      }
+    },
+    "observation": {
+      "mode": "forward-projection",
+      "requestedMilliseconds": 13121745,
+      "completedMilliseconds": 13121745,
+      "pendingMilliseconds": 0,
+      "millisecondsPerWorldMinute": 4000
+    },
+    "pump": {
+      "tasks": 703,
+      "slices": 785,
+      "notifications": 98,
+      "cancellations": 0,
+      "taskPending": false,
+      "maximumSliceMilliseconds": 112.69999999552965,
+      "error": ""
+    },
+    "trace": {
+      "version": "selected-resident-submission-v1",
+      "residentId": null,
+      "body": null,
+      "reason": null,
+      "sourcePosition": null,
+      "bodyReady": false,
+      "rendererFrame": 114,
+      "canvasFrame": 60,
+      "availabilityFrame": null,
+      "submittedResidentId": null,
+      "submittedFrame": null,
+      "submissionCamera": null
+    },
+    "gpu": {
+      "pending": true,
+      "submitted": 60,
+      "completed": 59,
+      "deferred": 7,
+      "failures": 0,
+      "preparationPolls": 7
+    },
+    "webgl": [],
+    "candidates": [
+      {
+        "id": "ealdholt-spearman-husband",
+        "presentation": {
+          "activity": "Rests indoors.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": [
+            45.0491688761122,
+            1.0428843307476738,
+            15.650213460615788
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3751,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-garrison-spearman",
+        "presentation": {
+          "activity": "Rests indoors.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 934.4050915825956,
+          "sourcePlacePresentable": false
+        }
+      }
+    ],
+    "watch": [
+      {
+        "id": "ealdholt-village-smith",
+        "label": "Village smith"
+      },
+      {
+        "id": "ealdholt-smithy-spinner",
+        "label": "Spinner and dyer"
+      },
+      {
+        "id": "ealdholt-smithy-child",
+        "label": "Household child"
+      },
+      {
+        "id": "ealdholt-smithy-elder",
+        "label": "Household elder"
+      },
+      {
+        "id": "ealdholt-house-steward",
+        "label": "House steward"
+      },
+      {
+        "id": "ealdholt-hall-cook",
+        "label": "Hall cook"
+      },
+      {
+        "id": "ealdholt-hall-page",
+        "label": "Hall page"
+      },
+      {
+        "id": "ealdholt-hall-elder",
+        "label": "Elder of the hall"
+      },
+      {
+        "id": "ealdholt-hall-groom",
+        "label": "Hall groom"
+      },
+      {
+        "id": "ealdholt-house-messenger",
+        "label": "House messenger"
+      },
+      {
+        "id": "ealdholt-village-reeve",
+        "label": "Village reeve"
+      },
+      {
+        "id": "ealdholt-dairy-keeper",
+        "label": "Dairy keeper"
+      },
+      {
+        "id": "ealdholt-reeve-elder-son",
+        "label": "Reeve's elder son"
+      },
+      {
+        "id": "ealdholt-reeve-daughter",
+        "label": "Reeve's daughter"
+      },
+      {
+        "id": "ealdholt-reeve-younger-son",
+        "label": "Reeve's younger son"
+      },
+      {
+        "id": "ealdholt-parish-priest",
+        "label": "Parish priest"
+      },
+      {
+        "id": "ealdholt-church-keeper",
+        "label": "Church-house keeper"
+      },
+      {
+        "id": "ealdholt-church-ward",
+        "label": "Church ward"
+      },
+      {
+        "id": "ealdholt-parish-clerk",
+        "label": "Parish clerk"
+      },
+      {
+        "id": "ealdholt-clerk-weaver",
+        "label": "Weaver of the clerk's house"
+      },
+      {
+        "id": "ealdholt-clerk-daughter",
+        "label": "Clerk's daughter"
+      },
+      {
+        "id": "ealdholt-healer",
+        "label": "Healer and herbalist"
+      },
+      {
+        "id": "ealdholt-thatcher",
+        "label": "Thatcher"
+      },
+      {
+        "id": "ealdholt-healer-apprentice",
+        "label": "Healer's apprentice"
+      },
+      {
+        "id": "ealdholt-midwife",
+        "label": "Midwife"
+      },
+      {
+        "id": "ealdholt-cobbler",
+        "label": "Cobbler"
+      },
+      {
+        "id": "ealdholt-cobbler-apprentice",
+        "label": "Cobbler's apprentice"
+      },
+      {
+        "id": "ealdholt-midwife-mother",
+        "label": "Midwife's mother"
+      },
+      {
+        "id": "ealdholt-master-mason",
+        "label": "Master mason"
+      },
+      {
+        "id": "ealdholt-baker",
+        "label": "Baker"
+      },
+      {
+        "id": "ealdholt-mason-apprentice",
+        "label": "Mason's apprentice"
+      },
+      {
+        "id": "ealdholt-guard-captain",
+        "label": "Guard captain"
+      },
+      {
+        "id": "ealdholt-brewster",
+        "label": "Brewster and alewife"
+      },
+      {
+        "id": "ealdholt-captain-daughter",
+        "label": "Captain's daughter"
+      },
+      {
+        "id": "ealdholt-retired-guard",
+        "label": "Retired guard"
+      },
+      {
+        "id": "ealdholt-guard-serjeant",
+        "label": "Guard serjeant"
+      },
+      {
+        "id": "ealdholt-potter",
+        "label": "Potter"
+      },
+      {
+        "id": "ealdholt-serjeant-son",
+        "label": "Serjeant's son"
+      },
+      {
+        "id": "ealdholt-gate-ward",
+        "label": "Gate-ward"
+      },
+      {
+        "id": "ealdholt-poultry-seller",
+        "label": "Poultry and egg seller"
+      },
+      {
+        "id": "ealdholt-gate-ward-son",
+        "label": "Gate-ward's son"
+      },
+      {
+        "id": "ealdholt-gate-ward-daughter",
+        "label": "Gate-ward's daughter"
+      },
+      {
+        "id": "ealdholt-spearman-husband",
+        "label": "Spearman of the watch"
+      },
+      {
+        "id": "ealdholt-field-worker",
+        "label": "Field worker"
+      },
+      {
+        "id": "ealdholt-spearman-son",
+        "label": "Spearman's son"
+      },
+      {
+        "id": "ealdholt-spearman-mother",
+        "label": "Spearman's mother"
+      },
+      {
+        "id": "ealdholt-archer",
+        "label": "Lookout and archer"
+      },
+      {
+        "id": "ealdholt-netmaker",
+        "label": "Rope and net maker"
+      },
+      {
+        "id": "ealdholt-archer-daughter",
+        "label": "Archer's daughter"
+      },
+      {
+        "id": "ealdholt-fletcher",
+        "label": "Fletcher"
+      },
+      {
+        "id": "ealdholt-reeve-guard-son",
+        "label": "Reeve's guard son"
+      },
+      {
+        "id": "ealdholt-garrison-spearman",
+        "label": "Spearman from the garrison town"
+      },
+      {
+        "id": "ealdholt-widower-spearman",
+        "label": "Widowed spearman"
+      },
+      {
+        "id": "ealdholt-lookout",
+        "label": "Lookout of the watch"
+      },
+      {
+        "id": "ealdholt-miller",
+        "label": "Miller"
+      },
+      {
+        "id": "ealdholt-flour-seller",
+        "label": "Flour and meal seller"
+      },
+      {
+        "id": "ealdholt-miller-apprentice",
+        "label": "Miller's apprentice"
+      },
+      {
+        "id": "ealdholt-miller-son",
+        "label": "Miller's son"
+      },
+      {
+        "id": "ealdholt-miller-mother",
+        "label": "Miller's mother"
+      },
+      {
+        "id": "ealdholt-carpenter",
+        "label": "Carpenter"
+      },
+      {
+        "id": "ealdholt-basket-weaver",
+        "label": "Basket weaver"
+      },
+      {
+        "id": "ealdholt-carpenter-apprentice",
+        "label": "Carpenter's apprentice"
+      },
+      {
+        "id": "ealdholt-lame-craftsman",
+        "label": "Carpenter's lame brother"
+      },
+      {
+        "id": "ealdholt-master-weaver",
+        "label": "Master weaver"
+      },
+      {
+        "id": "ealdholt-fuller",
+        "label": "Fuller"
+      },
+      {
+        "id": "ealdholt-weaver-apprentice",
+        "label": "Weaver's apprentice"
+      },
+      {
+        "id": "ealdholt-weaver-mother",
+        "label": "Master weaver's mother"
+      },
+      {
+        "id": "ealdholt-tanner",
+        "label": "Tanner"
+      },
+      {
+        "id": "ealdholt-saddler",
+        "label": "Saddler and leatherworker"
+      },
+      {
+        "id": "ealdholt-tanner-son",
+        "label": "Tanner's son"
+      },
+      {
+        "id": "ealdholt-guard-recruit",
+        "label": "Guard recruit"
+      },
+      {
+        "id": "ealdholt-cooper",
+        "label": "Cooper"
+      },
+      {
+        "id": "ealdholt-pedlar",
+        "label": "Pedlar and market trader"
+      },
+      {
+        "id": "ealdholt-candle-maker",
+        "label": "Candle maker"
+      },
+      {
+        "id": "ealdholt-cooper-son",
+        "label": "Cooper's son"
+      },
+      {
+        "id": "ealdholt-east-farmer",
+        "label": "East farm farmer"
+      },
+      {
+        "id": "ealdholt-east-farmer-partner",
+        "label": "East farm farmer's partner"
+      },
+      {
+        "id": "ealdholt-east-farmhand",
+        "label": "East farm farmhand"
+      },
+      {
+        "id": "ealdholt-east-daughter",
+        "label": "East farm daughter"
+      },
+      {
+        "id": "ealdholt-east-grandmother",
+        "label": "East farm grandmother"
+      },
+      {
+        "id": "ealdholt-shepherd",
+        "label": "Shepherd"
+      },
+      {
+        "id": "ealdholt-shepherd-partner",
+        "label": "Shepherd's partner, a dairy keeper"
+      },
+      {
+        "id": "ealdholt-shepherd-son",
+        "label": "Shepherd's son"
+      },
+      {
+        "id": "ealdholt-shepherd-aunt",
+        "label": "Shepherd's aunt"
+      },
+      {
+        "id": "ealdholt-shepherd-brother",
+        "label": "Shepherd's brother"
+      },
+      {
+        "id": "ealdholt-west-farmer",
+        "label": "West farm farmer"
+      },
+      {
+        "id": "ealdholt-west-farmer-partner",
+        "label": "West farm farmer's partner"
+      },
+      {
+        "id": "ealdholt-west-ox-driver",
+        "label": "West farm ox driver"
+      },
+      {
+        "id": "ealdholt-west-son",
+        "label": "West farm son"
+      },
+      {
+        "id": "ealdholt-orchard-keeper",
+        "label": "Orchard keeper and beekeeper"
+      },
+      {
+        "id": "ealdholt-gardener",
+        "label": "Vegetable gardener"
+      },
+      {
+        "id": "ealdholt-convalescent",
+        "label": "Convalescent daughter"
+      },
+      {
+        "id": "ealdholt-orchard-son",
+        "label": "Orchard son"
+      },
+      {
+        "id": "ealdholt-butcher",
+        "label": "Butcher"
+      },
+      {
+        "id": "ealdholt-sausage-seller",
+        "label": "Sausage maker and market seller"
+      },
+      {
+        "id": "ealdholt-swineherd",
+        "label": "Swineherd"
+      },
+      {
+        "id": "ealdholt-milkmaid",
+        "label": "Milkmaid"
+      },
+      {
+        "id": "ealdholt-elder-herdsman",
+        "label": "Old herdsman"
+      },
+      {
+        "id": "ealdholt-woodcutter",
+        "label": "Woodcutter"
+      },
+      {
+        "id": "ealdholt-laundress",
+        "label": "Laundress"
+      }
+    ],
+    "preparation": "ready"
+  },
+  "preferencesVerifiedWithoutChanging": true,
+  "normalEntryStep": "village",
+  "resumedExistingInheritedWorld": true,
+  "sourceIdentity": {
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "modelProfile": "desktop"
+  },
+  "normalSpeedRestored": true,
+  "catchup": {
+    "before": {
+      "requested": 12821551,
+      "completed": 12598358,
+      "pending": 223193,
+      "pace": 4000,
+      "absoluteMinute": 3689.5895
+    },
+    "samples": [
+      {
+        "at": 1794433281097,
+        "elapsedMilliseconds": 2,
+        "requested": 12821551,
+        "completed": 12598358,
+        "pending": 223193,
+        "pace": 4000,
+        "absoluteMinute": 3689.5895,
+        "measuredCompletedPerRealMillisecond": 0,
+        "pump": {
+          "tasks": 656,
+          "slices": 717,
+          "notifications": 58,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 112.69999999552965,
+          "error": ""
+        }
+      }
+    ],
+    "after": {
+      "requested": 12832314,
+      "completed": 12829782,
+      "pending": 2532,
+      "pace": 4000,
+      "absoluteMinute": 3747.4455
+    }
+  },
+  "timeAdvance": [
+    {
+      "pass": 1,
+      "before": {
+        "requested": 12292144,
+        "completed": 12287390,
+        "pending": 4754,
+        "pace": 4000,
+        "absoluteMinute": 3611.8475
+      },
+      "targetAbsoluteMinute": 3660,
+      "speed": 16,
+      "nominalMilliseconds": 12038.125000000036,
+      "progress": [
+        {
+          "at": 1794433259693,
+          "requested": 12302358,
+          "completed": 12302358,
+          "pending": 0,
+          "pace": 4000,
+          "absoluteMinute": 3615.5895,
+          "pump": {
+            "tasks": 624,
+            "slices": 680,
+            "notifications": 53,
+            "cancellations": 0,
+            "taskPending": false,
+            "maximumSliceMilliseconds": 112.69999999552965,
+            "error": ""
+          }
+        },
+        {
+          "at": 1794433280545,
+          "requested": 12648223,
+          "completed": 12334358,
+          "pending": 313865,
+          "pace": 4000,
+          "absoluteMinute": 3623.5895,
+          "pump": {
+            "tasks": 626,
+            "slices": 684,
+            "notifications": 55,
+            "cancellations": 0,
+            "taskPending": true,
+            "maximumSliceMilliseconds": 112.69999999552965,
+            "error": ""
+          }
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "id": "ealdholt-village-smith",
+      "label": "Village smith"
+    },
+    {
+      "id": "ealdholt-smithy-spinner",
+      "label": "Spinner and dyer"
+    },
+    {
+      "id": "ealdholt-smithy-child",
+      "label": "Household child"
+    },
+    {
+      "id": "ealdholt-smithy-elder",
+      "label": "Household elder"
+    },
+    {
+      "id": "ealdholt-house-steward",
+      "label": "House steward"
+    },
+    {
+      "id": "ealdholt-hall-cook",
+      "label": "Hall cook"
+    },
+    {
+      "id": "ealdholt-hall-page",
+      "label": "Hall page"
+    },
+    {
+      "id": "ealdholt-hall-elder",
+      "label": "Elder of the hall"
+    },
+    {
+      "id": "ealdholt-hall-groom",
+      "label": "Hall groom"
+    },
+    {
+      "id": "ealdholt-house-messenger",
+      "label": "House messenger"
+    },
+    {
+      "id": "ealdholt-village-reeve",
+      "label": "Village reeve"
+    },
+    {
+      "id": "ealdholt-dairy-keeper",
+      "label": "Dairy keeper"
+    },
+    {
+      "id": "ealdholt-reeve-elder-son",
+      "label": "Reeve's elder son"
+    },
+    {
+      "id": "ealdholt-reeve-daughter",
+      "label": "Reeve's daughter"
+    },
+    {
+      "id": "ealdholt-reeve-younger-son",
+      "label": "Reeve's younger son"
+    },
+    {
+      "id": "ealdholt-parish-priest",
+      "label": "Parish priest"
+    },
+    {
+      "id": "ealdholt-church-keeper",
+      "label": "Church-house keeper"
+    },
+    {
+      "id": "ealdholt-church-ward",
+      "label": "Church ward"
+    },
+    {
+      "id": "ealdholt-parish-clerk",
+      "label": "Parish clerk"
+    },
+    {
+      "id": "ealdholt-clerk-weaver",
+      "label": "Weaver of the clerk's house"
+    },
+    {
+      "id": "ealdholt-clerk-daughter",
+      "label": "Clerk's daughter"
+    },
+    {
+      "id": "ealdholt-healer",
+      "label": "Healer and herbalist"
+    },
+    {
+      "id": "ealdholt-thatcher",
+      "label": "Thatcher"
+    },
+    {
+      "id": "ealdholt-healer-apprentice",
+      "label": "Healer's apprentice"
+    },
+    {
+      "id": "ealdholt-midwife",
+      "label": "Midwife"
+    },
+    {
+      "id": "ealdholt-cobbler",
+      "label": "Cobbler"
+    },
+    {
+      "id": "ealdholt-cobbler-apprentice",
+      "label": "Cobbler's apprentice"
+    },
+    {
+      "id": "ealdholt-midwife-mother",
+      "label": "Midwife's mother"
+    },
+    {
+      "id": "ealdholt-master-mason",
+      "label": "Master mason"
+    },
+    {
+      "id": "ealdholt-baker",
+      "label": "Baker"
+    },
+    {
+      "id": "ealdholt-mason-apprentice",
+      "label": "Mason's apprentice"
+    },
+    {
+      "id": "ealdholt-guard-captain",
+      "label": "Guard captain"
+    },
+    {
+      "id": "ealdholt-brewster",
+      "label": "Brewster and alewife"
+    },
+    {
+      "id": "ealdholt-captain-daughter",
+      "label": "Captain's daughter"
+    },
+    {
+      "id": "ealdholt-retired-guard",
+      "label": "Retired guard"
+    },
+    {
+      "id": "ealdholt-guard-serjeant",
+      "label": "Guard serjeant"
+    },
+    {
+      "id": "ealdholt-potter",
+      "label": "Potter"
+    },
+    {
+      "id": "ealdholt-serjeant-son",
+      "label": "Serjeant's son"
+    },
+    {
+      "id": "ealdholt-gate-ward",
+      "label": "Gate-ward"
+    },
+    {
+      "id": "ealdholt-poultry-seller",
+      "label": "Poultry and egg seller"
+    },
+    {
+      "id": "ealdholt-gate-ward-son",
+      "label": "Gate-ward's son"
+    },
+    {
+      "id": "ealdholt-gate-ward-daughter",
+      "label": "Gate-ward's daughter"
+    },
+    {
+      "id": "ealdholt-spearman-husband",
+      "label": "Spearman of the watch"
+    },
+    {
+      "id": "ealdholt-field-worker",
+      "label": "Field worker"
+    },
+    {
+      "id": "ealdholt-spearman-son",
+      "label": "Spearman's son"
+    },
+    {
+      "id": "ealdholt-spearman-mother",
+      "label": "Spearman's mother"
+    },
+    {
+      "id": "ealdholt-archer",
+      "label": "Lookout and archer"
+    },
+    {
+      "id": "ealdholt-netmaker",
+      "label": "Rope and net maker"
+    },
+    {
+      "id": "ealdholt-archer-daughter",
+      "label": "Archer's daughter"
+    },
+    {
+      "id": "ealdholt-fletcher",
+      "label": "Fletcher"
+    },
+    {
+      "id": "ealdholt-reeve-guard-son",
+      "label": "Reeve's guard son"
+    },
+    {
+      "id": "ealdholt-garrison-spearman",
+      "label": "Spearman from the garrison town"
+    },
+    {
+      "id": "ealdholt-widower-spearman",
+      "label": "Widowed spearman"
+    },
+    {
+      "id": "ealdholt-lookout",
+      "label": "Lookout of the watch"
+    },
+    {
+      "id": "ealdholt-miller",
+      "label": "Miller"
+    },
+    {
+      "id": "ealdholt-flour-seller",
+      "label": "Flour and meal seller"
+    },
+    {
+      "id": "ealdholt-miller-apprentice",
+      "label": "Miller's apprentice"
+    },
+    {
+      "id": "ealdholt-miller-son",
+      "label": "Miller's son"
+    },
+    {
+      "id": "ealdholt-miller-mother",
+      "label": "Miller's mother"
+    },
+    {
+      "id": "ealdholt-carpenter",
+      "label": "Carpenter"
+    },
+    {
+      "id": "ealdholt-basket-weaver",
+      "label": "Basket weaver"
+    },
+    {
+      "id": "ealdholt-carpenter-apprentice",
+      "label": "Carpenter's apprentice"
+    },
+    {
+      "id": "ealdholt-lame-craftsman",
+      "label": "Carpenter's lame brother"
+    },
+    {
+      "id": "ealdholt-master-weaver",
+      "label": "Master weaver"
+    },
+    {
+      "id": "ealdholt-fuller",
+      "label": "Fuller"
+    },
+    {
+      "id": "ealdholt-weaver-apprentice",
+      "label": "Weaver's apprentice"
+    },
+    {
+      "id": "ealdholt-weaver-mother",
+      "label": "Master weaver's mother"
+    },
+    {
+      "id": "ealdholt-tanner",
+      "label": "Tanner"
+    },
+    {
+      "id": "ealdholt-saddler",
+      "label": "Saddler and leatherworker"
+    },
+    {
+      "id": "ealdholt-tanner-son",
+      "label": "Tanner's son"
+    },
+    {
+      "id": "ealdholt-guard-recruit",
+      "label": "Guard recruit"
+    },
+    {
+      "id": "ealdholt-cooper",
+      "label": "Cooper"
+    },
+    {
+      "id": "ealdholt-pedlar",
+      "label": "Pedlar and market trader"
+    },
+    {
+      "id": "ealdholt-candle-maker",
+      "label": "Candle maker"
+    },
+    {
+      "id": "ealdholt-cooper-son",
+      "label": "Cooper's son"
+    },
+    {
+      "id": "ealdholt-east-farmer",
+      "label": "East farm farmer"
+    },
+    {
+      "id": "ealdholt-east-farmer-partner",
+      "label": "East farm farmer's partner"
+    },
+    {
+      "id": "ealdholt-east-farmhand",
+      "label": "East farm farmhand"
+    },
+    {
+      "id": "ealdholt-east-daughter",
+      "label": "East farm daughter"
+    },
+    {
+      "id": "ealdholt-east-grandmother",
+      "label": "East farm grandmother"
+    },
+    {
+      "id": "ealdholt-shepherd",
+      "label": "Shepherd"
+    },
+    {
+      "id": "ealdholt-shepherd-partner",
+      "label": "Shepherd's partner, a dairy keeper"
+    },
+    {
+      "id": "ealdholt-shepherd-son",
+      "label": "Shepherd's son"
+    },
+    {
+      "id": "ealdholt-shepherd-aunt",
+      "label": "Shepherd's aunt"
+    },
+    {
+      "id": "ealdholt-shepherd-brother",
+      "label": "Shepherd's brother"
+    },
+    {
+      "id": "ealdholt-west-farmer",
+      "label": "West farm farmer"
+    },
+    {
+      "id": "ealdholt-west-farmer-partner",
+      "label": "West farm farmer's partner"
+    },
+    {
+      "id": "ealdholt-west-ox-driver",
+      "label": "West farm ox driver"
+    },
+    {
+      "id": "ealdholt-west-son",
+      "label": "West farm son"
+    },
+    {
+      "id": "ealdholt-orchard-keeper",
+      "label": "Orchard keeper and beekeeper"
+    },
+    {
+      "id": "ealdholt-gardener",
+      "label": "Vegetable gardener"
+    },
+    {
+      "id": "ealdholt-convalescent",
+      "label": "Convalescent daughter"
+    },
+    {
+      "id": "ealdholt-orchard-son",
+      "label": "Orchard son"
+    },
+    {
+      "id": "ealdholt-butcher",
+      "label": "Butcher"
+    },
+    {
+      "id": "ealdholt-sausage-seller",
+      "label": "Sausage maker and market seller"
+    },
+    {
+      "id": "ealdholt-swineherd",
+      "label": "Swineherd"
+    },
+    {
+      "id": "ealdholt-milkmaid",
+      "label": "Milkmaid"
+    },
+    {
+      "id": "ealdholt-elder-herdsman",
+      "label": "Old herdsman"
+    },
+    {
+      "id": "ealdholt-woodcutter",
+      "label": "Woodcutter"
+    },
+    {
+      "id": "ealdholt-laundress",
+      "label": "Laundress"
+    }
+  ],
+  "failure": "Error: an actual travelling lane-patrol candidate exceeded its bounded wait.",
+  "stack": "Error: an actual travelling lane-patrol candidate exceeded its bounded wait.\n    at until (file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-02/capture-resume-paired-patrol-spearman-v3.mjs:194:11)\n    at async main (file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-02/capture-resume-paired-patrol-spearman-v3.mjs:387:5)\n    at async file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-02/capture-resume-paired-patrol-spearman-v3.mjs:433:79",
+  "servedSourceAtClose": {
+    "commit": "cd9ce5a9b91b691052b1c659dd0f4bb315847907",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "adb0db1bd1811cb8dcaff82408d949ad2cdb5be050782c5462dc1f2d20b956ef",
+        "transformedBytesSha256": "143c2bf2091d759feac8ae1f0d39971f4f05952dc16b9942cef695ac5929c2db",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "b1b83bc623b6f971dca28040d68ecbc1fed9d448cce8d4870314538ce87a1595",
+        "transformedBytesSha256": "43de078805092886dbd9ea0c6a601b9e073356964bb95374ba7c2355d5e98c83",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "finishedAt": "2026-11-11T21:46:22.808Z"
+}

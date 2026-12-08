@@ -1,0 +1,256 @@
+{
+ "target": "http://127.0.0.1:5193/",
+ "when": "2026-11-22T10:47:30.744Z",
+ "checks": [
+  {
+   "name": "Chronicles opens from Home with its encyclopedia doorway",
+   "pass": true,
+   "ms": 568
+  },
+  {
+   "name": "the doorway opens a shelf as a bookcase of books in runs by subject",
+   "pass": true,
+   "ms": 4542
+  },
+  {
+   "name": "the shelf sorts by era and filters to bookmarked books",
+   "pass": true,
+   "ms": 215
+  },
+  {
+   "name": "a book taken down opens to its bookplate and its first page",
+   "pass": true,
+   "ms": 678
+  },
+  {
+   "name": "the full page numbers its paragraphs and lists its contents and connections",
+   "pass": true,
+   "ms": 274
+  },
+  {
+   "name": "an internal link opens its article; Back and Forward walk the history",
+   "pass": true,
+   "ms": 197
+  },
+  {
+   "name": "selected words are marked, and a note is kept with them",
+   "pass": true,
+   "ms": 329
+  },
+  {
+   "name": "a paragraph's number marks the whole paragraph, and its colour can change",
+   "pass": true,
+   "ms": 363
+  },
+  {
+   "name": "the notebook lists marks with ¶ numbers and notes, and exports them as Markdown",
+   "pass": true,
+   "ms": 310
+  },
+  {
+   "name": "the book: a cover, leaves of text, page turns by button and arrow key, marks on the leaves",
+   "pass": true,
+   "ms": 527
+  },
+  {
+   "name": "every leaf of a long book fits its page, and the book ends with its end page",
+   "pass": true,
+   "ms": 685
+  },
+  {
+   "name": "the page settings set the night theme, the type size and a single leaf",
+   "pass": true,
+   "ms": 871
+  },
+  {
+   "name": "search finds article contents and opens a result",
+   "pass": true,
+   "ms": 570
+  },
+  {
+   "name": "a bookmark is kept in the browser and stands in the notebook's bookcase",
+   "pass": true,
+   "ms": 145
+  },
+  {
+   "name": "the chronology lists dated articles by era",
+   "pass": true,
+   "ms": 67
+  },
+  {
+   "name": "without a hall, Show on the shelf from a search result or a chronology row finds the book in the reader's bookcase",
+   "pass": true,
+   "ms": 562
+  },
+  {
+   "name": "arrow keys walk the bookcase by where the books stand, and Enter takes one down",
+   "pass": true,
+   "ms": 148
+  },
+  {
+   "name": "Escape walks back through the history and then returns to the Atlas",
+   "pass": true,
+   "ms": 3185
+  },
+  {
+   "name": "a nation's record opens that nation's shelf",
+   "pass": true,
+   "ms": 7029
+  },
+  {
+   "name": "an article with a game plays it in Showcase, and Back returns to the article",
+   "pass": true,
+   "ms": 9792
+  },
+  {
+   "name": "a narrow window keeps the library and the book usable",
+   "pass": true,
+   "ms": 2637
+  },
+  {
+   "name": "the Year 12 books stand on the Aethelgard shelf only once the Prologue has been watched",
+   "pass": true,
+   "ms": 12505
+  },
+  {
+   "name": "projected: Chronicles opens straight into the archive as the Quest screen does",
+   "pass": true,
+   "ms": 521
+  },
+  {
+   "name": "projected: the bookcase turns a screen at a time and its controls are hand-sized",
+   "pass": true,
+   "ms": 5312
+  },
+  {
+   "name": "projected: a book is taken down and read as a book, its leaves turned by buttons",
+   "pass": true,
+   "ms": 661
+  },
+  {
+   "name": "projected: the full page turns by buttons and a paragraph is marked by its number, without a keyboard",
+   "pass": true,
+   "ms": 373
+  },
+  {
+   "name": "projected: an article with a game offers it with a hand-sized control",
+   "pass": true,
+   "ms": 1129
+  },
+  {
+   "name": "projected: on a narrower panel the page keeps its width and the pager stays under it",
+   "pass": true,
+   "ms": 10951
+  },
+  {
+   "name": "projected: the keypad searches without a keyboard",
+   "pass": true,
+   "ms": 432
+  },
+  {
+   "name": "entrance: Chronicles opens with motion on",
+   "pass": true,
+   "ms": 12026
+  },
+  {
+   "name": "entrance: the hall is built ahead of the click, on idle",
+   "pass": true,
+   "ms": 48131
+  },
+  {
+   "name": "entrance: the first opening walks in: doors, open, hall and the shelf asked for",
+   "pass": true,
+   "ms": 101658
+  },
+  {
+   "name": "entrance: a key goes straight in, is spent on the entrance, and leaves the reader usable without a shift",
+   "pass": true,
+   "ms": 43120
+  },
+  {
+   "name": "hall: arriving, the visitor stands before the section asked for, its own books in reach",
+   "pass": true,
+   "ms": 6360
+  },
+  {
+   "name": "hall: walking forward moves the visitor, and the cases stop them",
+   "pass": true,
+   "ms": 24071
+  },
+  {
+   "name": "hall: aiming at a book names it; taking it opens the reader at that article; closing returns to the same spot",
+   "pass": true,
+   "ms": 46252
+  },
+  {
+   "name": "hall: a book taken to turn its pages opens the turning book at its cover",
+   "pass": true,
+   "ms": 19845
+  },
+  {
+   "name": "hall: the bar and shelves are away while walking and come back faint when still; legible key hints rest while moving; Tab opens the list",
+   "pass": true,
+   "ms": 27204
+  },
+  {
+   "name": "hall: R and F (and Page Up and Down) look up and down; the reticle is a gold dot over a book, a hollow ring over a volume",
+   "pass": true,
+   "ms": 36847
+  },
+  {
+   "name": "hall: Show on the shelf from search leaves the reader, blinks to the book's bay with its name in the lower third, and marks the book",
+   "pass": true,
+   "ms": 17008
+  },
+  {
+   "name": "hall: a second press skips the book's coming down: it is open at once and the reader's book takes over",
+   "pass": true,
+   "ms": 15604
+  },
+  {
+   "name": "hall: the stair climbs to the right gallery, whose walk is railed and runs the hall's length",
+   "pass": true,
+   "ms": 117111
+  },
+  {
+   "name": "hall: E on the rolling ladder rolls it along its rail",
+   "pass": true,
+   "ms": 29465
+  },
+  {
+   "name": "hall: List view shows the reader's own bookcase, and Walk the library returns to the hall",
+   "pass": true,
+   "ms": 10318
+  },
+  {
+   "name": "entrance: leaving closes the doors on the hall, then the archive returns",
+   "pass": true,
+   "ms": 68199
+  },
+  {
+   "name": "entrance: later openings are short, play through by themselves, and a click goes straight in",
+   "pass": true,
+   "ms": 239944
+  },
+  {
+   "name": "entrance: a narrow window keeps the doors and the hall in frame",
+   "pass": true,
+   "ms": 94222
+  },
+  {
+   "name": "projected: the entrance is gentle: the doors open and the lamps light, nothing comes toward the visitor",
+   "pass": true,
+   "ms": 13868
+  },
+  {
+   "name": "fallback: with WebGL refused to the hall, the CSS doors and the reader's bookcase, as before",
+   "pass": true,
+   "ms": 46333
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "errors": []
+  }
+ ]
+}

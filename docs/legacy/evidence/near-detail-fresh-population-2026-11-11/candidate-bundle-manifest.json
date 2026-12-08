@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "bundleId": "ealdholt-desktop-quest-fresh-tall-v4-2026-11-11-candidate-1",
+  "createdAt": "2026-11-11T14:30:51.022383+00:00",
+  "status": "private-local-final-desktop-quest-tall-candidate",
+  "repository": "mylife-as-miles/Crownfall",
+  "repositoryVisibilityRequired": "private",
+  "freshOrGenuinelyUnboundWorldsOnly": true,
+  "historicalAfdeRecovery": false,
+  "code": {
+    "executedTallProducerCommit": "d5e519178bee5dd72c887d00805a06cf1fdea01c",
+    "rootCherryPickCommit": "ebec19df02d3fce6fe3ad968bf931b2f202053b0",
+    "separateRendererPumpCommit": "cfa812d261561b1877d1de49902a0bc60bdcfb3f",
+    "producerSnapshotsMatchAllThreeTrees": true
+  },
+  "profiles": {
+    "desktop": {
+      "sourceCandidate": "ealdholt-desktop-fresh-tall-v4-source-candidate.json",
+      "sourceCandidateSha256": "37ac5f35d043aa1f680c311ca42df3ab5225c373115c327794763a04ac2499c6",
+      "sourceReport": "ealdholt-desktop-fresh-tall-v4-source-measurement-report.json",
+      "integratedSite": "ealdholt-desktop-fresh-tall-v4-commuting-candidate.json",
+      "integratedSiteSha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+      "integrationReport": "ealdholt-desktop-fresh-tall-v4-motion-integration-report.json",
+      "sourceModel": {
+        "file": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+        "bytes": 174285136,
+        "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28"
+      },
+      "capsule": {
+        "heightMetres": 3.5,
+        "radiusMetres": 0.85,
+        "rigidMarginMetres": 0.005
+      },
+      "recastSettings": {
+        "cs": 0.1,
+        "ch": 0.025,
+        "walkableSlopeAngle": 35,
+        "walkableHeight": 140,
+        "walkableClimb": 4,
+        "walkableRadius": 9,
+        "minRegionArea": 4,
+        "mergeRegionArea": 20
+      },
+      "facts": {
+        "anchors": 157,
+        "routes": 457,
+        "measuredExteriorEntrances": 10,
+        "households": 25,
+        "homeBound": 100,
+        "workBound": 55,
+        "homeWorkConnected": 55,
+        "publicAllocations": 130,
+        "uniquePublicStands": 14,
+        "unmappedWorkplaces": [
+          "churchyard",
+          "proposed-bakehouse",
+          "proposed-church",
+          "proposed-fields",
+          "proposed-guard-yard",
+          "proposed-herb-garden",
+          "proposed-mill",
+          "proposed-pasture",
+          "proposed-road-beyond",
+          "proposed-tannery",
+          "proposed-watch-post",
+          "riverside-bank",
+          "smithy-forge",
+          "village-pond",
+          "woodland-edge"
+        ]
+      },
+      "ordinaryWalk": {
+        "total": 100,
+        "qualified": 100,
+        "held": []
+      },
+      "movingRolePlans": {
+        "total": 40,
+        "qualified": 40,
+        "held": []
+      },
+      "cpuSweepScope": "CPU navigation and motion gates; not proof of drawn people or hardware performance.",
+      "cpuSweepUniqueMovers": 11
+    },
+    "quest": {
+      "sourceCandidate": "ealdholt-quest-fresh-tall-v4-source-candidate.json",
+      "sourceCandidateSha256": "a1acedca950a97cc9777b376e5eb67e10560bd0950380be7de1b8d9e470e456d",
+      "sourceReport": "ealdholt-quest-fresh-tall-v4-source-measurement-report.json",
+      "integratedSite": "ealdholt-quest-fresh-tall-v4-commuting-candidate.json",
+      "integratedSiteSha256": "c265aafd69919c784d412767c0008d6f647c324fa61697892214712f8cc83e1c",
+      "integrationReport": "ealdholt-quest-fresh-tall-v4-motion-integration-report.json",
+      "sourceModel": {
+        "file": "elderbloom-village-quest-coastal-pond-foliage-candidate-v2-normal16.glb",
+        "bytes": 35577900,
+        "sha256": "71ed6b23e363e26369164aec387d68e6178850a861eadd8d9b5482f1e50f8e67"
+      },
+      "capsule": {
+        "heightMetres": 3.5,
+        "radiusMetres": 0.85,
+        "rigidMarginMetres": 0.005
+      },
+      "recastSettings": {
+        "cs": 0.1,
+        "ch": 0.025,
+        "walkableSlopeAngle": 35,
+        "walkableHeight": 140,
+        "walkableClimb": 4,
+        "walkableRadius": 9,
+        "minRegionArea": 4,
+        "mergeRegionArea": 20
+      },
+      "facts": {
+        "anchors": 175,
+        "routes": 542,
+        "measuredExteriorEntrances": 11,
+        "households": 25,
+        "homeBound": 100,
+        "workBound": 55,
+        "homeWorkConnected": 55,
+        "publicAllocations": 130,
+        "uniquePublicStands": 14,
+        "unmappedWorkplaces": [
+          "churchyard",
+          "proposed-bakehouse",
+          "proposed-church",
+          "proposed-fields",
+          "proposed-guard-yard",
+          "proposed-herb-garden",
+          "proposed-mill",
+          "proposed-pasture",
+          "proposed-road-beyond",
+          "proposed-tannery",
+          "proposed-watch-post",
+          "riverside-bank",
+          "smithy-forge",
+          "village-pond",
+          "woodland-edge"
+        ]
+      },
+      "ordinaryWalk": {
+        "total": 100,
+        "qualified": 100,
+        "held": []
+      },
+      "movingRolePlans": {
+        "total": 40,
+        "qualified": 40,
+        "held": []
+      },
+      "cpuSweepScope": "CPU navigation and motion gates; not proof of drawn people or hardware performance.",
+      "cpuSweepUniqueMovers": 20
+    }
+  },
+  "commonMotion": {
+    "evidenceFile": "ealdholt-shared-fresh-routine-v1-motion-evidence.json",
+    "evidenceSha256": "09510d2cf4fdd1209e36322838cd11b023e8f26331fb0698c5dad9b792514b62",
+    "reportFile": "ealdholt-shared-fresh-routine-v1-motion-report.json",
+    "reportSha256": "e20f1c209c41e5087a0625b7084e671adbb8551a8363fbc4af28bf3a467feb89",
+    "executedBakerSha256": "03ab059e82076a9fd4dd412f285127f4b295be8f99ac25921823ef879cb27f16",
+    "standaloneBatchCopies": 1,
+    "residents": 100,
+    "publishedLodRows": 108,
+    "pinnedSourceFilesVerified": 231
+  },
+  "originalPrivateSourceRelease": {
+    "tag": "elderbloom-village-2026-11-06",
+    "url": "https://github.com/mylife-as-miles/Crownfall/releases/tag/elderbloom-village-2026-11-06",
+    "modelGlbsBundled": false
+  },
+  "configurationTemplates": {
+    "populationSiteInput": "ealdholt-desktop-quest-tall-v4-population-site-input.template.json",
+    "environmentExample": "ealdholt-desktop-quest-tall-v4-private-config.template.env",
+    "applied": false,
+    "exampleBaseUrl": "http://127.0.0.1:8765/"
+  },
+  "sourceRights": {
+    "originalElderbloomFabLicenseUnchanged": true,
+    "derivedCoordinatesOrReportsRelicenseAssets": false,
+    "accessExpanded": false,
+    "generativeAiDatasetDevelopmentOrTrainingPermissionGranted": false,
+    "codeSnapshotsRetainOriginalHeadersAndNotices": true
+  },
+  "limitations": [
+    "15 workplaces per profile and all indoor/bed/equipment-contact/work-pose proof remain held.",
+    "Allocation/envelope counts are not rendered actors or completed tasks.",
+    "No AAA, Quest hardware or visual acceptance is established.",
+    "Existing bound worlds must never be reset or unbound for these candidates."
+  ],
+  "originalReportsAndSourceHistoryEdited": false,
+  "configurationChanged": false,
+  "savedWorldsChanged": false,
+  "uploadsOrCredentialActions": false,
+  "payloadFiles": [
+    {
+      "file": "ealdholt-desktop-fresh-tall-v4-source-candidate.json",
+      "role": "final-source-candidate",
+      "bytes": 1696139,
+      "sha256": "37ac5f35d043aa1f680c311ca42df3ab5225c373115c327794763a04ac2499c6",
+      "originalFilename": "ealdholt-population-desktop-new-candidate-fresh-exterior-v4-tall.json",
+      "profile": "desktop"
+    },
+    {
+      "file": "ealdholt-desktop-fresh-tall-v4-source-measurement-report.json",
+      "role": "original-source-report-unchanged",
+      "bytes": 228020,
+      "sha256": "49eac576d63dafbd4320673c5874433dbf79d471a0aa71631a76869c74b6a608",
+      "originalFilename": "desktop-fresh-exterior-v4-tall-source-measurement-report.json",
+      "profile": "desktop"
+    },
+    {
+      "file": "ealdholt-desktop-fresh-tall-v4-commuting-candidate.json",
+      "role": "final-integrated-site-candidate",
+      "bytes": 2093545,
+      "sha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+      "originalFilename": "desktop-fresh-commute-sites.json",
+      "profile": "desktop"
+    },
+    {
+      "file": "ealdholt-desktop-fresh-tall-v4-motion-integration-report.json",
+      "role": "original-integration-report-unchanged",
+      "bytes": 5094,
+      "sha256": "501436ab99dcd95bab8ba2b5981d07d92d533e02e60210bcbc53971108846fbb",
+      "originalFilename": "fresh-commute-integration-report.json",
+      "profile": "desktop"
+    },
+    {
+      "file": "ealdholt-quest-fresh-tall-v4-source-candidate.json",
+      "role": "final-source-candidate",
+      "bytes": 1279939,
+      "sha256": "a1acedca950a97cc9777b376e5eb67e10560bd0950380be7de1b8d9e470e456d",
+      "originalFilename": "ealdholt-population-quest-new-candidate-fresh-exterior-v4-tall-quest.json",
+      "profile": "quest"
+    },
+    {
+      "file": "ealdholt-quest-fresh-tall-v4-source-measurement-report.json",
+      "role": "original-source-report-unchanged",
+      "bytes": 264331,
+      "sha256": "c00232998a4e86f47f3b35b655a020bebeb5e1f9b520760cd17918075fb40171",
+      "originalFilename": "quest-fresh-exterior-v4-tall-quest-source-measurement-report.json",
+      "profile": "quest"
+    },
+    {
+      "file": "ealdholt-quest-fresh-tall-v4-commuting-candidate.json",
+      "role": "final-integrated-site-candidate",
+      "bytes": 1677351,
+      "sha256": "c265aafd69919c784d412767c0008d6f647c324fa61697892214712f8cc83e1c",
+      "originalFilename": "quest-fresh-commute-sites.json",
+      "profile": "quest"
+    },
+    {
+      "file": "ealdholt-quest-fresh-tall-v4-motion-integration-report.json",
+      "role": "original-integration-report-unchanged",
+      "bytes": 5147,
+      "sha256": "22508d02d93a73ec456fbfe8fbb4f27ab7ff84f2cf11b1dc6f496d5fc71758f5",
+      "originalFilename": "fresh-commute-integration-report.json",
+      "profile": "quest"
+    },
+    {
+      "file": "ealdholt-shared-fresh-routine-v1-motion-evidence.json",
+      "role": "common-motion-evidence-included-once",
+      "bytes": 396673,
+      "sha256": "09510d2cf4fdd1209e36322838cd11b023e8f26331fb0698c5dad9b792514b62",
+      "originalFilename": "commute-motion-evidence.json"
+    },
+    {
+      "file": "ealdholt-shared-fresh-routine-v1-motion-report.json",
+      "role": "original-common-motion-report-unchanged-included-once",
+      "bytes": 7547397,
+      "sha256": "e20f1c209c41e5087a0625b7084e671adbb8551a8363fbc4af28bf3a467feb89",
+      "originalFilename": "commute-motion-report.json"
+    },
+    {
+      "file": "ealdholt-tall-v4-build-village-life-sites-0dfd4db2.mts",
+      "role": "exact-executed-tall-producer-snapshot",
+      "bytes": 25968,
+      "sha256": "0dfd4db2b24b46556b0121c50d71376660d7141e9760c00f0fd9610db15a5544",
+      "originalFilename": "0dfd4db2b24b46556b0121c50d71376660d7141e9760c00f0fd9610db15a5544-build-village-life-sites.mts",
+      "repositoryRelativePath": "scripts/characters/build-village-life-sites.mts",
+      "recordedProducerCommit": "d5e519178bee5dd72c887d00805a06cf1fdea01c"
+    },
+    {
+      "file": "ealdholt-tall-v4-village-source-authoring-e5574de3.mts",
+      "role": "exact-executed-tall-producer-snapshot",
+      "bytes": 31561,
+      "sha256": "e5574de35cb23ff6b1670c9714801465e53640e9c468ab7809efb3d8aa6d1e78",
+      "originalFilename": "e5574de35cb23ff6b1670c9714801465e53640e9c468ab7809efb3d8aa6d1e78-village-source-authoring.mts",
+      "repositoryRelativePath": "scripts/characters/village-source-authoring.mts",
+      "recordedProducerCommit": "d5e519178bee5dd72c887d00805a06cf1fdea01c"
+    },
+    {
+      "file": "ealdholt-tall-v4-village-source-geometry-2c0c38b0.mts",
+      "role": "exact-executed-tall-producer-snapshot",
+      "bytes": 11959,
+      "sha256": "2c0c38b08deebbf854a8cdc227bd1766892a42ce3672e34991c18ce109d26f9c",
+      "originalFilename": "2c0c38b08deebbf854a8cdc227bd1766892a42ce3672e34991c18ce109d26f9c-village-source-geometry.mts",
+      "repositoryRelativePath": "scripts/characters/village-source-geometry.mts",
+      "recordedProducerCommit": "d5e519178bee5dd72c887d00805a06cf1fdea01c"
+    },
+    {
+      "file": "ealdholt-tall-v4-integrate-village-commute-motion-3ac492c8.mts",
+      "role": "exact-executed-tall-producer-snapshot",
+      "bytes": 27754,
+      "sha256": "3ac492c8ba88fd51742637aa9a85d2e9dc0c7bbc586ba29988de1a56d6748d21",
+      "originalFilename": "3ac492c8ba88fd51742637aa9a85d2e9dc0c7bbc586ba29988de1a56d6748d21-integrate-village-commute-motion.mts",
+      "repositoryRelativePath": "scripts/characters/integrate-village-commute-motion.mts",
+      "recordedProducerCommit": "d5e519178bee5dd72c887d00805a06cf1fdea01c"
+    },
+    {
+      "file": "ealdholt-shared-executed-motion-baker-03ab059e.mts",
+      "role": "exact-executed-common-motion-baker-snapshot",
+      "bytes": 22258,
+      "sha256": "03ab059e82076a9fd4dd412f285127f4b295be8f99ac25921823ef879cb27f16",
+      "originalFilename": "03ab059e82076a9fd4dd412f285127f4b295be8f99ac25921823ef879cb27f16.mts",
+      "repositoryRelativePath": "scripts/characters/bake-village-commute-motion.mts",
+      "recordedBy": "common-motion-report.generator.sha256"
+    },
+    {
+      "file": "ealdholt-shared-fresh-routine-v1-character-source-dependencies.json",
+      "role": "read-only-character-source-dependency-hashes-and-bytes",
+      "bytes": 41858,
+      "sha256": "8ea6e24c2b2f40454a2a5e5e81c27e1dbe7e8c3cd53b68ebf5d1debfe27994b5",
+      "originalFilename": "ealdholt-shared-fresh-routine-v1-character-source-dependencies.json"
+    },
+    {
+      "file": "ealdholt-original-private-source-dependencies.json",
+      "role": "original-source-release-dependency-hashes-and-bytes",
+      "bytes": 3757,
+      "sha256": "3f075482795fb7e8f8f4786b58848bf77e8c908da9683495a6fcd062fac53ef7"
+    },
+    {
+      "file": "ealdholt-original-private-source-release-manifest.json",
+      "role": "original-release-manifest-unchanged",
+      "bytes": 4578,
+      "sha256": "2c85e5b0284906e8cae7a43ee19a46a5a95f8869e6c9af1119b2f3502de52a61",
+      "originalFilename": "manifest.json"
+    },
+    {
+      "file": "ealdholt-original-Elderbloom-Fab-LICENSE-USE.md",
+      "role": "original-source-license-unchanged",
+      "bytes": 1034,
+      "sha256": "2e7b8cc614881676af7697543630d3e8c68efab1826f1f05ad1d19eb1b9a716d",
+      "originalFilename": "LICENSE-USE.md"
+    },
+    {
+      "file": "ealdholt-code-repository-MIT-LICENSE.txt",
+      "role": "repository-code-license",
+      "bytes": 1083,
+      "sha256": "dfb9edd1dcbad05dcc8fd788c24f764bbfb7d167871e515b386938c4c85d7f39",
+      "originalFilename": "LICENSE"
+    },
+    {
+      "file": "ealdholt-code-dependency-three-MIT-LICENSE.txt",
+      "role": "upstream-code-dependency-license",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "originalFilename": "LICENSE"
+    },
+    {
+      "file": "ealdholt-code-dependency-three-mesh-bvh-MIT-LICENSE.txt",
+      "role": "upstream-code-dependency-license",
+      "bytes": 1072,
+      "sha256": "b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee",
+      "originalFilename": "LICENSE"
+    },
+    {
+      "file": "ealdholt-code-dependency-recast-navigation-MIT-LICENSE.txt",
+      "role": "upstream-code-dependency-license",
+      "bytes": 1071,
+      "sha256": "319340bb218c8a01bf041dc8f6f2390f176d7c332920695b0774b972b4e99162",
+      "originalFilename": "LICENSE"
+    },
+    {
+      "file": "ealdholt-character-source-CC-BY-4.0.txt",
+      "role": "existing-character-source-license",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "originalFilename": "CC-BY-4.0.txt"
+    },
+    {
+      "file": "ealdholt-character-source-CC0-1.0.txt",
+      "role": "existing-character-source-license",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "originalFilename": "CC0-1.0.txt"
+    },
+    {
+      "file": "ealdholt-character-crowd-v1-SOURCES.md",
+      "role": "original-character-source-notice-unchanged",
+      "bytes": 2038,
+      "sha256": "63310dcf84546972cea9e3f3fd57940dbf11306a76cdb638ae9f9168b881fcc9",
+      "originalFilename": "SOURCES.md"
+    },
+    {
+      "file": "ealdholt-character-crowd-v1-clips-SOURCES.md",
+      "role": "original-character-source-notice-unchanged",
+      "bytes": 2344,
+      "sha256": "f5b21eafc2be1a03d688b04f4c70f4580f551b340b966cce262edc2e9cec3e26",
+      "originalFilename": "SOURCES.md"
+    },
+    {
+      "file": "ealdholt-character-village-smith-v1-SOURCES.md",
+      "role": "original-character-source-notice-unchanged",
+      "bytes": 4275,
+      "sha256": "f731ce08b04255456fad8974c403d808016fa98b05ae5213f4719b5ab99a605c",
+      "originalFilename": "SOURCES.md"
+    },
+    {
+      "file": "ealdholt-character-smithy-spinner-v1-SOURCES.md",
+      "role": "original-character-source-notice-unchanged",
+      "bytes": 4400,
+      "sha256": "3f2f1f07022bfdb6f91352905c76b2fb77cb117f79f6094be98182b1e6aea25a",
+      "originalFilename": "SOURCES.md"
+    },
+    {
+      "file": "ealdholt-character-smithy-child-v1-SOURCES.md",
+      "role": "original-character-source-notice-unchanged",
+      "bytes": 4427,
+      "sha256": "c03729e3b805e4b0261d92ae9ff8c01d7343fe4cb86a51e2d1cc62d29f9dc880",
+      "originalFilename": "SOURCES.md"
+    },
+    {
+      "file": "ealdholt-character-smithy-elder-v1-SOURCES.md",
+      "role": "original-character-source-notice-unchanged",
+      "bytes": 4767,
+      "sha256": "2bdf6b6decda442daa28fd03a429aa071b25c40e663e23f21ac56cd1850697b0",
+      "originalFilename": "SOURCES.md"
+    },
+    {
+      "file": "ealdholt-tall-v4-recast-tooling-package.json",
+      "role": "isolated-recast-0.44.0-tooling",
+      "bytes": 115,
+      "sha256": "20fdf5fe2106f11d5ac5f06faf78cb0f44720da574ee352548791397e66022ba",
+      "originalFilename": "package.json"
+    },
+    {
+      "file": "ealdholt-tall-v4-recast-tooling-package-lock.json",
+      "role": "isolated-recast-0.44.0-tooling",
+      "bytes": 1392,
+      "sha256": "69001e1677413b8748dbea79c2223e30df6ce0387e120f6433857a264a5881e1",
+      "originalFilename": "package-lock.json"
+    },
+    {
+      "file": "ealdholt-quest-tall-v4-all-geometry-recheck.json",
+      "role": "original-final-quest-geometry-recheck-unchanged",
+      "bytes": 1737,
+      "sha256": "1ce01953cb3a05c983461fe1484738c4cd42013f0e7846317d2b8e7d0c413e21",
+      "originalFilename": "quest-tall-all-geometry-recheck.json"
+    },
+    {
+      "file": "ealdholt-desktop-quest-tall-v4-population-site-input.template.json",
+      "role": "unapplied-two-profile-population-site-template",
+      "bytes": 958,
+      "sha256": "77e2545a9fd3577312cffcbeeb547f57ac4aa34a6a1891cbe916f08aa6bb35b4"
+    },
+    {
+      "file": "ealdholt-desktop-quest-tall-v4-private-config.template.env",
+      "role": "unapplied-dev-environment-template",
+      "bytes": 1085,
+      "sha256": "5b4dc1eff54596e905d1d08cae095c23e348c54f13f82072ee794e820fba1438"
+    },
+    {
+      "file": "ealdholt-desktop-quest-fresh-tall-v4-2026-11-11-candidate-1-README.md",
+      "role": "bundle-readme",
+      "bytes": 3285,
+      "sha256": "98197ac6e68ba4da048aa045e358b7c9680516b32761427da593f06d0a7261e2"
+    },
+    {
+      "file": "ealdholt-desktop-quest-tall-v4-secret-scan.json",
+      "role": "local-secret-scan-result",
+      "bytes": 253,
+      "sha256": "db30ce9d3204aea1437eb1edca9b6f5678241bb0c1729b6d2d136d0e4627a34a"
+    }
+  ],
+  "checksumCoverage": {
+    "file": "ealdholt-desktop-quest-fresh-tall-v4-2026-11-11-candidate-1-SHA256SUMS",
+    "includesManifest": true,
+    "checksumFileCannotHashItself": true
+  }
+}

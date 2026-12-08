@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-11T19:16:25.965646+00:00",
+  "status": "cleared-in-reviewed-scope",
+  "reviewedBasePatrolCommit": "74bbefe2761b835da633b4c8814a3800c33bf30e",
+  "reviewedFixCommit": "b5ae062a3ab2a8ec54a6263abfbf4cc6e83c06ae",
+  "rootIntegratedCommitsReported": [
+    "7817ee3",
+    "60fa6da"
+  ],
+  "isolatedWorktree": "/workspace/Crownfall-resident-route-wait-presence",
+  "worktreeCleanAtVerification": true,
+  "originalFinding": {
+    "severity": "P2",
+    "status": "fixed",
+    "before": "A bound legacy Desktop world with no other-profile cursor silently bootstrapped the unpaired Quest patrol allocation and activated both patrols.",
+    "fix": "Exact complete Desktop/Quest allocation pair persisted on first bound patrol source; all bound source cursors and observer provenance must agree before any profile bootstrap, source adoption or presentation. Legacy, mixed, missing, unpaired, future or downgraded pairs hold physical state."
+  },
+  "independentVerification": {
+    "focusedSuite": {
+      "tests": 67,
+      "pass": 66,
+      "fail": 0,
+      "skipped": 1,
+      "durationMs": 44627.020622,
+      "skipReason": "Historic source-qualified v3 fixture unavailable; all current paired source and exact old-save cases ran.",
+      "log": "/workspace/scratch/patrol74-review-2026-11-11/paired-focused-tests.log"
+    },
+    "exactOldWorldRecheck": {
+      "repro": "/workspace/scratch/patrol74-review-2026-11-11/profile-switch-paired-recheck.mts",
+      "results": "/workspace/scratch/patrol74-review-2026-11-11/profile-switch-paired-recheck.json",
+      "log": "/workspace/scratch/patrol74-review-2026-11-11/profile-switch-paired-recheck.log",
+      "method": "Both exact old exports, actual runtime advance in memory, first-use new paired Quest then60normal world minutes; unchanged original disk files.",
+      "passedAssertions": [
+        "No new profile/source/revision/allocation/secondary cursor",
+        "No patrol cursors or changed physical route/position/progress/arrival fields",
+        "All100presentations held with source-site-changed for incompatible source; no schedule fallback",
+        "Original raw SHA-256s unchanged; existing90initial-placement records were retained, not newly created."
+      ],
+      "originalRawHashes": [
+        "6127961eb6daadd540289ec0783d5cc729bbd878e70a0dba65e81bb80ca9477a",
+        "1ab992ca5c3d45c0797d52478ac9316f46a2f04c305849bc8595562b2c47388f"
+      ]
+    },
+    "passedMatrix": [
+      "Both exact legacy exports\u2192first paired Quest60minutes",
+      "Patrol Desktop\u2192first legacy Quest and patrol Quest\u2192first legacy Desktop",
+      "Both already-bound legacy profiles reject paired sites in either active direction",
+      "Valid legacy\u2194legacy and exact paired\u2194paired switches with restoration",
+      "Foreign generation; copied generation with changed pair member; wrong current-profile revision",
+      "Mixed/missing/foreign saved source pairs; no-site hold",
+      "Unpaired offline authoring candidates cannot bind a fresh world",
+      "Analytic history cannot erase canonical allocation provenance",
+      "Core patrol arrival/dwell/reversal/weather/resource and observer/presence regressions"
+    ],
+    "metadata": {
+      "directory": "/workspace/private-assets/crownfall/fresh-lane-patrol-v4-paired-2026-11-11",
+      "desktopSha256": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+      "questSha256": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+      "pair": {
+        "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+        "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+      },
+      "generationRecomputed": true,
+      "pairFieldsStrippedExactlyMatchPriorCertifiedV3Data": true
+    }
+  },
+  "reviewFindingsRemaining": [],
+  "reviewedLimits": [
+    "Exactly two explicitly authored existing spearmen receive bounded local-lane circuits; home commutes are not patrol legs.",
+    "Navigation/source policy changes do not complete abstract duties, mutate family/life facts or add logical resource claims.",
+    "Unsafe standing-watch/dwell poses remain held; no idle or work pose permission is inferred.",
+    "Original source GLBs, binding geometry, certified route buffers and exact old saved files were not changed by pairing or review.",
+    "Metadata remains a private candidate and was not activated by the reviewer; clearance does not authorize migration/reset/rebinding of any bound world.",
+    "No browser/scene/pixel/device validation, NPC visual completeness, hardware/FPS result or9/10quality follows from these tests.",
+    "No additional independent paired-patrol typecheck or production build is claimed; author/root central checks own those results."
+  ],
+  "reviewerChanges": "Private scratch repro/log/review files only. No application/source/asset/config/save/profile/server/push/merge/spawn."
+}

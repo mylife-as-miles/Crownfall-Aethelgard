@@ -1,0 +1,702 @@
+Ealdholt residents, integration patch 4 of 4: one-shot transitions and crossfades
+=================================================================================
+
+Proposed by the Claude character workflow on 7 November 2026. NOT APPLIED. Base: commit
+502057e plus patches 1 and 2.
+
+On a clean checkout of 502057e, with PATCHES set to this folder, check and apply them in
+order (each applies on top of the ones before it):
+
+    for p in 01-actor-morph-support 02-actor-work-motion 03-test-globs 04-actor-transitions; do
+      git apply --check "$PATCHES/characters-$p.patch" && git apply "$PATCHES/characters-$p.patch" || break
+    done
+
+(One `git apply --check` naming all four files reports a failure on git 2.43, although one
+`git apply` naming the same four files applies them cleanly.)
+
+What it changes (Desktop and Quest twins identically):
+  * EaldholtResidentMotion gains four one-shot transitions: 'start' (idle into walk),
+    'stop' (walk into idle), 'sitDown' (idle into sit) and 'standUp' (sit into idle), with
+    matching optional clips (pass art.actorMotions.extra.start / stop / sitDown / standUp).
+    They are qualified like every clip, play once (LoopOnce) and hold their last frame;
+    their timeline starts at 0 (not at the placement phase) and clamps at the end instead of
+    wrapping, for delta time and for explicit animationTimeSeconds alike. Missing ones fall
+    back to idle with 'unavailable-motion'. The owner still emits no events: the caller
+    knows each clip's duration and selects the next motion when its clock reaches it.
+  * EaldholtResidentFrameState gains optional `fadeSeconds` (0..2, validated with the rest
+    of the frame): when a frame changes the evaluated motion, the previous motion keeps
+    advancing with the frame delta while its weight falls linearly and the new motion's
+    rises (explicit weights, no mixer-clock fades, so cadence and explicit timelines stay
+    deterministic). 0/omitted cuts exactly as before; reduced motion always cuts, including
+    a fade already running. A change during a fade fades from the motion that was fading in.
+  * EaldholtResidentActor gains read-only `fadingFrom` (the motion still fading out, or null).
+  * Bounds during a fade: a blend of two poses need not lie inside either clip's sampled
+    envelope, so while fading the actor reports a rotation-independent reach box computed at
+    setup (every vertex's farthest distance from the placement origin using each node's
+    largest translation and scale in any qualified clip). It is larger than a clip envelope
+    (about +-2.3 m for an adult) and lasts only as long as the fade.
+  * adds resident-actors-transitions.test.ts to each app (one-shot clamp and resume, fade
+    weights and vertex containment, fade into a one-shot, interrupted fade, reduced-motion
+    cut, invalid fades rejected, missing transitions fall back to idle).
+
+Verified on 7 November 2026 against a clean export of commit 502057e (Codex's
+codex/play-baked-arenas): the loop above applies patches 1 to 4, and Codex's
+resident-actors tests plus the new tests pass in both apps (31/31 each, run with tsx).
+Not run inside the apps' own builds.
+
+diff --git a/main game/src/legacy/aethelgard/resident-actors-transitions.test.ts b/main game/src/legacy/aethelgard/resident-actors-transitions.test.ts
+new file mode 100644
+index 0000000..3ea77b2
+--- /dev/null
++++ b/main game/src/legacy/aethelgard/resident-actors-transitions.test.ts	
+@@ -0,0 +1,96 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, QuaternionKeyframeTrack, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, Vector3, VectorKeyframeTrack } from 'three';
++import { createEaldholtResidentActors, type EaldholtResidentFrame, type EaldholtResidentFrameState, type EaldholtResidentMotion } from './resident-actors';
++
++const bent = [Math.sin(.4), 0, 0, Math.cos(.4)];
++function template() {
++  const scene = new Group(), root = new Bone(), arm = new Bone(); root.name = 'root'; arm.name = 'arm'; arm.position.y = 1; root.add(arm); scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1, 0, .1, 1, 0, 0, 1.6, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Body';
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root, arm]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const walk = new AnimationClip('walk', 1, [new QuaternionKeyframeTrack('arm.quaternion', [0, 1], [...bent, ...bent])]);
++  const stop = new AnimationClip('walk_stop', 1, [new QuaternionKeyframeTrack('arm.quaternion', [0, 1], [...bent, 0, 0, 0, 1])]);
++  return { scene, mesh, idle, walk, stop, animations: [idle, walk, stop] };
++}
++const frame = (motion: EaldholtResidentMotion, extra: Partial<EaldholtResidentFrameState> = {}, reducedMotion = false): EaldholtResidentFrame =>
++  ({ clockSeconds: 1, paused: false, reducedMotion, residents: [{ residentId: 'smith', motion, ...extra }] });
++const angle = (actor: { model: { getObjectByName(name: string): unknown } }) => {
++  const q = (actor.model.getObjectByName('arm') as Bone).quaternion; return 2 * Math.acos(Math.min(1, Math.abs(q.w)));
++};
++const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-4, `${a} != ${b}`);
++
++test('one-shot transitions play once, hold their last frame and resume from an explicit earlier time', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0, phaseSeconds: .4 }], { clips: { idle: t.idle, walk: t.walk, stop: t.stop } });
++  const actor = actors.actors[0];
++  actors.update(0, frame('stop')); assert.equal(actor.activeMotion, 'stop'); near(angle(actor), .8);  // starts at 0, not at the placement phase
++  actors.update(.5, frame('stop')); near(angle(actor), .4);
++  actors.update(.75, frame('stop')); near(angle(actor), 0);
++  actors.update(.9, frame('stop')); near(angle(actor), 0);  // no wrap back to the first frame
++  actors.update(0, frame('stop', { animationTimeSeconds: 5 })); near(angle(actor), 0);
++  actors.update(0, frame('stop', { animationTimeSeconds: .25 })); near(angle(actor), .6);
++  actors.update(.25, frame('stop')); near(angle(actor), .4);  // delta time plays on after the clamp
++  actors.dispose();
++});
++
++test('a crossfade weights the outgoing motion down over fadeSeconds inside conservative bounds', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [3, 0, 1], yawRadians: .7 }], { clips: { idle: t.idle, walk: t.walk, stop: t.stop } });
++  const actor = actors.actors[0], handleBounds = actors.bounds, idleBounds = actor.bounds.clone();
++  const containsVisible = () => {
++    actors.object.updateMatrixWorld(true); const mesh = actor.model.getObjectByName('Body') as SkinnedMesh, point = new Vector3(); mesh.skeleton.update();
++    for (let i = 0; i < 3; i++) { mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld); assert.ok(actor.bounds.containsPoint(point)); }
++    assert.ok(actors.bounds.containsBox(actor.bounds));
++  };
++  actors.update(0, frame('walk')); assert.equal(actor.fadingFrom, null); near(angle(actor), .8); containsVisible();
++  actors.update(0, frame('idle', { fadeSeconds: .5 }));
++  assert.equal(actor.activeMotion, 'idle'); assert.equal(actor.fadingFrom, 'walk'); near(angle(actor), .8); containsVisible();
++  assert.ok(actor.bounds.containsBox(idleBounds));
++  actors.update(.25, frame('idle', { fadeSeconds: .5 })); near(angle(actor), .4); containsVisible();
++  near(actor.mixer.existingAction(t.walk)!.getEffectiveWeight(), .5);
++  actors.update(.3, frame('idle')); assert.equal(actor.fadingFrom, null); near(angle(actor), 0); containsVisible();
++  assert.equal(actor.mixer.existingAction(t.walk)!.isScheduled(), false);
++  assert.ok(actor.bounds.equals(idleBounds)); assert.equal(actors.bounds, handleBounds);
++  actors.dispose();
++});
++
++test('a fade into a one-shot ends on its last frame; a change mid-fade fades from the motion fading in', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.idle, walk: t.walk, stop: t.stop } });
++  const actor = actors.actors[0];
++  actors.update(0, frame('walk')); actors.update(0, frame('stop', { fadeSeconds: .2 }));
++  actors.update(.1, frame('stop')); near(angle(actor), .76);  // half walk (0.8), half stop at 0.1 s (0.72)
++  actors.update(.1, frame('idle', { fadeSeconds: .4 })); assert.equal(actor.fadingFrom, 'stop');
++  assert.equal(actor.mixer.existingAction(t.walk)!.isScheduled(), false);
++  for (let i = 0; i < 4; i++) actors.update(.5, frame('idle')); assert.equal(actor.fadingFrom, null); near(angle(actor), 0);
++  actors.dispose();
++});
++
++test('reduced motion cuts a requested or running crossfade', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.idle, walk: t.walk } });
++  const actor = actors.actors[0];
++  actors.update(0, frame('walk')); actors.update(0, frame('idle', { fadeSeconds: .5 }, true));
++  assert.equal(actor.activeMotion, 'idle'); assert.equal(actor.fadingFrom, null); near(angle(actor), 0);
++  actors.update(0, frame('walk')); actors.update(0, frame('idle', { fadeSeconds: .5 })); assert.equal(actor.fadingFrom, 'walk');
++  actors.update(.1, frame('idle', {}, true)); assert.equal(actor.fadingFrom, null); near(angle(actor), 0);
++  actors.dispose();
++});
++
++test('invalid fades reject the frame and missing transitions fall back to idle', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.idle, walk: t.walk } });
++  for (const fadeSeconds of [-.1, 2.5, Number.NaN, Number.POSITIVE_INFINITY]) assert.throws(() => actors.update(0, frame('walk', { fadeSeconds })), /invalid actor state/);
++  for (const motion of ['start', 'stop', 'sitDown', 'standUp'] as const) {
++    actors.update(.1, frame(motion)); assert.equal(actors.actors[0].activeMotion, 'idle'); assert.equal(actors.actors[0].status, 'unavailable-motion');
++  }
++  assert.throws(() => createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [], { clips: { idle: t.idle, walk: t.walk, stop: t.walk } }), /stand in/);
++  actors.dispose();
++});
+diff --git a/main game/src/legacy/aethelgard/resident-actors.ts b/main game/src/legacy/aethelgard/resident-actors.ts
+index 53df74e..9098c3f 100644
+--- a/main game/src/legacy/aethelgard/resident-actors.ts	
++++ b/main game/src/legacy/aethelgard/resident-actors.ts	
+@@ -1,8 +1,11 @@
+-import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, LoopRepeat, Matrix4,
++import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, LoopOnce, LoopRepeat, Matrix4,
+   Mesh, PropertyBinding, Quaternion, Skeleton, SkinnedMesh, Vector3,
+   type AnimationAction, type AnimationClip, type Object3D } from 'three';
+ 
+-export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work';
++/** Loops: idle, talk, walk, sit, work. One-shot transitions play once and hold their last frame: start (idle into
++ * walk), stop (walk into idle), sitDown (idle into sit), standUp (sit into idle). The caller sequences them: it knows
++ * each clip's duration and selects the next motion when its own clock reaches it; the owner emits no events. */
++export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work' | 'start' | 'stop' | 'sitDown' | 'standUp';
+ export interface EaldholtResidentTemplate { readonly scene: Object3D; readonly animations: readonly AnimationClip[] }
+ export interface EaldholtResidentPlacement {
+   readonly residentId: string; readonly position: readonly [number, number, number]; readonly yawRadians: number;
+@@ -21,6 +24,11 @@ export interface EaldholtResidentFrameState {
+    * and conservative bounds remain present. Logical clip time keeps advancing
+    * while evaluation is suspended. Pause/reduced motion discard their delta. */
+   readonly animationUpdateIntervalSeconds?: number | null;
++  /** Crossfade, in seconds (0..2), applied when this frame changes the evaluated motion: the previous motion keeps
++   * advancing with the frame delta while its weight falls linearly to zero and the new motion's rises. 0/omitted cuts
++   * (the original behaviour); reduced motion always cuts. A change during a fade fades from the motion that was
++   * fading in (the older pose is dropped). While fading, bounds are the owner's rotation-independent reach box. */
++  readonly fadeSeconds?: number;
+ }
+ /** Caller reuses this DTO; the owner reads no clock, schedule, save or world singleton. */
+ export interface EaldholtResidentFrame {
+@@ -32,6 +40,8 @@ export interface EaldholtResidentActor {
+   readonly requestedMotion: EaldholtResidentMotion;
+   /** Last evaluated pose and envelope; cadence may defer a requested change. */
+   readonly activeMotion: EaldholtResidentMotion;
++  /** Motion still fading out of the evaluated pose; null when no crossfade is in progress. */
++  readonly fadingFrom: EaldholtResidentMotion | null;
+   readonly status: 'ready' | 'unavailable-motion'; readonly bounds: Box3;
+ }
+ export interface EaldholtResidentActors {
+@@ -45,8 +55,12 @@ export interface EaldholtResidentActors {
+ }
+ type Clone = { model: Object3D; nodes: Object3D[]; meshes: Mesh[]; skeletons: Skeleton[] };
+ type Track = { node: number; property: 'position' | 'quaternion' | 'scale'; track: AnimationClip['tracks'][number] };
+-type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; samples: number; padding: number };
+-const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work'];
++type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; samples: number; padding: number;
++  /** Largest translation length and scale each node reaches in this clip (rest included). */
++  translation: number[]; scale: number[] };
++type SelectedClip = Omit<QualifiedClip, 'bounds' | 'samples' | 'padding' | 'translation' | 'scale'>;
++const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work', 'start', 'stop', 'sitDown', 'standUp'];
++const oneShots: ReadonlySet<EaldholtResidentMotion> = new Set<EaldholtResidentMotion>(['start', 'stop', 'sitDown', 'standUp']);
+ const finite3 = (p: readonly number[]) => p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+ function finiteBounds(box: Box3): boolean { return !box.isEmpty() && finite3(box.min.toArray()) && finite3(box.max.toArray()); }
+ 
+@@ -164,7 +178,7 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+ /** Sample every key and interval midpoint. An analytic TRS travel bound pads
+  * the union for unsampled times; it does not assume extrema fall on keys.
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+-function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' | 'samples' | 'padding'>,
++function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+   support: Support[], staticBounds: Map<Mesh, Box3>, morphPad = 0): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+@@ -218,7 +232,7 @@ function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' |
+       }
+     }
+     bounds.expandByScalar(padding + morphPad + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
+-    return { ...qualified, bounds, samples: times.length, padding };
++    return { ...qualified, bounds, samples: times.length, padding, translation, scale };
+   } finally { mixer.stopAllAction(); mixer.uncacheRoot(clone.model); }
+ }
+ 
+@@ -226,11 +240,14 @@ type Actor = { residentId: string; placement: Group; model: Object3D; mixer: Ani
+   requestedMotion: EaldholtResidentMotion; activeMotion: EaldholtResidentMotion; status: 'ready' | 'unavailable-motion';
+   clone: Clone; actions: Partial<Record<EaldholtResidentMotion, AnimationAction>>; phase: number; seen: number;
+   logicalMotion: EaldholtResidentMotion; timeline: number; pendingDelta: number; absolutePose: boolean;
+-  cadenceElapsed: number; interval: number | null };
++  cadenceElapsed: number; interval: number | null;
++  fadingFrom: EaldholtResidentMotion | null; fade: { seconds: number; elapsed: number; time: number } | null };
+ export interface EaldholtResidentClips {
+   readonly idle: AnimationClip; readonly talk?: AnimationClip; readonly walk?: AnimationClip; readonly sit?: AnimationClip;
+   /** A qualified role work loop (for example the smith's work_hammer); never a talking or idle clip. */
+   readonly work?: AnimationClip;
++  /** One-shot transitions, each authored to begin and end on the poses of the loops it joins. */
++  readonly start?: AnimationClip; readonly stop?: AnimationClip; readonly sitDown?: AnimationClip; readonly standUp?: AnimationClip;
+ }
+ 
+ /** NPC-only renderer owner. Authored appearance, identity, places and activities
+@@ -242,7 +259,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+   const started = performance.now(), object = new Group(), bounds = new Box3(), rows: Actor[] = [], byId = new Map<string, Actor>();
+   object.name = 'Ealdholt resident actors';
+   const sourceNodes: Object3D[] = []; template.scene.traverse(node => sourceNodes.push(node));
+-  const selected = new Map<EaldholtResidentMotion, Omit<QualifiedClip, 'bounds' | 'samples' | 'padding'>>(), identities = new Set<AnimationClip>();
++  const selected = new Map<EaldholtResidentMotion, SelectedClip>(), identities = new Set<AnimationClip>();
+   for (const motion of motions) {
+     const clip = options.clips[motion]; if (!clip) { if (motion === 'idle') throw Error('An explicitly qualified neutral idle clip is required.'); continue; }
+     if (identities.has(clip)) throw Error('A clip cannot stand in for a different resident motion.'); identities.add(clip);
+@@ -254,7 +271,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+       || !Number.isFinite(p.scale ?? 1) || (p.scale ?? 1) <= 0 || !Number.isFinite(p.phaseSeconds ?? 0) || (p.phaseSeconds ?? 0) < 0) throw Error('Resident placements require distinct IDs and finite positive-scale transforms.');
+     placementIds.add(p.residentId);
+   }
+-  const qualified = new Map<EaldholtResidentMotion, QualifiedClip>(), probe = cloneResident(template.scene);
++  const qualified = new Map<EaldholtResidentMotion, QualifiedClip>(), probe = cloneResident(template.scene), reach = new Box3();
+   let vertices = 0, envelopeSamples = 0, envelopePadding = 0, disposed = false, clock = 0, generation = 0;
+   const release = (row: Actor) => {
+     row.mixer.stopAllAction(); row.mixer.uncacheRoot(row.model);
+@@ -268,18 +285,30 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+         const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphPad); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
++      // A crossfade blends two poses, which need not lie inside either clip's sampled envelope. The reach box bounds
++      // every vertex about the placement origin under any rotations, from each node's largest translation and scale in
++      // any qualified clip (blends interpolate between them); support radii already include morph deltas.
++      const parents = probe.nodes.map(node => probe.nodes.indexOf(node.parent!)), clips = [...qualified.values()];
++      let radius = 0;
++      for (const s of support.support) {
++        let r = s.radius;
++        for (let n = s.end; n >= 0; n = parents[n]) r = Math.max(...clips.map(q => q.translation[n])) + Math.max(...clips.map(q => q.scale[n])) * r;
++        radius = Math.max(radius, r);
++      }
++      reach.min.setScalar(-radius - 1e-5); reach.max.setScalar(radius + 1e-5);
+     } finally { for (const skeleton of probe.skeletons) skeleton.dispose(); }
+     for (const p of placements) {
+       const clone = cloneResident(template.scene), placement = new Group(), mixer = new AnimationMixer(clone.model);
+       const row: Actor = { residentId: p.residentId, placement, model: clone.model, mixer, clone, bounds: new Box3(),
+         requestedMotion: 'idle', activeMotion: 'idle', status: 'ready', actions: {}, phase: p.phaseSeconds ?? 0, seen: 0,
+         logicalMotion: 'idle', timeline: (p.phaseSeconds ?? 0) % qualified.get('idle')!.clip.duration,
+-        pendingDelta: 0, absolutePose: false, cadenceElapsed: 0, interval: 0 };
++        pendingDelta: 0, absolutePose: false, cadenceElapsed: 0, interval: 0, fadingFrom: null, fade: null };
+       rows.push(row); byId.set(row.residentId, row);
+       placement.name = 'Resident placement ' + p.residentId; placement.position.fromArray(p.position);
+       placement.rotation.y = p.yawRadians; placement.scale.setScalar(p.scale ?? 1); placement.add(clone.model); object.add(placement);
+       for (const [motion, q] of qualified) {
+-        const action = mixer.clipAction(q.clip); action.setLoop(LoopRepeat, Infinity).play().stop(); row.actions[motion] = action;
++        const action = mixer.clipAction(q.clip), once = oneShots.has(motion);
++        action.setLoop(once ? LoopOnce : LoopRepeat, once ? 1 : Infinity).play().stop(); action.clampWhenFinished = once; row.actions[motion] = action;
+       }
+       const idle = row.actions.idle!; idle.reset(); idle.time = row.phase % qualified.get('idle')!.clip.duration; idle.play(); mixer.update(0);
+     }
+@@ -287,7 +316,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+   function updateBounds(): void {
+     bounds.makeEmpty();
+     for (const row of rows) {
+-      row.placement.updateMatrix(); row.bounds.copy(qualified.get(row.activeMotion)!.bounds).applyMatrix4(row.placement.matrix); bounds.union(row.bounds);
++      row.placement.updateMatrix(); row.bounds.copy(row.fade ? reach : qualified.get(row.activeMotion)!.bounds).applyMatrix4(row.placement.matrix); bounds.union(row.bounds);
+     }
+   }
+   updateBounds();
+@@ -308,30 +337,37 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+           || state.yawRadians !== undefined && !Number.isFinite(state.yawRadians)
+           || state.animationTimeSeconds !== undefined && (!Number.isFinite(state.animationTimeSeconds) || state.animationTimeSeconds < 0)
+           || state.animationUpdateIntervalSeconds !== undefined && state.animationUpdateIntervalSeconds !== null
+-            && (!Number.isFinite(state.animationUpdateIntervalSeconds) || state.animationUpdateIntervalSeconds < 0)) throw Error('Resident frame has an unknown, duplicate or invalid actor state.');
++            && (!Number.isFinite(state.animationUpdateIntervalSeconds) || state.animationUpdateIntervalSeconds < 0)
++          || state.fadeSeconds !== undefined && (!Number.isFinite(state.fadeSeconds) || state.fadeSeconds < 0 || state.fadeSeconds > 2)) throw Error('Resident frame has an unknown, duplicate or invalid actor state.');
+         row.seen = generation;
+       }
+       clock = frame.clockSeconds; if (frame.paused) return;
+       for (const state of frame.residents) {
+         const row = byId.get(state.residentId)!, active = qualified.has(state.motion) ? state.motion : 'idle';
+-        const duration = qualified.get(active)!.clip.duration;
++        const duration = qualified.get(active)!.clip.duration, once = oneShots.has(active);
+         const interval = state.animationUpdateIntervalSeconds === undefined ? 0 : state.animationUpdateIntervalSeconds;
+         row.requestedMotion = state.motion; row.status = active === state.motion ? 'ready' : 'unavailable-motion';
+         if (active !== row.logicalMotion) {
+-          row.logicalMotion = active; row.timeline = row.phase % duration;
++          row.logicalMotion = active; row.timeline = once ? 0 : row.phase % duration;
+           row.pendingDelta = 0; row.absolutePose = true;
+         }
+         if (state.position) row.placement.position.fromArray(state.position);
+         if (state.yawRadians !== undefined) row.placement.rotation.y = state.yawRadians;
+         if (!frame.reducedMotion) {
+           if (active === state.motion && state.animationTimeSeconds !== undefined) {
+-            row.timeline = state.animationTimeSeconds % duration; row.pendingDelta = 0; row.absolutePose = true;
++            row.timeline = once ? Math.min(state.animationTimeSeconds, duration) : state.animationTimeSeconds % duration;
++            row.pendingDelta = 0; row.absolutePose = true;
+           } else {
+-            row.timeline = (row.timeline + deltaSeconds) % duration;
++            row.timeline = once ? Math.min(row.timeline + deltaSeconds, duration) : (row.timeline + deltaSeconds) % duration;
+             row.pendingDelta += deltaSeconds;
+-            // Looping pose debt stays bounded during arbitrarily long suspension.
++            // Looping pose debt stays bounded during arbitrarily long suspension; a one-shot stops on its last frame.
+             // This owner emits no activity-completion events or world-time changes.
+-            if (row.pendingDelta > duration + 1) row.pendingDelta %= duration;
++            if (row.pendingDelta > duration + 1) row.pendingDelta = once ? duration : row.pendingDelta % duration;
++          }
++          if (row.fade) {
++            const from = row.fadingFrom!, length = qualified.get(from)!.clip.duration;
++            row.fade.elapsed += deltaSeconds;
++            row.fade.time = oneShots.has(from) ? Math.min(row.fade.time + deltaSeconds, length) : (row.fade.time + deltaSeconds) % length;
+           }
+           if (interval === null) row.cadenceElapsed = 0;
+           else row.cadenceElapsed += deltaSeconds;
+@@ -340,14 +376,29 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+         const promoted = row.interval === null || interval !== null && row.interval !== null && interval < row.interval;
+         const due = interval !== null && (!frame.reducedMotion
+           && (interval === 0 || promoted || row.cadenceElapsed + tolerance >= interval)
+-          || frame.reducedMotion && interval === 0 && row.activeMotion !== row.logicalMotion);
++          || frame.reducedMotion && interval === 0 && (row.activeMotion !== row.logicalMotion || row.fade !== null));
+         if (due) {
++          let refresh = false;
+           if (row.activeMotion !== row.logicalMotion) {
+-            row.mixer.stopAllAction(); row.actions[active]!.reset().play(); row.activeMotion = active;
++            const fade = frame.reducedMotion ? 0 : state.fadeSeconds ?? 0, from = row.activeMotion, outgoing = row.actions[from]!;
++            for (const motion of motions) if (motion !== from || !fade) row.actions[motion]?.stop();
++            row.actions[active]!.reset().setEffectiveWeight(1).play(); row.activeMotion = active;
++            // The outgoing action is paused so mixer deltas leave it alone; its time is set from the fade clock below.
++            if (fade) { row.fade = { seconds: fade, elapsed: 0, time: outgoing.time }; row.fadingFrom = from; outgoing.paused = true; }
++            else { row.fade = null; row.fadingFrom = null; }
++          }
++          if (row.fade) {
++            const outgoing = row.actions[row.fadingFrom!]!, incoming = row.actions[active]!;
++            const weight = frame.reducedMotion ? 1 : Math.min(1, row.fade.elapsed / row.fade.seconds);
++            if (weight >= 1) { outgoing.stop(); incoming.setEffectiveWeight(1); row.fade = null; row.fadingFrom = null; }
++            else { outgoing.time = row.fade.time; outgoing.setEffectiveWeight(1 - weight); incoming.setEffectiveWeight(weight); }
++            refresh = true;
+           }
+           if (row.absolutePose) {
+-            row.actions[active]!.time = row.timeline; row.mixer.update(0);
++            const action = row.actions[active]!; action.time = row.timeline; if (once) action.paused = false;
++            row.mixer.update(0);
+           } else if (row.pendingDelta) row.mixer.update(row.pendingDelta);
++          else if (refresh) row.mixer.update(0);
+           row.pendingDelta = 0; row.absolutePose = false;
+           row.cadenceElapsed = interval === 0 ? 0 : row.cadenceElapsed % interval;
+           if (interval - row.cadenceElapsed <= tolerance) row.cadenceElapsed = 0;
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors-transitions.test.ts b/main-game-vr/src/legacy/aethelgard/resident-actors-transitions.test.ts
+new file mode 100644
+index 0000000..74813c2
+--- /dev/null
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors-transitions.test.ts
+@@ -0,0 +1,96 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, QuaternionKeyframeTrack, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, Vector3, VectorKeyframeTrack } from '@iwsdk/core';
++import { createEaldholtResidentActors, type EaldholtResidentFrame, type EaldholtResidentFrameState, type EaldholtResidentMotion } from './resident-actors';
++
++const bent = [Math.sin(.4), 0, 0, Math.cos(.4)];
++function template() {
++  const scene = new Group(), root = new Bone(), arm = new Bone(); root.name = 'root'; arm.name = 'arm'; arm.position.y = 1; root.add(arm); scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1, 0, .1, 1, 0, 0, 1.6, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Body';
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root, arm]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const walk = new AnimationClip('walk', 1, [new QuaternionKeyframeTrack('arm.quaternion', [0, 1], [...bent, ...bent])]);
++  const stop = new AnimationClip('walk_stop', 1, [new QuaternionKeyframeTrack('arm.quaternion', [0, 1], [...bent, 0, 0, 0, 1])]);
++  return { scene, mesh, idle, walk, stop, animations: [idle, walk, stop] };
++}
++const frame = (motion: EaldholtResidentMotion, extra: Partial<EaldholtResidentFrameState> = {}, reducedMotion = false): EaldholtResidentFrame =>
++  ({ clockSeconds: 1, paused: false, reducedMotion, residents: [{ residentId: 'smith', motion, ...extra }] });
++const angle = (actor: { model: { getObjectByName(name: string): unknown } }) => {
++  const q = (actor.model.getObjectByName('arm') as Bone).quaternion; return 2 * Math.acos(Math.min(1, Math.abs(q.w)));
++};
++const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-4, `${a} != ${b}`);
++
++test('one-shot transitions play once, hold their last frame and resume from an explicit earlier time', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0, phaseSeconds: .4 }], { clips: { idle: t.idle, walk: t.walk, stop: t.stop } });
++  const actor = actors.actors[0];
++  actors.update(0, frame('stop')); assert.equal(actor.activeMotion, 'stop'); near(angle(actor), .8);  // starts at 0, not at the placement phase
++  actors.update(.5, frame('stop')); near(angle(actor), .4);
++  actors.update(.75, frame('stop')); near(angle(actor), 0);
++  actors.update(.9, frame('stop')); near(angle(actor), 0);  // no wrap back to the first frame
++  actors.update(0, frame('stop', { animationTimeSeconds: 5 })); near(angle(actor), 0);
++  actors.update(0, frame('stop', { animationTimeSeconds: .25 })); near(angle(actor), .6);
++  actors.update(.25, frame('stop')); near(angle(actor), .4);  // delta time plays on after the clamp
++  actors.dispose();
++});
++
++test('a crossfade weights the outgoing motion down over fadeSeconds inside conservative bounds', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [3, 0, 1], yawRadians: .7 }], { clips: { idle: t.idle, walk: t.walk, stop: t.stop } });
++  const actor = actors.actors[0], handleBounds = actors.bounds, idleBounds = actor.bounds.clone();
++  const containsVisible = () => {
++    actors.object.updateMatrixWorld(true); const mesh = actor.model.getObjectByName('Body') as SkinnedMesh, point = new Vector3(); mesh.skeleton.update();
++    for (let i = 0; i < 3; i++) { mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld); assert.ok(actor.bounds.containsPoint(point)); }
++    assert.ok(actors.bounds.containsBox(actor.bounds));
++  };
++  actors.update(0, frame('walk')); assert.equal(actor.fadingFrom, null); near(angle(actor), .8); containsVisible();
++  actors.update(0, frame('idle', { fadeSeconds: .5 }));
++  assert.equal(actor.activeMotion, 'idle'); assert.equal(actor.fadingFrom, 'walk'); near(angle(actor), .8); containsVisible();
++  assert.ok(actor.bounds.containsBox(idleBounds));
++  actors.update(.25, frame('idle', { fadeSeconds: .5 })); near(angle(actor), .4); containsVisible();
++  near(actor.mixer.existingAction(t.walk)!.getEffectiveWeight(), .5);
++  actors.update(.3, frame('idle')); assert.equal(actor.fadingFrom, null); near(angle(actor), 0); containsVisible();
++  assert.equal(actor.mixer.existingAction(t.walk)!.isScheduled(), false);
++  assert.ok(actor.bounds.equals(idleBounds)); assert.equal(actors.bounds, handleBounds);
++  actors.dispose();
++});
++
++test('a fade into a one-shot ends on its last frame; a change mid-fade fades from the motion fading in', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.idle, walk: t.walk, stop: t.stop } });
++  const actor = actors.actors[0];
++  actors.update(0, frame('walk')); actors.update(0, frame('stop', { fadeSeconds: .2 }));
++  actors.update(.1, frame('stop')); near(angle(actor), .76);  // half walk (0.8), half stop at 0.1 s (0.72)
++  actors.update(.1, frame('idle', { fadeSeconds: .4 })); assert.equal(actor.fadingFrom, 'stop');
++  assert.equal(actor.mixer.existingAction(t.walk)!.isScheduled(), false);
++  for (let i = 0; i < 4; i++) actors.update(.5, frame('idle')); assert.equal(actor.fadingFrom, null); near(angle(actor), 0);
++  actors.dispose();
++});
++
++test('reduced motion cuts a requested or running crossfade', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.idle, walk: t.walk } });
++  const actor = actors.actors[0];
++  actors.update(0, frame('walk')); actors.update(0, frame('idle', { fadeSeconds: .5 }, true));
++  assert.equal(actor.activeMotion, 'idle'); assert.equal(actor.fadingFrom, null); near(angle(actor), 0);
++  actors.update(0, frame('walk')); actors.update(0, frame('idle', { fadeSeconds: .5 })); assert.equal(actor.fadingFrom, 'walk');
++  actors.update(.1, frame('idle', {}, true)); assert.equal(actor.fadingFrom, null); near(angle(actor), 0);
++  actors.dispose();
++});
++
++test('invalid fades reject the frame and missing transitions fall back to idle', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.idle, walk: t.walk } });
++  for (const fadeSeconds of [-.1, 2.5, Number.NaN, Number.POSITIVE_INFINITY]) assert.throws(() => actors.update(0, frame('walk', { fadeSeconds })), /invalid actor state/);
++  for (const motion of ['start', 'stop', 'sitDown', 'standUp'] as const) {
++    actors.update(.1, frame(motion)); assert.equal(actors.actors[0].activeMotion, 'idle'); assert.equal(actors.actors[0].status, 'unavailable-motion');
++  }
++  assert.throws(() => createEaldholtResidentActors({ scene: t.scene, animations: t.animations }, [], { clips: { idle: t.idle, walk: t.walk, stop: t.walk } }), /stand in/);
++  actors.dispose();
++});
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors.ts b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+index 873259f..584126d 100644
+--- a/main-game-vr/src/legacy/aethelgard/resident-actors.ts
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+@@ -1,8 +1,11 @@
+-import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, LoopRepeat, Matrix4,
++import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, LoopOnce, LoopRepeat, Matrix4,
+   Mesh, PropertyBinding, Quaternion, Skeleton, SkinnedMesh, Vector3,
+   type AnimationAction, type AnimationClip, type Object3D } from '@iwsdk/core';
+ 
+-export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work';
++/** Loops: idle, talk, walk, sit, work. One-shot transitions play once and hold their last frame: start (idle into
++ * walk), stop (walk into idle), sitDown (idle into sit), standUp (sit into idle). The caller sequences them: it knows
++ * each clip's duration and selects the next motion when its own clock reaches it; the owner emits no events. */
++export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work' | 'start' | 'stop' | 'sitDown' | 'standUp';
+ export interface EaldholtResidentTemplate { readonly scene: Object3D; readonly animations: readonly AnimationClip[] }
+ export interface EaldholtResidentPlacement {
+   readonly residentId: string; readonly position: readonly [number, number, number]; readonly yawRadians: number;
+@@ -21,6 +24,11 @@ export interface EaldholtResidentFrameState {
+    * and conservative bounds remain present. Logical clip time keeps advancing
+    * while evaluation is suspended. Pause/reduced motion discard their delta. */
+   readonly animationUpdateIntervalSeconds?: number | null;
++  /** Crossfade, in seconds (0..2), applied when this frame changes the evaluated motion: the previous motion keeps
++   * advancing with the frame delta while its weight falls linearly to zero and the new motion's rises. 0/omitted cuts
++   * (the original behaviour); reduced motion always cuts. A change during a fade fades from the motion that was
++   * fading in (the older pose is dropped). While fading, bounds are the owner's rotation-independent reach box. */
++  readonly fadeSeconds?: number;
+ }
+ /** Caller reuses this DTO; the owner reads no clock, schedule, save or world singleton. */
+ export interface EaldholtResidentFrame {
+@@ -32,6 +40,8 @@ export interface EaldholtResidentActor {
+   readonly requestedMotion: EaldholtResidentMotion;
+   /** Last evaluated pose and envelope; cadence may defer a requested change. */
+   readonly activeMotion: EaldholtResidentMotion;
++  /** Motion still fading out of the evaluated pose; null when no crossfade is in progress. */
++  readonly fadingFrom: EaldholtResidentMotion | null;
+   readonly status: 'ready' | 'unavailable-motion'; readonly bounds: Box3;
+ }
+ export interface EaldholtResidentActors {
+@@ -45,8 +55,12 @@ export interface EaldholtResidentActors {
+ }
+ type Clone = { model: Object3D; nodes: Object3D[]; meshes: Mesh[]; skeletons: Skeleton[] };
+ type Track = { node: number; property: 'position' | 'quaternion' | 'scale'; track: AnimationClip['tracks'][number] };
+-type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; samples: number; padding: number };
+-const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work'];
++type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; samples: number; padding: number;
++  /** Largest translation length and scale each node reaches in this clip (rest included). */
++  translation: number[]; scale: number[] };
++type SelectedClip = Omit<QualifiedClip, 'bounds' | 'samples' | 'padding' | 'translation' | 'scale'>;
++const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work', 'start', 'stop', 'sitDown', 'standUp'];
++const oneShots: ReadonlySet<EaldholtResidentMotion> = new Set<EaldholtResidentMotion>(['start', 'stop', 'sitDown', 'standUp']);
+ const finite3 = (p: readonly number[]) => p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+ function finiteBounds(box: Box3): boolean { return !box.isEmpty() && finite3(box.min.toArray()) && finite3(box.max.toArray()); }
+ 
+@@ -164,7 +178,7 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+ /** Sample every key and interval midpoint. An analytic TRS travel bound pads
+  * the union for unsampled times; it does not assume extrema fall on keys.
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+-function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' | 'samples' | 'padding'>,
++function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+   support: Support[], staticBounds: Map<Mesh, Box3>, morphPad = 0): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+@@ -218,7 +232,7 @@ function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' |
+       }
+     }
+     bounds.expandByScalar(padding + morphPad + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
+-    return { ...qualified, bounds, samples: times.length, padding };
++    return { ...qualified, bounds, samples: times.length, padding, translation, scale };
+   } finally { mixer.stopAllAction(); mixer.uncacheRoot(clone.model); }
+ }
+ 
+@@ -226,11 +240,14 @@ type Actor = { residentId: string; placement: Group; model: Object3D; mixer: Ani
+   requestedMotion: EaldholtResidentMotion; activeMotion: EaldholtResidentMotion; status: 'ready' | 'unavailable-motion';
+   clone: Clone; actions: Partial<Record<EaldholtResidentMotion, AnimationAction>>; phase: number; seen: number;
+   logicalMotion: EaldholtResidentMotion; timeline: number; pendingDelta: number; absolutePose: boolean;
+-  cadenceElapsed: number; interval: number | null };
++  cadenceElapsed: number; interval: number | null;
++  fadingFrom: EaldholtResidentMotion | null; fade: { seconds: number; elapsed: number; time: number } | null };
+ export interface EaldholtResidentClips {
+   readonly idle: AnimationClip; readonly talk?: AnimationClip; readonly walk?: AnimationClip; readonly sit?: AnimationClip;
+   /** A qualified role work loop (for example the smith's work_hammer); never a talking or idle clip. */
+   readonly work?: AnimationClip;
++  /** One-shot transitions, each authored to begin and end on the poses of the loops it joins. */
++  readonly start?: AnimationClip; readonly stop?: AnimationClip; readonly sitDown?: AnimationClip; readonly standUp?: AnimationClip;
+ }
+ 
+ /** NPC-only renderer owner. Authored appearance, identity, places and activities
+@@ -242,7 +259,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+   const started = performance.now(), object = new Group(), bounds = new Box3(), rows: Actor[] = [], byId = new Map<string, Actor>();
+   object.name = 'Ealdholt resident actors';
+   const sourceNodes: Object3D[] = []; template.scene.traverse(node => sourceNodes.push(node));
+-  const selected = new Map<EaldholtResidentMotion, Omit<QualifiedClip, 'bounds' | 'samples' | 'padding'>>(), identities = new Set<AnimationClip>();
++  const selected = new Map<EaldholtResidentMotion, SelectedClip>(), identities = new Set<AnimationClip>();
+   for (const motion of motions) {
+     const clip = options.clips[motion]; if (!clip) { if (motion === 'idle') throw Error('An explicitly qualified neutral idle clip is required.'); continue; }
+     if (identities.has(clip)) throw Error('A clip cannot stand in for a different resident motion.'); identities.add(clip);
+@@ -254,7 +271,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+       || !Number.isFinite(p.scale ?? 1) || (p.scale ?? 1) <= 0 || !Number.isFinite(p.phaseSeconds ?? 0) || (p.phaseSeconds ?? 0) < 0) throw Error('Resident placements require distinct IDs and finite positive-scale transforms.');
+     placementIds.add(p.residentId);
+   }
+-  const qualified = new Map<EaldholtResidentMotion, QualifiedClip>(), probe = cloneResident(template.scene);
++  const qualified = new Map<EaldholtResidentMotion, QualifiedClip>(), probe = cloneResident(template.scene), reach = new Box3();
+   let vertices = 0, envelopeSamples = 0, envelopePadding = 0, disposed = false, clock = 0, generation = 0;
+   const release = (row: Actor) => {
+     row.mixer.stopAllAction(); row.mixer.uncacheRoot(row.model);
+@@ -268,18 +285,30 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+         const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphPad); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
++      // A crossfade blends two poses, which need not lie inside either clip's sampled envelope. The reach box bounds
++      // every vertex about the placement origin under any rotations, from each node's largest translation and scale in
++      // any qualified clip (blends interpolate between them); support radii already include morph deltas.
++      const parents = probe.nodes.map(node => probe.nodes.indexOf(node.parent!)), clips = [...qualified.values()];
++      let radius = 0;
++      for (const s of support.support) {
++        let r = s.radius;
++        for (let n = s.end; n >= 0; n = parents[n]) r = Math.max(...clips.map(q => q.translation[n])) + Math.max(...clips.map(q => q.scale[n])) * r;
++        radius = Math.max(radius, r);
++      }
++      reach.min.setScalar(-radius - 1e-5); reach.max.setScalar(radius + 1e-5);
+     } finally { for (const skeleton of probe.skeletons) skeleton.dispose(); }
+     for (const p of placements) {
+       const clone = cloneResident(template.scene), placement = new Group(), mixer = new AnimationMixer(clone.model);
+       const row: Actor = { residentId: p.residentId, placement, model: clone.model, mixer, clone, bounds: new Box3(),
+         requestedMotion: 'idle', activeMotion: 'idle', status: 'ready', actions: {}, phase: p.phaseSeconds ?? 0, seen: 0,
+         logicalMotion: 'idle', timeline: (p.phaseSeconds ?? 0) % qualified.get('idle')!.clip.duration,
+-        pendingDelta: 0, absolutePose: false, cadenceElapsed: 0, interval: 0 };
++        pendingDelta: 0, absolutePose: false, cadenceElapsed: 0, interval: 0, fadingFrom: null, fade: null };
+       rows.push(row); byId.set(row.residentId, row);
+       placement.name = 'Resident placement ' + p.residentId; placement.position.fromArray(p.position);
+       placement.rotation.y = p.yawRadians; placement.scale.setScalar(p.scale ?? 1); placement.add(clone.model); object.add(placement);
+       for (const [motion, q] of qualified) {
+-        const action = mixer.clipAction(q.clip); action.setLoop(LoopRepeat, Infinity).play().stop(); row.actions[motion] = action;
++        const action = mixer.clipAction(q.clip), once = oneShots.has(motion);
++        action.setLoop(once ? LoopOnce : LoopRepeat, once ? 1 : Infinity).play().stop(); action.clampWhenFinished = once; row.actions[motion] = action;
+       }
+       const idle = row.actions.idle!; idle.reset(); idle.time = row.phase % qualified.get('idle')!.clip.duration; idle.play(); mixer.update(0);
+     }
+@@ -287,7 +316,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+   function updateBounds(): void {
+     bounds.makeEmpty();
+     for (const row of rows) {
+-      row.placement.updateMatrix(); row.bounds.copy(qualified.get(row.activeMotion)!.bounds).applyMatrix4(row.placement.matrix); bounds.union(row.bounds);
++      row.placement.updateMatrix(); row.bounds.copy(row.fade ? reach : qualified.get(row.activeMotion)!.bounds).applyMatrix4(row.placement.matrix); bounds.union(row.bounds);
+     }
+   }
+   updateBounds();
+@@ -308,30 +337,37 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+           || state.yawRadians !== undefined && !Number.isFinite(state.yawRadians)
+           || state.animationTimeSeconds !== undefined && (!Number.isFinite(state.animationTimeSeconds) || state.animationTimeSeconds < 0)
+           || state.animationUpdateIntervalSeconds !== undefined && state.animationUpdateIntervalSeconds !== null
+-            && (!Number.isFinite(state.animationUpdateIntervalSeconds) || state.animationUpdateIntervalSeconds < 0)) throw Error('Resident frame has an unknown, duplicate or invalid actor state.');
++            && (!Number.isFinite(state.animationUpdateIntervalSeconds) || state.animationUpdateIntervalSeconds < 0)
++          || state.fadeSeconds !== undefined && (!Number.isFinite(state.fadeSeconds) || state.fadeSeconds < 0 || state.fadeSeconds > 2)) throw Error('Resident frame has an unknown, duplicate or invalid actor state.');
+         row.seen = generation;
+       }
+       clock = frame.clockSeconds; if (frame.paused) return;
+       for (const state of frame.residents) {
+         const row = byId.get(state.residentId)!, active = qualified.has(state.motion) ? state.motion : 'idle';
+-        const duration = qualified.get(active)!.clip.duration;
++        const duration = qualified.get(active)!.clip.duration, once = oneShots.has(active);
+         const interval = state.animationUpdateIntervalSeconds === undefined ? 0 : state.animationUpdateIntervalSeconds;
+         row.requestedMotion = state.motion; row.status = active === state.motion ? 'ready' : 'unavailable-motion';
+         if (active !== row.logicalMotion) {
+-          row.logicalMotion = active; row.timeline = row.phase % duration;
++          row.logicalMotion = active; row.timeline = once ? 0 : row.phase % duration;
+           row.pendingDelta = 0; row.absolutePose = true;
+         }
+         if (state.position) row.placement.position.fromArray(state.position);
+         if (state.yawRadians !== undefined) row.placement.rotation.y = state.yawRadians;
+         if (!frame.reducedMotion) {
+           if (active === state.motion && state.animationTimeSeconds !== undefined) {
+-            row.timeline = state.animationTimeSeconds % duration; row.pendingDelta = 0; row.absolutePose = true;
++            row.timeline = once ? Math.min(state.animationTimeSeconds, duration) : state.animationTimeSeconds % duration;
++            row.pendingDelta = 0; row.absolutePose = true;
+           } else {
+-            row.timeline = (row.timeline + deltaSeconds) % duration;
++            row.timeline = once ? Math.min(row.timeline + deltaSeconds, duration) : (row.timeline + deltaSeconds) % duration;
+             row.pendingDelta += deltaSeconds;
+-            // Looping pose debt stays bounded during arbitrarily long suspension.
++            // Looping pose debt stays bounded during arbitrarily long suspension; a one-shot stops on its last frame.
+             // This owner emits no activity-completion events or world-time changes.
+-            if (row.pendingDelta > duration + 1) row.pendingDelta %= duration;
++            if (row.pendingDelta > duration + 1) row.pendingDelta = once ? duration : row.pendingDelta % duration;
++          }
++          if (row.fade) {
++            const from = row.fadingFrom!, length = qualified.get(from)!.clip.duration;
++            row.fade.elapsed += deltaSeconds;
++            row.fade.time = oneShots.has(from) ? Math.min(row.fade.time + deltaSeconds, length) : (row.fade.time + deltaSeconds) % length;
+           }
+           if (interval === null) row.cadenceElapsed = 0;
+           else row.cadenceElapsed += deltaSeconds;
+@@ -340,14 +376,29 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+         const promoted = row.interval === null || interval !== null && row.interval !== null && interval < row.interval;
+         const due = interval !== null && (!frame.reducedMotion
+           && (interval === 0 || promoted || row.cadenceElapsed + tolerance >= interval)
+-          || frame.reducedMotion && interval === 0 && row.activeMotion !== row.logicalMotion);
++          || frame.reducedMotion && interval === 0 && (row.activeMotion !== row.logicalMotion || row.fade !== null));
+         if (due) {
++          let refresh = false;
+           if (row.activeMotion !== row.logicalMotion) {
+-            row.mixer.stopAllAction(); row.actions[active]!.reset().play(); row.activeMotion = active;
++            const fade = frame.reducedMotion ? 0 : state.fadeSeconds ?? 0, from = row.activeMotion, outgoing = row.actions[from]!;
++            for (const motion of motions) if (motion !== from || !fade) row.actions[motion]?.stop();
++            row.actions[active]!.reset().setEffectiveWeight(1).play(); row.activeMotion = active;
++            // The outgoing action is paused so mixer deltas leave it alone; its time is set from the fade clock below.
++            if (fade) { row.fade = { seconds: fade, elapsed: 0, time: outgoing.time }; row.fadingFrom = from; outgoing.paused = true; }
++            else { row.fade = null; row.fadingFrom = null; }
++          }
++          if (row.fade) {
++            const outgoing = row.actions[row.fadingFrom!]!, incoming = row.actions[active]!;
++            const weight = frame.reducedMotion ? 1 : Math.min(1, row.fade.elapsed / row.fade.seconds);
++            if (weight >= 1) { outgoing.stop(); incoming.setEffectiveWeight(1); row.fade = null; row.fadingFrom = null; }
++            else { outgoing.time = row.fade.time; outgoing.setEffectiveWeight(1 - weight); incoming.setEffectiveWeight(weight); }
++            refresh = true;
+           }
+           if (row.absolutePose) {
+-            row.actions[active]!.time = row.timeline; row.mixer.update(0);
++            const action = row.actions[active]!; action.time = row.timeline; if (once) action.paused = false;
++            row.mixer.update(0);
+           } else if (row.pendingDelta) row.mixer.update(row.pendingDelta);
++          else if (refresh) row.mixer.update(0);
+           row.pendingDelta = 0; row.absolutePose = false;
+           row.cadenceElapsed = interval === 0 ? 0 : row.cadenceElapsed % interval;
+           if (interval - row.cadenceElapsed <= tolerance) row.cadenceElapsed = 0;

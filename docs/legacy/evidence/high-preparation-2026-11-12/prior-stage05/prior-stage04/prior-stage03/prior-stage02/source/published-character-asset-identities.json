@@ -1,0 +1,1706 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "registryFile": "shared/legacy/aethelgard/characters/population-asset-integrity.ts",
+  "registryBytes": 28773,
+  "registrySha256": "2a9a133c012b6f8fb2e88ab80452de6595a34361196b49e3f91aa5b36834daef",
+  "originalCount": 239,
+  "additiveCount": 3,
+  "originalIdentitiesUnchangedFrom52": true,
+  "originalRawByteVerificationReference": "guard/dense-07-before.json and guard/dense-07-verification.json; not rerun during active capture",
+  "files": [
+    {
+      "file": "crowd-v1/addons/guard-watch-compact-v1/guard-watch-adult-male-compact-v1.glb",
+      "bytes": 98804,
+      "sha256": "3bcd07e9f86a1574e3ff139a37730f43fdbc91cff8f5e7e3a943ab612071cb0a",
+      "role": "additive-guard",
+      "verificationDuringPackaging": "fresh small-byte checksum"
+    },
+    {
+      "file": "crowd-v1/addons/guard-watch-compact-v1/measurement.json",
+      "bytes": 9354,
+      "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7",
+      "role": "additive-guard",
+      "verificationDuringPackaging": "fresh small-byte checksum"
+    },
+    {
+      "file": "crowd-v1/addons/guard-watch-compact-v1/provenance.json",
+      "bytes": 3934,
+      "sha256": "2fb2654feadd5ed0f8d9c3cedf0139e465bdc70e3151499cb8d8e69ac90fa331",
+      "role": "additive-guard",
+      "verificationDuringPackaging": "fresh small-byte checksum"
+    },
+    {
+      "file": "crowd-v1/clips/crowd-clips-adolescent-v1.glb",
+      "bytes": 1335504,
+      "sha256": "42cc4203942b8d7a657d814b6c85471b7d23ba4078ea573448105e187b2e6ddf",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/crowd-clips-adult-female-v1.glb",
+      "bytes": 2341476,
+      "sha256": "11a56b603c38996184275a2bf18eb1e30b9872aaae2296e00997fc48b16b39be",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/crowd-clips-adult-male-v1.glb",
+      "bytes": 2501400,
+      "sha256": "ecbb7f4646cb008ea06b02fa46029948e37ff826dd00bdcb6cac021a70d124e5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/crowd-clips-child-v1.glb",
+      "bytes": 899708,
+      "sha256": "d41ae409e11a551ae4e226135d0185cd9dcf7eaab6db6ac56d404d184bb27228",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/crowd-clips-elder-female-v1.glb",
+      "bytes": 760468,
+      "sha256": "6ea494f8de5806ed0147e7a25d20bd97cde470c9cf89a41c2bd5387a2185f804",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/crowd-clips-elder-male-v1.glb",
+      "bytes": 777036,
+      "sha256": "bc42d029c10244504741ef8f68ba680d6f0a23ddccae443e605df208a05e73bd",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/manifest.json",
+      "bytes": 445443,
+      "sha256": "f1550ee2da8f9e4e2332e8981a8ae1e16b244e6094e25a44416a488125868bbe",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/clips/provenance.json",
+      "bytes": 46598,
+      "sha256": "674ee3ec36e5a219a05633cc099483c33d266f728cb778017b7daddf0f93442c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/manifest.json",
+      "bytes": 1934,
+      "sha256": "a6a663d3e1e7f0ca9fc53e5878ee734460abe272991c60e2d92cc9987e8bcb43",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-craft-v1.glb",
+      "bytes": 70536,
+      "sha256": "9295ac763d90a7622b90d32f7d7f6e590a627481984f5680e5cd4932b6895873",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-everyday-v1.glb",
+      "bytes": 104824,
+      "sha256": "7136c2a4f0e88504352021ef81444deccdd21c47431de2ebdcf207cdd63626bc",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-farm-v1.glb",
+      "bytes": 101652,
+      "sha256": "6fb38361fb5149f22c723bf430c755dbaf71f756357314d9c942baaf0e880796",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-guard-v1.glb",
+      "bytes": 53748,
+      "sha256": "d9c0148847ef17fa1479e2339224dacce8e7833d3f2ec199dd6c312abfe33ccd",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-letters-and-care-v1.glb",
+      "bytes": 57616,
+      "sha256": "60f852e5778b0600eadce79fa1495af7a092612a78d72777097f9a6c709bc4bb",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-textile-v1.glb",
+      "bytes": 73176,
+      "sha256": "08fd795be027d5cac2507e46361028cbac58698c67bc1a9b6c672e1bd3331aec",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/crowd-props-workplace-v1.glb",
+      "bytes": 266040,
+      "sha256": "e0fba22ea8442981124d53973427a37849c638d015c2de16288c53fcad394548",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/props/kits.json",
+      "bytes": 23339,
+      "sha256": "1c13206f5a53aeb589cafcf9c6d7c776dec048d1ff78798410b74494b1d8dc1f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/provenance.json",
+      "bytes": 1145310,
+      "sha256": "49c99b8b5778cd710288e54227465ed75ab96c8edf8ce078c4e9df433a5c35a7",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-archer-daughter.glb",
+      "bytes": 236492,
+      "sha256": "0b897b1234d7ade64e868b95f376dce141c63084d659bd17d49ad594cd1793c1",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-archer-daughter.json",
+      "bytes": 7745,
+      "sha256": "45eb69a76b6864d30e355a63a204a08b46515d43215e6547ea5d56514111e0cb",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-archer.glb",
+      "bytes": 256236,
+      "sha256": "e38e227d9c7f0d56860b87c9a31937b0f38a15aa42079c81fb96200e5dfcf7f2",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-archer.json",
+      "bytes": 8653,
+      "sha256": "a29e36d4b250d727d313d3196a196f75552df397ed7f2a4f04290beb2cb638c4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-baker.glb",
+      "bytes": 230124,
+      "sha256": "3d338389829efe8fba53184c81d2666a691087c32a1adb8e82184fb4ba806330",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-baker.json",
+      "bytes": 9743,
+      "sha256": "7694bdffba9768a6fc79ec5b08dee5495822b9c6ea101563c49cc56dbd975e0d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-basket-weaver.glb",
+      "bytes": 246436,
+      "sha256": "c26b3556d3c202a318c9e17b9dd1d1057f396df0bf551e22e45456e0a76f6a9a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-basket-weaver.json",
+      "bytes": 9207,
+      "sha256": "cd600597041b73b5a84fa88e818681534d2e2f733f01036424079b78f38c06d9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-brewster.glb",
+      "bytes": 261428,
+      "sha256": "dceb7b3ad2c00775e61eb35cf71082daa50fd14314a96e2885abec98d1a193f9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-brewster.json",
+      "bytes": 9982,
+      "sha256": "33c7111b5eace0f7e437c6265a1b19a5fd28efe73205db6c8a4642a55681207f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-butcher.glb",
+      "bytes": 250776,
+      "sha256": "7ad6ef4f90ebb1642da6d99abecf1b218da5a8321dc6848ace9a934db1dc15cd",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-butcher.json",
+      "bytes": 8748,
+      "sha256": "087e99c1f4c699c6479d6c0cbee457419b8abc50002efb25d9095cbc7612d5a0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-candle-maker.glb",
+      "bytes": 231608,
+      "sha256": "20b31ed175e41546f660d6a7b47c5e7ef605bf8796097ff88958850ae9383a7a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-candle-maker.json",
+      "bytes": 8698,
+      "sha256": "c44cfad673dc45727aa09ef33d51739ad536118aee640127650ccf4525bd2862",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-captain-daughter.glb",
+      "bytes": 239376,
+      "sha256": "c391b23a077d5d3679a40fdfbdafe3c490300258341b9f57659f6b3028185588",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-captain-daughter.json",
+      "bytes": 7374,
+      "sha256": "9b91ac03b79ef803d32a85fea8c5084248e8dcedbb4dc2c557fd12fe01c23005",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-carpenter-apprentice.glb",
+      "bytes": 240424,
+      "sha256": "a6c8f68ccf7e163462ba08c415e6a5019948abfc62ab82f7ce4888a16a012ac8",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-carpenter-apprentice.json",
+      "bytes": 10769,
+      "sha256": "2acfd88e082d45e7308ba21dd812d98062491c869de0d111424fb2075e074600",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-carpenter.glb",
+      "bytes": 243048,
+      "sha256": "e7b4039d41a2eec792b71afd5c06993018ba08ad6472bbefcc2f734574cba493",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-carpenter.json",
+      "bytes": 10969,
+      "sha256": "ae240fb99584171cb07d663add62835129bd58ac918fd9892dd49447849e058c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-church-keeper.glb",
+      "bytes": 250580,
+      "sha256": "75270008ed20599010a74111d89aedd495617987b24b3ff019f29b454487b975",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-church-keeper.json",
+      "bytes": 10102,
+      "sha256": "731362d841738525632fe358ff7a1c8e974e3bdfa00345ed72d3d17bbb683e0e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-church-ward.glb",
+      "bytes": 243560,
+      "sha256": "cc702b360a246bf6256bbf9f773b8f122cbaa85e25e8a532244b813fdf649098",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-church-ward.json",
+      "bytes": 8443,
+      "sha256": "d823e10c1d1d53b29d059ece662c2b58aa1b41f6f2a127e4b5af6f8983677d69",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-clerk-daughter.glb",
+      "bytes": 238048,
+      "sha256": "f7816895bde238b4f631ed617251d80bc0473bf7ee0b1045a752df785260aba4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-clerk-daughter.json",
+      "bytes": 7394,
+      "sha256": "ea39a4ef17daa06721642edc1b83f26c38ce7e7932a9206e9761c7f91f3e498e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-clerk-weaver.glb",
+      "bytes": 239840,
+      "sha256": "cd6da9633fbcbb36d0a27cb246a58b34cbe321d8f4c9df5ca9b72dd278fe7149",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-clerk-weaver.json",
+      "bytes": 10731,
+      "sha256": "4a4a85bdd204b3271a4b5c59a1d9bcf439b7fb241d3e5a3463cde1cc1c72288e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cobbler-apprentice.glb",
+      "bytes": 238212,
+      "sha256": "89a5e9f592224efff0bd4a86e107d5bbcf3ccb8faba380f74c872585a0d7b1d9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cobbler-apprentice.json",
+      "bytes": 8674,
+      "sha256": "78b208168f0aefe032c69bb08c8e4e4e6877325eb574140e039899c8b12fb4e4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cobbler.glb",
+      "bytes": 249200,
+      "sha256": "a7b4d753f8a23b629c7feb2eea078fbbf1e42223c300c6c0883a51e49425d947",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cobbler.json",
+      "bytes": 10378,
+      "sha256": "f3dc251ccfef6cbd530f44ec8dc8c5ef330894323ff2efcb8c01bb8d8b5bd309",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-convalescent.glb",
+      "bytes": 246552,
+      "sha256": "695e9ce240382ae226dbbcc094a0d2e9f327317ffcf85cd7f92b451fbf769865",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-convalescent.json",
+      "bytes": 7955,
+      "sha256": "6b75f3026301fa3d75e66fb7e1462280f3c8f4b1dca4ab91c0ce0dacf8a886c8",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cooper-son.glb",
+      "bytes": 257032,
+      "sha256": "beef22234211014a3949c19cf258bc308a6362709f89a4432b52702aa5d15034",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cooper-son.json",
+      "bytes": 8815,
+      "sha256": "86d4aeb4f443f13150f9f782bb8a069428f6b23ec50771d7ef016fd562b0b5fe",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cooper.glb",
+      "bytes": 251308,
+      "sha256": "ec1d60f03ca615fe8b0bb7a74997cdbf0d45732afadcfa6a521dcbc718b3eaea",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-cooper.json",
+      "bytes": 10945,
+      "sha256": "b89b8c70928c3d703440ccf44403a61bff8bce13260a23be1dfd5dc2275beb13",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-dairy-keeper.glb",
+      "bytes": 245880,
+      "sha256": "7d6fa6134e91a1c6314227d13cad46bf9ce52c64169b4ed6da075e2034234253",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-dairy-keeper.json",
+      "bytes": 9755,
+      "sha256": "ecb418388be9441c468fbdb1ab1344dda5f2fd980705a15cd3360ef81894653f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-daughter.glb",
+      "bytes": 237196,
+      "sha256": "1598b0567b1f4863a0f6cc168cf8dac3e4f6bcfdbd009cc5d6aa016af36d30a8",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-daughter.json",
+      "bytes": 7412,
+      "sha256": "021d4d3f611ca6ef880c6339b795353a335218101bf4330cad954900fc5e7a31",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-farmer-partner.glb",
+      "bytes": 231172,
+      "sha256": "1b2b3981773508b0eea7bf31b8ecf71340e7524cb717c664c409f4b8d36e464e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-farmer-partner.json",
+      "bytes": 10303,
+      "sha256": "0ca97983444fca2ac818d6e0deb48a2d3c859bb11ff6d42ca1cfa95be97cc546",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-farmer.glb",
+      "bytes": 257696,
+      "sha256": "4ac82987d150450db39ba7e6479378ddb3a239c280583e81aa1c35d89ee093bf",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-farmer.json",
+      "bytes": 11483,
+      "sha256": "b9d1f194b90f5feb43ecde048cbcccc0f8e878c23c8a6ed8458aec53afe7846f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-farmhand.glb",
+      "bytes": 258256,
+      "sha256": "86b10772ca96d5c541376bf45300e3dad842a659b1ce6e1a0e9b148075a48e6a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-farmhand.json",
+      "bytes": 11323,
+      "sha256": "fc55d9a6c80648f0bfc9a0aeb3296a179da9fc1eb79c7da37d483e8ccc46bf4f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-grandmother.glb",
+      "bytes": 248496,
+      "sha256": "ec138507aaa75b817eaf0618416e5ef9734e0e2cf134c2e63da315534f580cb8",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-east-grandmother.json",
+      "bytes": 10658,
+      "sha256": "852c188b81d37dc720d2abc2c823077065365825f46fb214addba72d7eb16b3e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-elder-herdsman.glb",
+      "bytes": 240836,
+      "sha256": "ba046e2c6c6a2001f7f7c8c54e7b4488fb7284d8093265cbaab45f40a3e23d7f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-elder-herdsman.json",
+      "bytes": 11916,
+      "sha256": "0ff4683182e4ac4f3208c780878a09b3d9b93b03e3d3d4ebb1fa32e265a172c5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-field-worker.glb",
+      "bytes": 245652,
+      "sha256": "41e95ddd80e5b0fe2a02bf1f42e162b0c2939d26ac5b9e177a56501fce244333",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-field-worker.json",
+      "bytes": 11293,
+      "sha256": "5183eb70f5c0fc9c1754a38d9944ebe468ccf5ed3b907de6566a5da5a6eb95a8",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-fletcher.glb",
+      "bytes": 265112,
+      "sha256": "3f480f14ec83bca2000ccfb2c1476a887b21b620bf69a6ac25c50b0b705c1c6a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-fletcher.json",
+      "bytes": 8851,
+      "sha256": "31995f9dfc941f44ec46eaecbbd853e6e45ff641c44d9a5e1abe31c98574e183",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-flour-seller.glb",
+      "bytes": 253936,
+      "sha256": "26da4882fbfe4d60435ce2d5971269c6251af52ddf263f1fb4aa1005fcf04438",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-flour-seller.json",
+      "bytes": 7778,
+      "sha256": "fc11c5abfb5790444cf7be137b5a277342c92351de1d381d37523e6691bf7cf9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-fuller.glb",
+      "bytes": 237348,
+      "sha256": "56e8518f033c952ea08001a39fe510e2b0ed1e8f20888841e229b67eaa467ac0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-fuller.json",
+      "bytes": 7435,
+      "sha256": "e99f73f46bf1590a2f25c51f006c1b071eb274b1ce9526e76f0068d1ceb61651",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gardener.glb",
+      "bytes": 249372,
+      "sha256": "0c3b8e083524c3542a5cb0a70273cdd8b6c80d5c5aaf5226cd8640454e9e34c4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gardener.json",
+      "bytes": 9976,
+      "sha256": "6795565137a1cfb78449cbed3a3e6b723294a54fa5b4b6f5d1639aaa8d0aa054",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-garrison-spearman.glb",
+      "bytes": 252212,
+      "sha256": "faee99f94a1b49f022dd8363945ea3d91c9db5536adcedecd035fb0246ffbce5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-garrison-spearman.json",
+      "bytes": 8317,
+      "sha256": "36f23cef1d2ec6be40570f000df30c41303f48de4bf5b96f137561b95ce7f762",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gate-ward-daughter.glb",
+      "bytes": 244276,
+      "sha256": "6b07f47a2dd2c79de1e4bde6c6f75a541766597f7d2d165da1675d076567585e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gate-ward-daughter.json",
+      "bytes": 10639,
+      "sha256": "bad1c7e7f25621be2ebdc44c2159af4f9e473d9480c5fcab6c339109adf38ff5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gate-ward-son.glb",
+      "bytes": 255440,
+      "sha256": "8e68320ee10e6b6432b5dd1160c8cc114cff64393177d6c5c7cc50153bf15b3d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gate-ward-son.json",
+      "bytes": 8441,
+      "sha256": "65c4fc67a7524e4d10f0b51f7592ff04c0164935d12717d400c7930a149994e5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gate-ward.glb",
+      "bytes": 245108,
+      "sha256": "d08dc436c681a0acf8ad1d05fac38a49ffae7f6448e67e94751476bae591ac79",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-gate-ward.json",
+      "bytes": 9349,
+      "sha256": "3e8ad11979bd9e482718500bac8b65f2a623b73830e417fbd3a40646f7b37ebf",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-guard-captain.glb",
+      "bytes": 242652,
+      "sha256": "ac92e07c8baf087e535df396856feabf4e62cd9708b5ec9e1725f94e1ff2ef3c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-guard-captain.json",
+      "bytes": 8870,
+      "sha256": "73dfe22d2481a6239731651a586a96b50f9ab6a01942ba2ad51c5adb8e450b19",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-guard-recruit.glb",
+      "bytes": 253344,
+      "sha256": "784073fd93fcd82857eca37aed44081d8ada2ccbb121f13939cd5468abd0838b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-guard-recruit.json",
+      "bytes": 9009,
+      "sha256": "2c0b5957ec2a6d2c43b016da7c702a8efac87f8eaca328bbee2a6e69cb4799a6",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-guard-serjeant.glb",
+      "bytes": 264888,
+      "sha256": "4a026192d5d3122d507899f3ae9bfd6fa4c6970f0691d3dbb8249a46f7a48c26",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-guard-serjeant.json",
+      "bytes": 8737,
+      "sha256": "4177f8d4671ed5b5e5546812ebef94946cb97ac9670e264ce3ea6eca30b1cb07",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-cook.glb",
+      "bytes": 236180,
+      "sha256": "e871d01e8ef49b4ee0eef0c36c02223a8f319d5bb50ff44242415fd72ce3ac1d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-cook.json",
+      "bytes": 9387,
+      "sha256": "8d8fd76f359e53c176f7df8bca0c1221f1a5c7b84e23f2e06d299ca032d689d3",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-elder.glb",
+      "bytes": 244076,
+      "sha256": "210af34e88e19805aedfb9dbe2b2cf9cee2fbf906baa9cbc3d7a41c26319d376",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-elder.json",
+      "bytes": 10944,
+      "sha256": "dc3fcb25fc0408b97e47e6fa79b08a22ca0dee21ee9de1f6f0c5eaea6b7eff7a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-groom.glb",
+      "bytes": 239720,
+      "sha256": "3949b658d38ebe331d6e3912c4cd2c0a36a2f871be285cb2de326774bc2d0053",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-groom.json",
+      "bytes": 8841,
+      "sha256": "412a63e407ad9d2f2045d596c5252542d1f511e97cec1ab9528ce592b1c5cf41",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-page.glb",
+      "bytes": 237736,
+      "sha256": "6b1ef6e24d2c30c336455d07aa8ec573c320ff6ad0032b44d196a3784a479fa9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-hall-page.json",
+      "bytes": 10183,
+      "sha256": "58532e1e98f53cdfefe3d794e7af751531dc67c41e7e9091613c27f2db0f1658",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-healer-apprentice.glb",
+      "bytes": 230716,
+      "sha256": "7624920b7f0ae56a06f0a60cb0c34f7f1f8ad603eae4da2cbee61eb0e0ffc396",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-healer-apprentice.json",
+      "bytes": 10259,
+      "sha256": "1911eb9430a41fbf05006e0f85eaf7f2961c30bec00d0b908378b80fe4477ff9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-healer.glb",
+      "bytes": 241092,
+      "sha256": "3065bab9bff148d76ac2c72b22e57c024a77c60275ce1fccba2621129fbf17e6",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-healer.json",
+      "bytes": 11294,
+      "sha256": "d5d13fba858f688efcac5f44afa2cd052cdeb44a58198188562d4cee2e1042cc",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-house-messenger.glb",
+      "bytes": 238656,
+      "sha256": "09f1cc549693c1a502c9b88c80808e08292c926471803ac4280ebf7c372e688f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-house-messenger.json",
+      "bytes": 6762,
+      "sha256": "d86c905bd59ea0a5cf7b2209da80281c9d1c6b005f1748446d85a204fda960ee",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-house-steward.glb",
+      "bytes": 261052,
+      "sha256": "acefa51ce4568f58e802340fa97400736b296c894a75524b614bdf0f16e5c1dc",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-house-steward.json",
+      "bytes": 10336,
+      "sha256": "528e530465f8b8022fbbc49697925b408a42c4cd08e6ff8f664b402696a80bcb",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-lame-craftsman.glb",
+      "bytes": 241956,
+      "sha256": "480f751a03fbe12bee647d4d9ec3c4f7af9a4771805b4fc65d5b12a37e2a96fa",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-lame-craftsman.json",
+      "bytes": 8261,
+      "sha256": "9ef44748a6a5336f67b12d121afdc2ee69803e9e176ab9b44cda1bcb4da791a4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-laundress.glb",
+      "bytes": 234912,
+      "sha256": "5f743e288b57b16c49640fe45e0f00278ee17338aad5e85d408ed6948fafbfb0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-laundress.json",
+      "bytes": 8700,
+      "sha256": "62c53c291ddb3c03f7d5450999933d6e6b4f46e5c900277a3bdd412a5236036a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-lookout.glb",
+      "bytes": 264072,
+      "sha256": "c0e7e6f7afa7bc091505273612956e5fe7dd651332007617f9a3af59fc1530fa",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-lookout.json",
+      "bytes": 8650,
+      "sha256": "3ce8f994f4c2e4ca39f71c140d726738149cf5b8b6bb4d4d1f941af04f7ba529",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-mason-apprentice.glb",
+      "bytes": 243084,
+      "sha256": "b371667c0c4ddf41dcdad21872c7045bba60b9e926910bd9d7170396b71607fb",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-mason-apprentice.json",
+      "bytes": 10358,
+      "sha256": "162a257cb97c59a3b4a03acf46739f3031181a71324a4031d19032e68d1ab68e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-master-mason.glb",
+      "bytes": 237744,
+      "sha256": "b2de2868af1228e003ed5794d86d5851663c4b2bc67e56e019ae33c5e0b855b5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-master-mason.json",
+      "bytes": 10405,
+      "sha256": "bd3f50556d424e80fa25ba834a17291fee72e769546d5d7b32d36187268ad9c3",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-master-weaver.glb",
+      "bytes": 239136,
+      "sha256": "a11535973be005e38db14f4cd1ad7c3c1908b530e1547c7456ab3212dc21af67",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-master-weaver.json",
+      "bytes": 10357,
+      "sha256": "e912d7c7b488493100a9224a8e134da4f8bff0044b89b6cb06333620979bbaf4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-midwife-mother.glb",
+      "bytes": 254576,
+      "sha256": "8fd797e477569cb24e8985fbb75a7f274eed8d5ded43484dbb9ad023c7cf03aa",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-midwife-mother.json",
+      "bytes": 10637,
+      "sha256": "adbea8265b6c7a50abf07f1deac6cc16bc1997be1fe21e071534f8b18a9c38e0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-midwife.glb",
+      "bytes": 243488,
+      "sha256": "a153d160d4502dd6879b95c172262ab633d109d40c5088f285f0450741fa6f98",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-midwife.json",
+      "bytes": 10673,
+      "sha256": "3b8127faa4d3d89d4cba367e0df927fa12c0c108e2375c0e8d364b6950147361",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-milkmaid.glb",
+      "bytes": 234080,
+      "sha256": "1764ba4a163fcb723596aa6df3b695447ea36577d4c27cf7f9525d62919fdaf1",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-milkmaid.json",
+      "bytes": 7627,
+      "sha256": "9fbb2f39b4e6d6765aadacab66223d6bdcf00c1bdabc40074dddee4cb10d172f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller-apprentice.glb",
+      "bytes": 249852,
+      "sha256": "e944cd967e4f688772193ff534619c228f09a30ea9ae03c508db26f2cd3f0400",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller-apprentice.json",
+      "bytes": 8511,
+      "sha256": "cedf11c18e95ccf5483c86f84f88961bc4dbaf4eed46332102b53718df65b8b7",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller-mother.glb",
+      "bytes": 241148,
+      "sha256": "fa406ff9aabfff5d8b7f5db905046f42e21ce40ac7f9ae558ea958b76d817636",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller-mother.json",
+      "bytes": 10630,
+      "sha256": "18ebe11afd5e6478966feae864948a8baf088c114c6927c18ce4686c093d2efd",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller-son.glb",
+      "bytes": 250356,
+      "sha256": "376dba1351584ace08f82721def848792ca287e0806f46dd4bf7e7a0fa04f95d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller-son.json",
+      "bytes": 8746,
+      "sha256": "780b120dcf6bc9b8be6eea580a904d92a822154afd7bc5a4c2238239500e9f2f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller.glb",
+      "bytes": 245716,
+      "sha256": "3149ed4250db57bcfaca6ed2e6da68f12bbf8ce2e22ca1a3b7dac651d9aa4814",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-miller.json",
+      "bytes": 7610,
+      "sha256": "a98964cfad54b7069da9a9e8feb321e1bccb8b32a1048f0483fa8436ca3e2009",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-netmaker.glb",
+      "bytes": 234144,
+      "sha256": "99bd477b5b181fc15e191f6d428ec59f9f29278d8af2460b8e415d254c7ef2be",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-netmaker.json",
+      "bytes": 11174,
+      "sha256": "767db6eafccf773cf9701f8e2130731722edb35e1c2cf5abf6560ebc859ed015",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-orchard-keeper.glb",
+      "bytes": 256700,
+      "sha256": "35ebddb4d64a8daa890c6bb93787728a00711095007228c3586c15897ead0951",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-orchard-keeper.json",
+      "bytes": 8276,
+      "sha256": "1ccb69289f5cb873bd9ac066029c9ba219fdc2683a270b417a3f7bb1208f5d11",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-orchard-son.glb",
+      "bytes": 255260,
+      "sha256": "fd10c24d943cb1267f05f30b5d22f9985903aa1733e775b9750515f299225d8b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-orchard-son.json",
+      "bytes": 8779,
+      "sha256": "eb2bef6dbc5a0dcd3f7473984b7de9ce616a8fff0c0906a74732ffc1c38e053a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-parish-clerk.glb",
+      "bytes": 244216,
+      "sha256": "81fb05c8050e16796edca2bfbed88c60993245b47c6e213b9b76184afad9c7ef",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-parish-clerk.json",
+      "bytes": 10710,
+      "sha256": "00381a724ca1a55847d305b6aa7960c9dd95fa52743b8cad62099c0f82db6971",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-parish-priest.glb",
+      "bytes": 226652,
+      "sha256": "452c843246272d29db3259716c6ae43774b7563c948831ee832efcd4e5e0dd79",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-parish-priest.json",
+      "bytes": 8351,
+      "sha256": "0f1c94f5ac35ab1adb9e697d635f30e3f553b8740743edbd201ff57879d2ae1d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-pedlar.glb",
+      "bytes": 246832,
+      "sha256": "c355573fa14e6f3d8c4862c775ebf478636c1a4a5091bedac942008baa89a95d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-pedlar.json",
+      "bytes": 8470,
+      "sha256": "c4a9424d9c7a9c38a71557e71f647a49350e7dba002ae9e9c1ab46294da7725c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-potter.glb",
+      "bytes": 236960,
+      "sha256": "b24235acd81b5ff8af2a2d4e9fa635801726ba2f49227dc26230eaf01d38d2b7",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-potter.json",
+      "bytes": 7715,
+      "sha256": "8a4912419ff1c56f08a7822c4bdb1024584ad91d5cad8d9646fcef6aa9aced86",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-poultry-seller.glb",
+      "bytes": 254000,
+      "sha256": "bc710feaf372b8256dcd80fd2880740f9c68d01d5726ae2c05c60cc97befa487",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-poultry-seller.json",
+      "bytes": 9867,
+      "sha256": "fd013c32c0872fd007cf6140a310344a9dbecffc2e47510edfcaad7a727bb5ed",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-daughter.glb",
+      "bytes": 235580,
+      "sha256": "a243f5587eb39aa3c1061d1d860fdeb7debf66ac997d1f28d9c0beaab20fe0d0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-daughter.json",
+      "bytes": 8982,
+      "sha256": "a45b7b404de2123bd2b6d2a120cdff7c1498a0f4f5ffef418e7fdf7e51801411",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-elder-son.glb",
+      "bytes": 246720,
+      "sha256": "429b03f02a90474c97e13945e008f64906877f77d0fec493c722682a44170036",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-elder-son.json",
+      "bytes": 11260,
+      "sha256": "4a891773fe9ed5d3e1792aa8e6600f9681265f7bf5476433abd2f5a7cd4d3a70",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-guard-son.glb",
+      "bytes": 254316,
+      "sha256": "592354c270cbbf7491e9b9be81238cb8f6a38e2cdab3e52ec3a9548d0baec6e3",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-guard-son.json",
+      "bytes": 8700,
+      "sha256": "1293c9fbd911bd8b7fde97364cd3af94a6cf5113ad2836c1e0d90be8ae0ae7f5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-younger-son.glb",
+      "bytes": 248724,
+      "sha256": "302980b815fe8de5a8b13e243bfc0abe274875fa4c63e7d130f49b05cb44c414",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-reeve-younger-son.json",
+      "bytes": 8627,
+      "sha256": "2621b1d893dc546672af6cacb593c893c155aa5eac256aa6735ccde9e6e5c0b7",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-retired-guard.glb",
+      "bytes": 238412,
+      "sha256": "a53557eff50db8dc461cb9257def0307c9b20252b5c21e1c66c8627c2086cd05",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-retired-guard.json",
+      "bytes": 10715,
+      "sha256": "845a19f7cbb778664bc12acdebac9a6ac3a635bf28bebd0bce7430575337b688",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-saddler.glb",
+      "bytes": 248860,
+      "sha256": "cd45ffd040a31c237b7f856bcc12fa94d02f7a34021a43be7ff60417f7931080",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-saddler.json",
+      "bytes": 9160,
+      "sha256": "4ff83977448503923b9cd59028f177db55c31a5fdbffb98f6073cceb61789e39",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-sausage-seller.glb",
+      "bytes": 254904,
+      "sha256": "6fd0072fffe8b097be29c764ab49363823fed3ab1be9b7ecc3e884db626ac9e4",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-sausage-seller.json",
+      "bytes": 9198,
+      "sha256": "43521d712e9f854b735c30802133383a2a75f9d717c825d19f479a7d0f16f631",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-serjeant-son.glb",
+      "bytes": 241248,
+      "sha256": "8460a4d29253add89b23731f28b14979219b3052ae40339fe693a2ed606a5be7",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-serjeant-son.json",
+      "bytes": 6935,
+      "sha256": "b52bd3045101b7d0cf79802a987a430b2e421bc8d0c4f660bffec6c1560d1374",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-aunt.glb",
+      "bytes": 237796,
+      "sha256": "cd71ffcffb555d42c2470dace85a013d25bbc33f64c4d6353aa957707519e726",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-aunt.json",
+      "bytes": 11331,
+      "sha256": "2cd12541f9a99603a3799705764adb82ed3dd79ef93dc496266992d7964d015b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-brother.glb",
+      "bytes": 267932,
+      "sha256": "1e5351b25f94646c1928b91859fb6dba6dc09cb22734728e374a5c9eadfd52a5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-brother.json",
+      "bytes": 8748,
+      "sha256": "91b41824412b80276617920e5b071c26b13e04a61377831db6f4e6bf3273cbb3",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-partner.glb",
+      "bytes": 255448,
+      "sha256": "0d1bcfb5bfa560450b307caf2af3c314d6a9343e08097d7d39d1df1c4b837212",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-partner.json",
+      "bytes": 9878,
+      "sha256": "e9d613d88bddcfd4dc69d0822ab11b11fc57b444004551c300c5e9d4d7cc6af0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-son.glb",
+      "bytes": 243844,
+      "sha256": "8f738f7931b77d1dcd9a125311054a36595f4193c95998877630facb6274b976",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd-son.json",
+      "bytes": 8525,
+      "sha256": "aacc649035322a125fd4973b93fb69c47af6a62971562f113f115dac379c7811",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd.glb",
+      "bytes": 247384,
+      "sha256": "9f66637a7cc205ff36adfde2e8bf5ece9205f3caabcbf6a9b2f22e2b9a7397fd",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-shepherd.json",
+      "bytes": 8278,
+      "sha256": "e0c1073f8c3db4e60b5324cc2c299b7d950fe5fe1b2ffe76c4d24ae1d01130a3",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-spearman-husband.glb",
+      "bytes": 254708,
+      "sha256": "94d1f1748c6e7abddb60a308f77598cc0bbee041a3e398a63792e188569ad3fb",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-spearman-husband.json",
+      "bytes": 8754,
+      "sha256": "e851cd3332c2e819c3210a98d57b6f8f1debf1100c56a70bd823a5b695c9f48d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-spearman-mother.glb",
+      "bytes": 230188,
+      "sha256": "aa64cbb47aa5dafe8225a0ddff698b4f7ef0229d07c7a3f5af7212d613ac5fc0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-spearman-mother.json",
+      "bytes": 11406,
+      "sha256": "04010b1e6c0c4b861b33787e49f86e73b337e0295da8570df93703683edfdd83",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-spearman-son.glb",
+      "bytes": 257128,
+      "sha256": "24cc87a48b8fe1bcb9659a528423f425777b7ef7ca99d6dfec7919cd92a7ef3b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-spearman-son.json",
+      "bytes": 8790,
+      "sha256": "b5441a315236de2aa0bd4cc1014c59ee06e17769174ecd5e71148331aea8d677",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-swineherd.glb",
+      "bytes": 239040,
+      "sha256": "c3412424009968e83dde87bc6d0119b2dd5f12cd27dd641edc84b984ef985678",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-swineherd.json",
+      "bytes": 8286,
+      "sha256": "4f6b57d155e3796669d27822da15eab2f3f1658a5f905b4d22453a5aa7be6063",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-tanner-son.glb",
+      "bytes": 249020,
+      "sha256": "f0caf3f57b48178dfe58d893d22379c8c6d5ade5c7ffeac06ade6f0d9acd3c08",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-tanner-son.json",
+      "bytes": 7487,
+      "sha256": "fd1876b6dfe2def7c9df5c9226cf183e6cee5e44bb3d3dfad1f6f3f70d097284",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-tanner.glb",
+      "bytes": 240380,
+      "sha256": "92392e5d893ac93dce8bbc8dd52f0001f216a99d6040b533145c4a19999f2f90",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-tanner.json",
+      "bytes": 9200,
+      "sha256": "85a8ad4c1295b9ffbbeab36ec62dfc4426908c0baa61601819e9103b109d9c0c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-thatcher.glb",
+      "bytes": 245608,
+      "sha256": "798bb6ba5533cebc5b68a999d01cd5028bed04b6eb4ee727101aca3b8e216ec8",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-thatcher.json",
+      "bytes": 7915,
+      "sha256": "a5dea99af8655cb05af3f6108ce1e7a0c4a780c8d59626d442aa1face105dd80",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-village-reeve.glb",
+      "bytes": 249568,
+      "sha256": "c17b5220440936e3b7cf8b91bc197e74f17b711756aff2e0268a0f43cf226d40",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-village-reeve.json",
+      "bytes": 9985,
+      "sha256": "d56f63eb009869b71a30aeb6bae042bf7b89138c13914c1ed0282938adaed0c6",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-weaver-apprentice.glb",
+      "bytes": 234872,
+      "sha256": "2107aff4aa2cfb7720b3f406ff50232225528ed4058fee26a906b28f145d52ab",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-weaver-apprentice.json",
+      "bytes": 10437,
+      "sha256": "f48cec3b3e542c2d9e5e02f5af116ccacdc50f0a1af1f03d9ae4fd56ecaaaa69",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-weaver-mother.glb",
+      "bytes": 255000,
+      "sha256": "590c9da8834b9ee793d65c98463149a78d3a6075071a36ac9ac6b6c894902507",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-weaver-mother.json",
+      "bytes": 11210,
+      "sha256": "19bebdfc77b3c78b1be30c7582c657ed5668348914958d708a2104c9668825f0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-farmer-partner.glb",
+      "bytes": 233524,
+      "sha256": "4e2829fda68be36f7d69f4bdcd6659bbfd84a9f00587e5aa02dd15b9a7424c8b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-farmer-partner.json",
+      "bytes": 11384,
+      "sha256": "dfc535fec155a42f2acd1dad891bfd6d985db7eee700328ed2291b87bea892dc",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-farmer.glb",
+      "bytes": 243616,
+      "sha256": "3dab433d8f28c0f03c2eef477988a2936df3b1ad3b6029d7f117b1e9f3dea6bd",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-farmer.json",
+      "bytes": 11455,
+      "sha256": "a2bec3def2b9d116bb72cca84ce5631e62a091d05ab489a6ddd73f2950ec6ee2",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-ox-driver.glb",
+      "bytes": 253068,
+      "sha256": "7e0f8266ad318a82d9a82c4f1cff70b22fb238ff7261fecd9363834cb2c18988",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-ox-driver.json",
+      "bytes": 11362,
+      "sha256": "abdf31f0dba7021a27dfc60d3c4b1e6fb72c3cd2902af864f0802dae0b02908d",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-son.glb",
+      "bytes": 242852,
+      "sha256": "37c92973d9c7f69affd93b67a245e4b230fb6b05bc1805b4782c3a629cd51b0b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-west-son.json",
+      "bytes": 8681,
+      "sha256": "7c93e150f1ba63c1475b4b92d705c2157ad33b81d21a245683f73cdb4c6c6461",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-widower-spearman.glb",
+      "bytes": 246348,
+      "sha256": "9ee7a294c5f6070eceb14461ec6e5b234b089d45a7dd24b57719272f2019262e",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-widower-spearman.json",
+      "bytes": 8705,
+      "sha256": "e9dcbc431aabd2c622c4367e049fd759797ce95a4e737323d34ce9579b5df659",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-woodcutter.glb",
+      "bytes": 237228,
+      "sha256": "11ab351b793a9794f19a2350a05eec6998f94bcc69b5d0b89218c8e2183183e6",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/ealdholt-woodcutter.json",
+      "bytes": 8651,
+      "sha256": "44555fd2ab8f56bbf190bea32e80572020a1895f58af71dd043580fdf07672d2",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "crowd-v1/residents/index.json",
+      "bytes": 36765,
+      "sha256": "86104969fc4b84e50a1312c233054e8861acd8a92d8cfd257183a0f937b0b76c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/manifest.json",
+      "bytes": 45847,
+      "sha256": "d527c5ec999b49f960aba0fb5fd3f0e21aa9fe4e45c818a6328c03ed140ffaf1",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/provenance.json",
+      "bytes": 45534,
+      "sha256": "2a2d0bcb539637dfe951eb1db7edce3a685d6f2ae54371a0fcc813b568ccb324",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/smithy-child-desktop-lod0.glb",
+      "bytes": 4012472,
+      "sha256": "0cbbe43577638238fe42a0129f7d71eb06df23ee058818b8e111c7c6a3ce780f",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/smithy-child-desktop-lod1.glb",
+      "bytes": 1467140,
+      "sha256": "553f558700f1be659f519d95a26d938bd02cd39f4eadffb1b405e92141257cbe",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/smithy-child-props-quest.glb",
+      "bytes": 322628,
+      "sha256": "4f97fecdba9dedb38ac3da0023f4ca3e3fb9beeeb588520509b88f4406714654",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/smithy-child-props.glb",
+      "bytes": 632472,
+      "sha256": "3cd9490cc9977a6d0011ded437a60c1342c3ea91acefd56f0d9c6de690ffb1c0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-child-v1/smithy-child-quest.glb",
+      "bytes": 1244872,
+      "sha256": "dc30f5e65783dd1d629ada0c2c4f91c2b7fa5780a64ad2a03bb1d5e66b5679be",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/manifest.json",
+      "bytes": 66078,
+      "sha256": "aa3beba49e7f6ae72f4e1e6a685e108e21a1ac487126293872792e977754f12b",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/provenance.json",
+      "bytes": 48854,
+      "sha256": "a6f209eb8630569abe5ec5891d27d8145a65b128e89d297a6b288721950b3f27",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/smithy-elder-desktop-lod0.glb",
+      "bytes": 4047100,
+      "sha256": "ca0bffb42f25616f2057d52f04fa6ee1ba935d035097970e8abdea1930f4e1d0",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/smithy-elder-desktop-lod1.glb",
+      "bytes": 1580816,
+      "sha256": "3d8414a8e6ec6aa278f5068f5455e811130ae12912a5a8446fd8e0063bdcaad9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/smithy-elder-props-quest.glb",
+      "bytes": 199776,
+      "sha256": "c12c7396cb81499c8cd09cfff4e85603bd32b6061220c8fd149e22289933c127",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/smithy-elder-props.glb",
+      "bytes": 393436,
+      "sha256": "fc7193f77c7ecca67fa866ded0de5ecd548c2b960eb9519e2876407df9069507",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-elder-v1/smithy-elder-quest.glb",
+      "bytes": 1258972,
+      "sha256": "791c5599b30fee494b8c88d1e0237409f3b5f5b8901d61538b6c77de9e5c4dcf",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/manifest.json",
+      "bytes": 49209,
+      "sha256": "a5d6a62d8f6cd67d4d75d89ae9bf4b5605ca1710082712899b84fbbef0001ad9",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/provenance.json",
+      "bytes": 47688,
+      "sha256": "5545d055160396297f6a8da17df41dd2d6300b0f0114d7fc1abb2433f16f381c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/smithy-spinner-desktop-lod0.glb",
+      "bytes": 4098160,
+      "sha256": "79125d205cfd3b0b39d83b3c600082409afab9a35912fd2975e5497fea95c4b7",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/smithy-spinner-desktop-lod1.glb",
+      "bytes": 1399800,
+      "sha256": "9da30028098989b484ee19909d94b0c59de2383a4b8b0a326b5802d44ab08794",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/smithy-spinner-props-quest.glb",
+      "bytes": 351124,
+      "sha256": "5561504282fc396a88ac151ff4f8975b7ea9c68ab9d2c494196ab2481904955c",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/smithy-spinner-props.glb",
+      "bytes": 586336,
+      "sha256": "0284c6781c4ffa2b10a8917365b96d06b4ae70b5f1d451d30de9a05d92a8de24",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "smithy-spinner-v1/smithy-spinner-quest.glb",
+      "bytes": 1186532,
+      "sha256": "71ee85a4c7da52d5310a57645c175a17437126972c0add994dc41298aa07e51a",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/manifest.json",
+      "bytes": 45744,
+      "sha256": "f420be7f849cbae0a5d64aa9b79c6232a54d66c9316d6a12c20dd408b89cfdb3",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/provenance.json",
+      "bytes": 42499,
+      "sha256": "7459b1a06efe14f6ef9b0148362fd3933cc80c0f03cda3c3cb7bddaedef87a96",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/village-smith-desktop-lod0.glb",
+      "bytes": 5102488,
+      "sha256": "7489f4011930d5e39da03e6bb19f756fc3a7613ceb640bebb910b898c12c39a5",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/village-smith-desktop-lod1.glb",
+      "bytes": 1228332,
+      "sha256": "11043daf434c42727906591a48772e18ead7a4f32175c2705cc6a2a7320e8dee",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/village-smith-props-quest.glb",
+      "bytes": 155844,
+      "sha256": "3cd00b60b5d9205921b41c40353c1475732d405709bb3c0830c0ac6c0f56f659",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/village-smith-props.glb",
+      "bytes": 260032,
+      "sha256": "c9cd5b7036920ebfbc64395c903bcc185198cc3576d4f3b85729f04f1d7c8664",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    },
+    {
+      "file": "village-smith-v1/village-smith-quest.glb",
+      "bytes": 1056768,
+      "sha256": "36fde571ce19ce278d18d6431322efc7a9749eb9cb423022cf2fc8f58db3e317",
+      "role": "original239",
+      "verificationDuringPackaging": "stat only; published registry identity and prior independent raw-byte proof"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "en",
+  "bytes": 88172,
+  "sha256": "bc4369826ecd3d6e324b7582a49fb3360b6322d53f179ba07d2ce4f401d0c28e",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Korvenia Knight, the Eclipse Cuirassier",
+  "kingdom": "empire",
+  "kind": "n",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "/models/korvenia/n-rigged.glb",
+      "sha256": "3ef2ff7b777ae4063332031e69e3281643ff56cb83745044acdba174cea2583d",
+      "bytes": 1270000
+    },
+    {
+      "role": "attack",
+      "url": "/models/korvenia/n-attack.glb",
+      "sha256": "ccbf543782e08edc3a1943f641cce88d9956403e85c2417bcbcd7d9cf8613000",
+      "bytes": 43580
+    },
+    {
+      "role": "death",
+      "url": "/models/korvenia/n-death.glb",
+      "sha256": "01a4105aa763666550fe44e060bf57a26fa5a79ebfab4bad15268e11e99d4706",
+      "bytes": 43576
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "en",
+      "tags": [
+        "attack",
+        "blade",
+        "slash"
+      ],
+      "fps": 30,
+      "duration": 2.0,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 1,
+          "time": 0.03333333333333333
+        },
+        {
+          "name": "clash",
+          "frame": 14,
+          "time": 0.4666666666666667
+        },
+        {
+          "name": "contact",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "impact",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 60,
+          "time": 2.0
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/korvenia/n-attack.glb",
+        "seconds": [
+          0.0,
+          2.0167
+        ],
+        "task": "01a1c5db-dd08-770f-ab46-576dc5081def",
+        "action": "Charged Slash",
+        "actionId": 242
+      },
+      "contact": {
+        "driver": "RightHand",
+        "frame": 35,
+        "reachMetres": 0.506
+      }
+    },
+    {
+      "id": "death.backward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "en",
+      "tags": [
+        "death",
+        "backward"
+      ],
+      "fps": 30,
+      "duration": 2.1666666666666665,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 12,
+          "time": 0.4
+        },
+        {
+          "name": "land",
+          "frame": 36,
+          "time": 1.2
+        },
+        {
+          "name": "end",
+          "frame": 65,
+          "time": 2.1666666666666665
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/korvenia/n-death.glb",
+        "seconds": [
+          0.0,
+          2.1667
+        ],
+        "task": "01a1c5db-dd08-770f-ab46-576dc5081def",
+        "action": "Dying Backwards",
+        "actionId": 189
+      }
+    }
+  ]
+}

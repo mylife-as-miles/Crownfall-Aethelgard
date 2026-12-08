@@ -1,0 +1,119 @@
+{
+  "recordedAt": "2026-11-11T13:40:11.854018+00:00",
+  "headAtRecord": "518a3d9376565cc908cfc497d3b98047be0214bd",
+  "workingRuntimeSha256": {
+    "main game/src/legacy/aethelgard/regional-forest.ts": "bb8a600aa6ed94db0336766d2e68098b3554103bdbe710a6a41064e665b772d5",
+    "main-game-vr/src/legacy/aethelgard/regional-forest.ts": "c3df6cf6382c842e2b0c080e321ed3a252ce744f229a653e34d667ef78e5fec1",
+    "shared/legacy/aethelgard/environment/regional-detail-focus.ts": "b11cacb53a610fdace2185fa306a28605e5346c74aeda26ba0f22c76fb529f19",
+    "shared/legacy/aethelgard/environment/regional-detail-service.ts": "0f0a01f69a2164bceb14f2fd77ea45bc465488629c2561fd233ad41c29ec8ff5",
+    "shared/legacy/aethelgard/environment/regional-forest-floor.ts": "435b6d1e024aeb400e02accfa837858653c2f6c97c287b2c131d396ece442f69",
+    "shared/legacy/aethelgard/environment/regional-forest-floor-pack.ts": "76f6afc17ccfe20900827bc05546607400b7fc5bb925c6d24c9134beed09f4c0"
+  },
+  "allCommandsExitZero": true,
+  "baselineBeforeWakeTimer": {
+    "buildCommand": "npm run build",
+    "buildLog": "/workspace/scratch/village-final-both-builds.log",
+    "buildWallSeconds": 112.934,
+    "syncCommand": "npm run check:sync",
+    "syncLog": "/workspace/scratch/village-final-sync.log",
+    "syncWallSeconds": 3.945,
+    "focused": {
+      "runner": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=2",
+      "log": "/workspace/scratch/village-final-focused-tests.log",
+      "total": 127,
+      "passed": 123,
+      "failed": 0,
+      "skipped": 4,
+      "testMilliseconds": 55765.307144,
+      "wallSeconds": 56.121,
+      "actualSourceV3GeometryChecked": true,
+      "actualFreshV3MotionIntegrationChecked": true,
+      "historicalSkips": [
+        "prior-world commute-source safety proof",
+        "prior-world integration wrong-provenance guard",
+        "prior v5 public-site allocation reproduction",
+        "prior public-site inventory hash rejection"
+      ],
+      "skippedFixtureVariables": [
+        "CROWNFALL_COMMUTE_MOTION_FIXTURE",
+        "CROWNFALL_PUBLIC_SITE_FIXTURE"
+      ]
+    },
+    "fullNative": {
+      "cwd": "main-game-vr",
+      "command": "node node_modules/tsx/dist/cli.mjs --test --test-concurrency=2 src/quest-state.test.ts src/hand-selection-window.test.ts src/now-playing.test.ts src/legacy/*.test.ts src/legacy/aethelgard/*.test.ts src/legacy/aethelgard/characters/*.test.ts src/chronicles/*.test.ts ../shared/legacy/tests/*.test.ts ../shared/chronicles/*.test.ts",
+      "log": "/workspace/scratch/village-final-native-suite.log",
+      "passed": 1116,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "testMilliseconds": 204038.923804,
+      "wallSeconds": 204.296
+    }
+  },
+  "finalWakeTimerDelta": {
+    "desktopTypecheck": {
+      "command": "npm run typecheck",
+      "cwd": "main game",
+      "log": "/workspace/scratch/village-wake-final-desktop-typecheck.log",
+      "wallSeconds": 50.078,
+      "passed": true
+    },
+    "nativeTypecheck": {
+      "command": "npm run typecheck",
+      "cwd": "main-game-vr",
+      "log": "/workspace/scratch/village-wake-final-native-typecheck.log",
+      "wallSeconds": 32.225,
+      "passed": true
+    },
+    "buildCommand": "npm run build",
+    "buildLog": "/workspace/scratch/village-wake-final-both-builds.log",
+    "buildWallSeconds": 113.097,
+    "syncCommand": "npm run check:sync",
+    "syncLog": "/workspace/scratch/village-wake-final-sync.log",
+    "syncWallSeconds": 4.861,
+    "focused": {
+      "log": "/workspace/scratch/village-wake-final-focused-tests.log",
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "testMilliseconds": 890.934128,
+      "wallSeconds": 1.358
+    },
+    "reviewerLifecycleChecks": {
+      "reportedBy": "environment_fix_review",
+      "files": [
+        "main game/src/legacy/aethelgard/regional-forest-lifecycle.test.ts",
+        "main-game-vr/src/legacy/aethelgard/regional-forest-lifecycle.test.ts"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "testMilliseconds": 6910.56,
+      "desktopTypecheckAfterNewTestFiles": "exit0, reviewer session89586"
+    }
+  },
+  "warnings": [
+    "existing large production chunks",
+    "existing Vite native-config extension warning",
+    "Jolt node:module browser externalization",
+    "existing Zod pure-annotation removal",
+    "existing Athenaion aqueduct variable-import warning",
+    "existing static/dynamic import chunking warnings"
+  ],
+  "limitations": [
+    "Full Native suite was run once before the final wake timer delta; final delta has both typechecks/builds/sync and focused timer/capture/lifecycle checks.",
+    "No physical Quest/T1000 or AAA visual/performance claim.",
+    "No source, index, private asset/config, commit or push mutations performed by this checker."
+  ],
+  "bundlerSeconds": {
+    "village-final-both-builds.log": [
+      7.28,
+      32.88
+    ],
+    "village-wake-final-both-builds.log": [
+      7.94,
+      41.59
+    ]
+  }
+}

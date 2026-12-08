@@ -1,0 +1,13 @@
+{
+ "camera": "int_board",
+ "width": 1920,
+ "height": 1080,
+ "quality": "high",
+ "zones": "all",
+ "triangles": 1708891,
+ "calls": 176,
+ "textures": 51,
+ "geometries": 147,
+ "textureBytes": 650117840,
+ "bake": "applied 132, missing 54; applied 45, missing 141"
+}

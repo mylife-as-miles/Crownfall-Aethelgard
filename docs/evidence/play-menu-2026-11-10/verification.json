@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "images": [
+    "play-menu.png",
+    "battlefield-selection.png"
+  ],
+  "labels": [
+    "Eclipse",
+    "Violet Night"
+  ],
+  "errors": [],
+  "browserClosed": true
+}

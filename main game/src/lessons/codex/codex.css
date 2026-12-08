@@ -1,0 +1,400 @@
+/* The Tutorials codex (TutorialsCodex.tsx): gold, ivory and bronze on dark glass, over the menu dimmed and blurred.
+   Drawn into the menu's stage, so sizes are shares of it: --u is one hundredth of a 16:9 stage's width (12.8 px at
+   1280 x 720), and stays within the stage's height on a wider or narrower screen. */
+
+.codex {
+  --u: min(1cqw, 1.7778cqh);
+  --codex-gold: #e7c983;
+  --codex-gold-deep: #c9a35c;
+  --codex-bronze: #9b7444;
+  --codex-ivory: #efe6d2;
+  --codex-text: #cfc6b2;
+  --codex-quiet: #9a917f;
+  --codex-glass: rgba(14, 11, 8, 0.82);
+  --codex-line: rgba(231, 201, 131, 0.22);
+  --codex-condensed: var(--menu-font-condensed, "Barlow Condensed"), "Barlow", "Arial Narrow", sans-serif;
+  --codex-body: var(--menu-font-primary, "Barlow"), Arial, sans-serif;
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  color: var(--codex-text);
+  font-family: var(--codex-body);
+  font-size: calc(var(--u) * 1.25);
+  line-height: 1.4;
+  animation: codex-in 220ms ease-out both;
+}
+.codex *, .codex *::before, .codex *::after { box-sizing: border-box; }
+.codex button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.codex button:focus { outline: none; }
+.codex button:focus-visible { outline: 1px solid rgba(231, 201, 131, 0.7); outline-offset: 2px; }
+/* The entries and the actions show the choice by their own look (an edge of light, a glow), not by a ring. */
+.codex .codex-entry:focus-visible, .codex .codex-action:focus-visible { outline: none; }
+
+/* The menu (or the paused match) stays behind, dimmed and softly blurred, darkest on the left under the list. */
+.codex-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 90% at 72% 42%, rgba(22, 16, 9, 0.62), rgba(6, 5, 4, 0.9) 72%),
+    linear-gradient(90deg, rgba(5, 4, 3, 0.96), rgba(5, 4, 3, 0.9) 30%, rgba(5, 4, 3, 0.5) 42%, rgba(5, 4, 3, 0.4));
+  -webkit-backdrop-filter: blur(14px) saturate(0.7);
+  backdrop-filter: blur(14px) saturate(0.7);
+}
+
+.codex-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: calc(var(--u) * 3.6) calc(var(--u) * 5) calc(var(--u) * 2.2);
+  gap: calc(var(--u) * 2.2);
+}
+
+/* ---- Header: the back chip, the large heading, and the tabs across the top. ---- */
+.codex-header {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: calc(var(--u) * 1.2);
+  position: relative;
+}
+.codex-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: calc(var(--u) * -1.1);
+  height: 1px;
+  background: linear-gradient(90deg, var(--codex-line), rgba(231, 201, 131, 0.08) 60%, transparent);
+}
+.codex-back {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(var(--u) * 3.6);
+  min-height: calc(var(--u) * 3.6);
+  border-right: 1px solid var(--codex-line) !important;
+  padding-right: calc(var(--u) * 1.1) !important;
+}
+.codex-heading {
+  margin: 0;
+  font-family: var(--codex-condensed);
+  font-weight: 500;
+  font-size: calc(var(--u) * 2.75);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--codex-ivory);
+  text-shadow: 0 0 calc(var(--u) * 1.4) rgba(231, 201, 131, 0.18);
+}
+.codex-tabs {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+  margin-left: calc(var(--u) * 6);
+}
+.codex-tab-step { display: inline-grid; place-items: center; min-width: calc(var(--u) * 3.4); min-height: calc(var(--u) * 3.4); }
+.codex-tab-row { display: flex; align-items: stretch; gap: calc(var(--u) * 0.4); }
+.codex-tab {
+  position: relative;
+  min-height: calc(var(--u) * 3.6);
+  padding: 0 calc(var(--u) * 1.05) !important;
+  font-family: var(--codex-condensed);
+  font-size: calc(var(--u) * 1.7);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--codex-quiet) !important;
+  transition: color 160ms ease;
+}
+/* Five or six tabs (Quest, or a build with everything): closer set, so they stay on one line. */
+.codex[data-codex-tabs="5"] .codex-tabs, .codex[data-codex-tabs="6"] .codex-tabs { margin-left: calc(var(--u) * 1.5); gap: calc(var(--u) * 0.3); }
+.codex[data-codex-tabs="5"] .codex-tab, .codex[data-codex-tabs="6"] .codex-tab { font-size: calc(var(--u) * 1.4); padding: 0 calc(var(--u) * 0.7) !important; letter-spacing: 0.03em; }
+.codex[data-codex-tabs="6"] .codex-heading { font-size: calc(var(--u) * 2.4); }
+.codex-tab::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 1.05); right: calc(var(--u) * 1.05); bottom: calc(var(--u) * 0.15);
+  height: 2px;
+  background: var(--codex-gold);
+  box-shadow: 0 0 calc(var(--u) * 0.8) rgba(231, 201, 131, 0.65);
+  transform: scaleX(0);
+  transition: transform 200ms ease;
+}
+.codex-tab.is-active { color: var(--codex-ivory) !important; }
+.codex-tab.is-active::after { transform: scaleX(1); }
+.codex-tab .codex-dot { position: absolute; top: calc(var(--u) * 0.55); right: calc(var(--u) * 0.35); }
+
+/* ---- Body: the entries down the left, the entry on the right. ---- */
+.codex-body {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 26) 1fr;
+  gap: calc(var(--u) * 4);
+  min-height: 0;
+}
+
+.codex-list {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(231, 201, 131, 0.3) transparent;
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 0.8) calc(var(--u) * 1) 0;
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--u) * 2.5), transparent);
+}
+.codex-group + .codex-group { margin-top: calc(var(--u) * 1.3); }
+.codex-group-name {
+  margin: 0 0 calc(var(--u) * 0.3);
+  padding-left: calc(var(--u) * 1.3);
+  font-size: calc(var(--u) * 0.92);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--codex-bronze);
+}
+.codex-entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.8);
+  width: 100%;
+  min-height: calc(var(--u) * 3.3);
+  padding: 0 calc(var(--u) * 1.3) !important;
+  text-align: left;
+  font-family: var(--codex-condensed);
+  font-size: calc(var(--u) * 1.5);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--codex-quiet) !important;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.codex-entry > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The chosen entry: ivory, a fine gold edge, light cut into the stone behind it. */
+.codex-entry.is-selected {
+  color: var(--codex-ivory) !important;
+  background: linear-gradient(90deg, rgba(231, 201, 131, 0.14), rgba(231, 201, 131, 0.03) 70%, transparent);
+}
+.codex-entry.is-selected::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 2px;
+  background: var(--codex-gold);
+  box-shadow: 0 0 calc(var(--u) * 0.7) rgba(231, 201, 131, 0.7);
+}
+.codex-dot {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--u) * 0.55);
+  height: calc(var(--u) * 0.55);
+  border-radius: 50%;
+  background: var(--codex-gold);
+  box-shadow: 0 0 calc(var(--u) * 0.6) rgba(231, 201, 131, 0.8);
+}
+
+.codex-detail {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: calc(var(--u) * 1.7);
+  min-height: 0;
+  animation: codex-detail-in 200ms ease-out both;
+}
+.codex-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 2.24 / 1;
+  max-height: calc(var(--u) * 26.5);
+  width: 100%;
+  overflow: hidden;
+  background: #0b0907;
+  border: 1px solid rgba(231, 201, 131, 0.28);
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.codex-poster, .codex-video, .codex-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--codex-focus, 50% 50%);
+  display: block;
+}
+/* Soft inner edge, and fine gold corners over the picture. */
+.codex-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 calc(var(--u) * 3) rgba(5, 4, 3, 0.75);
+}
+.codex-media-corners, .codex-media-corners::before, .codex-media-corners::after { position: absolute; pointer-events: none; }
+.codex-media-corners { inset: calc(var(--u) * 0.6); z-index: 1;
+  background:
+    linear-gradient(var(--codex-gold), var(--codex-gold)) left top / calc(var(--u) * 1.8) 1px no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) left top / 1px calc(var(--u) * 1.8) no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) right top / calc(var(--u) * 1.8) 1px no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) right top / 1px calc(var(--u) * 1.8) no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) left bottom / calc(var(--u) * 1.8) 1px no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) left bottom / 1px calc(var(--u) * 1.8) no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) right bottom / calc(var(--u) * 1.8) 1px no-repeat,
+    linear-gradient(var(--codex-gold), var(--codex-gold)) right bottom / 1px calc(var(--u) * 1.8) no-repeat;
+  opacity: 0.7;
+}
+
+.codex-text { min-height: 0; display: flex; flex-direction: column; max-width: calc(var(--u) * 54); }
+.codex-kicker {
+  margin: 0;
+  font-size: calc(var(--u) * 0.92);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--codex-bronze);
+}
+/* The title over a fine rule, with a faint filigree motif behind it (references 8 and 10). */
+.codex-title {
+  position: relative;
+  margin: calc(var(--u) * 0.25) 0 calc(var(--u) * 0.9);
+  padding-bottom: calc(var(--u) * 0.6);
+  font-family: var(--codex-condensed);
+  font-size: calc(var(--u) * 2.05);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--codex-ivory);
+}
+.codex-title > span { position: relative; z-index: 1; }
+/* A small gold lozenge where the rule begins. */
+.codex-title::before {
+  content: "";
+  position: absolute;
+  left: 0; bottom: calc(var(--u) * -0.28);
+  width: calc(var(--u) * 0.62);
+  height: calc(var(--u) * 0.62);
+  transform: rotate(45deg);
+  border: 1px solid var(--codex-gold);
+  background: #120e09;
+  box-shadow: 0 0 calc(var(--u) * 0.6) rgba(231, 201, 131, 0.5);
+  z-index: 1;
+}
+.codex-title::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 0.9); bottom: 0;
+  width: min(100%, calc(var(--u) * 30));
+  height: 1px;
+  background: linear-gradient(90deg, var(--codex-gold-deep), rgba(201, 163, 92, 0.25) 70%, transparent);
+}
+.codex-line {
+  margin: 0;
+  font-size: calc(var(--u) * 1.38);
+  line-height: 1.5;
+  color: var(--codex-text);
+}
+.codex-how {
+  margin: calc(var(--u) * 0.6) 0 0;
+  font-size: calc(var(--u) * 1.18);
+  line-height: 1.5;
+  color: var(--codex-quiet);
+}
+.codex-mark { font-weight: 600; color: var(--codex-ivory); }
+
+/* Glyphs (the lessons' shared glyphs, lessons/glyphs): a little larger in the prompts and on the action buttons. */
+.codex-glyph { display: inline-flex; align-items: center; font-size: calc(var(--u) * 1.3); }
+.codex-glyph .lg { margin: 0; vertical-align: 0; }
+.codex-line .lg, .codex-how .lg { font-size: 1.05em; }
+.codex-mark, .codex .lg-kw { font-weight: 600; }
+.codex-arrow { font-family: var(--codex-condensed); font-size: calc(var(--u) * 2.2); line-height: 1; color: var(--codex-gold); }
+
+/* ---- Actions: Show me (filled gold) and Hear it (glass with a gold edge). ---- */
+.codex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 1.1);
+  margin-top: auto;
+  padding-top: calc(var(--u) * 1.2);
+}
+.codex-action {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.6);
+  min-height: calc(var(--u) * 3.5);
+  padding: 0 calc(var(--u) * 1.5) 0 calc(var(--u) * 0.9) !important;
+  font-family: var(--codex-condensed);
+  font-size: calc(var(--u) * 1.4);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--codex-ivory) !important;
+  background: linear-gradient(180deg, rgba(36, 28, 17, 0.85), rgba(16, 12, 8, 0.85)) !important;
+  border: 1px solid rgba(231, 201, 131, 0.45) !important;
+  border-radius: calc(var(--u) * 0.3) !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+.codex-action .codex-glyph { margin: 0; font-size: calc(var(--u) * 1.35); }
+.codex-action--show {
+  color: #1b140b !important;
+  background: linear-gradient(180deg, #ecd39a, #c79d55) !important;
+  border-color: #f3dfad !important;
+}
+.codex-action.is-selected, .codex-action:hover { box-shadow: 0 0 0 2px rgba(231, 201, 131, 0.55), 0 0 calc(var(--u) * 1.6) rgba(231, 201, 131, 0.35); }
+.codex-wave { width: calc(var(--u) * 1.5); height: calc(var(--u) * 0.9); fill: none; stroke: var(--codex-gold); stroke-width: 1.6; stroke-linecap: round; opacity: 0.45; }
+.codex-action.is-speaking .codex-wave { opacity: 1; animation: codex-wave 900ms ease-in-out infinite alternate; }
+.codex-note { flex-basis: 100%; margin: 0; font-size: calc(var(--u) * 1.02); color: var(--codex-quiet); font-style: italic; }
+
+/* ---- Footer prompts. ---- */
+.codex-prompts {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2.2);
+  font-size: calc(var(--u) * 1.15);
+  color: var(--codex-quiet);
+}
+.codex-prompts button { display: inline-flex; align-items: center; gap: calc(var(--u) * 0.5); min-height: calc(var(--u) * 3); }
+
+@keyframes codex-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes codex-detail-in { from { opacity: 0; transform: translateY(calc(var(--u) * 0.6)); } to { opacity: 1; transform: none; } }
+@keyframes codex-wave { from { transform: scaleY(0.6); } to { transform: scaleY(1.15); } }
+
+/* Reduced motion: no fades, slides or blur. */
+.codex.is-reduced-motion, .codex.is-reduced-motion .codex-detail { animation: none; }
+.codex.is-reduced-motion .codex-veil { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(6, 5, 4, 0.965); }
+.codex.is-reduced-motion .codex-tab, .codex.is-reduced-motion .codex-tab::after, .codex.is-reduced-motion .codex-entry, .codex.is-reduced-motion .codex-action { transition: none; }
+.codex.is-reduced-motion .codex-action.is-speaking .codex-wave { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .codex, .codex .codex-detail, .codex .codex-wave { animation: none !important; }
+  .codex .codex-veil { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(6, 5, 4, 0.965); }
+}
+
+/* Inside the Quest app the page is drawn into a picture for the panel: a backdrop blur is not drawn there, so the veil
+   is a plain, darker glass; the targets are larger for a finger or a ray. */
+.codex.is-panel .codex-veil { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 6, 4, 0.975); }
+.codex.is-panel .codex-entry { min-height: calc(var(--u) * 3.9); }
+.codex.is-panel .codex-action { min-height: calc(var(--u) * 4.2); }
+.codex.is-panel .codex-tab, .codex.is-panel .codex-tab-step, .codex.is-panel .codex-back { min-height: calc(var(--u) * 4.2); }
+/* Mixed Reality: the room shows through round the panel; the codex keeps its own backing, a framed glass panel. */
+.codex.is-passthrough .codex-veil { background: transparent; }
+.codex.is-passthrough .codex-frame {
+  inset: calc(var(--u) * 1.2);
+  background: linear-gradient(180deg, rgba(18, 14, 9, 0.95), rgba(10, 8, 6, 0.95));
+  border: 1px solid rgba(231, 201, 131, 0.45);
+  border-radius: calc(var(--u) * 0.8);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, 0.45);
+}
+
+/* A short stage (a landscape phone): larger type for the height there is, a closer layout, a smaller picture. */
+@container (max-height: 520px) {
+  .codex { --u: min(1.3cqw, 2.35cqh); }
+  .codex-frame { padding: calc(var(--u) * 1.4) calc(var(--u) * 2.6) calc(var(--u) * 1); gap: calc(var(--u) * 1); }
+  .codex-header::after { bottom: calc(var(--u) * -0.5); }
+  .codex-heading { font-size: calc(var(--u) * 2.1); }
+  .codex-body { grid-template-columns: calc(var(--u) * 22) 1fr; gap: calc(var(--u) * 2.2); }
+  .codex-entry { min-height: calc(var(--u) * 2.9); font-size: calc(var(--u) * 1.35); }
+  .codex-group + .codex-group { margin-top: calc(var(--u) * 0.6); }
+  .codex-media { max-height: calc(var(--u) * 13); aspect-ratio: auto; height: calc(var(--u) * 13); }
+  .codex-detail { gap: calc(var(--u) * 0.9); }
+  .codex-title { font-size: calc(var(--u) * 1.7); margin-bottom: calc(var(--u) * 0.6); }
+  .codex-line { font-size: calc(var(--u) * 1.2); line-height: 1.4; }
+  .codex-how { font-size: calc(var(--u) * 1.05); }
+  .codex-actions { padding-top: calc(var(--u) * 0.7); }
+  .codex-action { min-height: calc(var(--u) * 3); font-size: calc(var(--u) * 1.2); }
+  .codex-prompts { display: none; }
+}

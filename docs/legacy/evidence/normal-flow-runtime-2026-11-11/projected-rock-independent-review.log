@@ -1,0 +1,41 @@
+✔ only small projected rocks use the resident far mesh; placements, PBR and instance capacity stay unchanged (9.082411ms)
+✔ real render height, camera FOV/zoom and source display scale drive detail without moving the local matrices (2.586043ms)
+✔ actual per-actor state holds its level across the screen-size hysteresis band (1.998206ms)
+✔ full population hysteresis stays within512bytes and cannot enlarge the existing instance budget (30.268317ms)
+✔ stereo uses actual eye viewports and union visibility without rewriting authoritative eye transforms (5.005555ms)
+✔ orthographic, invalid viewport/projection and near-plane cases retain visibility and the original distance fallback (8.075383ms)
+✔ aborted late model loads cannot allocate rock batches or alter borrowed resources (0.638233ms)
+✔ actual Namaqualand scans keep their placement through LOD changes and cull without disposing loader resources (42.50921ms)
+✔ actual resident scan LODs reduce tiny-rock submitted triangles without moving its contact transform (26.357239ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ only small projected rocks use the resident far mesh; placements, PBR and instance capacity stay unchanged (7.122662ms)
+✔ real render height, camera FOV/zoom and source display scale drive detail without moving the local matrices (2.500932ms)
+✔ actual per-actor state holds its level across the screen-size hysteresis band (1.904253ms)
+✔ full population hysteresis stays within512bytes and cannot enlarge the existing instance budget (18.496179ms)
+✔ stereo uses actual eye viewports and union visibility without rewriting authoritative eye transforms (3.133659ms)
+✔ orthographic, invalid viewport/projection and near-plane cases retain visibility and the original distance fallback (2.176029ms)
+✔ aborted late model loads cannot allocate rock batches or alter borrowed resources (1.581976ms)
+✔ display-frame radius bounds include nonuniform scale/shear without touching source transforms (2.521163ms)
+✔ actual projection, render resolution, zoom and physical scale control the existing rock detail gate (0.43457ms)
+✔ orthographic zoom stays depth-independent and invalid projection retains the original distance policy (0.311674ms)
+✔ near-plane intersections stay detailed without turning wholly behind-camera rocks into infinite priority (0.191483ms)
+✔ quality hysteresis and the unchanged distance caps select exactly one resident geometry (0.521546ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3689.372603

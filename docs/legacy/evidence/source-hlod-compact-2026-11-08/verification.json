@@ -1,0 +1,247 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-08T12:56:55.237Z",
+  "views": [
+    {
+      "id": "well",
+      "registered": 100,
+      "drawn": 0,
+      "ready": 0,
+      "selected": 0,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 10,
+        "unmapped": 90,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 91,
+        "motion-site-unavailable": 9
+      },
+      "model": "elderbloom-village-quest-coastal-pond-foliage-candidate-v2-normal16.glb",
+      "sourceSha256": "71ed6b23e363e26369164aec387d68e6178850a861eadd8d9b5482f1e50f8e67",
+      "siteSha256": "601ffa93fc8c148db6b8bd7b36fd8834925d9053e7f9bd9bcf3e1af590b7761e",
+      "renderFrames": "18",
+      "renderTriangles": 320384,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 76,
+        "qualityActors": 38,
+        "visibleActors": 4,
+        "culledActors": 34,
+        "cells": 28,
+        "testedCells": 28,
+        "testedActors": 4,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 14592
+      },
+      "farWoodlandSpatialVisibility": null,
+      "treeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.059326171875,
+          0.057373046875,
+          0.05615234375,
+          0.054931640625,
+          0.052734375,
+          0.053955078125,
+          0.059326171875,
+          0.058349609375,
+          0.059326171875,
+          0.056884765625,
+          0.0556640625,
+          0.05517578125,
+          0.05322265625,
+          0.053955078125,
+          0.0595703125,
+          0.058349609375,
+          0.056396484375,
+          0.06103515625,
+          0.059326171875,
+          0.056396484375,
+          0.05712890625,
+          0.060791015625,
+          0.059326171875,
+          0.05615234375
+        ],
+        "levels": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 230452,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 525,
+        "simplifiedTriangles": 357
+      },
+      "farTreeHlod": null,
+      "sourceVegetationHlod": {
+        "cells": 3,
+        "ready": 3,
+        "errors": [],
+        "levels": [
+          14,
+          0,
+          0,
+          0
+        ]
+      },
+      "grassGroundField": {
+        "status": "ready",
+        "error": "",
+        "patches": 8,
+        "texturesBytes": 3844780,
+        "materials": 4
+      },
+      "vegetationResources": {
+        "entries": 43,
+        "bytes": 4007416,
+        "reservedBytes": 0,
+        "hits": 8,
+        "builds": 43,
+        "evictions": 0,
+        "cancelled": 0,
+        "failed": 0
+      },
+      "worldPreparation": {
+        "pending": 0,
+        "completed": 309,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 10488808,
+        "lastCpuMilliseconds": 0.30000000074505806
+      },
+      "worldGpuFrame": {
+        "pending": false,
+        "submitted": 18,
+        "completed": 18,
+        "deferred": 1,
+        "failures": 0
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "quality": "low",
+  "environmentOnly": true,
+  "populationBeforeBake": {
+    "drawn": 0,
+    "ready": 0,
+    "snapshot": {
+      "registered": 100,
+      "crowdRegistered": 96,
+      "householdRegistered": 4,
+      "metric": "desktop-source-camera",
+      "decisionHz": 4,
+      "maximumDrawn": 100,
+      "selected": 0,
+      "held": 100,
+      "heldReasons": {
+        "motion-presentation-held": 91,
+        "motion-site-unavailable": 9
+      },
+      "motionEvidence": true,
+      "visualRevision": 1,
+      "crossfadeSeconds": 0,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 10,
+        "unmapped": 90,
+        "moving": 0,
+        "blocked": 0
+      },
+      "time": {
+        "absoluteWorldMinute": 544,
+        "dayIndex": 0,
+        "dayMinute": 544,
+        "fractionalMinute": 0.434,
+        "elapsedWorldMinutes": 4.434,
+        "deferredMilliseconds": 0
+      },
+      "crowd": {
+        "crowdResidents": 96,
+        "loading": 0,
+        "ready": 0,
+        "failed": 0,
+        "actorSets": 0,
+        "drawn": 0,
+        "animated": 0,
+        "lowRate": 0,
+        "posed": 0,
+        "evaluated": 0,
+        "suspended": 0,
+        "trianglesDrawn": 0,
+        "drawCallsDrawn": 0,
+        "setups": 0,
+        "setupMillisecondsTotal": 0,
+        "setupMillisecondsMax": 0,
+        "bindMillisecondsTotal": 0,
+        "envelopeSamples": 0,
+        "libraryLoads": 0,
+        "unpresentableFrames": 0,
+        "assets": {
+          "loads": 0,
+          "releases": 0,
+          "live": 0,
+          "references": 0,
+          "failures": 0
+        },
+        "fallbackFrames": 0,
+        "propsDrawn": 0,
+        "propTrianglesDrawn": 0,
+        "propDrawCallsDrawn": 0,
+        "prefetchSetups": 0,
+        "setupFrameMillisecondsMax": 0,
+        "publishedEnvelopeSetups": 0
+      },
+      "household": {
+        "householdResidents": 4,
+        "loading": 0,
+        "ready": 0,
+        "failed": 0,
+        "pending": 0,
+        "actorSets": 0,
+        "drawn": 0,
+        "animated": 0,
+        "lowRate": 0,
+        "posed": 0,
+        "trianglesDrawn": 0,
+        "drawCallsDrawn": 0,
+        "propsDrawn": 0,
+        "propTrianglesDrawn": 0,
+        "propDrawCallsDrawn": 0,
+        "setups": 0,
+        "setupMillisecondsTotal": 0,
+        "setupMillisecondsMax": 0,
+        "verifiedEnvelopeSetups": 0,
+        "evaluated": 0,
+        "suspended": 0,
+        "fallbackFrames": 0,
+        "unpresentableFrames": 0,
+        "assets": {
+          "loads": 0,
+          "releases": 0,
+          "live": 0,
+          "references": 0,
+          "failures": 0
+        }
+      },
+      "error": "",
+      "disposed": false
+    }
+  },
+  "finishedAt": "2026-11-08T12:59:10.242Z"
+}

@@ -1,0 +1,10 @@
+water-contact-numerics {"compiled":["pond-plain","pond-weather","regional-plain","regional-weather","regional-weather-weather-first"],"orders":[{"name":"shore-first","contactColor":[0.06002400070428848,0.049351997673511505,0.03537600114941597],"contactRoughness":0.6200000047683716,"rainContactRoughness":0.6200000047683716,"rainOpenRoughness":0.28200000524520874,"openColor":[0.012000000104308128,0.02800000086426735,0.04800000041723251],"bankSkyMix":0,"openGrazingSkyMix":0.699999988079071,"maxFilterMetres":6},{"name":"weather-first","contactColor":[0.06002400070428848,0.049351997673511505,0.03537600114941597],"contactRoughness":0.6200000047683716,"rainContactRoughness":0.6200000047683716,"rainOpenRoughness":0.28200000524520874,"openColor":[0.012000000104308128,0.02800000086426735,0.04800000041723251],"bankSkyMix":0,"openGrazingSkyMix":0.699999988079071,"maxFilterMetres":6}],"scope":"Scalar GPU checks and actual r185 shader compilation; no scene, visual score, flow evidence, FPS or physical Quest validation."}
+✔ real regional water shader blends wet contact without changing open water, pond Fresnel or geometry (1172.482227ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2040.491306

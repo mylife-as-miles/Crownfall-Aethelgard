@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "sourcePin": "e857cfd9413372e2013a67edea6df16ae359c803",
+  "rawReport": "run-e857-01/readiness.json",
+  "rawReportBytes": 67733,
+  "rawReportSha256": "efc946c6f17e2b39333a91e86f9e7c451cdf8c77e5e6f323ec1b79046d0a4f46",
+  "helperSha256": "d8f4717f735e0df0bfe07da8e152656eb1e30a865df2fe4027efba0d0a84678a",
+  "elapsedMs": 3644,
+  "startedUtc": "2026-11-12T00:06:01.507Z",
+  "closedUtc": "2026-11-12T00:06:05.152Z",
+  "threeRevision": "185",
+  "profiles": [
+    {
+      "profile": "desktop",
+      "sourceSha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+      "uploads": [
+        {
+          "kind": "DataTexture",
+          "size": [
+            256,
+            256
+          ],
+          "explicitMips": 9,
+          "actualStorageLevels": 9,
+          "actualSubImageOperations": 9,
+          "actualGenerateMipmapOperations": 0,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            128,
+            128
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 8,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            128,
+            128
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 8,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        },
+        {
+          "kind": "DataTexture",
+          "size": [
+            256,
+            256
+          ],
+          "explicitMips": 9,
+          "actualStorageLevels": 9,
+          "actualSubImageOperations": 9,
+          "actualGenerateMipmapOperations": 0,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            128,
+            128
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 8,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            128,
+            128
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 8,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        }
+      ],
+      "exactCustomKeys": [
+        ":natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:grass_medium_02_e",
+        ":natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:shrub_03_b"
+      ],
+      "actualLinkStatusBothTrue": true,
+      "originalSourcePreserved": true,
+      "originalDisposalsBeforeOwnerRelease": 0,
+      "freshFence": {
+        "before": {
+          "pending": 0,
+          "completed": 0,
+          "retries": 0
+        },
+        "after": {
+          "pending": 0,
+          "completed": 1,
+          "retries": 0
+        },
+        "freshCompleted": true
+      }
+    },
+    {
+      "profile": "native",
+      "sourceSha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+      "uploads": [
+        {
+          "kind": "DataTexture",
+          "size": [
+            128,
+            128
+          ],
+          "explicitMips": 8,
+          "actualStorageLevels": 8,
+          "actualSubImageOperations": 8,
+          "actualGenerateMipmapOperations": 0,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            64,
+            64
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 7,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            64,
+            64
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 7,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        },
+        {
+          "kind": "DataTexture",
+          "size": [
+            128,
+            128
+          ],
+          "explicitMips": 8,
+          "actualStorageLevels": 8,
+          "actualSubImageOperations": 8,
+          "actualGenerateMipmapOperations": 0,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            64,
+            64
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 7,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        },
+        {
+          "kind": "Texture",
+          "size": [
+            64,
+            64
+          ],
+          "explicitMips": 0,
+          "actualStorageLevels": 7,
+          "actualSubImageOperations": 1,
+          "actualGenerateMipmapOperations": 1,
+          "glError": 0
+        }
+      ],
+      "exactCustomKeys": [
+        ":natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:grass_medium_02_e",
+        ":natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:shrub_03_b"
+      ],
+      "actualLinkStatusBothTrue": true,
+      "originalSourcePreserved": true,
+      "originalDisposalsBeforeOwnerRelease": 0,
+      "freshFence": {
+        "before": {
+          "pending": 0,
+          "completed": 1,
+          "retries": 0
+        },
+        "after": {
+          "pending": 0,
+          "completed": 2,
+          "retries": 0
+        },
+        "freshCompleted": true
+      }
+    }
+  ],
+  "decoder": {
+    "pending": 0,
+    "loaded": 2,
+    "lateReleased": 0,
+    "retired": true,
+    "decodersReleased": true
+  },
+  "rendererDisposed": true,
+  "browserClosed": true,
+  "serverClosed": true,
+  "sourceStableAcrossRun": true,
+  "renderCalls": 0,
+  "canvasCountAfter": 0,
+  "storageUnchanged": true,
+  "scope": "Real WebGL asset upload/program readiness only; Native-file data is exercised under Desktop renderer/loader. No world, scene replacement, profile, screenshot, actual drawing, visual score, performance, IWSDK or physical-device acceptance."
+}

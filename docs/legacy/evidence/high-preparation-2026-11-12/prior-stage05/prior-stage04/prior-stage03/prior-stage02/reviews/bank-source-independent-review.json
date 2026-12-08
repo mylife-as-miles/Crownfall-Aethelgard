@@ -1,0 +1,164 @@
+{
+  "pin": "fbcd161e9b4ca377b0104873b71dcec99b7121c2",
+  "base": "673c315358e6b95cee1d52bcd88f523361d0864f",
+  "createdAt": "2026-11-12T01:37:25.352115+00:00",
+  "scope": "Independent read-only source and small pure tests; no new scene or visual review.",
+  "result": "Clear: no source P1/P2 found in frozen material/selection slice. Actual shader/GPU and application validation remain separate.",
+  "checks": {
+    "selectedPure": {
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 534.243061
+    },
+    "pairedCohortGuards": {
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 3148.556031
+    },
+    "additionalOverlappingContactCoverageFloor": {
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 435.720527
+    },
+    "overlapNote": "Suites overlap; do not sum them as distinct tests.",
+    "privateHookStageProbe": {
+      "pin": "fbcd161e9b4ca377b0104873b71dcec99b7121c2",
+      "hookOrders": [
+        "surface-first",
+        "floor-first"
+      ],
+      "sourcePositionNormalFrame": "unchanged original source coordinates",
+      "strictFloorMarker": true,
+      "composedSamplerCount": 7,
+      "coastalParitySamples": 202,
+      "nonaffineMaxKnots": 129,
+      "knotContinuity": true,
+      "scope": "Pure generated-shader source composition and CPU stage arithmetic; not a real GLSL compile/GPU/scene test"
+    }
+  },
+  "sourceFindings": [
+    "Affine stage compression validates source roundoff within1micrometre and retains endpoints; nonaffine profiles preserve original ordered knots and bounded search supports up to129. Source data is copied, not mutated.",
+    "Material samples use original source position/normal and stage coordinates; root presentation transforms do not alter source-metre classification.",
+    "Near-channel influence blends local water stage into previous sea-plane classification; away-channel/coast stage and wetness fallback remain. No water depth or terrain vertex displacement is invented.",
+    "New narrow contact and pebble masks preserve existing RGB/normal/ORM sampling; art version/stage-count program key and forest-floor material version invalidate shader programs without changing occupancy/placement/cache payload identities.",
+    "Floor hook is guarded by CROWNFALL_BANK_SOURCE_CONTACT and USE_MAP, and evaluates after local edge/meadow declarations; actual clones preserve original onBeforeCompile/customProgramCacheKey chains. Untagged ground has the prior floor path.",
+    "Natural coverage considers only existing unique source-qualified IDs after existing tail/source-contract/family/exclusion and full-actor per-eye frustum/distance qualification.",
+    "Half24/6slots prioritize nearest distinct6m source cells while remaining slots fill from nearest eligible IDs; selection stores bounded reusable rows and retains original actor centres/yaw/scales.",
+    "Natural and ordinary grass continue sharing the original120kDesktopLow/24kNative triangle ledger with one admitted-ID guard, preserving ready/fallback replacement and Native eye union.",
+    "Desktop/Native changed lines match; preexisting desktop-vs-quest default geometry profile differences remain intentional."
+  ],
+  "knownLimits": [
+    "This material-only pass does not repair the approximately21cm geometric land/water plane intersection offset.",
+    "Generated-shader string composition is not actual GLSL compile/GPU correctness. Author/root are separately preparing that validation.",
+    "No application typechecks/builds/browser or heavy tests during the root-owned guard CPU export window.",
+    "No new actual image or art score; Riverside baseline remains5.1125from673c315.",
+    "No source geometry/assets/placements/navigation/collision/world/save/profile edits by reviewer.",
+    "The author\u2019s forthcoming owner/draw diagnostics and real-GPU follow-up are not included in this pin clearance."
+  ],
+  "worktreeCleanAtVerification": true,
+  "evidence": [
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/docs/legacy/environment/RIVERSIDE_BANK_CONTACT.md",
+      "bytes": 3552,
+      "sha256": "988ee8c66467d46f1b322e8302617f71ce59f5374eae07af7125f444f05a22f7"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main game/src/legacy/aethelgard/natural-riparian-admission.test.ts",
+      "bytes": 9692,
+      "sha256": "7bf1ff7f9a75808cd61136a5bcd38bf45ff60917439e2a3163aba5d39085cd7e"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main game/src/legacy/aethelgard/regional-forest-floor.ts",
+      "bytes": 6620,
+      "sha256": "34f5e5c583811482c6ae409ff40d33bf85c21f83bc39ade9c63f5baf9d373f38"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main game/src/legacy/aethelgard/regional-groundcover.ts",
+      "bytes": 13561,
+      "sha256": "249c5ba15b0a68e4a4a7f8081e0d19ab10b9210aaca3b6759d5069604ec7480a"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main game/src/legacy/aethelgard/river-valley.ts",
+      "bytes": 10300,
+      "sha256": "eae127bea083ba4a91f747e27ade597001a309e0179c86ee7ff62962f6f4d315"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main-game-vr/src/legacy/aethelgard/natural-riparian-admission.test.ts",
+      "bytes": 9698,
+      "sha256": "6b985666d4e4982501d22b4277470bb678e4517f058270a2ac5bed19ed052d4d"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main-game-vr/src/legacy/aethelgard/regional-forest-floor.ts",
+      "bytes": 6626,
+      "sha256": "0001db6899219f6afa671b88bb6ad962a9ce6e6a706cb6cb21c717ae9b665b61"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main-game-vr/src/legacy/aethelgard/regional-groundcover.ts",
+      "bytes": 13567,
+      "sha256": "bc568966f419008ca97fcc21506eb46abcb8067048b7a28eb19ee710857eebdf"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/main-game-vr/src/legacy/aethelgard/river-valley.ts",
+      "bytes": 10302,
+      "sha256": "0acb3f8a42d58b4b41d37e1abb8eeaf0023dd97e81b9ffd20e1ff880dad2f986"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/shared/legacy/aethelgard/environment/bank-edge-surface.test.ts",
+      "bytes": 6418,
+      "sha256": "6c6e582d840685d4d0e745bd9fe927a2fd3cb0702d83fe7b1af363646c7be073"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/shared/legacy/aethelgard/environment/bank-edge-surface.ts",
+      "bytes": 6413,
+      "sha256": "a77c8b97d36de70c17579efdf1def232f87ee5edef15a436e5a4a2878c678491"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/shared/legacy/aethelgard/environment/natural-riparian-coverage.test.ts",
+      "bytes": 2273,
+      "sha256": "c2d8f84092af3ae5991fc3bee2489f852b4ff4af0234935935ba8bfebb729c06"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/shared/legacy/aethelgard/environment/natural-riparian-coverage.ts",
+      "bytes": 3039,
+      "sha256": "eb5227dbedf9e73bd39802d39f597154639057543aea47882d7f8e41282af851"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/shared/legacy/aethelgard/environment/regional-forest-floor.ts",
+      "bytes": 4133,
+      "sha256": "de5f78393ab158fc1965d80d1951ea05008a8edde3fccee7906130f1d8f47853"
+    },
+    {
+      "path": "/workspace/Crownfall-riverside-bank-composition/shared/legacy/aethelgard/environment/woodland-ground.ts",
+      "bytes": 98901,
+      "sha256": "1c88bd24f28995d882c8524bc2babe28dcdb56cecdba359e158edc549b0e8e0c"
+    },
+    {
+      "path": "/workspace/scratch/bank-composition-independent-review-2026-11-12/selected18.log",
+      "bytes": 2240,
+      "sha256": "f0b20f454675524a40647a3ce8ed53978e86ffe1104007f43e02f1a9c43eb77e"
+    },
+    {
+      "path": "/workspace/scratch/bank-composition-independent-review-2026-11-12/paired-cohort-guards.log",
+      "bytes": 1551,
+      "sha256": "6c40b39a12f68964782ebdeca7e9ef60a60610ccbf20e9cfd2dea319d9567f3a"
+    },
+    {
+      "path": "/workspace/scratch/bank-composition-independent-review-2026-11-12/pure-contact-coverage-floor.log",
+      "bytes": 1630,
+      "sha256": "a2b520dd173484c1eb5877e6f6a60970de262990cceff05969fb2140c923b6da"
+    },
+    {
+      "path": "/workspace/scratch/bank-composition-independent-review-2026-11-12/hook-stage-probe.mts",
+      "bytes": 3449,
+      "sha256": "cb33ceeb35951ac025d6b7dd75c83849ea3ba7816665cf9e340cc029924600f1"
+    },
+    {
+      "path": "/workspace/scratch/bank-composition-independent-review-2026-11-12/hook-stage-probe.json",
+      "bytes": 453,
+      "sha256": "d76a9fadde47fa1e08931eb6aa8139e32c133f797e11447491d81a9862bf0b0e"
+    }
+  ]
+}

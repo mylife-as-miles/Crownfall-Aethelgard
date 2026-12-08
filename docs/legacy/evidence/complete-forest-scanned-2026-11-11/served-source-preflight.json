@@ -1,0 +1,17 @@
+[
+  {
+    "route": "/src/legacy/aethelgard/regional-forest.ts",
+    "file": "main game/src/legacy/aethelgard/regional-forest.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/regional-world.worker.ts?worker_file&type=module",
+    "file": "main game/src/legacy/aethelgard/regional-world.worker.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/regional-world-layout.ts",
+    "file": "shared/legacy/aethelgard/environment/regional-world-layout.ts",
+    "originalSourceEqualsDisk": true
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "scope": "Active IWER Quest3 captures; both controllers disconnected. No physical headset comfort or FPS claim.",
+  "contactSheet": "native-ui-runtime-review.jpg",
+  "renderedDevEnvFramebufferScale": ".35",
+  "images": [
+    {
+      "label": "BEFORE: table blocked controls",
+      "path": "../artifacts/showcase/native-corrected-final/quest-player.png",
+      "size": [
+        780,
+        493
+      ]
+    },
+    {
+      "label": "FINAL:100% / FOV60",
+      "path": "../artifacts/showcase/native-fit-verified/quest-player100.png",
+      "size": [
+        780,
+        493
+      ]
+    },
+    {
+      "label": "FINAL:125% / FOV90",
+      "path": "../artifacts/showcase/native-fit-verified/quest-player125.png",
+      "size": [
+        780,
+        493
+      ]
+    },
+    {
+      "label": "FINAL:150% / near / standing / FOV90",
+      "path": "../artifacts/showcase/native-fit-verified/quest-player150.png",
+      "size": [
+        780,
+        493
+      ]
+    }
+  ],
+  "profileCorrection": {
+    "archivedHarnessValue": 0.25,
+    "actualTransformedRuntimeValue": 0.35,
+    "reason": "The harness read .env.local, but the managed server process overrode VITE_CROWNFALL_EMULATOR_SCALE. A read of the served transformed application module confirmed .35. Functional checks and raw images are unchanged.",
+    "affectedPackets": [
+      "native-corrected-final/verification.json",
+      "native-fit-verified/verification.json"
+    ]
+  }
+}

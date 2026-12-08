@@ -1,0 +1,10 @@
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/target.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/ref1_cathedral-a-12.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/ref2_cathedral-b-30.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/ref3_cathedral-b-66.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/X_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/Y_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/X_c1.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/Y_c1.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/X_c2.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/c4-ab-1-stone/Y_c2.jpg

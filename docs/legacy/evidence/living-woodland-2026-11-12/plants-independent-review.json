@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "independent-read-only-source-and-focused-runtime-contract-review",
+  "decision": "clear-for-feature-branch-integration",
+  "commit": "934a6db0e5ea1d3fcb2805c35df866126d00f845",
+  "baseCommit": "cd9ce5a9b91b691052b1c659dd0f4bb315847907",
+  "cleanHeadBeforeAndAfterChecks": true,
+  "remainingFindings": [],
+  "resolvedFindings": [
+    {
+      "priority": "P2",
+      "issue": "Prepared normal/ARM wrappers accepted changed source colour-space/sampler state despite unchanged image/material hashes.",
+      "fix": "Both source adapters require canonical colourSpace, repeat wrapping, linear/mipmap filters, generateMipmaps, UV/matrix/premultiply state; anisotropy-only loader override allowed.",
+      "verification": "Actual canonical-source mutation tests pass for all three maps; normalized adapter equality exact."
+    },
+    {
+      "priority": "P2",
+      "issue": "Native source adapter lacked final Desktop material/binding/UV checks.",
+      "fix": "Full contract and counterexamples synchronized into Native using @iwsdk/core.",
+      "verification": "Nine paired source/test modules are exact after renderer import normalization; all direct Native source tests pass."
+    },
+    {
+      "priority": "P2",
+      "issue": "compileAsync completion alone could publish unrunnable source programs after silent/lazy link failure.",
+      "fix": "New source marker scopes chained/restored shader hooks; actual LINK_STATUS checked via source cache-key-scoped public renderer.info.programs after compileAsync. Missing/failed evidence keeps fallback.",
+      "verification": "Resolving shader-error, latent LINK_STATUS=false, unrelated-hook chaining/restoration and unresolved-fence cases pass in both adapters."
+    },
+    {
+      "priority": "P2",
+      "issue": "Combined natural+scanned+compare-baseline audit compared a populated natural cohort against an absent one.",
+      "fix": "Scanned-only baseline preserves the optional natural descriptor.",
+      "verification": "Final exact Desktop combined-flag original-source audit digest verified; scannedBaselinePreserved=true."
+    }
+  ],
+  "independentTests": {
+    "initial": {
+      "tests": 56,
+      "pass": 55,
+      "fail": 1,
+      "skipped": 0,
+      "durationMilliseconds": 10942.252334,
+      "log": "focused.tap",
+      "failure": "Only existing regional-v1/textures/oak.png missing from sparse review worktree."
+    },
+    "correctiveRerun": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMilliseconds": 768.605325,
+      "log": "pixel-source-rerun.tap",
+      "sourceDirectory": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/regional-v1/textures",
+      "method": "Existing CROWNFALL_GENERATED_FOLIAGE_SOURCE_DIR option reads the exact unchanged canonical six PNGs; no symlink, copy, regeneration or test skip."
+    },
+    "uniqueChecksNowPassing": 56,
+    "all49ImplementationFocusedCasesPass": true,
+    "coverage": [
+      "Both adapters exact canonical geometry/PBR/alpha and sampler/binding failures",
+      "Silent/lazy shader link failures, prior-hook restoration and fallback",
+      "Queue upload failures, immediate abort, late import and unresolved GPU fence",
+      "Full8192row ledger with natural-first24/6admission and no duplicate/hole fallback",
+      "Actual Native eye-union/frustum/range semantics without eye transform mutation",
+      "Actual worker structured-clone forwarding and unchanged old outputs",
+      "Old grass/forest ownership and independent fence regressions",
+      "Actual original16-bit alpha, canonical mip/PBR/geometry identities and unchanged6PNG normal gates",
+      "Fixed6/2MiB carve from96/32MiB caps; default old calls unchanged"
+    ]
+  },
+  "additionalIndependentSourceEvidence": {
+    "rawOriginalAccessorComparisons": 16,
+    "allExact": true,
+    "file": "original-accessor-comparison.json",
+    "publicAndSharedManifestsExact": true,
+    "cc0LegalCodeExactlyMatchesPrivateOriginal": true,
+    "noOriginalGeometryNormalUvOrIndexValuesChanged": true,
+    "catalogueOffsetsOmittedAsDocumented": true,
+    "nineAdapterPairsNormalizedExact": true,
+    "pairFile": "adapter-equality.json"
+  },
+  "budgets": {
+    "desktopMiB": {
+      "total": 96,
+      "completeTree": 16,
+      "scannedShrub": 8,
+      "generatedNormal": 4,
+      "natural": 6,
+      "generatedBase": 62
+    },
+    "nativeAbsentCompleteMiB": {
+      "total": 32,
+      "completeTree": 0,
+      "scannedShrub": 4,
+      "generatedNormal": 1,
+      "natural": 2,
+      "generatedBase": 25
+    },
+    "nativeAvailableCompleteMiB": {
+      "total": 32,
+      "completeTree": 8,
+      "scannedShrub": 4,
+      "generatedNormal": 1,
+      "natural": 2,
+      "generatedBase": 17
+    },
+    "regionalGrassTriangleCaps": {
+      "desktopLow": 120000,
+      "desktopMedium": 250000,
+      "desktopHigh": 400000,
+      "native": 24000
+    },
+    "sourceAssets": [
+      {
+        "profile": "desktop",
+        "file": "natural-bank-desktop-v1.glb",
+        "bytes": 1044428,
+        "sha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+        "accountedBytes": 4528850,
+        "reservationBytes": 6291456,
+        "maximumDetail": 24
+      },
+      {
+        "profile": "native",
+        "file": "natural-bank-native-v1.glb",
+        "bytes": 391464,
+        "sha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+        "accountedBytes": 1646297,
+        "reservationBytes": 2097152,
+        "maximumDetail": 6
+      }
+    ],
+    "accountingScope": "Application CPU/GPU resource estimates, not measured physical-driver memory."
+  },
+  "imageOwnership": {
+    "preparedNormalAndArmImages": "Borrowed shared Source/ImageBitmap, not copied image ownership.",
+    "desktop": "Successful canonical GLTFs stay in regionalAssets; forest/natural draws detach first. releaseRegionalAssets disposes wrappers after queue idle and never closes their ImageBitmaps. Main disposeModel closes images only after forest detachment and cannot traverse canonical prepared plants.",
+    "cancelledLoad": "environment-asset-loader releases/closes only cancelled imports before returning them; such images never reach prepared plants.",
+    "native": "AssetManager clones hierarchy while retaining parser/material/geometry; preview owns only its own instance buffers/owners. SDK disposeGLTFResources disposes texture wrappers, not shared images; no application cache-unload/close path was found.",
+    "contextRestore": "Live prepared texture Source references retain image data; owned alpha mip buffers survive until GPU-fenced disposal. No current close-before-live-use path found.",
+    "limit": "External manual ImageBitmap.close would invalidate shared images; no such current path exists. Hardware context restoration was not executed."
+  },
+  "savedActualSourceAudits": [
+    {
+      "file": "/tmp/crownfall-natural-riparian-desktop-final.json",
+      "sha256": "e801db3c0f4dd60156224d71a357eda8e5611c251d3bd1d4cf205ab28b051d6d",
+      "bytes": 337557,
+      "accepted": 201,
+      "examined": 227,
+      "sourceSha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+      "preserved": {
+        "groundcoverRows": 8192,
+        "groundcoverSha256": "27c56d7f461a4093811d26bbad32fa9f9bd6af8a2ac514c2cc8f742347c47658",
+        "treeShrubSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+        "rocksSha256": "802eb08758ceba5159939301b4aa8a7fa0e926bcdff00fb3577e0087856b7bc4",
+        "allOldFieldsByteIdentical": true
+      },
+      "sourceAuthoredTransformsSha256": "c23a6b26149933769ac5037ac6795f22d9dac46ef3593828e8a7a63e15c9e9c7",
+      "scannedBaselinePreserved": true,
+      "evidenceScope": "Verified saved original-source CPU replay; not independently rebuilt/rendered by reviewer."
+    },
+    {
+      "file": "/tmp/crownfall-natural-riparian-native-actual.json",
+      "sha256": "7cf8b8207164e9fa818d721446666871cd86365be18dc0194747f181a7f4ba62",
+      "bytes": 1649815,
+      "accepted": 1489,
+      "examined": 1536,
+      "sourceSha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+      "preserved": {
+        "groundcoverRows": 8192,
+        "groundcoverSha256": "57b83bd611397a78ac7df2f2e843d8db30780028603acb9fabfe951df6a54ffe",
+        "treeShrubSha256": "a3492b466e34a18a7e62ed4dc116e023d5db3964479076f32b6b08c162a5ca53",
+        "rocksSha256": "0983d51b4d5b57c5d88e0145246188cccf76316397911e00f362fd7917576aa5",
+        "allOldFieldsByteIdentical": true
+      },
+      "sourceAuthoredTransformsSha256": "92301cc7253e6b17055a811679141b36920ed75085b7e9c9905fb70111616d1e",
+      "scannedBaselinePreserved": null,
+      "evidenceScope": "Verified saved original-source CPU replay; not independently rebuilt/rendered by reviewer."
+    }
+  ],
+  "typechecks": {
+    "source": "Author-reported final full nonincremental Desktop and Native types passed at frozen pin; reviewer inspected source and reran focused contracts, did not repeat full types.",
+    "logs": [
+      "/tmp/crownfall-natural-riparian-desktop-types.log",
+      "/tmp/crownfall-natural-riparian-native-types.log"
+    ]
+  },
+  "limitations": [
+    "No browser, renderer, image/screenshot inspection, model preview, world simulation, profile/save/config/root/source edit, merge, push or upload by reviewer.",
+    "No full-world/largeGLB replay duplicated by reviewer; saved actual source replay hashes and each own baseline were verified.",
+    "Actual village plant visibility, exact canvas-frame attribution, warm-scene cost, physical Native/XR and visual/art acceptance remain separate checks.",
+    "Central full builds/typechecks/generated-asset sync after feature-branch integration remain root responsibility.",
+    "Smith private geometry work and immutable source-site/saved allocations were preserved."
+  ],
+  "reviewedFiles": [
+    {
+      "file": "docs/legacy/environment/NATURAL_RIPARIAN_PLANTS.md",
+      "bytes": 8387,
+      "sha256": "11b64536556a8c29fec9d1ee41b69b843deced6318953cb20ec9042dac1c48a0"
+    },
+    {
+      "file": "main game/public/assets/legacy/environment/aethelgard/natural-bank-plants-v1/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "file": "main game/public/assets/legacy/environment/aethelgard/natural-bank-plants-v1/SOURCES.md",
+      "bytes": 1448,
+      "sha256": "cc1dd8ad111d8e7a4ba8d8127f4384144100cd19769e785fc85201198c30b4c8"
+    },
+    {
+      "file": "main game/public/assets/legacy/environment/aethelgard/natural-bank-plants-v1/manifest.json",
+      "bytes": 21698,
+      "sha256": "3a9d347bcca02efbc0bf919ebf93b356e58dc3187f84e0f98c053ffa3c4af640"
+    },
+    {
+      "file": "main game/public/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-desktop-v1.glb",
+      "bytes": 1044428,
+      "sha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d"
+    },
+    {
+      "file": "main game/public/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-native-v1.glb",
+      "bytes": 391464,
+      "sha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-admission.test.ts",
+      "bytes": 6982,
+      "sha256": "244479d56b2010b49da1acb1facdec7d4c28631397ec175d22e5360182649623"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-plants.test.ts",
+      "bytes": 8556,
+      "sha256": "85b0220ef65ac612520838de0f230cdc614f39d28582ff9091c9388fa39ce5a3"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-plants.ts",
+      "bytes": 5459,
+      "sha256": "77563d56bc1deb5ecd662f380ca6e810cb23e3ce73bb0c796a0d030ff515d5e2"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-program.ts",
+      "bytes": 2583,
+      "sha256": "70a3fff9a70ad05291a70580d0a8efa590711ed827d1903a7f4c0f14828cc682"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-source.test.ts",
+      "bytes": 4408,
+      "sha256": "19ffaf53e172f70179f3b897474f73b5359fbc980645d1cc19e89bcddd8b3554"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-source.ts",
+      "bytes": 7434,
+      "sha256": "f84fba04148f3ec0e2ac67596519e0ff48a3240ed8ce02af8b717e3a809bdb44"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-test-fixture.ts",
+      "bytes": 5921,
+      "sha256": "0bb531cfb0c216ea343b04871bc562237cfb019991073db6072c25971a156b3f"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-forest.ts",
+      "bytes": 30489,
+      "sha256": "ba1589faef734c10a4edf74aa1d20cefd4576d0cf0f754c264694bae301309e9"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-groundcover.ts",
+      "bytes": 13738,
+      "sha256": "a8bccbf510351365100768b8bd1671c5342c1a8da7617342f58fcbf2bcad5597"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-world-worker.test.ts",
+      "bytes": 5524,
+      "sha256": "3acaa1518f5aad761fab7b94a7d909b1e9714bd9914c76f0c534050c216717a5"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/village-view.ts",
+      "bytes": 150495,
+      "sha256": "ef5afc25c416b62fdfd5ca24e7e45296dbe81de78fda7b19789b57f5c32f5a83"
+    },
+    {
+      "file": "main-game-vr/src/assets.ts",
+      "bytes": 6891,
+      "sha256": "7c0cb4be27ca95b852f1b3595fc8f592c1e24122fc18b2c18567c6b1fa3ab393"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-admission.test.ts",
+      "bytes": 6988,
+      "sha256": "878ffdeaf45cff12e1ac5039bb52bdc5a8f4ed98871d8e831d483bd260c3e6ee"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-plants.test.ts",
+      "bytes": 8562,
+      "sha256": "90fdadbb73231057cd49e136b112919e1b4e7a75498e0515bb037623b5209bad"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-plants.ts",
+      "bytes": 5465,
+      "sha256": "38b146ca0b3a29aecdc37ba2fba740c59259456411cc10fcc144ac425e71f0b4"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-program.ts",
+      "bytes": 2589,
+      "sha256": "a4d52ba5f91e2e6bf44bf76a1a64fa178d66e41a2a5946a419cb287155c75f78"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-source.test.ts",
+      "bytes": 4414,
+      "sha256": "3016f7faefac0948222cdc9457e3531cb5dabcce7cf9e921ef21f778562265f1"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-source.ts",
+      "bytes": 7440,
+      "sha256": "6743f9b20e5f31d84c957b27cf4094dae295816ad7336bb984fe350512f5a2c2"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/natural-riparian-test-fixture.ts",
+      "bytes": 5927,
+      "sha256": "c73c74c41bd716ed7f5f7ad61e8943fd6ed061cae2a1edecb7fabb6beebd390d"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/preview-experience.ts",
+      "bytes": 120721,
+      "sha256": "ed1f705bc2c2fc85da26271088b43e376c104abe552e6f10ede8acc414fcdcdf"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/regional-forest.ts",
+      "bytes": 30495,
+      "sha256": "64f5b1e25469e4b934b22825ef4245b3c1b133e47b68765c9b01a46e553e50a8"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/regional-groundcover.ts",
+      "bytes": 13744,
+      "sha256": "b34443015a4ec7c15520d044d21ff23c9b0b7af5eea4e8c2ed13bf8fbe40cdb9"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/regional-world-worker.test.ts",
+      "bytes": 5524,
+      "sha256": "3acaa1518f5aad761fab7b94a7d909b1e9714bd9914c76f0c534050c216717a5"
+    },
+    {
+      "file": "scripts/environment/audit-natural-riparian.mts",
+      "bytes": 4536,
+      "sha256": "9cdce16514155584d271047f2051ded70f225a6b45bc5f6c4e9d33edef091c79"
+    },
+    {
+      "file": "scripts/environment/audit-regional-layout.ts",
+      "bytes": 19214,
+      "sha256": "887ec494b9cc0b12a4d3a266b0bc415f8ba6f2c43ec78e0de75142b041eb44ec"
+    },
+    {
+      "file": "scripts/environment/build-natural-riparian.mjs",
+      "bytes": 7904,
+      "sha256": "63f16a86757f547b71c3cf2343e8cc03bd0f076728f39b0c368cffa8245d61d0"
+    },
+    {
+      "file": "scripts/environment/glb-writer.mjs",
+      "bytes": 3738,
+      "sha256": "004b1a9cdddf0d7fb4a810790b9d65fb8f8026a61dc94f002d0dd9c921749d00"
+    },
+    {
+      "file": "scripts/environment/natural-riparian-assets.test.mjs",
+      "bytes": 3608,
+      "sha256": "a483300f69c149fb59826c9b3a8348f0d1b180e7b930836966d102144ec94552"
+    },
+    {
+      "file": "scripts/environment/riparian-plant-maps.mjs",
+      "bytes": 3326,
+      "sha256": "c927bb217b55f159af5cdd5fd1ffe86354a43047dc916b9a23b9e98bc9e22ce7"
+    },
+    {
+      "file": "scripts/environment/riparian-plant-maps.test.mjs",
+      "bytes": 2784,
+      "sha256": "217011a7bd3b106fbb9a6dacf8d7431faf61e295c6e16077ed1d3adcd2bab6a5"
+    },
+    {
+      "file": "scripts/environment/riparian-plant-source.mjs",
+      "bytes": 5001,
+      "sha256": "00842c7496ffa5358bfeea8f12feb99d5aee9d76be36d7e59435e7011a0496ee"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/generated-foliage-normal.ts",
+      "bytes": 7612,
+      "sha256": "4a7c335e8f863baf0eec71d89ddbb4f85d35515f5f9210461564a269a0257928"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/natural-riparian-asset-data.ts",
+      "bytes": 21377,
+      "sha256": "c19c34e5f1632b2eef2a21ff39cf9877f4497e4a53096c913f79c9e9cd919067"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/natural-riparian-manifest.ts",
+      "bytes": 389,
+      "sha256": "df0e9dcb05c3a85c617d1bfc16a6f7146c2ecb4a416d91e3dfc8b51b456b383f"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/natural-riparian-policy.test.ts",
+      "bytes": 6201,
+      "sha256": "19cb942301bf8ac428567a23940aa181528e38978e9952a69bea02f5cad228ff"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/natural-riparian-policy.ts",
+      "bytes": 4997,
+      "sha256": "d919fceb0815614046b9da792942cf15214409949981a59145845f2d8d311bf3"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-riparian-groundcover.ts",
+      "bytes": 10835,
+      "sha256": "c7be18c85921ccd77cdaedf5ac9ee51fbe082eef3506247bde8e284c2ae2d7dd"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-world-layout.ts",
+      "bytes": 19528,
+      "sha256": "1cb8a9a25d313eae34a209188bc4d7341b08f0d8b0722332dc1df71a602bbabc"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "sourceAudit": {
+    "path": "/workspace/private-assets/crownfall/resident-completeness-audit-2026-11-11-01/audit.json",
+    "bytes": 1899300,
+    "sha256": "aeb1db178f45f503b554fc8250216816d4aacf10632ec5f70a05536c8a6d4850"
+  },
+  "scope": "Cached source-site/roster/art coverage, not actual100-body render proof. Raw snapshot/resident simulation rows excluded.",
+  "coverage": {
+    "registered": 100,
+    "households": 25,
+    "homeBindings": 100,
+    "uniqueHomeSourceDoors": 10,
+    "connectedWorkResidents": 55,
+    "connectedHomeBased": 38,
+    "unmappedWorkResidents": 45,
+    "unmappedWorkPlaces": [
+      {
+        "placeId": "smithy-forge",
+        "ids": [
+          "ealdholt-village-smith",
+          "ealdholt-smithy-child"
+        ]
+      },
+      {
+        "placeId": "proposed-road-beyond",
+        "ids": [
+          "ealdholt-house-messenger"
+        ]
+      },
+      {
+        "placeId": "proposed-fields",
+        "ids": [
+          "ealdholt-village-reeve",
+          "ealdholt-reeve-elder-son",
+          "ealdholt-field-worker",
+          "ealdholt-east-farmer",
+          "ealdholt-east-farmhand",
+          "ealdholt-west-farmer",
+          "ealdholt-west-farmer-partner",
+          "ealdholt-west-ox-driver"
+        ]
+      },
+      {
+        "placeId": "village-pond",
+        "ids": [
+          "ealdholt-reeve-daughter"
+        ]
+      },
+      {
+        "placeId": "proposed-church",
+        "ids": [
+          "ealdholt-parish-priest",
+          "ealdholt-church-keeper",
+          "ealdholt-church-ward",
+          "ealdholt-parish-clerk"
+        ]
+      },
+      {
+        "placeId": "proposed-herb-garden",
+        "ids": [
+          "ealdholt-healer",
+          "ealdholt-healer-apprentice"
+        ]
+      },
+      {
+        "placeId": "churchyard",
+        "ids": [
+          "ealdholt-master-mason",
+          "ealdholt-mason-apprentice"
+        ]
+      },
+      {
+        "placeId": "proposed-bakehouse",
+        "ids": [
+          "ealdholt-baker"
+        ]
+      },
+      {
+        "placeId": "proposed-guard-yard",
+        "ids": [
+          "ealdholt-guard-captain",
+          "ealdholt-guard-serjeant"
+        ]
+      },
+      {
+        "placeId": "proposed-watch-post",
+        "ids": [
+          "ealdholt-gate-ward",
+          "ealdholt-gate-ward-son",
+          "ealdholt-spearman-husband",
+          "ealdholt-archer",
+          "ealdholt-reeve-guard-son",
+          "ealdholt-garrison-spearman",
+          "ealdholt-widower-spearman",
+          "ealdholt-lookout",
+          "ealdholt-miller-son",
+          "ealdholt-guard-recruit",
+          "ealdholt-cooper-son",
+          "ealdholt-shepherd-brother",
+          "ealdholt-orchard-son"
+        ]
+      },
+      {
+        "placeId": "proposed-mill",
+        "ids": [
+          "ealdholt-miller",
+          "ealdholt-miller-apprentice"
+        ]
+      },
+      {
+        "placeId": "riverside-bank",
+        "ids": [
+          "ealdholt-fuller",
+          "ealdholt-laundress"
+        ]
+      },
+      {
+        "placeId": "proposed-tannery",
+        "ids": [
+          "ealdholt-tanner"
+        ]
+      },
+      {
+        "placeId": "proposed-pasture",
+        "ids": [
+          "ealdholt-shepherd",
+          "ealdholt-shepherd-son"
+        ]
+      },
+      {
+        "placeId": "woodland-edge",
+        "ids": [
+          "ealdholt-swineherd",
+          "ealdholt-woodcutter"
+        ]
+      }
+    ],
+    "measuredDoorEntrances": 10,
+    "workstationAnchors": 0,
+    "measuredAnvilApproaches": 0,
+    "sourcePatrolPlans": [
+      {
+        "id": "spearman-lane-patrol-v1",
+        "residentId": "ealdholt-spearman-husband"
+      },
+      {
+        "id": "garrison-lane-patrol-v1",
+        "residentId": "ealdholt-garrison-spearman"
+      }
+    ],
+    "assetKinds": {
+      "existing-set": 4,
+      "crowd": 96
+    },
+    "motionResidents": 100,
+    "motionLevels": 108
+  },
+  "currentLimit": "Guard source motion does not map the missing workplaces; route420 remains separate and disabled. Indoors/beds/equipment-contact claims remain held."
+}

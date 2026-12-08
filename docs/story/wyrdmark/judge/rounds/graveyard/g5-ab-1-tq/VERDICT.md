@@ -1,0 +1,4 @@
+WINNER: X
+CONFIDENCE: medium
+WHY: X keeps the stained-glass lancets lit in a full row under the rose window and in both flanking bays. In Y most of them are dark, and a taller portal gable covers the central row, so X's facade carries the warm practical glow the night brief asks for and stays the focal point, as in the target. X's right flank also steps down through a row of crocketed pinnacles, which matches the target's spiky, receding right-hand silhouette better than Y's blocky flat-topped tower mass; the rest of the frame (graves, candles, mist, puddle, sky) is effectively identical.
+WORSE_IN_WINNER: X lacks Y's tall spired tower just right of the facade with its stacked lancet openings, so that bay reads as a flatter wall under a featureless dark block; the evenly lit window band is also slightly less natural than Y's sparse lighting.

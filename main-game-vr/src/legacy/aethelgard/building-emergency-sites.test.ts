@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Box3,BoxGeometry,BufferAttribute,BufferGeometry,Float32BufferAttribute,CircleGeometry,CylinderGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial,PlaneGeometry,RingGeometry,Vector3} from '@iwsdk/core';
+import {createBuildingEmergencySites,createBuildingEmergencySitesAsync,type BuildingEmergencySitesInput} from './building-emergency-sites';
+import type {VillageSiteLayout} from '../../../../shared/legacy/aethelgard/characters/village-site';
+import {validateVillageSiteEmergencyTargets,matchesVillageSiteEmergencyStation} from '../../../../shared/legacy/aethelgard/characters/village-emergency-targets';
+import {getPopulationArt} from '../../../../shared/legacy/aethelgard/characters/village-population-art';
+import {EALDHOLT_POPULATION_ASSET_SHA256 as hashes} from '../../../../shared/legacy/aethelgard/characters/population-asset-integrity';
+import type {SourceBuilding,SourcePoint} from '../../../../shared/legacy/aethelgard/observer/building-damage-catalogue';
+import type {EmergencyRepairEquipment} from './emergency-action-visuals';
+const SHA='3'.repeat(64),copy=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
+function mergeGeometries(inputs:BufferGeometry[]):BufferGeometry{const positions:number[]=[],indices:number[]=[];let offset=0;for(const g of inputs){const p=g.getAttribute('position');for(let i=0;i<p.count;i++)positions.push(p.getX(i),p.getY(i),p.getZ(i));for(let i=0;i<(g.index?.count??p.count);i++)indices.push(offset+(g.index?g.index.getX(i):i));offset+=p.count;}const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(positions,3));g.setIndex(indices);return g;}
+function evidence(residentId='ealdholt-brewster',clip='carry_bucket_walk',radius=.4585218663629972){const art=getPopulationArt(residentId)!,paths=[art.manifest,art.levels[0].path,art.clipLibrary!.path,...art.props.map(p=>p.file),'aethelgard/characters/crowd-v1/props/crowd-props-everyday-v1.glb','aethelgard/characters/crowd-v1/props/kits.json'];return{schemaVersion:1,method:'cpu-sampled-skin-and-props-v1',fps:60,paddingMetres:.05,residents:{[residentId]:{levels:{crowd:{files:Object.fromEntries(paths.map(p=>{const k=p.replace(/^aethelgard\/characters\//u,'');return[k,hashes[k]];})),clips:{[clip]:{radiusMetres:radius,heightMetres:1.7,minimumBodyYMetres:.001,placedBelowGround:false}}}}}}};}
+function fixture(){
+ const root=new Group(),material=new MeshStandardMaterial(),terrain=new Mesh(new PlaneGeometry(30,30).rotateX(-Math.PI/2),material);terrain.name='LandscapeComponent_fixture';root.add(terrain);
+ const rim=new RingGeometry(.4,1,24).rotateX(-Math.PI/2).translate(0,1,0),wall=new CylinderGeometry(1,1,1,24,1,true).translate(0,.5,0),well=new Mesh<BufferGeometry>(mergeGeometries([rim,wall]),material);rim.dispose();wall.dispose();well.name='S_Old_Stone_Well_fixture';root.add(well);
+ const water=new Mesh(new CircleGeometry(.35,24).rotateX(-Math.PI/2).translate(0,.6,0),material);water.name='Original well water';root.add(water);
+ const doorMesh=new InstancedMesh(new BoxGeometry(.15,2,3),material,1);doorMesh.name='S_Medieval_Modular_Door_fixture';doorMesh.setMatrixAt(0,new Matrix4().makeTranslation(6,1,0));root.add(doorMesh);root.updateMatrixWorld(true);
+ const frame=new Matrix4().makeTranslation(6,1,0),bounds=new Box3().setFromBufferAttribute(doorMesh.geometry.getAttribute('position') as BufferAttribute).applyMatrix4(frame),sourceDoor={sourceActor:doorMesh.name,instance:0,min:bounds.min.toArray(),max:bounds.max.toArray(),sourceWorldMatrix:Array.from(frame.elements)};
+ const building:SourceBuilding={binding:{catalogueId:'source-fixture',sourceSha256:SHA,profile:'desktop',buildingId:'fixture-door',siteIndex:0},bounds:{min:bounds.min.toArray()as[number,number,number],max:bounds.max.toArray()as[number,number,number]},parts:[{id:'fixture-door-part',kind:'door',bounds:{min:bounds.min.toArray()as[number,number,number],max:bounds.max.toArray()as[number,number,number]},sourceActor:doorMesh.name,sourceOrdinal:0,sourceWorldMatrix:Array.from(frame.elements)}],position:[6,0,0],outward:[1,0,0],bearing:'east'};
+ const anchor=(id:string,p:SourcePoint)=>({id,sourceActor:terrain.name,sourceGroundPoint:p,capsuleBottomPoint:[p[0],p[1]+.02,p[2]]as SourcePoint,standingOnly:true as const});
+ const site:VillageSiteLayout=Object.freeze<VillageSiteLayout>({profile:'desktop',sourceSha256:SHA,frame:'source-root-local-metres',capsule:{radius:.85,height:3.5},anchors:[anchor('candidate-well',[-2.4,0,0]),anchor('candidate-door',[6.95,0,0])],routes:[{id:'original-leg',from:'candidate-well',to:'candidate-door',reversible:true,sourceGroundPolyline:[[-2.4,0,0],[6.95,0,0]],capsuleBottomPolyline:[[-2.4,.02,0],[6.95,.02,0]],lengthMetres:9.35}],placeBindings:[{placeId:'original-home',anchorId:'candidate-door',status:'mapped-exterior'}],residentPlaceBindings:[{residentId:'ealdholt-brewster',placeId:'original-home',anchorId:'candidate-door',status:'mapped-exterior'}],sourceProof:{coordinateRoundingMetres:0,seamPairClosureToleranceMetres:.00002,maximumMeasuredSeamGapMetres:0,originalTriangleNarrowphase:true}});
+ const motion=evidence(),wellBounds=new Box3().setFromBufferAttribute(well.geometry.getAttribute('position') as BufferAttribute),raw={binding:{sourceSha256:SHA,profile:'desktop',frame:site.frame,capsule:site.capsule},certificate:{sourceSha256:SHA,profile:'desktop',qualified:true,sourceOriginalBuffersUnchanged:true},lifeSite:{sourceModelSha256:SHA,sourceOriginalBuffersUnchanged:true,households:[{anchorId:'candidate-door',placeId:'original-home',sourceDoor}],qualifiedExteriorEntrances:[{anchorId:'candidate-door',sourceDoor}],functionalObjectInventory:[{sourceActor:well.name,instance:0,min:wellBounds.min.toArray(),max:wellBounds.max.toArray(),sourceWorldMatrix:new Matrix4().toArray()}]},motionEvidence:motion};
+ const input:BuildingEmergencySitesInput={sourceRoot:root,sourceSha256:SHA,profile:'desktop',site,siteIdentity:`desktop:${SHA}:source-site`,sourceMetadata:raw,motionEvidence:motion,buildings:[building]};
+ return{input,root,material,terrain,well,doorMesh,raw,building,site,dispose(){root.traverse(o=>{if(o instanceof Mesh)o.geometry.dispose();});material.dispose();}};
+}
+const incident=(f:ReturnType<typeof fixture>,burning=true)=>({id:'actual-report',binding:f.building.binding,burning,requiresRepair:!burning,observedAbsoluteMinute:0,expiresAbsoluteMinute:100,knownByResidentIds:['ealdholt-brewster'],affectedResidentIds:[]});
+
+test('source authoring preserves original graph, identities and home mappings while appending persistent certified aliases',()=>{
+ const f=fixture(),owner=createBuildingEmergencySites(f.input);try{assert.equal(owner.site.anchors,f.site.anchors);assert.equal(owner.site.routes,f.site.routes);assert.equal(owner.site.placeBindings,f.site.placeBindings);assert.deepEqual(owner.site.residentPlaceBindings[0],f.site.residentPlaceBindings[0]);assert.equal(owner.associations.length,1);
+  const stations=owner.stationsFor([incident(f)]),targets=validateVillageSiteEmergencyTargets(owner.site);assert.equal(targets.length,2);assert.ok(Object.isFrozen(owner.site.emergencyTargets));assert.ok(Object.isFrozen(owner.site.emergencyTargets![0].proof));assert.ok(stations.every(s=>targets.some(t=>matchesVillageSiteEmergencyStation(t,s))));assert.deepEqual(stations.map(s=>s.kind).sort(),['fire','water']);assert.equal(owner.diagnostics.repairStations,0);
+  for(const station of stations){assert.equal(station.sourceActor,f.terrain.name);assert.equal(station.clip,'carry_bucket_walk');assert.ok(owner.site.residentPlaceBindings.some(r=>r.placeId===station.placeId&&r.anchorId===station.anchorId));assert.ok(owner.contactFor(station.id));assert.notEqual(station.proof.contactSourceActor,station.sourceActor);}
+  const aliases=owner.site.residentPlaceBindings;assert.deepEqual(owner.stationsFor([]),[]);assert.equal(owner.site.residentPlaceBindings,aliases,'Navigation aliases persist after the report clears.');assert.ok(Math.abs(owner.groundHeight(3,2))<1e-8);assert.ok(Number.isNaN(owner.groundHeight(1000,1000)));
+ }finally{owner.dispose();f.dispose();}
+});
+
+test('source count/draw culling never removes CPU instance, aperture, surface or terrain contact ownership',()=>{
+ const f=fixture();f.root.visible=false;f.doorMesh.count=0;f.doorMesh.geometry.setDrawRange(0,0);f.well.geometry.setDrawRange(0,0);f.terrain.geometry.setDrawRange(0,0);let disposals=0;for(const g of[f.doorMesh.geometry,f.well.geometry,f.terrain.geometry])g.addEventListener('dispose',()=>disposals++);
+ const owner=createBuildingEmergencySites(f.input);assert.equal(owner.associations.length,1);assert.equal(owner.stationsFor([incident(f)]).length,2);assert.ok(Math.abs(owner.groundHeight(3,2))<1e-8);owner.dispose();assert.equal(disposals,0);assert.equal(f.doorMesh.count,0);assert.equal(f.root.visible,false);assert.equal(f.doorMesh.geometry.drawRange.count,0);assert.equal(owner.contactFor('unknown'),null);assert.ok(Number.isNaN(owner.groundHeight(0,0)));f.dispose();
+});
+
+test('runtime authoring yields, cancels without touching sources, and produces the same immutable source aliases',async()=>{
+ const f=fixture(),controller=new AbortController();let yields=0,sourceDisposals=0;f.terrain.geometry.addEventListener('dispose',()=>sourceDisposals++);
+ await assert.rejects(createBuildingEmergencySitesAsync(f.input,{signal:controller.signal,yieldControl:async()=>{yields++;controller.abort();}}),/cancelled/);assert.equal(yields,1);assert.equal(sourceDisposals,0);
+ const sync=createBuildingEmergencySites(f.input),asyncOwner=await createBuildingEmergencySitesAsync(f.input,{yieldControl:async()=>{yields++;}});assert.deepEqual(asyncOwner.site,sync.site);assert.deepEqual(asyncOwner.stationsFor([incident(f)]),sync.stationsFor([incident(f)]));assert.ok(yields>=2);asyncOwner.dispose();sync.dispose();f.dispose();
+});
+
+test('cached bounded fire volumes preserve original source triangles through subsequent render collapse',()=>{
+ const f=fixture(),owner=createBuildingEmergencySites(f.input),volumes=owner.fireHazardsFor(f.building.binding),before=copy(volumes),position=f.doorMesh.geometry.getAttribute('position'),index=f.doorMesh.geometry.index,frame=new Matrix4().makeTranslation(6,1,0);
+ assert.ok(volumes.length>0&&volumes.length<=128);assert.ok(Object.isFrozen(volumes));assert.ok(Object.isFrozen(volumes[0].bounds.min));assert.ok(volumes.every(v=>/^[a-z0-9-]+$/u.test(v.id)));
+ const contained=(p:Vector3)=>volumes.some(v=>p.toArray().every((n,k)=>n>=v.bounds.min[k]-1e-8&&n<=v.bounds.max[k]+1e-8));
+ for(let i=0;i<(index?.count??position.count);i+=3){const points=[i,i+1,i+2].map(n=>new Vector3().fromBufferAttribute(position,index?index.getX(n):n).applyMatrix4(frame));for(const p of points)assert.ok(contained(p),'Every original triangle vertex retains source fire ownership.');assert.ok(contained(points[0].clone().add(points[1]).add(points[2]).multiplyScalar(1/3)),'Triangle interiors stay covered after bounded subdivision.');}
+ f.doorMesh.setMatrixAt(0,new Matrix4().makeTranslation(60,-10,0));f.doorMesh.count=0;assert.equal(owner.fireHazardsFor(f.building.binding),volumes);assert.deepEqual(volumes,before);assert.deepEqual(owner.fireHazardsFor({...f.building.binding,sourceSha256:'9'.repeat(64)}),[]);owner.dispose();assert.deepEqual(owner.fireHazardsFor(f.building.binding),[]);f.dispose();
+});
+
+test('actor names and ordinals alone cannot map duplicate Quest actors or changed source matrices/bounds',()=>{
+ for(const mutate of[(f:ReturnType<typeof fixture>)=>f.raw.lifeSite.qualifiedExteriorEntrances[0].sourceDoor.sourceWorldMatrix[12]+=.1,(f:ReturnType<typeof fixture>)=>f.raw.lifeSite.qualifiedExteriorEntrances[0].sourceDoor.min[0]+=.1,(f:ReturnType<typeof fixture>)=>{const duplicate=f.doorMesh.clone();duplicate.instanceMatrix=f.doorMesh.instanceMatrix;f.root.add(duplicate);}]){
+  const f=fixture();mutate(f);const owner=createBuildingEmergencySites(f.input);try{assert.equal(owner.associations.length,0);if(f.root.children.length>4)assert.equal(owner.diagnostics.fireStations,0);}finally{owner.dispose();f.dispose();}
+ }
+});
+
+test('missing source, mismatched measured files, changed clip bounds and unsupported feet hold action authoring',()=>{
+ for(const mutate of[(f:ReturnType<typeof fixture>)=>(f.input as any).sourceSha256='9'.repeat(64),(f:ReturnType<typeof fixture>)=>(f.site as any).sourceProof.originalTriangleNarrowphase=false,(f:ReturnType<typeof fixture>)=>(f.input as any).motionEvidence={...copy(f.raw.motionEvidence),residents:{}},(f:ReturnType<typeof fixture>)=>{const m=copy(f.raw.motionEvidence);m.residents['ealdholt-brewster'].levels.crowd.clips.carry_bucket_walk.radiusMetres=.1;(f.input as any).motionEvidence=m;},(f:ReturnType<typeof fixture>)=>f.raw.motionEvidence.residents['ealdholt-brewster'].levels.crowd.clips.carry_bucket_walk.minimumBodyYMetres=-.02]){
+  const f=fixture();mutate(f);const owner=createBuildingEmergencySites(f.input);try{assert.equal(owner.stationsFor([incident(f)]).length,0);}finally{owner.dispose();f.dispose();}
+ }
+});
+
+test('well aperture obstruction and unrelated opaque transfer corridor blocks remain held',()=>{
+ const f=fixture(),lid=new Mesh(new BoxGeometry(.8,.1,.8),f.material);lid.position.y=1;lid.name='Real well lid';f.well.geometry.dispose();f.well.geometry=new BoxGeometry(2,.1,2).translate(0,1,0);const wellBox=new Box3().setFromBufferAttribute(f.well.geometry.getAttribute('position') as BufferAttribute);f.raw.lifeSite.functionalObjectInventory[0].min=wellBox.min.toArray();f.raw.lifeSite.functionalObjectInventory[0].max=wellBox.max.toArray();
+ const owner=createBuildingEmergencySites(f.input);assert.equal(owner.diagnostics.waterStations,0);owner.dispose();f.dispose();
+ const blocked=fixture(),block=new Mesh(new BoxGeometry(.15,.5,.3),blocked.material);block.position.set(-1.3,.8,0);block.updateMatrix();block.name='Unrelated original wall';blocked.root.add(block);const stopped=createBuildingEmergencySites(blocked.input);assert.equal(stopped.diagnostics.waterStations,0);stopped.dispose();blocked.dispose();lid.geometry.dispose();
+});
+
+test('source-pinned construction workpiece qualifies simulation before any actor is drawn and remains building-bound',()=>{
+ const f=fixture(),mason=evidence('ealdholt-master-mason','work_chisel',.7937497659414758),motion={...f.raw.motionEvidence,residents:{...f.raw.motionEvidence.residents,...mason.residents}};(f.raw as any).motionEvidence=motion;(f.input as any).motionEvidence=motion;
+ const art=getPopulationArt('ealdholt-master-mason')!,assetPath='crowd-v1/props/crowd-props-workplace-v1.glb',template=new Mesh(new BoxGeometry(.5,.96,.35).translate(0,.48,0),f.material);template.name='prop_stone_block';
+ const files=Object.fromEntries([art.manifest,art.levels[0].path,art.clipLibrary!.path,assetPath].map(p=>{const relative=p.replace(/^aethelgard\/characters\//u,'');return[relative,hashes[relative]];}));
+ const equipment:EmergencyRepairEquipment={residentId:art.residentId,assetPath,sourceSha256:hashes[assetPath],template,localPlacementMatrix:new Matrix4().makeTranslation(.04,0,-.44).toArray(),localContactPoint:[0,.96,0],placementScale:art.placementScale,clipId:'work_chisel',contactMarkerSeconds:[.6,1.2,1.8,2.4],files};
+ const owner=createBuildingEmergencySites({...f.input,repairEquipment:[equipment]});try{const stations=owner.stationsFor([incident(f,false)]);assert.equal(owner.diagnostics.repairStations,1);assert.equal(stations.length,1);assert.equal(stations[0].residentId,'ealdholt-master-mason');assert.equal(stations[0].kind,'repair');assert.equal(stations[0].proof.contactSourceActor,'prop_stone_block');assert.equal((stations[0].proof as any).contactKind,'published-workpiece');assert.equal(owner.contactFor(stations[0].id),null,'Physical simulation proof does not invent a rendered equipment node.');assert.equal(owner.stationsFor([incident(f,true)]).some(s=>s.kind==='repair'),false);assert.ok(!stations.some(s=>s.residentId==='ealdholt-mason-apprentice'));}finally{owner.dispose();}
+ const wrong=createBuildingEmergencySites({...f.input,repairEquipment:[{...equipment,sourceSha256:'9'.repeat(64)}]});assert.equal(wrong.diagnostics.repairStations,0);wrong.dispose();template.geometry.dispose();f.dispose();
+});

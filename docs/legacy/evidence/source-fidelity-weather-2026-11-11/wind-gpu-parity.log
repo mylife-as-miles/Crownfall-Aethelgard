@@ -1,0 +1,10 @@
+wind-transform-feedback {"cases":[{"name":"colour-identity","normalKind":"rendered"},{"name":"grass-rotated-scaled","normalKind":"rendered"},{"name":"colour-rotated-scaled","normalKind":"rendered"},{"name":"colour-instanced","normalKind":"rendered"},{"name":"colour-reflected-instance","normalKind":"rendered"},{"name":"captured-canopy","normalKind":"rendered"},{"name":"captured-orthogonal","normalKind":"rendered"},{"name":"depth-instanced","normalKind":"unused-shadow-attribute"},{"name":"distance-reflected","normalKind":"unused-shadow-attribute"},{"name":"weather-colour","normalKind":"rendered"}],"disabledMaxError":0,"disabledBitDifferences":0,"enabledMaxError":0,"enabledSamples":3132,"skippedLegacyVisits":468,"scope":"Numerical vertex-shader control-flow/parity only; no scene, image, FPS or hardware-performance acceptance."}
+✔ zero wind skips deformation algebra and preserves actual colour, captured and shadow vertex outputs (3014.410322ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4872.266067

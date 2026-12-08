@@ -1,0 +1,21 @@
+✔ real public method wrapper preserves callback identities, receiver, arguments, return and actual counter deltas (5.861569ms)
+✔ main categories plus separately excluded submissions reconcile actual renderer totals (1.266853ms)
+✔ authored/generated ancestry is cached without mislabeling borrowed regional source trees or the source pond (1.772358ms)
+✔ streamed reparenting and owner metadata changes refresh cached labels, and report storage stays bounded (2.516139ms)
+✔ autoReset=false retains an explicit prior baseline instead of presenting pass deltas as raw renderer totals (0.596452ms)
+✔ ownership changes within a pass keep per-draw categories exact and explicitly mark aggregate object labels mixed (0.569926ms)
+✔ multiple real submissions of one object aggregate without replaying its callbacks, and fixed report slots are reused (0.626072ms)
+✔ unobserved submissions, resets, nested frames and unfinished renders are reported as accounting failures (1.146072ms)
+✔ original draw exceptions propagate identically and diagnostic classification errors never change rendering (1.198626ms)
+✔ hook ownership is reversible and does not clobber a later public wrapper or an existing diagnostic owner (0.718388ms)
+✔ disabled, unavailable and non-writable backends remain untouched with explicit unsupported reports (0.481278ms)
+✔ estate diagnostics observe live state without updating it and return detached data (2.040144ms)
+✔ Native world trace exposes only a detached explicit unsupported main-pass report, without stepping its SDK world (0.735088ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 339.549587

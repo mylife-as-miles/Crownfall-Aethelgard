@@ -1,0 +1,276 @@
+{
+  "scope": "Read-only GLB header/accessor and pinned manifest audit; no asset rebuild, renderer, browser, screenshot or pixel inspection.",
+  "sourceRoot": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/namaqualand-rocks-v1",
+  "sourceAssetBytesChanged": 0,
+  "sources": [
+    {
+      "file": "rocks-desktop.glb",
+      "bytes": 194488,
+      "sha256": "34377f6341314052b289303f08c1c3db66302892a7fd9fb440d68b5f869c661f",
+      "manifestMatch": true,
+      "primitives": [
+        {
+          "material": "namaqualand_boulder_02 scanned PBR stone",
+          "vertices": 1706,
+          "triangles": 1800,
+          "bounds": {
+            "minimum": [
+              -0.9932961463928223,
+              0,
+              -0.4857655167579651
+            ],
+            "maximum": [
+              0.9999999403953552,
+              0.6940958499908447,
+              0.48743823170661926
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_02_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_02_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_02_arm_512.png"
+          }
+        },
+        {
+          "material": "namaqualand_boulder_04 scanned PBR stone",
+          "vertices": 1028,
+          "triangles": 1800,
+          "bounds": {
+            "minimum": [
+              -0.9968687891960144,
+              0.004788925871253014,
+              -0.9847572445869446
+            ],
+            "maximum": [
+              1,
+              1.4993245601654053,
+              0.9810702204704285
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_04_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_04_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_04_arm_512.png"
+          }
+        },
+        {
+          "material": "namaqualand_boulder_06 scanned PBR stone",
+          "vertices": 1188,
+          "triangles": 1800,
+          "bounds": {
+            "minimum": [
+              -0.5565147399902344,
+              0.0007992766331881285,
+              -0.9984485507011414
+            ],
+            "maximum": [
+              0.553176760673523,
+              1.0725229978561401,
+              0.9995711445808411
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_06_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_06_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_06_arm_512.png"
+          }
+        }
+      ]
+    },
+    {
+      "file": "rocks-quest.glb",
+      "bytes": 98252,
+      "sha256": "d60de31fd3cf174baca2a1743fc731fb22de06b03a1446b18acb41aaa5c6a8e8",
+      "manifestMatch": true,
+      "primitives": [
+        {
+          "material": "namaqualand_boulder_02 scanned PBR stone",
+          "vertices": 1084,
+          "triangles": 954,
+          "bounds": {
+            "minimum": [
+              -0.9911497831344604,
+              0,
+              -0.4857655167579651
+            ],
+            "maximum": [
+              0.9999999403953552,
+              0.6835575103759766,
+              0.48743823170661926
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_02_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_02_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_02_arm_512.png"
+          }
+        },
+        {
+          "material": "namaqualand_boulder_04 scanned PBR stone",
+          "vertices": 433,
+          "triangles": 700,
+          "bounds": {
+            "minimum": [
+              -0.9968687891960144,
+              0.004788925871253014,
+              -0.9784671664237976
+            ],
+            "maximum": [
+              0.9983165860176086,
+              1.4993245601654053,
+              0.9787122011184692
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_04_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_04_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_04_arm_512.png"
+          }
+        },
+        {
+          "material": "namaqualand_boulder_06 scanned PBR stone",
+          "vertices": 540,
+          "triangles": 700,
+          "bounds": {
+            "minimum": [
+              -0.5433375239372253,
+              0.0007992766331881285,
+              -0.998359739780426
+            ],
+            "maximum": [
+              0.5441927313804626,
+              1.0725229978561401,
+              0.9957938194274902
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_06_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_06_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_06_arm_512.png"
+          }
+        }
+      ]
+    },
+    {
+      "file": "rocks-far.glb",
+      "bytes": 83340,
+      "sha256": "c719ac4f565b68448585683df8b22562bf68fa1da3a013cff85f1cfce4b805e6",
+      "manifestMatch": true,
+      "primitives": [
+        {
+          "material": "namaqualand_boulder_02 scanned PBR stone",
+          "vertices": 1080,
+          "triangles": 948,
+          "bounds": {
+            "minimum": [
+              -0.9911497831344604,
+              0,
+              -0.4857655167579651
+            ],
+            "maximum": [
+              0.9999999403953552,
+              0.6835575103759766,
+              0.48743823170661926
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_02_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_02_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_02_arm_512.png"
+          }
+        },
+        {
+          "material": "namaqualand_boulder_04 scanned PBR stone",
+          "vertices": 316,
+          "triangles": 494,
+          "bounds": {
+            "minimum": [
+              -0.9968687891960144,
+              0.008048690855503082,
+              -0.9784671664237976
+            ],
+            "maximum": [
+              0.9924843907356262,
+              1.4896023273468018,
+              0.9810702204704285
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_04_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_04_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_04_arm_512.png"
+          }
+        },
+        {
+          "material": "namaqualand_boulder_06 scanned PBR stone",
+          "vertices": 372,
+          "triangles": 440,
+          "bounds": {
+            "minimum": [
+              -0.5370567440986633,
+              0.01860152930021286,
+              -0.9892282485961914
+            ],
+            "maximum": [
+              0.5350687503814697,
+              1.0588219165802002,
+              0.9957938194274902
+            ]
+          },
+          "maps": {
+            "albedo": "textures/namaqualand_boulder_06_diff_512.webp",
+            "normal": "textures/namaqualand_boulder_06_nor_gl_512.png",
+            "orm": "textures/namaqualand_boulder_06_arm_512.png"
+          }
+        }
+      ]
+    }
+  ],
+  "acceptedHistoricalRiverside": {
+    "sourceCommit": "60fa6da",
+    "report": "/workspace/private-assets/crownfall/evidence-complete-forest-scanned-shrubs-2026-11-11-02/preview-verification.json",
+    "drawFrame": 828,
+    "mainCalls": 440,
+    "mainTriangles": 6966816,
+    "rockCalls": 6,
+    "rockTriangles": 825804,
+    "familyCounts": [
+      {
+        "family": "02",
+        "near": 105,
+        "far": 174
+      },
+      {
+        "family": "04",
+        "near": 85,
+        "far": 178
+      },
+      {
+        "family": "06",
+        "near": 86,
+        "far": 173
+      }
+    ],
+    "existingNearTriangles": 496800,
+    "existingFarTriangles": 329004
+  },
+  "arithmeticUpperBoundOnly": {
+    "allFormerNearActorsUseExistingFarTriangles": 508374,
+    "maximumPossibleTriangleDifference": 317430,
+    "meaning": "Not a projected-gate replay, promised outcome, geometric-error bound, FPS or GPU measurement. Large/close silhouettes remain near; actual actor decisions require a new normal main-pass capture."
+  },
+  "unchangedContracts": {
+    "residentDrawsMaximum": 6,
+    "rockPositionsMaximum": 4096,
+    "existingNearDistanceMetres": {
+      "desktopLow": 100,
+      "desktopMedium": 160,
+      "desktopHigh": 240,
+      "native": 60
+    },
+    "instanceMatrixBytesAtMaximum": 524288,
+    "hysteresisMetadataBytesMaximum": 512,
+    "newAssetFiles": 0,
+    "newSamplerBindings": 0
+  }
+}

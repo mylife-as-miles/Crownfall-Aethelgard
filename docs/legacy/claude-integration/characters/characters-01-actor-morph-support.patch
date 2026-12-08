@@ -1,0 +1,302 @@
+Ealdholt residents, integration patch 1 of 4: morph targets in the resident actor owner
+=======================================================================================
+
+Proposed by the Claude character workflow (6 November 2026, revised 7 November). NOT
+APPLIED. Base: commit 502057e. Read characters-README.md first.
+
+On a clean checkout of 502057e, with PATCHES set to this folder, check and apply them in
+order (each applies on top of the ones before it):
+
+    for p in 01-actor-morph-support 02-actor-work-motion 03-test-globs 04-actor-transitions; do
+      git apply --check "$PATCHES/characters-$p.patch" && git apply "$PATCHES/characters-$p.patch" || break
+    done
+
+(One `git apply --check` naming all four files reports a failure on git 2.43, although one
+`git apply` naming the same four files applies them cleanly.)
+
+What it changes (Desktop and Quest twins identically):
+  * resident-actors.ts accepts relative morph targets (the face blendshapes on every
+    desktop LOD0) instead of throwing. It validates them (relative, one influence per
+    target, finite XYZ deltas) and pads each vertex's skin support by the SUM of its
+    deltas over all targets (several targets can move one vertex at once), static bounds
+    and the final envelope by the largest such sum, so bounds stay conservative for any
+    influences in 0..1. The owner still never writes morphTargetInfluences (the face-rig
+    adapter does, after update()).
+  * adds resident-actors-morph.test.ts to each app (relative morphs accepted, envelope
+    covers overlapping targets at full influence; absolute morphs rejected).
+
+Verified on 7 November 2026 against a clean export of commit 502057e (Codex's
+codex/play-baked-arenas): the loop above applies patches 1 to 4, and Codex's
+resident-actors tests plus the new tests pass in both apps (31/31 each, run with tsx).
+Not run inside the apps' own builds.
+
+diff --git a/main game/src/legacy/aethelgard/resident-actors-morph.test.ts b/main game/src/legacy/aethelgard/resident-actors-morph.test.ts
+new file mode 100644
+index 0000000..5fbdbde
+--- /dev/null
++++ b/main game/src/legacy/aethelgard/resident-actors-morph.test.ts	
+@@ -0,0 +1,48 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, VectorKeyframeTrack } from 'three';
++import { createEaldholtResidentActors } from './resident-actors';
++
++test('relative face morph targets are accepted and pad the qualified envelope', () => {
++  const scene = new Group(), root = new Bone(); root.name = 'root'; scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1.6, 0, .1, 1.6, 0, 0, 1.75, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute(new Array(12).fill(0), 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  g.morphAttributes.position = [new Float32BufferAttribute([0, 0, .3, 0, 0, 0, 0, 0, 0], 3)];
++  g.morphTargetsRelative = true;
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Face';
++  mesh.morphTargetInfluences = [0]; mesh.morphTargetDictionary = { jawOpen: 0 };
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const actors = createEaldholtResidentActors({ scene, animations: [idle] }, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle } });
++  assert.ok(actors.bounds.max.z >= .3 - 1e-6, `envelope covers the 0.3 m morph delta (max z ${actors.bounds.max.z})`);
++  const bad = g.clone(); bad.morphTargetsRelative = false;
++  const absMesh = new SkinnedMesh(bad, new MeshStandardMaterial()); absMesh.morphTargetInfluences = [0];
++  const scene2 = new Group(), root2 = new Bone(); root2.name = 'root'; scene2.add(root2, absMesh); scene2.updateMatrixWorld(true);
++  absMesh.bind(new Skeleton([root2]), new Matrix4());
++  const idle2 = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  assert.throws(() => createEaldholtResidentActors({ scene: scene2, animations: [idle2] }, [], { clips: { idle: idle2 } }), /relative/);
++  actors.dispose();
++});
++
++test('overlapping morph targets pad the envelope by their summed deltas', () => {
++  const scene = new Group(), root = new Bone(); root.name = 'root'; scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1.6, 0, .1, 1.6, 0, 0, 1.75, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute(new Array(12).fill(0), 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  // two targets each push the same vertex 0.2 m forward: both at full influence move it 0.4 m
++  g.morphAttributes.position = [new Float32BufferAttribute([0, 0, .2, 0, 0, 0, 0, 0, 0], 3), new Float32BufferAttribute([0, 0, .2, 0, 0, 0, 0, 0, 0], 3)];
++  g.morphTargetsRelative = true;
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Face';
++  mesh.morphTargetInfluences = [0, 0]; mesh.morphTargetDictionary = { jawOpen: 0, viseme_aa: 1 };
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const actors = createEaldholtResidentActors({ scene, animations: [idle] }, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle } });
++  assert.ok(actors.bounds.max.z >= .4 - 1e-6, `envelope covers both targets at once (max z ${actors.bounds.max.z})`);
++  actors.dispose();
++});
+diff --git a/main game/src/legacy/aethelgard/resident-actors.ts b/main game/src/legacy/aethelgard/resident-actors.ts
+index 13bb7c7..cc3c369 100644
+--- a/main game/src/legacy/aethelgard/resident-actors.ts	
++++ b/main game/src/legacy/aethelgard/resident-actors.ts	
+@@ -114,11 +114,27 @@ function qualifyTracks(template: EaldholtResidentTemplate, clip: AnimationClip,
+ }
+ 
+ type Support = { end: number; radius: number };
+-function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number } {
+-  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), point = new Vector3(); let vertices = 0;
++function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number; morphPad: number } {
++  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), point = new Vector3(); let vertices = 0, maxMorphPad = 0;
+   for (const mesh of clone.meshes) {
+-    if ('isInstancedMesh' in mesh || 'isBatchedMesh' in mesh || mesh.morphTargetInfluences?.length || mesh.geometry.morphAttributes.position?.length) throw Error('Resident template requires ordinary, non-morphed meshes.');
++    if ('isInstancedMesh' in mesh || 'isBatchedMesh' in mesh) throw Error('Resident template requires ordinary meshes.');
++    // Relative morph targets (face blendshapes) are allowed. Each vertex's support is padded by the sum of its
++    // deltas over all targets, which bounds any combination of influences within 0..1 (several targets can move
++    // the same vertex at once); static bounds and the final envelope take the largest such sum.
++    const morphs = mesh.geometry.morphAttributes.position ?? [];
++    if (morphs.length && (!mesh.geometry.morphTargetsRelative || (mesh.morphTargetInfluences?.length ?? 0) !== morphs.length)) throw Error('Resident morph targets must be relative and complete.');
+     const position = mesh.geometry.getAttribute('position');
++    const vertexPad = morphs.length && position ? new Float64Array(position.count) : null;
++    let morphPad = 0;
++    for (const target of morphs) {
++      if (target.itemSize !== 3 || !vertexPad || target.count !== vertexPad.length) throw Error('Resident morph targets need one XYZ delta per vertex.');
++      for (let i = 0; i < target.count; i++) {
++        point.fromBufferAttribute(target, i); if (!finite3(point.toArray())) throw Error('Resident morph target contains a nonfinite delta.');
++        vertexPad[i] += point.length();
++      }
++    }
++    if (vertexPad) for (let i = 0; i < vertexPad.length; i++) morphPad = Math.max(morphPad, vertexPad[i]);
++    maxMorphPad = Math.max(maxMorphPad, morphPad);
+     if (!position || position.itemSize !== 3 || !position.count) throw Error('Resident meshes need finite XYZ geometry.');
+     vertices += position.count; const box = new Box3();
+     const skin = mesh instanceof SkinnedMesh ? mesh : null, radii = skin ? new Float64Array(skin.skeleton.bones.length) : null;
+@@ -133,23 +149,23 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+         if (!weight) continue;
+         point.fromBufferAttribute(position, i).applyMatrix4(skin.bindMatrix).applyMatrix4(skin.skeleton.boneInverses[joint]);
+         if (!finite3(point.toArray())) throw Error('Resident inverse bind support is nonfinite.');
+-        radii[joint] = Math.max(radii[joint], point.length());
++        radii[joint] = Math.max(radii[joint], point.length() + (vertexPad ? vertexPad[i] : 0));
+       }
+       if (Math.abs(total - 1) > 1e-4) throw Error('Resident skin weights must sum to one.');
+     }
+     if (skin && radii) {
+       for (let i = 0; i < radii.length; i++) if (radii[i] > 0) support.push({ end: clone.nodes.indexOf(skin.skeleton.bones[i]), radius: radii[i] });
+-    } else { staticBounds.set(mesh, box); support.push({ end: clone.nodes.indexOf(mesh), radius: Math.hypot(Math.max(Math.abs(box.min.x), Math.abs(box.max.x)), Math.max(Math.abs(box.min.y), Math.abs(box.max.y)), Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) }); }
++    } else { box.expandByScalar(morphPad); staticBounds.set(mesh, box); support.push({ end: clone.nodes.indexOf(mesh), radius: Math.hypot(Math.max(Math.abs(box.min.x), Math.abs(box.max.x)), Math.max(Math.abs(box.min.y), Math.abs(box.max.y)), Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) }); }
+   }
+   if (!vertices || !support.length || support.some(s => s.end < 0)) throw Error('Resident template has no complete geometry support.');
+-  return { support, staticBounds, vertices };
++  return { support, staticBounds, vertices, morphPad: maxMorphPad };
+ }
+ 
+ /** Sample every key and interval midpoint. An analytic TRS travel bound pads
+  * the union for unsampled times; it does not assume extrema fall on keys.
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+ function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' | 'samples' | 'padding'>,
+-  support: Support[], staticBounds: Map<Mesh, Box3>): QualifiedClip {
++  support: Support[], staticBounds: Map<Mesh, Box3>, morphPad = 0): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+   for (const node of nodes) if (!node.matrixAutoUpdate || !finite3(node.position.toArray()) || !finite3(node.scale.toArray()) || Math.min(node.scale.x, node.scale.y, node.scale.z) <= 0 || Math.abs(node.quaternion.lengthSq() - 1) > 1e-4) throw Error('Resident envelope requires finite positive-scale TRS nodes.');
+@@ -201,7 +217,7 @@ function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' |
+         box.applyMatrix4(mesh.matrixWorld); if (!finiteBounds(box)) throw Error('Resident animated geometry has nonfinite bounds.'); bounds.union(box);
+       }
+     }
+-    bounds.expandByScalar(padding + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
++    bounds.expandByScalar(padding + morphPad + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
+     return { ...qualified, bounds, samples: times.length, padding };
+   } finally { mixer.stopAllAction(); mixer.uncacheRoot(clone.model); }
+ }
+@@ -247,7 +263,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+     try {
+       const support = geometrySupport(probe); vertices = support.vertices;
+       for (const [motion, clip] of selected) {
+-        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds); qualified.set(motion, q);
++        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphPad); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
+     } finally { for (const skeleton of probe.skeletons) skeleton.dispose(); }
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors-morph.test.ts b/main-game-vr/src/legacy/aethelgard/resident-actors-morph.test.ts
+new file mode 100644
+index 0000000..1a62923
+--- /dev/null
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors-morph.test.ts
+@@ -0,0 +1,48 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, VectorKeyframeTrack } from '@iwsdk/core';
++import { createEaldholtResidentActors } from './resident-actors';
++
++test('relative face morph targets are accepted and pad the qualified envelope', () => {
++  const scene = new Group(), root = new Bone(); root.name = 'root'; scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1.6, 0, .1, 1.6, 0, 0, 1.75, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute(new Array(12).fill(0), 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  g.morphAttributes.position = [new Float32BufferAttribute([0, 0, .3, 0, 0, 0, 0, 0, 0], 3)];
++  g.morphTargetsRelative = true;
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Face';
++  mesh.morphTargetInfluences = [0]; mesh.morphTargetDictionary = { jawOpen: 0 };
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const actors = createEaldholtResidentActors({ scene, animations: [idle] }, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle } });
++  assert.ok(actors.bounds.max.z >= .3 - 1e-6, `envelope covers the 0.3 m morph delta (max z ${actors.bounds.max.z})`);
++  const bad = g.clone(); bad.morphTargetsRelative = false;
++  const absMesh = new SkinnedMesh(bad, new MeshStandardMaterial()); absMesh.morphTargetInfluences = [0];
++  const scene2 = new Group(), root2 = new Bone(); root2.name = 'root'; scene2.add(root2, absMesh); scene2.updateMatrixWorld(true);
++  absMesh.bind(new Skeleton([root2]), new Matrix4());
++  const idle2 = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  assert.throws(() => createEaldholtResidentActors({ scene: scene2, animations: [idle2] }, [], { clips: { idle: idle2 } }), /relative/);
++  actors.dispose();
++});
++
++test('overlapping morph targets pad the envelope by their summed deltas', () => {
++  const scene = new Group(), root = new Bone(); root.name = 'root'; scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1.6, 0, .1, 1.6, 0, 0, 1.75, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute(new Array(12).fill(0), 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  // two targets each push the same vertex 0.2 m forward: both at full influence move it 0.4 m
++  g.morphAttributes.position = [new Float32BufferAttribute([0, 0, .2, 0, 0, 0, 0, 0, 0], 3), new Float32BufferAttribute([0, 0, .2, 0, 0, 0, 0, 0, 0], 3)];
++  g.morphTargetsRelative = true;
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Face';
++  mesh.morphTargetInfluences = [0, 0]; mesh.morphTargetDictionary = { jawOpen: 0, viseme_aa: 1 };
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const actors = createEaldholtResidentActors({ scene, animations: [idle] }, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle } });
++  assert.ok(actors.bounds.max.z >= .4 - 1e-6, `envelope covers both targets at once (max z ${actors.bounds.max.z})`);
++  actors.dispose();
++});
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors.ts b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+index 335ef10..89b8492 100644
+--- a/main-game-vr/src/legacy/aethelgard/resident-actors.ts
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+@@ -114,11 +114,27 @@ function qualifyTracks(template: EaldholtResidentTemplate, clip: AnimationClip,
+ }
+ 
+ type Support = { end: number; radius: number };
+-function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number } {
+-  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), point = new Vector3(); let vertices = 0;
++function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number; morphPad: number } {
++  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), point = new Vector3(); let vertices = 0, maxMorphPad = 0;
+   for (const mesh of clone.meshes) {
+-    if ('isInstancedMesh' in mesh || 'isBatchedMesh' in mesh || mesh.morphTargetInfluences?.length || mesh.geometry.morphAttributes.position?.length) throw Error('Resident template requires ordinary, non-morphed meshes.');
++    if ('isInstancedMesh' in mesh || 'isBatchedMesh' in mesh) throw Error('Resident template requires ordinary meshes.');
++    // Relative morph targets (face blendshapes) are allowed. Each vertex's support is padded by the sum of its
++    // deltas over all targets, which bounds any combination of influences within 0..1 (several targets can move
++    // the same vertex at once); static bounds and the final envelope take the largest such sum.
++    const morphs = mesh.geometry.morphAttributes.position ?? [];
++    if (morphs.length && (!mesh.geometry.morphTargetsRelative || (mesh.morphTargetInfluences?.length ?? 0) !== morphs.length)) throw Error('Resident morph targets must be relative and complete.');
+     const position = mesh.geometry.getAttribute('position');
++    const vertexPad = morphs.length && position ? new Float64Array(position.count) : null;
++    let morphPad = 0;
++    for (const target of morphs) {
++      if (target.itemSize !== 3 || !vertexPad || target.count !== vertexPad.length) throw Error('Resident morph targets need one XYZ delta per vertex.');
++      for (let i = 0; i < target.count; i++) {
++        point.fromBufferAttribute(target, i); if (!finite3(point.toArray())) throw Error('Resident morph target contains a nonfinite delta.');
++        vertexPad[i] += point.length();
++      }
++    }
++    if (vertexPad) for (let i = 0; i < vertexPad.length; i++) morphPad = Math.max(morphPad, vertexPad[i]);
++    maxMorphPad = Math.max(maxMorphPad, morphPad);
+     if (!position || position.itemSize !== 3 || !position.count) throw Error('Resident meshes need finite XYZ geometry.');
+     vertices += position.count; const box = new Box3();
+     const skin = mesh instanceof SkinnedMesh ? mesh : null, radii = skin ? new Float64Array(skin.skeleton.bones.length) : null;
+@@ -133,23 +149,23 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+         if (!weight) continue;
+         point.fromBufferAttribute(position, i).applyMatrix4(skin.bindMatrix).applyMatrix4(skin.skeleton.boneInverses[joint]);
+         if (!finite3(point.toArray())) throw Error('Resident inverse bind support is nonfinite.');
+-        radii[joint] = Math.max(radii[joint], point.length());
++        radii[joint] = Math.max(radii[joint], point.length() + (vertexPad ? vertexPad[i] : 0));
+       }
+       if (Math.abs(total - 1) > 1e-4) throw Error('Resident skin weights must sum to one.');
+     }
+     if (skin && radii) {
+       for (let i = 0; i < radii.length; i++) if (radii[i] > 0) support.push({ end: clone.nodes.indexOf(skin.skeleton.bones[i]), radius: radii[i] });
+-    } else { staticBounds.set(mesh, box); support.push({ end: clone.nodes.indexOf(mesh), radius: Math.hypot(Math.max(Math.abs(box.min.x), Math.abs(box.max.x)), Math.max(Math.abs(box.min.y), Math.abs(box.max.y)), Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) }); }
++    } else { box.expandByScalar(morphPad); staticBounds.set(mesh, box); support.push({ end: clone.nodes.indexOf(mesh), radius: Math.hypot(Math.max(Math.abs(box.min.x), Math.abs(box.max.x)), Math.max(Math.abs(box.min.y), Math.abs(box.max.y)), Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) }); }
+   }
+   if (!vertices || !support.length || support.some(s => s.end < 0)) throw Error('Resident template has no complete geometry support.');
+-  return { support, staticBounds, vertices };
++  return { support, staticBounds, vertices, morphPad: maxMorphPad };
+ }
+ 
+ /** Sample every key and interval midpoint. An analytic TRS travel bound pads
+  * the union for unsampled times; it does not assume extrema fall on keys.
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+ function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' | 'samples' | 'padding'>,
+-  support: Support[], staticBounds: Map<Mesh, Box3>): QualifiedClip {
++  support: Support[], staticBounds: Map<Mesh, Box3>, morphPad = 0): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+   for (const node of nodes) if (!node.matrixAutoUpdate || !finite3(node.position.toArray()) || !finite3(node.scale.toArray()) || Math.min(node.scale.x, node.scale.y, node.scale.z) <= 0 || Math.abs(node.quaternion.lengthSq() - 1) > 1e-4) throw Error('Resident envelope requires finite positive-scale TRS nodes.');
+@@ -201,7 +217,7 @@ function qualifyEnvelope(clone: Clone, qualified: Omit<QualifiedClip, 'bounds' |
+         box.applyMatrix4(mesh.matrixWorld); if (!finiteBounds(box)) throw Error('Resident animated geometry has nonfinite bounds.'); bounds.union(box);
+       }
+     }
+-    bounds.expandByScalar(padding + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
++    bounds.expandByScalar(padding + morphPad + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
+     return { ...qualified, bounds, samples: times.length, padding };
+   } finally { mixer.stopAllAction(); mixer.uncacheRoot(clone.model); }
+ }
+@@ -247,7 +263,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+     try {
+       const support = geometrySupport(probe); vertices = support.vertices;
+       for (const [motion, clip] of selected) {
+-        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds); qualified.set(motion, q);
++        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphPad); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
+     } finally { for (const skeleton of probe.skeletons) skeleton.dispose(); }

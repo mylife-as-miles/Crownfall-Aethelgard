@@ -1,0 +1,296 @@
+{
+  "scope": "Actual Crownfall normal Resume of independently generated saved QA source world; original actors/assets/geography preserved. Normal 1x and hold controls only, no position/pose/receipt/resource setters. High75 normal motion; Mesa llvmpipe software driver.",
+  "captures": [
+    {
+      "file": "high651-mason-west.png",
+      "worldMinute": 651,
+      "phase": "source-stand/face before work",
+      "sha256": "604d3c05f74104c404d9897b45a52da120447cfee8c2d62a6e421661576c2ae9",
+      "capture": {
+        "frame": 23,
+        "evidence": "actual-application-canvas-after-existing-render-without-ui",
+        "populationDrawn": 9,
+        "populationVisualRevision": 3,
+        "residentFollow": {
+          "version": "selected-resident-submission-v1",
+          "residentId": "ealdholt-master-mason",
+          "body": "qualified",
+          "reason": null,
+          "sourcePosition": [
+            -1.7999999999999963,
+            1,
+            28.19999999999996
+          ],
+          "bodyReady": true,
+          "rendererFrame": 71,
+          "canvasFrame": 23,
+          "availabilityFrame": 71,
+          "submittedResidentId": "ealdholt-master-mason",
+          "submittedFrame": 71,
+          "submissionCamera": "main"
+        },
+        "camera": {
+          "position": "[-6.658104311323022,3.4185073125780168,29.955729459383427]",
+          "target": "[-1.7999999999999963,1.9999999999999998,28.199999999999957]"
+        },
+        "gpu": {
+          "pending": true,
+          "submitted": 23,
+          "completed": 22,
+          "deferred": 17144,
+          "failures": 0,
+          "preparationPolls": 6264
+        },
+        "glDiagnostics": {
+          "version": "completed-world-frame-gl-errors-v1",
+          "pending": {
+            "canvasFrame": 24,
+            "rendererFrame": 72
+          },
+          "completed": {
+            "canvasFrame": 23,
+            "rendererFrame": 71,
+            "status": "clean",
+            "reason": null,
+            "errors": []
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "file": "high656-mason-returning.png",
+      "worldMinute": 656.3985,
+      "phase": "returning/walking after completed work",
+      "sha256": "85313a77ab9f48554c17f1c062cdda99d0852bcc888516cd689ec9a1f1d37c8f",
+      "capture": {
+        "frame": 38,
+        "evidence": "actual-application-canvas-after-existing-render-without-ui",
+        "populationDrawn": 9,
+        "populationVisualRevision": 4,
+        "residentFollow": {
+          "version": "selected-resident-submission-v1",
+          "residentId": "ealdholt-master-mason",
+          "body": "qualified",
+          "reason": null,
+          "sourcePosition": [
+            -3.3332232828864967,
+            1,
+            28.634794662311066
+          ],
+          "bodyReady": true,
+          "rendererFrame": 146,
+          "canvasFrame": 38,
+          "availabilityFrame": 146,
+          "submittedResidentId": "ealdholt-master-mason",
+          "submittedFrame": 146,
+          "submissionCamera": "main"
+        },
+        "camera": {
+          "position": "[-8.191327594209518,3.418507312578015,30.390524121694536]",
+          "target": "[-3.3332232828864967,1.9999999999999998,28.634794662311066]"
+        },
+        "gpu": {
+          "pending": true,
+          "submitted": 38,
+          "completed": 37,
+          "deferred": 31517,
+          "failures": 0,
+          "preparationPolls": 11498
+        },
+        "glDiagnostics": {
+          "version": "completed-world-frame-gl-errors-v1",
+          "pending": {
+            "canvasFrame": 39,
+            "rendererFrame": 147
+          },
+          "completed": {
+            "canvasFrame": 38,
+            "rendererFrame": 146,
+            "status": "clean",
+            "reason": null,
+            "errors": []
+          },
+          "errors": []
+        }
+      }
+    }
+  ],
+  "actualBrowserGpu": {
+    "gpu": {
+      "devices": [
+        {
+          "vendorId": 0,
+          "deviceId": 0,
+          "vendorString": "Google Inc. (Mesa)",
+          "deviceString": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+          "driverVendor": "Mesa",
+          "driverVersion": "25.0.7"
+        }
+      ],
+      "auxAttributes": {
+        "amdSwitchable": false,
+        "canSupportThreadedTextureMailbox": false,
+        "directRenderingVersion": "",
+        "displayType": "ANGLE_OPENGL_EGL",
+        "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_translated_shader_source GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clear_texture GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_shader_framebuffer_fetch GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shadow_samplers GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_sliced_3d GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_read_depth GL_NV_read_stencil GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_draw_buffers_indexed GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object ",
+        "glImplementationParts": "(gl=egl-angle,angle=opengl)",
+        "glRenderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+        "glResetNotificationStrategy": 33362,
+        "glVendor": "Google Inc. (Mesa)",
+        "glVersion": "OpenGL ES 3.0 (ANGLE 2.1 git hash: unknown hash)",
+        "glWsExtensions": "EGL_EXT_create_context_robustness EGL_KHR_create_context EGL_KHR_image_base EGL_KHR_gl_colorspace EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_texture_3D_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_fence_sync EGL_KHR_wait_sync EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_KHR_swap_buffers_with_damage EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_KHR_create_context_no_error EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_KHR_reusable_sync EGL_ANGLE_external_context_and_surface EGL_ANGLE_context_virtualization EGL_ANGLE_memory_usage_report EGL_ANGLE_create_context_passthrough_shaders ",
+        "glWsVendor": "Google Inc. (Mesa)",
+        "glWsVersion": "1.5 (ANGLE 2.1 git hash: unknown hash)",
+        "hardwareSupportsVulkan": false,
+        "inProcessGpu": false,
+        "initializationTime": 0.175484,
+        "isAsan": false,
+        "isClangCoverage": false,
+        "jpegDecodeAcceleratorSupported": false,
+        "maxMsaaSamples": "4",
+        "optimus": false,
+        "passthroughCmdDecoder": true,
+        "pixelShaderVersion": "3.00",
+        "processCrashCount": 0,
+        "sandboxed": false,
+        "skiaBackendType": "GaneshGL",
+        "subpixelFontRendering": true,
+        "targetCpuBits": 64,
+        "vertexShaderVersion": "3.00",
+        "visibilityCallbackCallCount": 0
+      },
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled_force",
+        "raw_draw": "disabled_off_ok",
+        "skia_graphite": "disabled_off",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "disabled_software",
+        "vulkan": "disabled_off",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webgpu_on_vk_via_gl_interop": "enabled",
+        "webnn": "disabled_off"
+      },
+      "driverBugWorkarounds": [
+        "enable_webgl_timer_query_extensions",
+        "exit_on_context_lost",
+        "disabled_extension_GL_KHR_blend_equation_advanced",
+        "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+      ],
+      "videoDecoding": [],
+      "videoEncoding": []
+    },
+    "modelName": "",
+    "modelVersion": "",
+    "commandLine": "/usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --enable-remote-extensions --load-extension --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --disable-software-rasterizer --disk-cache-size=67108864 --user-data-dir=/workspace/private-assets/crownfall/workplace-qa-resume-2026-11-14-04 --remote-debugging-pipe --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader about:blank"
+  },
+  "heldMinute": 656.3985,
+  "supply": {
+    "kind": "village-timber-supply",
+    "schemaVersion": 1,
+    "worldKey": "[\"house-ealdholt\",\"2026-11-14T00:00:00.420Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+    "generation": 119,
+    "createdAtMinute": 540,
+    "absoluteMinute": 656,
+    "sources": [
+      {
+        "id": "ealdholt-original-woodpile-batch-v1",
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site",
+        "sourceActor": "S_Chopped_Wood_Pile_rlCaz_lod3_Var1_cell_-1_0",
+        "sourceInstance": "source-ordinal:0",
+        "transformSha256": "49c9df5bdd594fdc781f53304479bbb016123033f91d8309d43da8ca05d68ae8",
+        "certificateSha256": "aa887cde72e0dd89c6e3db7878f8b20a8c4295d4263b2b4b032ea7d0db831ad6",
+        "rawUnits": 1,
+        "timberPerUnit": 12,
+        "remainingUnits": 0,
+        "registeredAtMinute": 540
+      }
+    ],
+    "availableTimber": 0,
+    "producedTimber": 12,
+    "allocatedTimber": 12,
+    "workWatermarks": [
+      {
+        "residentId": "ealdholt-master-mason",
+        "jobSequence": 133,
+        "jobId": "resident-job:133:ealdholt-master-mason",
+        "completedAtMinute": 656
+      }
+    ],
+    "allocations": [
+      {
+        "id": "local-rebuild:building-fire:raid-540-0:6:620",
+        "incidentId": "building-fire:raid-540-0:6:620",
+        "binding": {
+          "catalogueId": "raid-building-parts-v1:desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "profile": "desktop",
+          "buildingId": "door:S_Medieval_Modular_Door_ueojadodw_lod3_Var1_cell_0_1:0fe8cd01073b97792689529103488ccd:b4165c85e54f3bd9c1996353308e3a95:0",
+          "siteIndex": 6
+        },
+        "atMinute": 656,
+        "timber": 12
+      }
+    ]
+  },
+  "rebuildOrders": {
+    "kind": "building-local-rebuild-orders",
+    "schemaVersion": 1,
+    "worldKey": "[\"house-ealdholt\",\"2026-11-14T00:00:00.420Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+    "orders": [
+      {
+        "id": "local-rebuild:building-fire:raid-540-0:6:620",
+        "incidentId": "building-fire:raid-540-0:6:620",
+        "binding": {
+          "catalogueId": "raid-building-parts-v1:desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "profile": "desktop",
+          "buildingId": "door:S_Medieval_Modular_Door_ueojadodw_lod3_Var1_cell_0_1:0fe8cd01073b97792689529103488ccd:b4165c85e54f3bd9c1996353308e3a95:0",
+          "siteIndex": 6
+        },
+        "orderedAtMinute": 656,
+        "workerIds": [
+          "ealdholt-master-mason"
+        ],
+        "reservedTimber": 12,
+        "deliveredTimber": 0,
+        "completedAtMinute": null
+      }
+    ]
+  },
+  "animationBefore": {
+    "ready": 0,
+    "playing": 19,
+    "finishing": 0,
+    "completed": 0,
+    "failed": 0,
+    "held": 19,
+    "markerEvents": 0,
+    "lifecycleEvents": 85,
+    "droppedEvents": 0
+  },
+  "animationAfter": {
+    "ready": 0,
+    "playing": 19,
+    "finishing": 0,
+    "completed": 0,
+    "failed": 0,
+    "held": 19,
+    "markerEvents": 1,
+    "lifecycleEvents": 97,
+    "droppedEvents": 0
+  },
+  "limitations": [
+    "Software GPU stalled between intermediate frames, so continuous smooth motion/chopping loop and hardware performance are unverified.",
+    "After image shows genuine returning/walking, not chopping. Requested filename originally used653 but actual held world is656.3985; exact bytes aliased under correct656 name."
+  ]
+}

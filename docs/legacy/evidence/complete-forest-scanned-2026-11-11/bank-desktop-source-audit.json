@@ -1,0 +1,4866 @@
+{
+  "nativeWorld": false,
+  "riparianPhysicalAudit": {
+    "count": 227,
+    "families": [
+      {
+        "name": "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+        "height": 0.21206654328852892,
+        "geometrySha256": "30ccfc8c6239000cfce09360f5f5d899aaece5ffc996e6317cc2cfd77abbd6e6"
+      },
+      {
+        "name": "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+        "height": 0.2165683237835765,
+        "geometrySha256": "d7a7f4ed8f40c668bd2adc128511e2d57de6dcf703e12d90df2c7399a09b642c"
+      },
+      {
+        "name": "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3",
+        "height": 0.24292815197259188,
+        "geometrySha256": "eb359551515c04ebc508d912d15c253f9fcc31cc77872ea31ae34fc72349c6df"
+      }
+    ],
+    "scale": {
+      "minimum": 0.401761531829834,
+      "maximum": 1.7737728357315063
+    },
+    "standingHeightMetres": {
+      "minimum": 0.08660605479406785,
+      "maximum": 0.4199469815738224
+    },
+    "supportBurialSpanMetres": {
+      "minimum": 0.009367567101980612,
+      "maximum": 0.07979021731542213
+    },
+    "conservativeExposedHeightMetres": {
+      "minimum": 0.06615008607873979,
+      "maximum": 0.34017555020042134
+    },
+    "actualMaximumVertexHeightAboveGroundMetres": {
+      "minimum": 0.07860987438107969,
+      "maximum": 0.3931117617779021
+    },
+    "footprintRadiusMetres": {
+      "minimum": 0.2015410600550409,
+      "maximum": 0.8898016093824973
+    },
+    "windEnvelopeMetres": {
+      "minimum": 0.21227697056576184,
+      "maximum": 0.9372005386528756
+    },
+    "projectedGroundAreaSquareMetres": 76.2083846194122,
+    "readableLayer": {
+      "count": 7,
+      "conservativeExposedHeightMetres": {
+        "minimum": 0.2663768631682394,
+        "maximum": 0.34017555020042134
+      },
+      "actualMaximumVertexHeightAboveGroundMetres": {
+        "minimum": 0.3085648847045208,
+        "maximum": 0.3931117617779021
+      }
+    },
+    "interpretation": "CPU source/actual-terrain qualification; summed disk areas overlap and do not prove visible coverage, rendered frames or navigation.",
+    "rows": [
+      {
+        "id": 7965,
+        "scale": 0.5967822670936584,
+        "standingHeight": 0.12655755247844375,
+        "supportBurialSpan": 0.02787919364238034,
+        "conservativeExposedHeight": 0.0986783588360634,
+        "actualMaximumVertexHeightAboveGround": 0.12112481562481237,
+        "footprintRadius": 0.29937194381031335,
+        "windEnvelope": 0.3153192172705717
+      },
+      {
+        "id": 7966,
+        "scale": 0.5863075852394104,
+        "standingHeight": 0.12433622290556628,
+        "supportBurialSpan": 0.02775828834393712,
+        "conservativeExposedHeight": 0.09657793456162916,
+        "actualMaximumVertexHeightAboveGround": 0.11992541627216258,
+        "footprintRadius": 0.29411738776800267,
+        "windEnvelope": 0.3097847557666722
+      },
+      {
+        "id": 7967,
+        "scale": 0.47458896040916443,
+        "standingHeight": 0.11529101909879189,
+        "supportBurialSpan": 0.0246734112989464,
+        "conservativeExposedHeight": 0.09061760779984548,
+        "actualMaximumVertexHeightAboveGround": 0.10917420867729444,
+        "footprintRadius": 0.23807446605364652,
+        "windEnvelope": 0.25075647815451363
+      },
+      {
+        "id": 7968,
+        "scale": 0.5799760818481445,
+        "standingHeight": 0.14089251775167444,
+        "supportBurialSpan": 0.029318542584656715,
+        "conservativeExposedHeight": 0.11157397516701772,
+        "actualMaximumVertexHeightAboveGround": 0.13493355175996657,
+        "footprintRadius": 0.2909412302613196,
+        "windEnvelope": 0.3064394072140038
+      },
+      {
+        "id": 7969,
+        "scale": 0.5826965570449829,
+        "standingHeight": 0.14155339776372966,
+        "supportBurialSpan": 0.02944336935490588,
+        "conservativeExposedHeight": 0.11211002840882378,
+        "actualMaximumVertexHeightAboveGround": 0.12903216459072064,
+        "footprintRadius": 0.29230593895437706,
+        "windEnvelope": 0.30787681270838735
+      },
+      {
+        "id": 7970,
+        "scale": 0.7077717781066895,
+        "standingHeight": 0.15009471442026134,
+        "supportBurialSpan": 0.03422582029779386,
+        "conservativeExposedHeight": 0.11586889412246748,
+        "actualMaximumVertexHeightAboveGround": 0.135980388135996,
+        "footprintRadius": 0.35504911031920466,
+        "windEnvelope": 0.37396225622732415
+      },
+      {
+        "id": 7971,
+        "scale": 0.4179077446460724,
+        "standingHeight": 0.0886242508205978,
+        "supportBurialSpan": 0.020205906315847066,
+        "conservativeExposedHeight": 0.06841834450475073,
+        "actualMaximumVertexHeightAboveGround": 0.08066675600803319,
+        "footprintRadius": 0.2096407027262493,
+        "windEnvelope": 0.22080807389745877
+      },
+      {
+        "id": 7972,
+        "scale": 0.5793522596359253,
+        "standingHeight": 0.122861231047389,
+        "supportBurialSpan": 0.03025327844451864,
+        "conservativeExposedHeight": 0.09260795260287036,
+        "actualMaximumVertexHeightAboveGround": 0.10914580056798706,
+        "footprintRadius": 0.2906282939048598,
+        "windEnvelope": 0.30610980102005486
+      },
+      {
+        "id": 7973,
+        "scale": 0.41980281472206116,
+        "standingHeight": 0.08902613178090227,
+        "supportBurialSpan": 0.021950312200842426,
+        "conservativeExposedHeight": 0.06707581958005984,
+        "actualMaximumVertexHeightAboveGround": 0.08545031289780414,
+        "footprintRadius": 0.21059135230749176,
+        "windEnvelope": 0.22180936372455726
+      },
+      {
+        "id": 7974,
+        "scale": 0.4675426781177521,
+        "standingHeight": 0.10125493409724581,
+        "supportBurialSpan": 0.023654356800510534,
+        "conservativeExposedHeight": 0.07760057729673528,
+        "actualMaximumVertexHeightAboveGround": 0.0968944759451611,
+        "footprintRadius": 0.23453974435943564,
+        "windEnvelope": 0.24703346502341644
+      },
+      {
+        "id": 7975,
+        "scale": 0.7601473331451416,
+        "standingHeight": 0.1646238337677992,
+        "supportBurialSpan": 0.03357528304597368,
+        "conservativeExposedHeight": 0.13104855072182553,
+        "actualMaximumVertexHeightAboveGround": 0.15125094015324425,
+        "footprintRadius": 0.3813229669409275,
+        "windEnvelope": 0.4016356974963903
+      },
+      {
+        "id": 7976,
+        "scale": 0.5520110130310059,
+        "standingHeight": 0.11954809980219894,
+        "supportBurialSpan": 0.024406063871491135,
+        "conservativeExposedHeight": 0.0951420359307078,
+        "actualMaximumVertexHeightAboveGround": 0.11082815456275297,
+        "footprintRadius": 0.27691273532740074,
+        "windEnvelope": 0.2916636270064562
+      },
+      {
+        "id": 7977,
+        "scale": 1.59319007396698,
+        "standingHeight": 0.33786231178777315,
+        "supportBurialSpan": 0.07027407481916592,
+        "conservativeExposedHeight": 0.26758823696860723,
+        "actualMaximumVertexHeightAboveGround": 0.32539623090926484,
+        "footprintRadius": 0.7992134411526316,
+        "windEnvelope": 0.8417868203977179
+      },
+      {
+        "id": 7978,
+        "scale": 0.44874683022499084,
+        "standingHeight": 0.10901323817011546,
+        "supportBurialSpan": 0.019856872627488364,
+        "conservativeExposedHeight": 0.0891563655426271,
+        "actualMaximumVertexHeightAboveGround": 0.10487464517114353,
+        "footprintRadius": 0.2251109294809,
+        "windEnvelope": 0.2371023856796127
+      },
+      {
+        "id": 7979,
+        "scale": 0.4898538291454315,
+        "standingHeight": 0.1038816082635213,
+        "supportBurialSpan": 0.024898012927544233,
+        "conservativeExposedHeight": 0.07898359533597707,
+        "actualMaximumVertexHeightAboveGround": 0.10070931556399065,
+        "footprintRadius": 0.2457319881979303,
+        "windEnvelope": 0.25882190959754003
+      },
+      {
+        "id": 7980,
+        "scale": 0.7082977294921875,
+        "standingHeight": 0.1720654584719199,
+        "supportBurialSpan": 0.03636744956044735,
+        "conservativeExposedHeight": 0.13569800891147255,
+        "actualMaximumVertexHeightAboveGround": 0.16415421084386295,
+        "footprintRadius": 0.35531295041182853,
+        "windEnvelope": 0.37424015084373974
+      },
+      {
+        "id": 7981,
+        "scale": 0.5215614438056946,
+        "standingHeight": 0.1129536876351413,
+        "supportBurialSpan": 0.02757071412294687,
+        "conservativeExposedHeight": 0.08538297351219443,
+        "actualMaximumVertexHeightAboveGround": 0.10827344492679902,
+        "footprintRadius": 0.2616379069187719,
+        "windEnvelope": 0.2755751222639981
+      },
+      {
+        "id": 7982,
+        "scale": 0.5484930872917175,
+        "standingHeight": 0.11878622852164616,
+        "supportBurialSpan": 0.027869943352194504,
+        "conservativeExposedHeight": 0.09091628516945166,
+        "actualMaximumVertexHeightAboveGround": 0.10949828505424541,
+        "footprintRadius": 0.2751479907550125,
+        "windEnvelope": 0.28980487608221955
+      },
+      {
+        "id": 7983,
+        "scale": 0.5854944586753845,
+        "standingHeight": 0.12679955349990052,
+        "supportBurialSpan": 0.024958508223352105,
+        "conservativeExposedHeight": 0.10184104527654841,
+        "actualMaximumVertexHeightAboveGround": 0.11646472588247758,
+        "footprintRadius": 0.293709488114379,
+        "windEnvelope": 0.3093551276663615
+      },
+      {
+        "id": 7984,
+        "scale": 0.4945862293243408,
+        "standingHeight": 0.10488519201092061,
+        "supportBurialSpan": 0.025425447205985163,
+        "conservativeExposedHeight": 0.07945974480493545,
+        "actualMaximumVertexHeightAboveGround": 0.09919677147145178,
+        "footprintRadius": 0.24810596597603676,
+        "windEnvelope": 0.26132234703093077
+      },
+      {
+        "id": 7985,
+        "scale": 0.4508388936519623,
+        "standingHeight": 0.09560784575679634,
+        "supportBurialSpan": 0.023569983874013767,
+        "conservativeExposedHeight": 0.07203786188278258,
+        "actualMaximumVertexHeightAboveGround": 0.08204204153582251,
+        "footprintRadius": 0.2261603994957465,
+        "windEnvelope": 0.2382077600156928
+      },
+      {
+        "id": 7986,
+        "scale": 0.4066510498523712,
+        "standingHeight": 0.08806773623135963,
+        "supportBurialSpan": 0.02127010798518225,
+        "conservativeExposedHeight": 0.06679762824617738,
+        "actualMaximumVertexHeightAboveGround": 0.08337292196829893,
+        "footprintRadius": 0.20399385497777076,
+        "windEnvelope": 0.21486042366198935
+      },
+      {
+        "id": 7987,
+        "scale": 0.6663693189620972,
+        "standingHeight": 0.14431448642842482,
+        "supportBurialSpan": 0.03159937839641391,
+        "conservativeExposedHeight": 0.1127151080320109,
+        "actualMaximumVertexHeightAboveGround": 0.13027785855070695,
+        "footprintRadius": 0.33427983590190957,
+        "windEnvelope": 0.3520866212924462
+      },
+      {
+        "id": 7988,
+        "scale": 0.7034803628921509,
+        "standingHeight": 0.1708951845063985,
+        "supportBurialSpan": 0.03335387684493463,
+        "conservativeExposedHeight": 0.13754130766146389,
+        "actualMaximumVertexHeightAboveGround": 0.16306787281895085,
+        "footprintRadius": 0.3528963497810435,
+        "windEnvelope": 0.37169482007674737
+      },
+      {
+        "id": 7989,
+        "scale": 0.7228491902351379,
+        "standingHeight": 0.15654623747753943,
+        "supportBurialSpan": 0.026073426104198827,
+        "conservativeExposedHeight": 0.1304728113733406,
+        "actualMaximumVertexHeightAboveGround": 0.1451426241125413,
+        "footprintRadius": 0.36261259607508156,
+        "windEnvelope": 0.38192864204833926
+      },
+      {
+        "id": 7990,
+        "scale": 0.4167446494102478,
+        "standingHeight": 0.09025369016855161,
+        "supportBurialSpan": 0.019496614514283195,
+        "conservativeExposedHeight": 0.07075707565426842,
+        "actualMaximumVertexHeightAboveGround": 0.08706056654549754,
+        "footprintRadius": 0.2090572435640308,
+        "windEnvelope": 0.2201935343918575
+      },
+      {
+        "id": 7991,
+        "scale": 0.5870299935340881,
+        "standingHeight": 0.1426061114817186,
+        "supportBurialSpan": 0.028403286620168,
+        "conservativeExposedHeight": 0.11420282486155059,
+        "actualMaximumVertexHeightAboveGround": 0.1361493256813262,
+        "footprintRadius": 0.2944797791916882,
+        "windEnvelope": 0.31016645145467725
+      },
+      {
+        "id": 7992,
+        "scale": 0.7981535196304321,
+        "standingHeight": 0.1938939595142407,
+        "supportBurialSpan": 0.037489803866402216,
+        "conservativeExposedHeight": 0.1564041556478385,
+        "actualMaximumVertexHeightAboveGround": 0.1759594532804607,
+        "footprintRadius": 0.4003885232623807,
+        "windEnvelope": 0.4217168588089472
+      },
+      {
+        "id": 7993,
+        "scale": 0.6681504845619202,
+        "standingHeight": 0.14169236365760202,
+        "supportBurialSpan": 0.032952405877794355,
+        "conservativeExposedHeight": 0.10873995777980766,
+        "actualMaximumVertexHeightAboveGround": 0.137538068137379,
+        "footprintRadius": 0.3351733460433284,
+        "windEnvelope": 0.35302772791329246
+      },
+      {
+        "id": 7994,
+        "scale": 0.5637288689613342,
+        "standingHeight": 0.13694561235037633,
+        "supportBurialSpan": 0.027817772413523567,
+        "conservativeExposedHeight": 0.10912783993685277,
+        "actualMaximumVertexHeightAboveGround": 0.12946267209697648,
+        "footprintRadius": 0.2827909215614449,
+        "windEnvelope": 0.2978549389199863
+      },
+      {
+        "id": 7995,
+        "scale": 0.781241774559021,
+        "standingHeight": 0.16919222158595393,
+        "supportBurialSpan": 0.040102229838660186,
+        "conservativeExposedHeight": 0.12908999174729374,
+        "actualMaximumVertexHeightAboveGround": 0.16303105728608225,
+        "footprintRadius": 0.3919048563131108,
+        "windEnvelope": 0.412781274572226
+      },
+      {
+        "id": 7996,
+        "scale": 0.4190877377986908,
+        "standingHeight": 0.08887448788957772,
+        "supportBurialSpan": 0.01960564360692718,
+        "conservativeExposedHeight": 0.06926884428265054,
+        "actualMaximumVertexHeightAboveGround": 0.08089347067285879,
+        "footprintRadius": 0.21023263861855154,
+        "windEnvelope": 0.22143154168091064
+      },
+      {
+        "id": 7997,
+        "scale": 0.47563600540161133,
+        "standingHeight": 0.1030076924209431,
+        "supportBurialSpan": 0.023486061448590778,
+        "conservativeExposedHeight": 0.07952163097235232,
+        "actualMaximumVertexHeightAboveGround": 0.09067830127361365,
+        "footprintRadius": 0.23859970936587196,
+        "windEnvelope": 0.25130970070429426
+      },
+      {
+        "id": 7998,
+        "scale": 0.44321519136428833,
+        "standingHeight": 0.09598637106918101,
+        "supportBurialSpan": 0.010973264223594015,
+        "conservativeExposedHeight": 0.085013106845587,
+        "actualMaximumVertexHeightAboveGround": 0.09033974440501247,
+        "footprintRadius": 0.22233601881498827,
+        "windEnvelope": 0.23417965802506185
+      },
+      {
+        "id": 7999,
+        "scale": 0.43652141094207764,
+        "standingHeight": 0.10604333965662727,
+        "supportBurialSpan": 0.021145767927330805,
+        "conservativeExposedHeight": 0.08489757172929646,
+        "actualMaximumVertexHeightAboveGround": 0.09996217959564935,
+        "footprintRadius": 0.21897812739137776,
+        "windEnvelope": 0.23064289475360675
+      },
+      {
+        "id": 8000,
+        "scale": 0.5503857731819153,
+        "standingHeight": 0.11919612433233512,
+        "supportBurialSpan": 0.02663645845355811,
+        "conservativeExposedHeight": 0.09255966587877701,
+        "actualMaximumVertexHeightAboveGround": 0.10899329104357869,
+        "footprintRadius": 0.2760974443249557,
+        "windEnvelope": 0.2908049061875755
+      },
+      {
+        "id": 8001,
+        "scale": 0.4445991516113281,
+        "standingHeight": 0.09428460523122695,
+        "supportBurialSpan": 0.016064451131720947,
+        "conservativeExposedHeight": 0.078220154099506,
+        "actualMaximumVertexHeightAboveGround": 0.08774992170216867,
+        "footprintRadius": 0.22303027347394497,
+        "windEnvelope": 0.2349108950035924
+      },
+      {
+        "id": 8002,
+        "scale": 0.6219759583473206,
+        "standingHeight": 0.1347002907329628,
+        "supportBurialSpan": 0.027488293430388833,
+        "conservativeExposedHeight": 0.10721199730257397,
+        "actualMaximumVertexHeightAboveGround": 0.12379743225190554,
+        "footprintRadius": 0.31201019520993484,
+        "windEnvelope": 0.32863069692453145
+      },
+      {
+        "id": 8003,
+        "scale": 0.4638608694076538,
+        "standingHeight": 0.10045757095640806,
+        "supportBurialSpan": 0.020522679064008065,
+        "conservativeExposedHeight": 0.0799348918924,
+        "actualMaximumVertexHeightAboveGround": 0.09706593801243879,
+        "footprintRadius": 0.2326927889603623,
+        "windEnvelope": 0.24508812397589844
+      },
+      {
+        "id": 8004,
+        "scale": 1.6017496585845947,
+        "standingHeight": 0.3468882386805816,
+        "supportBurialSpan": 0.07065115800848343,
+        "conservativeExposedHeight": 0.2762370806720982,
+        "actualMaximumVertexHeightAboveGround": 0.3267566739941288,
+        "footprintRadius": 0.8035073011187858,
+        "windEnvelope": 0.8463094104118811
+      },
+      {
+        "id": 8005,
+        "scale": 1.7737728357315063,
+        "standingHeight": 0.3841430098072135,
+        "supportBurialSpan": 0.07836419917284587,
+        "conservativeExposedHeight": 0.3057788106343676,
+        "actualMaximumVertexHeightAboveGround": 0.3527911355796223,
+        "footprintRadius": 0.8898016093824973,
+        "windEnvelope": 0.9372005386528756
+      },
+      {
+        "id": 8006,
+        "scale": 0.7200875878334045,
+        "standingHeight": 0.1749295469707704,
+        "supportBurialSpan": 0.03732548229778798,
+        "conservativeExposedHeight": 0.13760406467298242,
+        "actualMaximumVertexHeightAboveGround": 0.16564042152158387,
+        "footprintRadius": 0.3612272561871113,
+        "windEnvelope": 0.3804695063538961
+      },
+      {
+        "id": 8007,
+        "scale": 0.45454806089401245,
+        "standingHeight": 0.1104225204157076,
+        "supportBurialSpan": 0.02196906537640997,
+        "conservativeExposedHeight": 0.08845345503929763,
+        "actualMaximumVertexHeightAboveGround": 0.10421765799777827,
+        "footprintRadius": 0.22802107912447922,
+        "windEnvelope": 0.24016755637020706
+      },
+      {
+        "id": 8008,
+        "scale": 0.6993082761764526,
+        "standingHeight": 0.16988166719068454,
+        "supportBurialSpan": 0.03309008544567904,
+        "conservativeExposedHeight": 0.1367915817450055,
+        "actualMaximumVertexHeightAboveGround": 0.15661954116011634,
+        "footprintRadius": 0.350803449608412,
+        "windEnvelope": 0.3694904329993873
+      },
+      {
+        "id": 8009,
+        "scale": 0.6551913022994995,
+        "standingHeight": 0.13894415467136445,
+        "supportBurialSpan": 0.030791506254352452,
+        "conservativeExposedHeight": 0.108152648417012,
+        "actualMaximumVertexHeightAboveGround": 0.13368528187747675,
+        "footprintRadius": 0.32867245652630767,
+        "windEnvelope": 0.34618054187448233
+      },
+      {
+        "id": 8010,
+        "scale": 0.40901148319244385,
+        "standingHeight": 0.09936040374750921,
+        "supportBurialSpan": 0.014784309441925325,
+        "conservativeExposedHeight": 0.08457609430558388,
+        "actualMaximumVertexHeightAboveGround": 0.09439814534300983,
+        "footprintRadius": 0.20517795101449382,
+        "windEnvelope": 0.21610759542671984
+      },
+      {
+        "id": 8011,
+        "scale": 0.40533536672592163,
+        "standingHeight": 0.09846737156786095,
+        "supportBurialSpan": 0.017944440431281405,
+        "conservativeExposedHeight": 0.08052293113657955,
+        "actualMaximumVertexHeightAboveGround": 0.09325187177588568,
+        "footprintRadius": 0.20333385109239754,
+        "windEnvelope": 0.21416526196486224
+      },
+      {
+        "id": 8012,
+        "scale": 0.4410371482372284,
+        "standingHeight": 0.09352922348849954,
+        "supportBurialSpan": 0.02305534866448289,
+        "conservativeExposedHeight": 0.07047387482401665,
+        "actualMaximumVertexHeightAboveGround": 0.08694906116709489,
+        "footprintRadius": 0.22124341764266106,
+        "windEnvelope": 0.23302885497363957
+      },
+      {
+        "id": 8013,
+        "scale": 0.5334502458572388,
+        "standingHeight": 0.11552842556723897,
+        "supportBurialSpan": 0.028196781834006313,
+        "conservativeExposedHeight": 0.08733164373323266,
+        "actualMaximumVertexHeightAboveGround": 0.10268797320413214,
+        "footprintRadius": 0.26760184716297536,
+        "windEnvelope": 0.281856756226472
+      },
+      {
+        "id": 8014,
+        "scale": 0.5391759872436523,
+        "standingHeight": 0.11676843978171281,
+        "supportBurialSpan": 0.027251793988245954,
+        "conservativeExposedHeight": 0.08951664579346685,
+        "actualMaximumVertexHeightAboveGround": 0.10597932525452292,
+        "footprintRadius": 0.27047412809879073,
+        "windEnvelope": 0.28488204097739156
+      },
+      {
+        "id": 8015,
+        "scale": 0.43212559819221497,
+        "standingHeight": 0.09163938187511081,
+        "supportBurialSpan": 0.022453388081577152,
+        "conservativeExposedHeight": 0.06918599379353366,
+        "actualMaximumVertexHeightAboveGround": 0.08865069589816543,
+        "footprintRadius": 0.21677299650844886,
+        "windEnvelope": 0.22832029853722627
+      },
+      {
+        "id": 8016,
+        "scale": 0.575965940952301,
+        "standingHeight": 0.12473597838847023,
+        "supportBurialSpan": 0.029893059456229665,
+        "conservativeExposedHeight": 0.09484291893224056,
+        "actualMaximumVertexHeightAboveGround": 0.11262538811308209,
+        "footprintRadius": 0.28892956915619245,
+        "windEnvelope": 0.30432058673600915
+      },
+      {
+        "id": 8017,
+        "scale": 0.7465733885765076,
+        "standingHeight": 0.15832323782662366,
+        "supportBurialSpan": 0.009367567101980612,
+        "conservativeExposedHeight": 0.14895567072464305,
+        "actualMaximumVertexHeightAboveGround": 0.15662736847973058,
+        "footprintRadius": 0.37451368591038425,
+        "windEnvelope": 0.394463692206253
+      },
+      {
+        "id": 8018,
+        "scale": 0.49111029505729675,
+        "standingHeight": 0.10635893339341643,
+        "supportBurialSpan": 0.023313254050171484,
+        "conservativeExposedHeight": 0.08304567934324494,
+        "actualMaximumVertexHeightAboveGround": 0.09488373702351904,
+        "footprintRadius": 0.24636228615265732,
+        "windEnvelope": 0.2594857829558855
+      },
+      {
+        "id": 8019,
+        "scale": 0.6485885381698608,
+        "standingHeight": 0.14046373253668698,
+        "supportBurialSpan": 0.03362979732035809,
+        "conservativeExposedHeight": 0.10683393521632889,
+        "actualMaximumVertexHeightAboveGround": 0.1220922279222767,
+        "footprintRadius": 0.32536022283404764,
+        "windEnvelope": 0.34269186848055067
+      },
+      {
+        "id": 8020,
+        "scale": 0.6443952322006226,
+        "standingHeight": 0.15654174289844647,
+        "supportBurialSpan": 0.03341286979082536,
+        "conservativeExposedHeight": 0.1231288731076211,
+        "actualMaximumVertexHeightAboveGround": 0.14833380929073492,
+        "footprintRadius": 0.3232566781608524,
+        "windEnvelope": 0.3404762698796815
+      },
+      {
+        "id": 8021,
+        "scale": 0.5332616567611694,
+        "standingHeight": 0.1295442687948335,
+        "supportBurialSpan": 0.02525537895553054,
+        "conservativeExposedHeight": 0.10428888983930296,
+        "actualMaximumVertexHeightAboveGround": 0.12373591753918145,
+        "footprintRadius": 0.26750724266920134,
+        "windEnvelope": 0.281757112236633
+      },
+      {
+        "id": 8022,
+        "scale": 0.654930591583252,
+        "standingHeight": 0.15910107828363573,
+        "supportBurialSpan": 0.030779299959285078,
+        "conservativeExposedHeight": 0.12832177832435065,
+        "actualMaximumVertexHeightAboveGround": 0.15073272199886945,
+        "footprintRadius": 0.3285416726907301,
+        "windEnvelope": 0.34604279130193
+      },
+      {
+        "id": 8023,
+        "scale": 0.42429599165916443,
+        "standingHeight": 0.10307344114313907,
+        "supportBurialSpan": 0.019848204670364744,
+        "conservativeExposedHeight": 0.08322523647277433,
+        "actualMaximumVertexHeightAboveGround": 0.09720607140692406,
+        "footprintRadius": 0.21284532530185551,
+        "windEnvelope": 0.22418340382760082
+      },
+      {
+        "id": 8024,
+        "scale": 0.6902788281440735,
+        "standingHeight": 0.16768816006684611,
+        "supportBurialSpan": 0.03602590619854906,
+        "conservativeExposedHeight": 0.13166225386829705,
+        "actualMaximumVertexHeightAboveGround": 0.14998387429414373,
+        "footprintRadius": 0.34627388571544976,
+        "windEnvelope": 0.36471958332280285
+      },
+      {
+        "id": 8025,
+        "scale": 0.4801442325115204,
+        "standingHeight": 0.11664055108432211,
+        "supportBurialSpan": 0.025090484548492498,
+        "conservativeExposedHeight": 0.09155006653582962,
+        "actualMaximumVertexHeightAboveGround": 0.11018177989305622,
+        "footprintRadius": 0.2408612321815625,
+        "windEnvelope": 0.2536916928008379
+      },
+      {
+        "id": 8026,
+        "scale": 0.5096883177757263,
+        "standingHeight": 0.10808783970524355,
+        "supportBurialSpan": 0.026449558022934916,
+        "conservativeExposedHeight": 0.08163828168230863,
+        "actualMaximumVertexHeightAboveGround": 0.09487350254931881,
+        "footprintRadius": 0.25568183044886134,
+        "windEnvelope": 0.2693017709719817
+      },
+      {
+        "id": 8027,
+        "scale": 0.5824078917503357,
+        "standingHeight": 0.12350922838745343,
+        "supportBurialSpan": 0.03020853620350472,
+        "conservativeExposedHeight": 0.09330069218394871,
+        "actualMaximumVertexHeightAboveGround": 0.10979580941111311,
+        "footprintRadius": 0.29216113188631526,
+        "windEnvelope": 0.3077242918984031
+      },
+      {
+        "id": 8028,
+        "scale": 0.5133018493652344,
+        "standingHeight": 0.12469546967041012,
+        "supportBurialSpan": 0.02681600965831521,
+        "conservativeExposedHeight": 0.09787946001209491,
+        "actualMaximumVertexHeightAboveGround": 0.11643944553180408,
+        "footprintRadius": 0.2574945350743512,
+        "windEnvelope": 0.2712110367380963
+      },
+      {
+        "id": 8029,
+        "scale": 0.6733493208885193,
+        "standingHeight": 0.16357550615544775,
+        "supportBurialSpan": 0.029751525615020036,
+        "conservativeExposedHeight": 0.1338239805404277,
+        "actualMaximumVertexHeightAboveGround": 0.15553641227759707,
+        "footprintRadius": 0.33778130848200016,
+        "windEnvelope": 0.3557746141590994
+      },
+      {
+        "id": 8030,
+        "scale": 0.6938851475715637,
+        "standingHeight": 0.1471498246847523,
+        "supportBurialSpan": 0.030655993999754827,
+        "conservativeExposedHeight": 0.11649383068499747,
+        "actualMaximumVertexHeightAboveGround": 0.1381966128385549,
+        "footprintRadius": 0.3480829724067593,
+        "windEnvelope": 0.3666250384306461
+      },
+      {
+        "id": 8031,
+        "scale": 0.6317492127418518,
+        "standingHeight": 0.15346966876151785,
+        "supportBurialSpan": 0.02791867910219903,
+        "conservativeExposedHeight": 0.12555098965931882,
+        "actualMaximumVertexHeightAboveGround": 0.14338136749995345,
+        "footprintRadius": 0.3169128847279937,
+        "windEnvelope": 0.3337945482917607
+      },
+      {
+        "id": 8032,
+        "scale": 0.5582225918769836,
+        "standingHeight": 0.12089333102092187,
+        "supportBurialSpan": 0.028098317668514117,
+        "conservativeExposedHeight": 0.09279501335240775,
+        "actualMaximumVertexHeightAboveGround": 0.11646582022730989,
+        "footprintRadius": 0.28002873346572943,
+        "windEnvelope": 0.2949456115554723
+      },
+      {
+        "id": 8033,
+        "scale": 0.6684447526931763,
+        "standingHeight": 0.1447639596326885,
+        "supportBurialSpan": 0.030902171457332983,
+        "conservativeExposedHeight": 0.11386178817535553,
+        "actualMaximumVertexHeightAboveGround": 0.1370978882444005,
+        "footprintRadius": 0.3353209637379435,
+        "windEnvelope": 0.3531832090693718
+      },
+      {
+        "id": 8034,
+        "scale": 1.7286880016326904,
+        "standingHeight": 0.4199469815738224,
+        "supportBurialSpan": 0.07977143137340104,
+        "conservativeExposedHeight": 0.34017555020042134,
+        "actualMaximumVertexHeightAboveGround": 0.3931117617779021,
+        "footprintRadius": 0.8671850955134454,
+        "windEnvelope": 0.9133792634865658
+      },
+      {
+        "id": 8035,
+        "scale": 0.4764299988746643,
+        "standingHeight": 0.10103486298030778,
+        "supportBurialSpan": 0.02205173178562303,
+        "conservativeExposedHeight": 0.07898313119468475,
+        "actualMaximumVertexHeightAboveGround": 0.09154797911085111,
+        "footprintRadius": 0.23899801102881876,
+        "windEnvelope": 0.2517292195376207
+      },
+      {
+        "id": 8036,
+        "scale": 0.7355154156684875,
+        "standingHeight": 0.17867740067569843,
+        "supportBurialSpan": 0.037138903849266214,
+        "conservativeExposedHeight": 0.14153849682643221,
+        "actualMaximumVertexHeightAboveGround": 0.16935781954205953,
+        "footprintRadius": 0.3689665257037017,
+        "windEnvelope": 0.38862103977802853
+      },
+      {
+        "id": 8037,
+        "scale": 0.40839093923568726,
+        "standingHeight": 0.08660605479406785,
+        "supportBurialSpan": 0.020455968715328066,
+        "conservativeExposedHeight": 0.06615008607873979,
+        "actualMaximumVertexHeightAboveGround": 0.07860987438107969,
+        "footprintRadius": 0.20486665917357053,
+        "windEnvelope": 0.21577972135016696
+      },
+      {
+        "id": 8038,
+        "scale": 0.7125616073608398,
+        "standingHeight": 0.17310127444278844,
+        "supportBurialSpan": 0.034456792215527,
+        "conservativeExposedHeight": 0.13864448222726145,
+        "actualMaximumVertexHeightAboveGround": 0.16425421011254127,
+        "footprintRadius": 0.3574518970194828,
+        "windEnvelope": 0.37649303720818955
+      },
+      {
+        "id": 8039,
+        "scale": 0.5177193880081177,
+        "standingHeight": 0.10979096100833419,
+        "supportBurialSpan": 0.023954862874981053,
+        "conservativeExposedHeight": 0.08583609813335313,
+        "actualMaximumVertexHeightAboveGround": 0.09729225060705238,
+        "footprintRadius": 0.2597105646102449,
+        "windEnvelope": 0.27354511216885613
+      },
+      {
+        "id": 8040,
+        "scale": 0.6872727870941162,
+        "standingHeight": 0.16695790806982624,
+        "supportBurialSpan": 0.03470953868035531,
+        "conservativeExposedHeight": 0.13224836938947093,
+        "actualMaximumVertexHeightAboveGround": 0.15228148141300646,
+        "footprintRadius": 0.34476592476901957,
+        "windEnvelope": 0.36313129465670047
+      },
+      {
+        "id": 8041,
+        "scale": 0.45462074875831604,
+        "standingHeight": 0.11044017834425371,
+        "supportBurialSpan": 0.02126014331819359,
+        "conservativeExposedHeight": 0.08918003502606012,
+        "actualMaximumVertexHeightAboveGround": 0.10470363049908982,
+        "footprintRadius": 0.2280575425189664,
+        "windEnvelope": 0.24020596213683432
+      },
+      {
+        "id": 8042,
+        "scale": 0.6748736500740051,
+        "standingHeight": 0.14615625516223124,
+        "supportBurialSpan": 0.03564422201126938,
+        "conservativeExposedHeight": 0.11051203315096186,
+        "actualMaximumVertexHeightAboveGround": 0.13050191883340223,
+        "footprintRadius": 0.33854597830620264,
+        "windEnvelope": 0.356580017255225
+      },
+      {
+        "id": 8043,
+        "scale": 0.5447883605957031,
+        "standingHeight": 0.11553138445535538,
+        "supportBurialSpan": 0.028341381891637152,
+        "conservativeExposedHeight": 0.08719000256371823,
+        "actualMaximumVertexHeightAboveGround": 0.1047577462936018,
+        "footprintRadius": 0.27328953869732475,
+        "windEnvelope": 0.2878474259594509
+      },
+      {
+        "id": 8044,
+        "scale": 0.6433861255645752,
+        "standingHeight": 0.13933705475912972,
+        "supportBurialSpan": 0.03267417276346629,
+        "conservativeExposedHeight": 0.10666288199566343,
+        "actualMaximumVertexHeightAboveGround": 0.12903966997791616,
+        "footprintRadius": 0.3227504663784269,
+        "windEnvelope": 0.3399430926521298
+      },
+      {
+        "id": 8045,
+        "scale": 0.6497709155082703,
+        "standingHeight": 0.140719798014946,
+        "supportBurialSpan": 0.02876222664428507,
+        "conservativeExposedHeight": 0.11195757137066092,
+        "actualMaximumVertexHeightAboveGround": 0.1292230086904529,
+        "footprintRadius": 0.3259533547376492,
+        "windEnvelope": 0.34331659598574515
+      },
+      {
+        "id": 8046,
+        "scale": 0.40513962507247925,
+        "standingHeight": 0.08774040950025347,
+        "supportBurialSpan": 0.02050209399782732,
+        "conservativeExposedHeight": 0.06723831550242615,
+        "actualMaximumVertexHeightAboveGround": 0.0844588929463077,
+        "footprintRadius": 0.20323565856472564,
+        "windEnvelope": 0.2140618388097955
+      },
+      {
+        "id": 8047,
+        "scale": 0.6453614234924316,
+        "standingHeight": 0.15677645796341766,
+        "supportBurialSpan": 0.031216310244971623,
+        "conservativeExposedHeight": 0.12556014771844604,
+        "actualMaximumVertexHeightAboveGround": 0.14774263297326184,
+        "footprintRadius": 0.3237413617398906,
+        "windEnvelope": 0.34098677211586653
+      },
+      {
+        "id": 8048,
+        "scale": 0.6122127771377563,
+        "standingHeight": 0.13258589494361217,
+        "supportBurialSpan": 0.029926821443020835,
+        "conservativeExposedHeight": 0.10265907350059134,
+        "actualMaximumVertexHeightAboveGround": 0.12075217277451511,
+        "footprintRadius": 0.30711255883961547,
+        "windEnvelope": 0.32347216788166466
+      },
+      {
+        "id": 8049,
+        "scale": 0.4404563307762146,
+        "standingHeight": 0.10699924246009446,
+        "supportBurialSpan": 0.02155809397760633,
+        "conservativeExposedHeight": 0.08544114848248813,
+        "actualMaximumVertexHeightAboveGround": 0.0989447925657887,
+        "footprintRadius": 0.22095205434001222,
+        "windEnvelope": 0.2327219710106226
+      },
+      {
+        "id": 8050,
+        "scale": 0.46448296308517456,
+        "standingHeight": 0.11283598784503507,
+        "supportBurialSpan": 0.022728776894986424,
+        "conservativeExposedHeight": 0.09010721095004864,
+        "actualMaximumVertexHeightAboveGround": 0.10592200511058802,
+        "footprintRadius": 0.23300485820863015,
+        "windEnvelope": 0.245416816871584
+      },
+      {
+        "id": 8051,
+        "scale": 0.734117865562439,
+        "standingHeight": 0.17833789641114695,
+        "supportBurialSpan": 0.03805086682713266,
+        "conservativeExposedHeight": 0.1402870295840143,
+        "actualMaximumVertexHeightAboveGround": 0.16988828183064264,
+        "footprintRadius": 0.3682654537803391,
+        "windEnvelope": 0.38788262238556526
+      },
+      {
+        "id": 8052,
+        "scale": 0.7540751695632935,
+        "standingHeight": 0.18318608739042974,
+        "supportBurialSpan": 0.039082494385683786,
+        "conservativeExposedHeight": 0.14410359300474596,
+        "actualMaximumVertexHeightAboveGround": 0.16391893923193446,
+        "footprintRadius": 0.37827690556332494,
+        "windEnvelope": 0.3984273751762722
+      },
+      {
+        "id": 8053,
+        "scale": 0.5237115621566772,
+        "standingHeight": 0.1272242819614008,
+        "supportBurialSpan": 0.025159791780416274,
+        "conservativeExposedHeight": 0.10206449018098451,
+        "actualMaximumVertexHeightAboveGround": 0.12070543426892577,
+        "footprintRadius": 0.26271649980875617,
+        "windEnvelope": 0.27671117082451024
+      },
+      {
+        "id": 8054,
+        "scale": 0.616984486579895,
+        "standingHeight": 0.1498829011206123,
+        "supportBurialSpan": 0.02881208103997368,
+        "conservativeExposedHeight": 0.12107082008063863,
+        "actualMaximumVertexHeightAboveGround": 0.14058288459223478,
+        "footprintRadius": 0.30950625585401903,
+        "windEnvelope": 0.32599337497728637
+      },
+      {
+        "id": 8055,
+        "scale": 0.6385086178779602,
+        "standingHeight": 0.138280741095198,
+        "supportBurialSpan": 0.031494856051385245,
+        "conservativeExposedHeight": 0.10678588504381276,
+        "actualMaximumVertexHeightAboveGround": 0.1329022138989966,
+        "footprintRadius": 0.3203036963626173,
+        "windEnvelope": 0.3373659854041806
+      },
+      {
+        "id": 8056,
+        "scale": 0.5234243869781494,
+        "standingHeight": 0.12715451902598862,
+        "supportBurialSpan": 0.02583591834980581,
+        "conservativeExposedHeight": 0.10131860067618281,
+        "actualMaximumVertexHeightAboveGround": 0.12069327799277785,
+        "footprintRadius": 0.26257244024775644,
+        "windEnvelope": 0.27655943734061517
+      },
+      {
+        "id": 8057,
+        "scale": 0.404045969247818,
+        "standingHeight": 0.08750355829151044,
+        "supportBurialSpan": 0.019965826300121226,
+        "conservativeExposedHeight": 0.06753773199138921,
+        "actualMaximumVertexHeightAboveGround": 0.07905852360557941,
+        "footprintRadius": 0.20268703323159903,
+        "windEnvelope": 0.21348398869994722
+      },
+      {
+        "id": 8058,
+        "scale": 0.4317253530025482,
+        "standingHeight": 0.10487824216462391,
+        "supportBurialSpan": 0.02087082352552949,
+        "conservativeExposedHeight": 0.08400741863909442,
+        "actualMaximumVertexHeightAboveGround": 0.09937847025367663,
+        "footprintRadius": 0.21657221611158017,
+        "windEnvelope": 0.2281088227496888
+      },
+      {
+        "id": 8059,
+        "scale": 0.4681828022003174,
+        "standingHeight": 0.10139356469682048,
+        "supportBurialSpan": 0.022672690093661463,
+        "conservativeExposedHeight": 0.07872087460315902,
+        "actualMaximumVertexHeightAboveGround": 0.09376591477815621,
+        "footprintRadius": 0.23486085844315438,
+        "windEnvelope": 0.24737168456478037
+      },
+      {
+        "id": 8060,
+        "scale": 0.5912548303604126,
+        "standingHeight": 0.12804706754009743,
+        "supportBurialSpan": 0.02799171097449027,
+        "conservativeExposedHeight": 0.10005535656560716,
+        "actualMaximumVertexHeightAboveGround": 0.11579002170936592,
+        "footprintRadius": 0.2965991411143166,
+        "windEnvelope": 0.3123987098755922
+      },
+      {
+        "id": 8061,
+        "scale": 0.7414965033531189,
+        "standingHeight": 0.18013037525371195,
+        "supportBurialSpan": 0.037455641035679665,
+        "conservativeExposedHeight": 0.14267473421803228,
+        "actualMaximumVertexHeightAboveGround": 0.1703398682417594,
+        "footprintRadius": 0.3719668994496713,
+        "windEnvelope": 0.39178124072757964
+      },
+      {
+        "id": 8062,
+        "scale": 0.45004183053970337,
+        "standingHeight": 0.09746480487247594,
+        "supportBurialSpan": 0.021371616361435475,
+        "conservativeExposedHeight": 0.07609318851104047,
+        "actualMaximumVertexHeightAboveGround": 0.0901648421058796,
+        "footprintRadius": 0.22576055796825184,
+        "windEnvelope": 0.2377866192906228
+      },
+      {
+        "id": 8063,
+        "scale": 0.4751533269882202,
+        "standingHeight": 0.10290315956602847,
+        "supportBurialSpan": 0.024037780729549985,
+        "conservativeExposedHeight": 0.07886537883647848,
+        "actualMaximumVertexHeightAboveGround": 0.09513896034182823,
+        "footprintRadius": 0.23835757687833023,
+        "windEnvelope": 0.2510546700375067
+      },
+      {
+        "id": 8064,
+        "scale": 0.596046507358551,
+        "standingHeight": 0.12640152245472863,
+        "supportBurialSpan": 0.030128157771853736,
+        "conservativeExposedHeight": 0.0962733646828749,
+        "actualMaximumVertexHeightAboveGround": 0.12077489073549064,
+        "footprintRadius": 0.29900285472335175,
+        "windEnvelope": 0.31493046714080813
+      },
+      {
+        "id": 8065,
+        "scale": 0.5018389225006104,
+        "standingHeight": 0.1064232455823444,
+        "supportBurialSpan": 0.024295464942765577,
+        "conservativeExposedHeight": 0.08212778063957882,
+        "actualMaximumVertexHeightAboveGround": 0.10324785509209922,
+        "footprintRadius": 0.25174423234848387,
+        "windEnvelope": 0.26515442057189276
+      },
+      {
+        "id": 8066,
+        "scale": 0.7919769287109375,
+        "standingHeight": 0.1679518096359942,
+        "supportBurialSpan": 0.00993574710722811,
+        "conservativeExposedHeight": 0.1580160625287661,
+        "actualMaximumVertexHeightAboveGround": 0.16025948695560466,
+        "footprintRadius": 0.39729007658986915,
+        "windEnvelope": 0.4184533606765036
+      },
+      {
+        "id": 8067,
+        "scale": 0.5129730701446533,
+        "standingHeight": 0.12461559994194737,
+        "supportBurialSpan": 0.026081083826348106,
+        "conservativeExposedHeight": 0.09853451611559927,
+        "actualMaximumVertexHeightAboveGround": 0.1165786762438632,
+        "footprintRadius": 0.2573296051161788,
+        "windEnvelope": 0.271037321109793
+      },
+      {
+        "id": 8068,
+        "scale": 1.7059036493301392,
+        "standingHeight": 0.3617650900967294,
+        "supportBurialSpan": 0.07523954877333994,
+        "conservativeExposedHeight": 0.2865255413233895,
+        "actualMaximumVertexHeightAboveGround": 0.32899774184182373,
+        "footprintRadius": 0.8557554733323237,
+        "windEnvelope": 0.9013407956395816
+      },
+      {
+        "id": 8069,
+        "scale": 0.6110153198242188,
+        "standingHeight": 0.12957590677145703,
+        "supportBurialSpan": 0.027005434423102104,
+        "conservativeExposedHeight": 0.10257047234835492,
+        "actualMaximumVertexHeightAboveGround": 0.11935618663203162,
+        "footprintRadius": 0.3065118621645459,
+        "windEnvelope": 0.32283947263644824
+      },
+      {
+        "id": 8070,
+        "scale": 0.7611541152000427,
+        "standingHeight": 0.1614153221203118,
+        "supportBurialSpan": 0.03679998737501311,
+        "conservativeExposedHeight": 0.12461533474529868,
+        "actualMaximumVertexHeightAboveGround": 0.14416823070726492,
+        "footprintRadius": 0.3818280126123361,
+        "windEnvelope": 0.4021676464952429
+      },
+      {
+        "id": 8071,
+        "scale": 0.6833769679069519,
+        "standingHeight": 0.14799780445191152,
+        "supportBurialSpan": 0.032980450314953114,
+        "conservativeExposedHeight": 0.1150173541369584,
+        "actualMaximumVertexHeightAboveGround": 0.13996603388824358,
+        "footprintRadius": 0.3428116124056935,
+        "windEnvelope": 0.36107287783626313
+      },
+      {
+        "id": 8072,
+        "scale": 0.422884464263916,
+        "standingHeight": 0.09158337957975204,
+        "supportBurialSpan": 0.02070191001376598,
+        "conservativeExposedHeight": 0.07088146956598607,
+        "actualMaximumVertexHeightAboveGround": 0.0833765356965368,
+        "footprintRadius": 0.21213724176225077,
+        "windEnvelope": 0.22343760131642157
+      },
+      {
+        "id": 8073,
+        "scale": 0.4620525538921356,
+        "standingHeight": 0.09798588792154192,
+        "supportBurialSpan": 0.022610355898498913,
+        "conservativeExposedHeight": 0.07537553202304301,
+        "actualMaximumVertexHeightAboveGround": 0.09021926523392909,
+        "footprintRadius": 0.23178565924027283,
+        "windEnvelope": 0.24413267227370847
+      },
+      {
+        "id": 8074,
+        "scale": 0.7989673614501953,
+        "standingHeight": 0.1730310222270557,
+        "supportBurialSpan": 0.041427098159773745,
+        "conservativeExposedHeight": 0.13160392406728194,
+        "actualMaximumVertexHeightAboveGround": 0.1565716119220515,
+        "footprintRadius": 0.4007967817193941,
+        "windEnvelope": 0.4221468648257806
+      },
+      {
+        "id": 8075,
+        "scale": 0.4306221902370453,
+        "standingHeight": 0.0932591259236493,
+        "supportBurialSpan": 0.022362501083976527,
+        "conservativeExposedHeight": 0.07089662483967277,
+        "actualMaximumVertexHeightAboveGround": 0.08625551816691668,
+        "footprintRadius": 0.21601882168339764,
+        "windEnvelope": 0.22752594949939192
+      },
+      {
+        "id": 8076,
+        "scale": 0.6380776762962341,
+        "standingHeight": 0.13818741279919494,
+        "supportBurialSpan": 0.03308630517197697,
+        "conservativeExposedHeight": 0.10510110762721797,
+        "actualMaximumVertexHeightAboveGround": 0.12503508562398724,
+        "footprintRadius": 0.3200875173202702,
+        "windEnvelope": 0.33713829069920725
+      },
+      {
+        "id": 8077,
+        "scale": 0.4509963095188141,
+        "standingHeight": 0.09767151478506861,
+        "supportBurialSpan": 0.021843802998788187,
+        "conservativeExposedHeight": 0.07582771178628042,
+        "actualMaximumVertexHeightAboveGround": 0.08866221297030419,
+        "footprintRadius": 0.22623936614178228,
+        "windEnvelope": 0.23829093314374739
+      },
+      {
+        "id": 8078,
+        "scale": 0.4851943552494049,
+        "standingHeight": 0.11786736806827117,
+        "supportBurialSpan": 0.023492750559345188,
+        "conservativeExposedHeight": 0.09437461750892598,
+        "actualMaximumVertexHeightAboveGround": 0.10848258399864974,
+        "footprintRadius": 0.2433945934154409,
+        "windEnvelope": 0.2563600039029507
+      },
+      {
+        "id": 8079,
+        "scale": 0.7558744549751282,
+        "standingHeight": 0.16369846370478797,
+        "supportBurialSpan": 0.03990977234328286,
+        "conservativeExposedHeight": 0.12378869136150511,
+        "actualMaximumVertexHeightAboveGround": 0.15558442403107953,
+        "footprintRadius": 0.37917950539061834,
+        "windEnvelope": 0.3993780556823621
+      },
+      {
+        "id": 8080,
+        "scale": 0.741125762462616,
+        "standingHeight": 0.15716797858752235,
+        "supportBurialSpan": 0.03843541115503335,
+        "conservativeExposedHeight": 0.118732567432489,
+        "actualMaximumVertexHeightAboveGround": 0.15229443437469992,
+        "footprintRadius": 0.37178091969263133,
+        "windEnvelope": 0.39158535399660666
+      },
+      {
+        "id": 8081,
+        "scale": 0.7607831954956055,
+        "standingHeight": 0.18481565573355052,
+        "supportBurialSpan": 0.03670529542681411,
+        "conservativeExposedHeight": 0.1481103603067364,
+        "actualMaximumVertexHeightAboveGround": 0.1758446914224221,
+        "footprintRadius": 0.3816419431544487,
+        "windEnvelope": 0.4019716652851393
+      },
+      {
+        "id": 8082,
+        "scale": 0.6172046065330505,
+        "standingHeight": 0.13366696706836462,
+        "supportBurialSpan": 0.028540442986814574,
+        "conservativeExposedHeight": 0.10512652408155004,
+        "actualMaximumVertexHeightAboveGround": 0.12393312223344755,
+        "footprintRadius": 0.30961667759722616,
+        "windEnvelope": 0.32610967878717106
+      },
+      {
+        "id": 8083,
+        "scale": 0.4635191261768341,
+        "standingHeight": 0.11260184472608895,
+        "supportBurialSpan": 0.020507585820766838,
+        "conservativeExposedHeight": 0.09209425890532211,
+        "actualMaximumVertexHeightAboveGround": 0.106713240664008,
+        "footprintRadius": 0.23252135569075,
+        "windEnvelope": 0.24490755861061977
+      },
+      {
+        "id": 8084,
+        "scale": 0.7208307981491089,
+        "standingHeight": 0.15286409565939285,
+        "supportBurialSpan": 0.033317020008385434,
+        "conservativeExposedHeight": 0.11954707565100742,
+        "actualMaximumVertexHeightAboveGround": 0.14701288104911703,
+        "footprintRadius": 0.3616000828093832,
+        "windEnvelope": 0.3808621931141053
+      },
+      {
+        "id": 8085,
+        "scale": 0.5619764924049377,
+        "standingHeight": 0.12170630696591117,
+        "supportBurialSpan": 0.025994626939858323,
+        "conservativeExposedHeight": 0.09571168002605285,
+        "actualMaximumVertexHeightAboveGround": 0.11058527038706834,
+        "footprintRadius": 0.2819118532564651,
+        "windEnvelope": 0.2969290434391819
+      },
+      {
+        "id": 8086,
+        "scale": 0.44184327125549316,
+        "standingHeight": 0.09370017521044827,
+        "supportBurialSpan": 0.02294255109769683,
+        "conservativeExposedHeight": 0.07075762411275144,
+        "actualMaximumVertexHeightAboveGround": 0.08625760789661951,
+        "footprintRadius": 0.221647804013093,
+        "windEnvelope": 0.23345478264133138
+      },
+      {
+        "id": 8087,
+        "scale": 0.6603326797485352,
+        "standingHeight": 0.14003446881472303,
+        "supportBurialSpan": 0.034467506171582674,
+        "conservativeExposedHeight": 0.10556696264314036,
+        "actualMaximumVertexHeightAboveGround": 0.12086659260004495,
+        "footprintRadius": 0.3312515950926665,
+        "windEnvelope": 0.3488970688262928
+      },
+      {
+        "id": 8088,
+        "scale": 0.5477607846260071,
+        "standingHeight": 0.13306651513225282,
+        "supportBurialSpan": 0.028417577970640373,
+        "conservativeExposedHeight": 0.10464893716161244,
+        "actualMaximumVertexHeightAboveGround": 0.12353100552503027,
+        "footprintRadius": 0.2747806358844349,
+        "windEnvelope": 0.2894179525489827
+      },
+      {
+        "id": 8089,
+        "scale": 0.6733139157295227,
+        "standingHeight": 0.14278735465682374,
+        "supportBurialSpan": 0.03192761847058323,
+        "conservativeExposedHeight": 0.11085973618624051,
+        "actualMaximumVertexHeightAboveGround": 0.13879103028906958,
+        "footprintRadius": 0.33776354771420564,
+        "windEnvelope": 0.3557559072912219
+      },
+      {
+        "id": 8090,
+        "scale": 0.6016187071800232,
+        "standingHeight": 0.1275831996093812,
+        "supportBurialSpan": 0.028888264017314036,
+        "conservativeExposedHeight": 0.09869493559206716,
+        "actualMaximumVertexHeightAboveGround": 0.11982091189144639,
+        "footprintRadius": 0.3017981125314927,
+        "windEnvelope": 0.31787462581150483
+      },
+      {
+        "id": 8091,
+        "scale": 0.5458284020423889,
+        "standingHeight": 0.11575194244983084,
+        "supportBurialSpan": 0.026692283497553593,
+        "conservativeExposedHeight": 0.08905965895227724,
+        "actualMaximumVertexHeightAboveGround": 0.11073425816992422,
+        "footprintRadius": 0.2738112687263585,
+        "windEnvelope": 0.28839694807661265
+      },
+      {
+        "id": 8092,
+        "scale": 0.6980965733528137,
+        "standingHeight": 0.15118560473007742,
+        "supportBurialSpan": 0.033032909029214075,
+        "conservativeExposedHeight": 0.11815269570086334,
+        "actualMaximumVertexHeightAboveGround": 0.13987698519796088,
+        "footprintRadius": 0.35019560676582917,
+        "windEnvelope": 0.36885021091675896
+      },
+      {
+        "id": 8093,
+        "scale": 0.6478948593139648,
+        "standingHeight": 0.15739190084568389,
+        "supportBurialSpan": 0.0233772323283441,
+        "conservativeExposedHeight": 0.13401466851733979,
+        "actualMaximumVertexHeightAboveGround": 0.15252087863269026,
+        "footprintRadius": 0.32501224334651857,
+        "windEnvelope": 0.3423253524395438
+      },
+      {
+        "id": 8094,
+        "scale": 0.42843693494796753,
+        "standingHeight": 0.0908571398115478,
+        "supportBurialSpan": 0.019839757383890877,
+        "conservativeExposedHeight": 0.07101738242765693,
+        "actualMaximumVertexHeightAboveGround": 0.07916736338526154,
+        "footprintRadius": 0.21492260257689005,
+        "windEnvelope": 0.2263713357896983
+      },
+      {
+        "id": 8095,
+        "scale": 0.7668296694755554,
+        "standingHeight": 0.16607101614583503,
+        "supportBurialSpan": 0.03386976419491594,
+        "conservativeExposedHeight": 0.13220125195091909,
+        "actualMaximumVertexHeightAboveGround": 0.15344779733943825,
+        "footprintRadius": 0.38467511751030137,
+        "windEnvelope": 0.40516641410348087
+      },
+      {
+        "id": 8096,
+        "scale": 0.6532012820243835,
+        "standingHeight": 0.14146270674130396,
+        "supportBurialSpan": 0.03450294683944355,
+        "conservativeExposedHeight": 0.10695975990186041,
+        "actualMaximumVertexHeightAboveGround": 0.1263195509287398,
+        "footprintRadius": 0.3276741757950709,
+        "windEnvelope": 0.34512908362898514
+      },
+      {
+        "id": 8097,
+        "scale": 0.7404227256774902,
+        "standingHeight": 0.16035210859124094,
+        "supportBurialSpan": 0.035531283217003384,
+        "conservativeExposedHeight": 0.12482082537423755,
+        "actualMaximumVertexHeightAboveGround": 0.14507892944553125,
+        "footprintRadius": 0.3714282458607525,
+        "windEnvelope": 0.39121389354776015
+      },
+      {
+        "id": 8098,
+        "scale": 0.42545297741889954,
+        "standingHeight": 0.09022434225303858,
+        "supportBurialSpan": 0.020827064733392575,
+        "conservativeExposedHeight": 0.069397277519646,
+        "actualMaximumVertexHeightAboveGround": 0.08220036600796576,
+        "footprintRadius": 0.21342571968511956,
+        "windEnvelope": 0.22479471529623668
+      },
+      {
+        "id": 8099,
+        "scale": 0.5126072764396667,
+        "standingHeight": 0.12452673835319178,
+        "supportBurialSpan": 0.023960019710571157,
+        "conservativeExposedHeight": 0.10056671864262062,
+        "actualMaximumVertexHeightAboveGround": 0.11194471171362119,
+        "footprintRadius": 0.2571461070825849,
+        "windEnvelope": 0.270844048301436
+      },
+      {
+        "id": 8100,
+        "scale": 0.5178813338279724,
+        "standingHeight": 0.12580795536793027,
+        "supportBurialSpan": 0.0268730831621935,
+        "conservativeExposedHeight": 0.09893487220573677,
+        "actualMaximumVertexHeightAboveGround": 0.11681891478321205,
+        "footprintRadius": 0.25979180367774934,
+        "windEnvelope": 0.27363067876822167
+      },
+      {
+        "id": 8101,
+        "scale": 0.4735725224018097,
+        "standingHeight": 0.1150440976920705,
+        "supportBurialSpan": 0.022282009437292416,
+        "conservativeExposedHeight": 0.09276208825477808,
+        "actualMaximumVertexHeightAboveGround": 0.10922638453152234,
+        "footprintRadius": 0.23756457653647572,
+        "windEnvelope": 0.2502194272826035
+      },
+      {
+        "id": 8102,
+        "scale": 0.4175496995449066,
+        "standingHeight": 0.10143457686715515,
+        "supportBurialSpan": 0.019657076860274403,
+        "conservativeExposedHeight": 0.08177750000688075,
+        "actualMaximumVertexHeightAboveGround": 0.09101880178560484,
+        "footprintRadius": 0.20946109172937807,
+        "windEnvelope": 0.22061889518476513
+      },
+      {
+        "id": 8103,
+        "scale": 0.7019121646881104,
+        "standingHeight": 0.15201194094980575,
+        "supportBurialSpan": 0.03563721961706179,
+        "conservativeExposedHeight": 0.11637472133274396,
+        "actualMaximumVertexHeightAboveGround": 0.13934626086929924,
+        "footprintRadius": 0.352109673348934,
+        "windEnvelope": 0.3708662381005581
+      },
+      {
+        "id": 8104,
+        "scale": 0.7469865083694458,
+        "standingHeight": 0.1617736160065174,
+        "supportBurialSpan": 0.0387107524535919,
+        "conservativeExposedHeight": 0.1230628635529255,
+        "actualMaximumVertexHeightAboveGround": 0.14775108903140222,
+        "footprintRadius": 0.3747209247682691,
+        "windEnvelope": 0.39468197049120046
+      },
+      {
+        "id": 8105,
+        "scale": 0.7496904134750366,
+        "standingHeight": 0.16235919620290507,
+        "supportBurialSpan": 0.03885050279053193,
+        "conservativeExposedHeight": 0.12350869341237314,
+        "actualMaximumVertexHeightAboveGround": 0.149256311008928,
+        "footprintRadius": 0.3760773211827965,
+        "windEnvelope": 0.396110620919473
+      },
+      {
+        "id": 8106,
+        "scale": 0.42952761054039,
+        "standingHeight": 0.09108843561428201,
+        "supportBurialSpan": 0.019889883541378772,
+        "conservativeExposedHeight": 0.07119855207290324,
+        "actualMaximumVertexHeightAboveGround": 0.0881316705363615,
+        "footprintRadius": 0.21546973289589255,
+        "windEnvelope": 0.22694761124736837
+      },
+      {
+        "id": 8107,
+        "scale": 0.6946646571159363,
+        "standingHeight": 0.1687536013938486,
+        "supportBurialSpan": 0.03069051498476183,
+        "conservativeExposedHeight": 0.13806308640908677,
+        "actualMaximumVertexHeightAboveGround": 0.15878395639311216,
+        "footprintRadius": 0.3484740083010629,
+        "windEnvelope": 0.36703690445438625
+      },
+      {
+        "id": 8108,
+        "scale": 0.7696772217750549,
+        "standingHeight": 0.1666877057742237,
+        "supportBurialSpan": 0.033995111923068144,
+        "conservativeExposedHeight": 0.13269259385115556,
+        "actualMaximumVertexHeightAboveGround": 0.1593292221832716,
+        "footprintRadius": 0.3861035736056111,
+        "windEnvelope": 0.4066709627667445
+      },
+      {
+        "id": 8109,
+        "scale": 0.5363273024559021,
+        "standingHeight": 0.1137370771030845,
+        "supportBurialSpan": 0.02522229060745884,
+        "conservativeExposedHeight": 0.08851478649562566,
+        "actualMaximumVertexHeightAboveGround": 0.11057366328177465,
+        "footprintRadius": 0.2690451038981138,
+        "windEnvelope": 0.28337689394630017
+      },
+      {
+        "id": 8110,
+        "scale": 0.4573076069355011,
+        "standingHeight": 0.11109289183584972,
+        "supportBurialSpan": 0.022584812071309468,
+        "conservativeExposedHeight": 0.08850807976454025,
+        "actualMaximumVertexHeightAboveGround": 0.10278697298759543,
+        "footprintRadius": 0.22940538745270384,
+        "windEnvelope": 0.2416256055546473
+      },
+      {
+        "id": 8111,
+        "scale": 0.5222081542015076,
+        "standingHeight": 0.11074287813859679,
+        "supportBurialSpan": 0.02760476663300704,
+        "conservativeExposedHeight": 0.08313811150558975,
+        "actualMaximumVertexHeightAboveGround": 0.1006245400485517,
+        "footprintRadius": 0.261962324983705,
+        "windEnvelope": 0.2759168217866759
+      },
+      {
+        "id": 8112,
+        "scale": 0.6269724369049072,
+        "standingHeight": 0.13295987743160897,
+        "supportBurialSpan": 0.031672980044314514,
+        "conservativeExposedHeight": 0.10128689738729446,
+        "actualMaximumVertexHeightAboveGround": 0.12882685210848255,
+        "footprintRadius": 0.3145166461895792,
+        "windEnvelope": 0.33127066428743596
+      },
+      {
+        "id": 8113,
+        "scale": 0.6553441882133484,
+        "standingHeight": 0.15920155254864715,
+        "supportBurialSpan": 0.031077997602381835,
+        "conservativeExposedHeight": 0.12812355494626532,
+        "actualMaximumVertexHeightAboveGround": 0.15015215443100371,
+        "footprintRadius": 0.3287491507508748,
+        "windEnvelope": 0.34626132153122596
+      },
+      {
+        "id": 8114,
+        "scale": 0.5070006251335144,
+        "standingHeight": 0.10980027554239064,
+        "supportBurialSpan": 0.024493117321625846,
+        "conservativeExposedHeight": 0.08530715822076479,
+        "actualMaximumVertexHeightAboveGround": 0.10436474191828138,
+        "footprintRadius": 0.25433356691116915,
+        "windEnvelope": 0.2678816866515588
+      },
+      {
+        "id": 8115,
+        "scale": 0.7064191699028015,
+        "standingHeight": 0.17160910346249997,
+        "supportBurialSpan": 0.03349293197978165,
+        "conservativeExposedHeight": 0.13811617148271832,
+        "actualMaximumVertexHeightAboveGround": 0.16136655632240737,
+        "footprintRadius": 0.3543705832088337,
+        "windEnvelope": 0.3732475845897087
+      },
+      {
+        "id": 8116,
+        "scale": 0.5983178615570068,
+        "standingHeight": 0.14534825240023674,
+        "supportBurialSpan": 0.02832497317530258,
+        "conservativeExposedHeight": 0.11702327922493416,
+        "actualMaximumVertexHeightAboveGround": 0.13962030774148215,
+        "footprintRadius": 0.300142264787905,
+        "windEnvelope": 0.31613057255193105
+      },
+      {
+        "id": 8117,
+        "scale": 0.5002359747886658,
+        "standingHeight": 0.10833526655622477,
+        "supportBurialSpan": 0.02596101336873513,
+        "conservativeExposedHeight": 0.08237425318748964,
+        "actualMaximumVertexHeightAboveGround": 0.0955484033479117,
+        "footprintRadius": 0.2509401240516872,
+        "windEnvelope": 0.26430747815130523
+      },
+      {
+        "id": 8118,
+        "scale": 0.47674497961997986,
+        "standingHeight": 0.11581477686129268,
+        "supportBurialSpan": 0.021126627874112458,
+        "conservativeExposedHeight": 0.09468814898718023,
+        "actualMaximumVertexHeightAboveGround": 0.10572254883556842,
+        "footprintRadius": 0.23915601907159653,
+        "windEnvelope": 0.2518956445263387
+      },
+      {
+        "id": 8119,
+        "scale": 0.7199748754501343,
+        "standingHeight": 0.17490216595979813,
+        "supportBurialSpan": 0.037421837469736374,
+        "conservativeExposedHeight": 0.13748032849006175,
+        "actualMaximumVertexHeightAboveGround": 0.16335621373057707,
+        "footprintRadius": 0.36117071475293727,
+        "windEnvelope": 0.38040995300851504
+      },
+      {
+        "id": 8120,
+        "scale": 0.44944217801094055,
+        "standingHeight": 0.0973349391294692,
+        "supportBurialSpan": 0.02285520991925738,
+        "conservativeExposedHeight": 0.07447972921021181,
+        "actualMaximumVertexHeightAboveGround": 0.08825748999467775,
+        "footprintRadius": 0.2254597461763386,
+        "windEnvelope": 0.2374697835258394
+      },
+      {
+        "id": 8121,
+        "scale": 0.7417954802513123,
+        "standingHeight": 0.1606494037482598,
+        "supportBurialSpan": 0.038552859464283884,
+        "conservativeExposedHeight": 0.12209654428397593,
+        "actualMaximumVertexHeightAboveGround": 0.14473585586848392,
+        "footprintRadius": 0.37211687926660253,
+        "windEnvelope": 0.3919392098341005
+      },
+      {
+        "id": 8122,
+        "scale": 0.4802102744579315,
+        "standingHeight": 0.10183653295592929,
+        "supportBurialSpan": 0.024282443995618408,
+        "conservativeExposedHeight": 0.07755408896031088,
+        "actualMaximumVertexHeightAboveGround": 0.09361635109577437,
+        "footprintRadius": 0.2408943616945529,
+        "windEnvelope": 0.2537265870931077
+      },
+      {
+        "id": 8123,
+        "scale": 0.7813117504119873,
+        "standingHeight": 0.16569008214058,
+        "supportBurialSpan": 0.036959597825569235,
+        "conservativeExposedHeight": 0.12873048431501077,
+        "actualMaximumVertexHeightAboveGround": 0.1588044792531591,
+        "footprintRadius": 0.391939959244745,
+        "windEnvelope": 0.41281824740537104
+      },
+      {
+        "id": 8124,
+        "scale": 0.578255832195282,
+        "standingHeight": 0.14047462068257305,
+        "supportBurialSpan": 0.027378252944499915,
+        "conservativeExposedHeight": 0.11309636773807313,
+        "actualMaximumVertexHeightAboveGround": 0.13210484268223743,
+        "footprintRadius": 0.2900782782085977,
+        "windEnvelope": 0.30553048648368075
+      },
+      {
+        "id": 8125,
+        "scale": 0.5304946899414062,
+        "standingHeight": 0.11488834577669849,
+        "supportBurialSpan": 0.02478616846618298,
+        "conservativeExposedHeight": 0.09010217731051551,
+        "actualMaximumVertexHeightAboveGround": 0.10162329770297474,
+        "footprintRadius": 0.26611921175580766,
+        "windEnvelope": 0.28029514216826895
+      },
+      {
+        "id": 8126,
+        "scale": 0.42317700386047363,
+        "standingHeight": 0.0897416844078871,
+        "supportBurialSpan": 0.02132495764031983,
+        "conservativeExposedHeight": 0.06841672676756727,
+        "actualMaximumVertexHeightAboveGround": 0.08295003704284198,
+        "footprintRadius": 0.21228399234867393,
+        "windEnvelope": 0.2235921691742375
+      },
+      {
+        "id": 8127,
+        "scale": 0.4113776981830597,
+        "standingHeight": 0.09993522398234936,
+        "supportBurialSpan": 0.020935666946867215,
+        "conservativeExposedHeight": 0.07899955703548214,
+        "actualMaximumVertexHeightAboveGround": 0.09393772668200162,
+        "footprintRadius": 0.20636494737861769,
+        "windEnvelope": 0.2173578220166761
+      },
+      {
+        "id": 8128,
+        "scale": 0.5451022386550903,
+        "standingHeight": 0.11805187811620799,
+        "supportBurialSpan": 0.013484521627802337,
+        "conservativeExposedHeight": 0.10456735648840565,
+        "actualMaximumVertexHeightAboveGround": 0.11374826911619351,
+        "footprintRadius": 0.27344699358487656,
+        "windEnvelope": 0.28801326832686297
+      },
+      {
+        "id": 8129,
+        "scale": 0.6800042986869812,
+        "standingHeight": 0.14420616104388845,
+        "supportBurialSpan": 0.030096419595757595,
+        "conservativeExposedHeight": 0.11410974144813085,
+        "actualMaximumVertexHeightAboveGround": 0.13012250561259542,
+        "footprintRadius": 0.34111973482171465,
+        "windEnvelope": 0.3592908754591938
+      },
+      {
+        "id": 8130,
+        "scale": 0.775490403175354,
+        "standingHeight": 0.18838845051586894,
+        "supportBurialSpan": 0.035836172896654084,
+        "conservativeExposedHeight": 0.15255227761921486,
+        "actualMaximumVertexHeightAboveGround": 0.17697526015967613,
+        "footprintRadius": 0.38901971825582804,
+        "windEnvelope": 0.40974244781257363
+      },
+      {
+        "id": 8131,
+        "scale": 0.7404364347457886,
+        "standingHeight": 0.16035507754118294,
+        "supportBurialSpan": 0.03837713729032233,
+        "conservativeExposedHeight": 0.12197794025086062,
+        "actualMaximumVertexHeightAboveGround": 0.13908690125725154,
+        "footprintRadius": 0.37143512292572345,
+        "windEnvelope": 0.39122113694778005
+      },
+      {
+        "id": 8132,
+        "scale": 0.5846080780029297,
+        "standingHeight": 0.12660759152343282,
+        "supportBurialSpan": 0.03034004573558402,
+        "conservativeExposedHeight": 0.0962675457878488,
+        "actualMaximumVertexHeightAboveGround": 0.11705360711809343,
+        "footprintRadius": 0.29326484101358463,
+        "windEnvelope": 0.3088867946155097
+      },
+      {
+        "id": 8133,
+        "scale": 0.6834695935249329,
+        "standingHeight": 0.1660340052844705,
+        "supportBurialSpan": 0.03542790416407726,
+        "conservativeExposedHeight": 0.13060610112039323,
+        "actualMaximumVertexHeightAboveGround": 0.15650119495156667,
+        "footprintRadius": 0.342858077444671,
+        "windEnvelope": 0.36112181802596277
+      },
+      {
+        "id": 8134,
+        "scale": 0.5567135810852051,
+        "standingHeight": 0.13524140143107255,
+        "supportBurialSpan": 0.028876566466990994,
+        "conservativeExposedHeight": 0.10636483496408156,
+        "actualMaximumVertexHeightAboveGround": 0.1289405049023542,
+        "footprintRadius": 0.27927174801412485,
+        "windEnvelope": 0.29414830217154286
+      },
+      {
+        "id": 8135,
+        "scale": 0.4290192723274231,
+        "standingHeight": 0.09291198467879974,
+        "supportBurialSpan": 0.020947564783709183,
+        "conservativeExposedHeight": 0.07196441989509056,
+        "actualMaximumVertexHeightAboveGround": 0.08202574905299642,
+        "footprintRadius": 0.21521472833674218,
+        "windEnvelope": 0.22667902282532615
+      },
+      {
+        "id": 8136,
+        "scale": 1.5859800577163696,
+        "standingHeight": 0.3363333085644521,
+        "supportBurialSpan": 0.06995644539621271,
+        "conservativeExposedHeight": 0.2663768631682394,
+        "actualMaximumVertexHeightAboveGround": 0.3085648847045208,
+        "footprintRadius": 0.7955965833824419,
+        "windEnvelope": 0.8379772958759484
+      },
+      {
+        "id": 8137,
+        "scale": 0.6511393189430237,
+        "standingHeight": 0.13808486456749397,
+        "supportBurialSpan": 0.028773053557885397,
+        "conservativeExposedHeight": 0.10931181100960857,
+        "actualMaximumVertexHeightAboveGround": 0.13443017898259502,
+        "footprintRadius": 0.32663980542287796,
+        "windEnvelope": 0.34403961327990523
+      },
+      {
+        "id": 8138,
+        "scale": 0.43253156542778015,
+        "standingHeight": 0.10507409385918284,
+        "supportBurialSpan": 0.02035903014257956,
+        "conservativeExposedHeight": 0.08471506371660328,
+        "actualMaximumVertexHeightAboveGround": 0.09757734456377243,
+        "footprintRadius": 0.21697664733243585,
+        "windEnvelope": 0.22853479765694595
+      },
+      {
+        "id": 8139,
+        "scale": 0.7630659341812134,
+        "standingHeight": 0.1853701972238816,
+        "supportBurialSpan": 0.03981375318684455,
+        "conservativeExposedHeight": 0.14555644403703705,
+        "actualMaximumVertexHeightAboveGround": 0.17279249879319925,
+        "footprintRadius": 0.3827870641729561,
+        "windEnvelope": 0.40317778586758307
+      },
+      {
+        "id": 8140,
+        "scale": 0.5211297869682312,
+        "standingHeight": 0.1265970960860629,
+        "supportBurialSpan": 0.02572308473137097,
+        "conservativeExposedHeight": 0.10087401135469193,
+        "actualMaximumVertexHeightAboveGround": 0.11755879997204044,
+        "footprintRadius": 0.26142136907303504,
+        "windEnvelope": 0.27534704964250195
+      },
+      {
+        "id": 8141,
+        "scale": 0.6030631065368652,
+        "standingHeight": 0.14650100599385096,
+        "supportBurialSpan": 0.025704884850818566,
+        "conservativeExposedHeight": 0.1207961211430324,
+        "actualMaximumVertexHeightAboveGround": 0.13203463284073136,
+        "footprintRadius": 0.3025226860768864,
+        "windEnvelope": 0.31863779673621
+      },
+      {
+        "id": 8142,
+        "scale": 0.621265172958374,
+        "standingHeight": 0.15092280035171046,
+        "supportBurialSpan": 0.03223602922960689,
+        "conservativeExposedHeight": 0.11868677112210357,
+        "actualMaximumVertexHeightAboveGround": 0.13776607921503148,
+        "footprintRadius": 0.3116536343413333,
+        "windEnvelope": 0.32825514238002146
+      },
+      {
+        "id": 8143,
+        "scale": 0.6183971166610718,
+        "standingHeight": 0.13392522698788512,
+        "supportBurialSpan": 0.032064657225998605,
+        "conservativeExposedHeight": 0.10186056976188651,
+        "actualMaximumVertexHeightAboveGround": 0.12112487784743475,
+        "footprintRadius": 0.3102148925488497,
+        "windEnvelope": 0.32673976010977157
+      },
+      {
+        "id": 8144,
+        "scale": 0.507432222366333,
+        "standingHeight": 0.10760939735044439,
+        "supportBurialSpan": 0.018324629192220776,
+        "conservativeExposedHeight": 0.08928476815822362,
+        "actualMaximumVertexHeightAboveGround": 0.09874593569746892,
+        "footprintRadius": 0.25455007485662356,
+        "windEnvelope": 0.2681097277800114
+      },
+      {
+        "id": 8145,
+        "scale": 0.4285213351249695,
+        "standingHeight": 0.09280414725351488,
+        "supportBurialSpan": 0.0203133265787665,
+        "conservativeExposedHeight": 0.07249082067474838,
+        "actualMaximumVertexHeightAboveGround": 0.0832308172383649,
+        "footprintRadius": 0.21496494137688502,
+        "windEnvelope": 0.22641592993938603
+      },
+      {
+        "id": 8146,
+        "scale": 0.6737622618675232,
+        "standingHeight": 0.16367582114435092,
+        "supportBurialSpan": 0.03188472722726399,
+        "conservativeExposedHeight": 0.13179109391708693,
+        "actualMaximumVertexHeightAboveGround": 0.1459470033995922,
+        "footprintRadius": 0.33798845763903757,
+        "windEnvelope": 0.3559927979649162
+      },
+      {
+        "id": 8147,
+        "scale": 0.5362838506698608,
+        "standingHeight": 0.1161420946117736,
+        "supportBurialSpan": 0.025397969537741538,
+        "conservativeExposedHeight": 0.09074412507403207,
+        "actualMaximumVertexHeightAboveGround": 0.104128588226712,
+        "footprintRadius": 0.2690233065921842,
+        "windEnvelope": 0.2833539355175414
+      },
+      {
+        "id": 8148,
+        "scale": 0.4519672095775604,
+        "standingHeight": 0.10979555897488588,
+        "supportBurialSpan": 0.021890584817967795,
+        "conservativeExposedHeight": 0.08790497415691809,
+        "actualMaximumVertexHeightAboveGround": 0.10469807648311003,
+        "footprintRadius": 0.22672641184313658,
+        "windEnvelope": 0.23880392333037403
+      },
+      {
+        "id": 8149,
+        "scale": 0.5861222743988037,
+        "standingHeight": 0.1269355184987664,
+        "supportBurialSpan": 0.025908798385236187,
+        "conservativeExposedHeight": 0.1010267201135302,
+        "actualMaximumVertexHeightAboveGround": 0.11721428955759738,
+        "footprintRadius": 0.2940244277897652,
+        "windEnvelope": 0.3096868438942293
+      },
+      {
+        "id": 8150,
+        "scale": 0.6465021967887878,
+        "standingHeight": 0.13710148610143852,
+        "supportBurialSpan": 0.029890698278023597,
+        "conservativeExposedHeight": 0.10721078782341492,
+        "actualMaximumVertexHeightAboveGround": 0.12904221597093146,
+        "footprintRadius": 0.32431362324631946,
+        "windEnvelope": 0.3415895174766528
+      },
+      {
+        "id": 8151,
+        "scale": 0.6357082724571228,
+        "standingHeight": 0.13767427498139223,
+        "supportBurialSpan": 0.029393352937394868,
+        "conservativeExposedHeight": 0.10828092204399736,
+        "actualMaximumVertexHeightAboveGround": 0.12850542671155507,
+        "footprintRadius": 0.31889892129103353,
+        "windEnvelope": 0.3358863792314203
+      },
+      {
+        "id": 8152,
+        "scale": 0.5513441562652588,
+        "standingHeight": 0.13393701698240723,
+        "supportBurialSpan": 0.02860290958333378,
+        "conservativeExposedHeight": 0.10533410739907345,
+        "actualMaximumVertexHeightAboveGround": 0.1217281915163847,
+        "footprintRadius": 0.2765782109669887,
+        "windEnvelope": 0.2913112828350535
+      },
+      {
+        "id": 8153,
+        "scale": 0.7494016885757446,
+        "standingHeight": 0.18205076729084546,
+        "supportBurialSpan": 0.0388406830141621,
+        "conservativeExposedHeight": 0.14321008427668336,
+        "actualMaximumVertexHeightAboveGround": 0.1595676770081611,
+        "footprintRadius": 0.3759324842144522,
+        "windEnvelope": 0.39595806861644517
+      },
+      {
+        "id": 8154,
+        "scale": 0.7191470861434937,
+        "standingHeight": 0.17470107263331325,
+        "supportBurialSpan": 0.03752821272059492,
+        "conservativeExposedHeight": 0.13717285991271833,
+        "actualMaximumVertexHeightAboveGround": 0.16434425614835746,
+        "footprintRadius": 0.360755459629823,
+        "windEnvelope": 0.3799725776194875
+      },
+      {
+        "id": 8155,
+        "scale": 0.4553634524345398,
+        "standingHeight": 0.09656735329772331,
+        "supportBurialSpan": 0.024084685071305678,
+        "conservativeExposedHeight": 0.07248266822641763,
+        "actualMaximumVertexHeightAboveGround": 0.09146444660453423,
+        "footprintRadius": 0.22843011498883717,
+        "windEnvelope": 0.2405983812061732
+      },
+      {
+        "id": 8156,
+        "scale": 0.47526708245277405,
+        "standingHeight": 0.11545575403365785,
+        "supportBurialSpan": 0.02106143161310814,
+        "conservativeExposedHeight": 0.09439432242054971,
+        "actualMaximumVertexHeightAboveGround": 0.10914904860162022,
+        "footprintRadius": 0.2384146415674477,
+        "windEnvelope": 0.25111477451115005
+      },
+      {
+        "id": 8157,
+        "scale": 0.401761531829834,
+        "standingHeight": 0.08700882150910916,
+        "supportBurialSpan": 0.01946960912091722,
+        "conservativeExposedHeight": 0.06753921238819194,
+        "actualMaximumVertexHeightAboveGround": 0.08013815555553794,
+        "footprintRadius": 0.2015410600550409,
+        "windEnvelope": 0.21227697056576184
+      },
+      {
+        "id": 8158,
+        "scale": 0.5123698711395264,
+        "standingHeight": 0.10865650745774835,
+        "supportBurialSpan": 0.02409980394354294,
+        "conservativeExposedHeight": 0.08455670351420541,
+        "actualMaximumVertexHeightAboveGround": 0.1054363633777955,
+        "footprintRadius": 0.2570270142574579,
+        "windEnvelope": 0.2707186115089175
+      },
+      {
+        "id": 8159,
+        "scale": 0.7879676818847656,
+        "standingHeight": 0.16710158252037743,
+        "supportBurialSpan": 0.03641128184161113,
+        "conservativeExposedHeight": 0.1306903006787663,
+        "actualMaximumVertexHeightAboveGround": 0.1472427241904004,
+        "footprintRadius": 0.39527886398897927,
+        "windEnvelope": 0.4163350125941625
+      },
+      {
+        "id": 8160,
+        "scale": 0.45410382747650146,
+        "standingHeight": 0.09834450474029233,
+        "supportBurialSpan": 0.021022662773319656,
+        "conservativeExposedHeight": 0.07732184196697267,
+        "actualMaximumVertexHeightAboveGround": 0.09113497555962047,
+        "footprintRadius": 0.2277982323191386,
+        "windEnvelope": 0.2399328387165188
+      },
+      {
+        "id": 8161,
+        "scale": 0.5536789894104004,
+        "standingHeight": 0.13450421368352083,
+        "supportBurialSpan": 0.027712816922668804,
+        "conservativeExposedHeight": 0.10679139676085203,
+        "actualMaximumVertexHeightAboveGround": 0.1275226479135696,
+        "footprintRadius": 0.27774946483238566,
+        "windEnvelope": 0.29254492833757295
+      },
+      {
+        "id": 8162,
+        "scale": 0.7463256120681763,
+        "standingHeight": 0.15827069271899374,
+        "supportBurialSpan": 0.03608493729206641,
+        "conservativeExposedHeight": 0.12218575542692733,
+        "actualMaximumVertexHeightAboveGround": 0.1468747280155338,
+        "footprintRadius": 0.3743893904361053,
+        "windEnvelope": 0.3943327756241542
+      },
+      {
+        "id": 8163,
+        "scale": 0.671451210975647,
+        "standingHeight": 0.16311440182207282,
+        "supportBurialSpan": 0.033912807924272315,
+        "conservativeExposedHeight": 0.1292015938978005,
+        "actualMaximumVertexHeightAboveGround": 0.1546109461138656,
+        "footprintRadius": 0.33682913398635106,
+        "windEnvelope": 0.35477171818677905
+      },
+      {
+        "id": 8164,
+        "scale": 0.5453994870185852,
+        "standingHeight": 0.11811625269603748,
+        "supportBurialSpan": 0.02547995445933493,
+        "conservativeExposedHeight": 0.09263629823670255,
+        "actualMaximumVertexHeightAboveGround": 0.10770059012165523,
+        "footprintRadius": 0.27359610629361586,
+        "windEnvelope": 0.28817032413512056
+      },
+      {
+        "id": 8165,
+        "scale": 0.5849035382270813,
+        "standingHeight": 0.12667157884892205,
+        "supportBurialSpan": 0.021111361820795427,
+        "conservativeExposedHeight": 0.10556021702812662,
+        "actualMaximumVertexHeightAboveGround": 0.11701336559022368,
+        "footprintRadius": 0.29341305671384943,
+        "windEnvelope": 0.3090429056324603
+      },
+      {
+        "id": 8166,
+        "scale": 0.4732164740562439,
+        "standingHeight": 0.10248369857313505,
+        "supportBurialSpan": 0.024564302939071414,
+        "conservativeExposedHeight": 0.07791939563406364,
+        "actualMaximumVertexHeightAboveGround": 0.0957378920865204,
+        "footprintRadius": 0.23738596719906768,
+        "windEnvelope": 0.2500313035868693
+      },
+      {
+        "id": 8167,
+        "scale": 0.4261005222797394,
+        "standingHeight": 0.1035118124319733,
+        "supportBurialSpan": 0.02048814476829275,
+        "conservativeExposedHeight": 0.08302366766368055,
+        "actualMaximumVertexHeightAboveGround": 0.09834428746046098,
+        "footprintRadius": 0.21375055635400736,
+        "windEnvelope": 0.22513685572152442
+      },
+      {
+        "id": 8168,
+        "scale": 0.5570620894432068,
+        "standingHeight": 0.1353260639224289,
+        "supportBurialSpan": 0.028164178261138595,
+        "conservativeExposedHeight": 0.10716188566129031,
+        "actualMaximumVertexHeightAboveGround": 0.12748814871935665,
+        "footprintRadius": 0.2794465749657989,
+        "windEnvelope": 0.29433244199726605
+      },
+      {
+        "id": 8169,
+        "scale": 0.6066884994506836,
+        "standingHeight": 0.12865833293141105,
+        "supportBurialSpan": 0.02965765432048606,
+        "conservativeExposedHeight": 0.09900067861092499,
+        "actualMaximumVertexHeightAboveGround": 0.11734036040091556,
+        "footprintRadius": 0.30434134085859027,
+        "windEnvelope": 0.320553329617994
+      },
+      {
+        "id": 8170,
+        "scale": 0.6508505940437317,
+        "standingHeight": 0.15810993202130735,
+        "supportBurialSpan": 0.031244452067291206,
+        "conservativeExposedHeight": 0.12686547995401615,
+        "actualMaximumVertexHeightAboveGround": 0.1490343766762927,
+        "footprintRadius": 0.3264949684545337,
+        "windEnvelope": 0.3438870609768775
+      },
+      {
+        "id": 8171,
+        "scale": 0.41549766063690186,
+        "standingHeight": 0.08811315263573805,
+        "supportBurialSpan": 0.021593362384501713,
+        "conservativeExposedHeight": 0.06651979025123633,
+        "actualMaximumVertexHeightAboveGround": 0.0807529548063306,
+        "footprintRadius": 0.20843169975421846,
+        "windEnvelope": 0.21953466842743882
+      },
+      {
+        "id": 8172,
+        "scale": 0.48515835404396057,
+        "standingHeight": 0.10506993150489949,
+        "supportBurialSpan": 0.02146094270132215,
+        "conservativeExposedHeight": 0.08360898880357734,
+        "actualMaximumVertexHeightAboveGround": 0.09738765126943671,
+        "footprintRadius": 0.2433765336448216,
+        "windEnvelope": 0.2563409821046376
+      },
+      {
+        "id": 8173,
+        "scale": 0.7804529666900635,
+        "standingHeight": 0.16550796284523916,
+        "supportBurialSpan": 0.03446982564357537,
+        "conservativeExposedHeight": 0.1310381372016638,
+        "actualMaximumVertexHeightAboveGround": 0.15076786613010262,
+        "footprintRadius": 0.39150915597473995,
+        "windEnvelope": 0.41236449563368976
+      },
+      {
+        "id": 8174,
+        "scale": 0.4516332745552063,
+        "standingHeight": 0.09577630736900172,
+        "supportBurialSpan": 0.021446857681325593,
+        "conservativeExposedHeight": 0.07432944968767613,
+        "actualMaximumVertexHeightAboveGround": 0.09268559958531908,
+        "footprintRadius": 0.22655889551052943,
+        "windEnvelope": 0.23862748355380234
+      },
+      {
+        "id": 8175,
+        "scale": 0.7432514429092407,
+        "standingHeight": 0.16096471914057886,
+        "supportBurialSpan": 0.038157390445787254,
+        "conservativeExposedHeight": 0.1228073286947916,
+        "actualMaximumVertexHeightAboveGround": 0.14923617900619246,
+        "footprintRadius": 0.37284725346679787,
+        "windEnvelope": 0.3927084904092573
+      },
+      {
+        "id": 8176,
+        "scale": 0.5319148898124695,
+        "standingHeight": 0.12921710118884805,
+        "supportBurialSpan": 0.026897309110747614,
+        "conservativeExposedHeight": 0.10231979207810044,
+        "actualMaximumVertexHeightAboveGround": 0.11442108738630874,
+        "footprintRadius": 0.2668316457865136,
+        "windEnvelope": 0.28104552691728685
+      },
+      {
+        "id": 8177,
+        "scale": 0.7598528861999512,
+        "standingHeight": 0.16113937498423558,
+        "supportBurialSpan": 0.033620121295824035,
+        "conservativeExposedHeight": 0.12751925368841155,
+        "actualMaximumVertexHeightAboveGround": 0.14863192255395852,
+        "footprintRadius": 0.3811752595454649,
+        "windEnvelope": 0.40148012186118026
+      },
+      {
+        "id": 8178,
+        "scale": 0.7643014788627625,
+        "standingHeight": 0.18567034581004987,
+        "supportBurialSpan": 0.032554845844043,
+        "conservativeExposedHeight": 0.15311549996600687,
+        "actualMaximumVertexHeightAboveGround": 0.17809143958123075,
+        "footprintRadius": 0.38340686712853184,
+        "windEnvelope": 0.4038306051676373
+      },
+      {
+        "id": 8179,
+        "scale": 0.7716224193572998,
+        "standingHeight": 0.16363529919703423,
+        "supportBurialSpan": 0.039989304184485874,
+        "conservativeExposedHeight": 0.12364599501254836,
+        "actualMaximumVertexHeightAboveGround": 0.15847046221872385,
+        "footprintRadius": 0.3870793693244212,
+        "windEnvelope": 0.407698738243481
+      },
+      {
+        "id": 8180,
+        "scale": 0.589494526386261,
+        "standingHeight": 0.14320481589297268,
+        "supportBurialSpan": 0.028522334389519344,
+        "conservativeExposedHeight": 0.11468248150345334,
+        "actualMaximumVertexHeightAboveGround": 0.13152480899268482,
+        "footprintRadius": 0.29571609607176663,
+        "windEnvelope": 0.3114686258199936
+      },
+      {
+        "id": 8181,
+        "scale": 0.7024416327476501,
+        "standingHeight": 0.15212660695995722,
+        "supportBurialSpan": 0.033968793621047766,
+        "conservativeExposedHeight": 0.11815781333890946,
+        "actualMaximumVertexHeightAboveGround": 0.1384674530613097,
+        "footprintRadius": 0.35237527755822434,
+        "windEnvelope": 0.371145990806544
+      },
+      {
+        "id": 8182,
+        "scale": 0.5228521823883057,
+        "standingHeight": 0.11323322072642017,
+        "supportBurialSpan": 0.027130080017824465,
+        "conservativeExposedHeight": 0.0861031407085957,
+        "actualMaximumVertexHeightAboveGround": 0.0984109729594167,
+        "footprintRadius": 0.2622853975359263,
+        "windEnvelope": 0.27625710412239335
+      },
+      {
+        "id": 8183,
+        "scale": 0.7669062614440918,
+        "standingHeight": 0.16263515989077737,
+        "supportBurialSpan": 0.03985599106444271,
+        "conservativeExposedHeight": 0.12277916882633466,
+        "actualMaximumVertexHeightAboveGround": 0.15697921251431612,
+        "footprintRadius": 0.38471353937329117,
+        "windEnvelope": 0.40520688266446164
+      },
+      {
+        "id": 8184,
+        "scale": 0.541168212890625,
+        "standingHeight": 0.11476367224534556,
+        "supportBurialSpan": 0.027352057199348412,
+        "conservativeExposedHeight": 0.08741161504599715,
+        "actualMaximumVertexHeightAboveGround": 0.10550290284768704,
+        "footprintRadius": 0.27147351514047935,
+        "windEnvelope": 0.28593466446550064
+      },
+      {
+        "id": 8185,
+        "scale": 0.4598567485809326,
+        "standingHeight": 0.09959040522073814,
+        "supportBurialSpan": 0.022270868324233195,
+        "conservativeExposedHeight": 0.07731953689650495,
+        "actualMaximumVertexHeightAboveGround": 0.09079981608113386,
+        "footprintRadius": 0.2306841477837659,
+        "windEnvelope": 0.24297248429530388
+      },
+      {
+        "id": 8186,
+        "scale": 0.442255437374115,
+        "standingHeight": 0.09378758185448505,
+        "supportBurialSpan": 0.022963860398442337,
+        "conservativeExposedHeight": 0.07082372145604271,
+        "actualMaximumVertexHeightAboveGround": 0.08806568842412821,
+        "footprintRadius": 0.22185456446645815,
+        "windEnvelope": 0.2336725570375818
+      },
+      {
+        "id": 8187,
+        "scale": 0.6584060192108154,
+        "standingHeight": 0.14258988794950356,
+        "supportBurialSpan": 0.03094212375704508,
+        "conservativeExposedHeight": 0.11164776419245848,
+        "actualMaximumVertexHeightAboveGround": 0.13032564478512687,
+        "footprintRadius": 0.33028509836170844,
+        "windEnvelope": 0.347879087686105
+      },
+      {
+        "id": 8188,
+        "scale": 0.6040163636207581,
+        "standingHeight": 0.1280916623227613,
+        "supportBurialSpan": 0.029003013416808887,
+        "conservativeExposedHeight": 0.09908864890595243,
+        "actualMaximumVertexHeightAboveGround": 0.11104675666157382,
+        "footprintRadius": 0.303000881294626,
+        "windEnvelope": 0.3191414649819415
+      },
+      {
+        "id": 8189,
+        "scale": 1.6652007102966309,
+        "standingHeight": 0.4045241312158079,
+        "supportBurialSpan": 0.07979021731542213,
+        "conservativeExposedHeight": 0.32473391390038575,
+        "actualMaximumVertexHeightAboveGround": 0.3816703043409413,
+        "footprintRadius": 0.8353371086302409,
+        "windEnvelope": 0.8798347630639798
+      },
+      {
+        "id": 8190,
+        "scale": 0.6099817156791687,
+        "standingHeight": 0.1321027177032677,
+        "supportBurialSpan": 0.028933357738257115,
+        "conservativeExposedHeight": 0.10316935996501059,
+        "actualMaximumVertexHeightAboveGround": 0.1205903822566099,
+        "footprintRadius": 0.30599336136602023,
+        "windEnvelope": 0.3222933517679915
+      },
+      {
+        "id": 8191,
+        "scale": 0.5022881627082825,
+        "standingHeight": 0.1220199351244316,
+        "supportBurialSpan": 0.02606695635306977,
+        "conservativeExposedHeight": 0.09595297877136183,
+        "actualMaximumVertexHeightAboveGround": 0.1146605158678442,
+        "footprintRadius": 0.25196959077755304,
+        "windEnvelope": 0.2653917836412405
+      }
+    ]
+  },
+  "riparianComparison": {
+    "independentBaselineModule": "/workspace/Crownfall-world-bake-terminal-race/shared/legacy/aethelgard/environment/regional-world-layout.ts",
+    "baselineVersion": "riparian-shoulder-clusters-v2",
+    "baseline": {
+      "count": 227,
+      "families": [
+        {
+          "name": "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+          "height": 0.21206654328852892,
+          "geometrySha256": "30ccfc8c6239000cfce09360f5f5d899aaece5ffc996e6317cc2cfd77abbd6e6"
+        },
+        {
+          "name": "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+          "height": 0.2165683237835765,
+          "geometrySha256": "d7a7f4ed8f40c668bd2adc128511e2d57de6dcf703e12d90df2c7399a09b642c"
+        },
+        {
+          "name": "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3",
+          "height": 0.24292815197259188,
+          "geometrySha256": "eb359551515c04ebc508d912d15c253f9fcc31cc77872ea31ae34fc72349c6df"
+        }
+      ],
+      "scale": {
+        "minimum": 0.401761531829834,
+        "maximum": 0.7989673614501953
+      },
+      "standingHeightMetres": {
+        "minimum": 0.08660605479406785,
+        "maximum": 0.1938939595142407
+      },
+      "supportBurialSpanMetres": {
+        "minimum": 0.009367567101980612,
+        "maximum": 0.041427098159773745
+      },
+      "conservativeExposedHeightMetres": {
+        "minimum": 0.06615008607873979,
+        "maximum": 0.1580160625287661
+      },
+      "actualMaximumVertexHeightAboveGroundMetres": {
+        "minimum": 0.07860987438107969,
+        "maximum": 0.17809143958123075
+      },
+      "footprintRadiusMetres": {
+        "minimum": 0.2015410600550409,
+        "maximum": 0.4007967817193941
+      },
+      "windEnvelopeMetres": {
+        "minimum": 0.21227697056576184,
+        "maximum": 0.4221468648257806
+      },
+      "projectedGroundAreaSquareMetres": 62.339000286056454,
+      "readableLayer": {
+        "count": 0,
+        "conservativeExposedHeightMetres": null,
+        "actualMaximumVertexHeightAboveGroundMetres": null
+      },
+      "interpretation": "CPU source/actual-terrain qualification; summed disk areas overlap and do not prove visible coverage, rendered frames or navigation.",
+      "rows": [
+        {
+          "id": 7965,
+          "scale": 0.5967822670936584,
+          "standingHeight": 0.12655755247844375,
+          "supportBurialSpan": 0.02787919364238034,
+          "conservativeExposedHeight": 0.0986783588360634,
+          "actualMaximumVertexHeightAboveGround": 0.12112481562481237,
+          "footprintRadius": 0.29937194381031335,
+          "windEnvelope": 0.3153192172705717
+        },
+        {
+          "id": 7966,
+          "scale": 0.5863075852394104,
+          "standingHeight": 0.12433622290556628,
+          "supportBurialSpan": 0.02775828834393712,
+          "conservativeExposedHeight": 0.09657793456162916,
+          "actualMaximumVertexHeightAboveGround": 0.11992541627216258,
+          "footprintRadius": 0.29411738776800267,
+          "windEnvelope": 0.3097847557666722
+        },
+        {
+          "id": 7967,
+          "scale": 0.47458896040916443,
+          "standingHeight": 0.11529101909879189,
+          "supportBurialSpan": 0.0246734112989464,
+          "conservativeExposedHeight": 0.09061760779984548,
+          "actualMaximumVertexHeightAboveGround": 0.10917420867729444,
+          "footprintRadius": 0.23807446605364652,
+          "windEnvelope": 0.25075647815451363
+        },
+        {
+          "id": 7968,
+          "scale": 0.5799760818481445,
+          "standingHeight": 0.14089251775167444,
+          "supportBurialSpan": 0.029318542584656715,
+          "conservativeExposedHeight": 0.11157397516701772,
+          "actualMaximumVertexHeightAboveGround": 0.13493355175996657,
+          "footprintRadius": 0.2909412302613196,
+          "windEnvelope": 0.3064394072140038
+        },
+        {
+          "id": 7969,
+          "scale": 0.5826965570449829,
+          "standingHeight": 0.14155339776372966,
+          "supportBurialSpan": 0.02944336935490588,
+          "conservativeExposedHeight": 0.11211002840882378,
+          "actualMaximumVertexHeightAboveGround": 0.12903216459072064,
+          "footprintRadius": 0.29230593895437706,
+          "windEnvelope": 0.30787681270838735
+        },
+        {
+          "id": 7970,
+          "scale": 0.7077717781066895,
+          "standingHeight": 0.15009471442026134,
+          "supportBurialSpan": 0.03422582029779386,
+          "conservativeExposedHeight": 0.11586889412246748,
+          "actualMaximumVertexHeightAboveGround": 0.135980388135996,
+          "footprintRadius": 0.35504911031920466,
+          "windEnvelope": 0.37396225622732415
+        },
+        {
+          "id": 7971,
+          "scale": 0.4179077446460724,
+          "standingHeight": 0.0886242508205978,
+          "supportBurialSpan": 0.020205906315847066,
+          "conservativeExposedHeight": 0.06841834450475073,
+          "actualMaximumVertexHeightAboveGround": 0.08066675600803319,
+          "footprintRadius": 0.2096407027262493,
+          "windEnvelope": 0.22080807389745877
+        },
+        {
+          "id": 7972,
+          "scale": 0.5793522596359253,
+          "standingHeight": 0.122861231047389,
+          "supportBurialSpan": 0.03025327844451864,
+          "conservativeExposedHeight": 0.09260795260287036,
+          "actualMaximumVertexHeightAboveGround": 0.10914580056798706,
+          "footprintRadius": 0.2906282939048598,
+          "windEnvelope": 0.30610980102005486
+        },
+        {
+          "id": 7973,
+          "scale": 0.41980281472206116,
+          "standingHeight": 0.08902613178090227,
+          "supportBurialSpan": 0.021950312200842426,
+          "conservativeExposedHeight": 0.06707581958005984,
+          "actualMaximumVertexHeightAboveGround": 0.08545031289780414,
+          "footprintRadius": 0.21059135230749176,
+          "windEnvelope": 0.22180936372455726
+        },
+        {
+          "id": 7974,
+          "scale": 0.4675426781177521,
+          "standingHeight": 0.10125493409724581,
+          "supportBurialSpan": 0.023654356800510534,
+          "conservativeExposedHeight": 0.07760057729673528,
+          "actualMaximumVertexHeightAboveGround": 0.0968944759451611,
+          "footprintRadius": 0.23453974435943564,
+          "windEnvelope": 0.24703346502341644
+        },
+        {
+          "id": 7975,
+          "scale": 0.7601473331451416,
+          "standingHeight": 0.1646238337677992,
+          "supportBurialSpan": 0.03357528304597368,
+          "conservativeExposedHeight": 0.13104855072182553,
+          "actualMaximumVertexHeightAboveGround": 0.15125094015324425,
+          "footprintRadius": 0.3813229669409275,
+          "windEnvelope": 0.4016356974963903
+        },
+        {
+          "id": 7976,
+          "scale": 0.5520110130310059,
+          "standingHeight": 0.11954809980219894,
+          "supportBurialSpan": 0.024406063871491135,
+          "conservativeExposedHeight": 0.0951420359307078,
+          "actualMaximumVertexHeightAboveGround": 0.11082815456275297,
+          "footprintRadius": 0.27691273532740074,
+          "windEnvelope": 0.2916636270064562
+        },
+        {
+          "id": 7977,
+          "scale": 0.4128444492816925,
+          "standingHeight": 0.08755049527502493,
+          "supportBurialSpan": 0.01827523228920258,
+          "conservativeExposedHeight": 0.06927526298582234,
+          "actualMaximumVertexHeightAboveGround": 0.08428767579861818,
+          "footprintRadius": 0.2071007335299423,
+          "windEnvelope": 0.21813280283271813
+        },
+        {
+          "id": 7978,
+          "scale": 0.44874683022499084,
+          "standingHeight": 0.10901323817011546,
+          "supportBurialSpan": 0.019856872627488364,
+          "conservativeExposedHeight": 0.0891563655426271,
+          "actualMaximumVertexHeightAboveGround": 0.10487464517114353,
+          "footprintRadius": 0.2251109294809,
+          "windEnvelope": 0.2371023856796127
+        },
+        {
+          "id": 7979,
+          "scale": 0.4898538291454315,
+          "standingHeight": 0.1038816082635213,
+          "supportBurialSpan": 0.024898012927544233,
+          "conservativeExposedHeight": 0.07898359533597707,
+          "actualMaximumVertexHeightAboveGround": 0.10070931556399065,
+          "footprintRadius": 0.2457319881979303,
+          "windEnvelope": 0.25882190959754003
+        },
+        {
+          "id": 7980,
+          "scale": 0.7082977294921875,
+          "standingHeight": 0.1720654584719199,
+          "supportBurialSpan": 0.03636744956044735,
+          "conservativeExposedHeight": 0.13569800891147255,
+          "actualMaximumVertexHeightAboveGround": 0.16415421084386295,
+          "footprintRadius": 0.35531295041182853,
+          "windEnvelope": 0.37424015084373974
+        },
+        {
+          "id": 7981,
+          "scale": 0.5215614438056946,
+          "standingHeight": 0.1129536876351413,
+          "supportBurialSpan": 0.02757071412294687,
+          "conservativeExposedHeight": 0.08538297351219443,
+          "actualMaximumVertexHeightAboveGround": 0.10827344492679902,
+          "footprintRadius": 0.2616379069187719,
+          "windEnvelope": 0.2755751222639981
+        },
+        {
+          "id": 7982,
+          "scale": 0.5484930872917175,
+          "standingHeight": 0.11878622852164616,
+          "supportBurialSpan": 0.027869943352194504,
+          "conservativeExposedHeight": 0.09091628516945166,
+          "actualMaximumVertexHeightAboveGround": 0.10949828505424541,
+          "footprintRadius": 0.2751479907550125,
+          "windEnvelope": 0.28980487608221955
+        },
+        {
+          "id": 7983,
+          "scale": 0.5854944586753845,
+          "standingHeight": 0.12679955349990052,
+          "supportBurialSpan": 0.024958508223352105,
+          "conservativeExposedHeight": 0.10184104527654841,
+          "actualMaximumVertexHeightAboveGround": 0.11646472588247758,
+          "footprintRadius": 0.293709488114379,
+          "windEnvelope": 0.3093551276663615
+        },
+        {
+          "id": 7984,
+          "scale": 0.4945862293243408,
+          "standingHeight": 0.10488519201092061,
+          "supportBurialSpan": 0.025425447205985163,
+          "conservativeExposedHeight": 0.07945974480493545,
+          "actualMaximumVertexHeightAboveGround": 0.09919677147145178,
+          "footprintRadius": 0.24810596597603676,
+          "windEnvelope": 0.26132234703093077
+        },
+        {
+          "id": 7985,
+          "scale": 0.4508388936519623,
+          "standingHeight": 0.09560784575679634,
+          "supportBurialSpan": 0.023569983874013767,
+          "conservativeExposedHeight": 0.07203786188278258,
+          "actualMaximumVertexHeightAboveGround": 0.08204204153582251,
+          "footprintRadius": 0.2261603994957465,
+          "windEnvelope": 0.2382077600156928
+        },
+        {
+          "id": 7986,
+          "scale": 0.4066510498523712,
+          "standingHeight": 0.08806773623135963,
+          "supportBurialSpan": 0.02127010798518225,
+          "conservativeExposedHeight": 0.06679762824617738,
+          "actualMaximumVertexHeightAboveGround": 0.08337292196829893,
+          "footprintRadius": 0.20399385497777076,
+          "windEnvelope": 0.21486042366198935
+        },
+        {
+          "id": 7987,
+          "scale": 0.6663693189620972,
+          "standingHeight": 0.14431448642842482,
+          "supportBurialSpan": 0.03159937839641391,
+          "conservativeExposedHeight": 0.1127151080320109,
+          "actualMaximumVertexHeightAboveGround": 0.13027785855070695,
+          "footprintRadius": 0.33427983590190957,
+          "windEnvelope": 0.3520866212924462
+        },
+        {
+          "id": 7988,
+          "scale": 0.7034803628921509,
+          "standingHeight": 0.1708951845063985,
+          "supportBurialSpan": 0.03335387684493463,
+          "conservativeExposedHeight": 0.13754130766146389,
+          "actualMaximumVertexHeightAboveGround": 0.16306787281895085,
+          "footprintRadius": 0.3528963497810435,
+          "windEnvelope": 0.37169482007674737
+        },
+        {
+          "id": 7989,
+          "scale": 0.7228491902351379,
+          "standingHeight": 0.15654623747753943,
+          "supportBurialSpan": 0.026073426104198827,
+          "conservativeExposedHeight": 0.1304728113733406,
+          "actualMaximumVertexHeightAboveGround": 0.1451426241125413,
+          "footprintRadius": 0.36261259607508156,
+          "windEnvelope": 0.38192864204833926
+        },
+        {
+          "id": 7990,
+          "scale": 0.4167446494102478,
+          "standingHeight": 0.09025369016855161,
+          "supportBurialSpan": 0.019496614514283195,
+          "conservativeExposedHeight": 0.07075707565426842,
+          "actualMaximumVertexHeightAboveGround": 0.08706056654549754,
+          "footprintRadius": 0.2090572435640308,
+          "windEnvelope": 0.2201935343918575
+        },
+        {
+          "id": 7991,
+          "scale": 0.5870299935340881,
+          "standingHeight": 0.1426061114817186,
+          "supportBurialSpan": 0.028403286620168,
+          "conservativeExposedHeight": 0.11420282486155059,
+          "actualMaximumVertexHeightAboveGround": 0.1361493256813262,
+          "footprintRadius": 0.2944797791916882,
+          "windEnvelope": 0.31016645145467725
+        },
+        {
+          "id": 7992,
+          "scale": 0.7981535196304321,
+          "standingHeight": 0.1938939595142407,
+          "supportBurialSpan": 0.037489803866402216,
+          "conservativeExposedHeight": 0.1564041556478385,
+          "actualMaximumVertexHeightAboveGround": 0.1759594532804607,
+          "footprintRadius": 0.4003885232623807,
+          "windEnvelope": 0.4217168588089472
+        },
+        {
+          "id": 7993,
+          "scale": 0.6681504845619202,
+          "standingHeight": 0.14169236365760202,
+          "supportBurialSpan": 0.032952405877794355,
+          "conservativeExposedHeight": 0.10873995777980766,
+          "actualMaximumVertexHeightAboveGround": 0.137538068137379,
+          "footprintRadius": 0.3351733460433284,
+          "windEnvelope": 0.35302772791329246
+        },
+        {
+          "id": 7994,
+          "scale": 0.5637288689613342,
+          "standingHeight": 0.13694561235037633,
+          "supportBurialSpan": 0.027817772413523567,
+          "conservativeExposedHeight": 0.10912783993685277,
+          "actualMaximumVertexHeightAboveGround": 0.12946267209697648,
+          "footprintRadius": 0.2827909215614449,
+          "windEnvelope": 0.2978549389199863
+        },
+        {
+          "id": 7995,
+          "scale": 0.781241774559021,
+          "standingHeight": 0.16919222158595393,
+          "supportBurialSpan": 0.040102229838660186,
+          "conservativeExposedHeight": 0.12908999174729374,
+          "actualMaximumVertexHeightAboveGround": 0.16303105728608225,
+          "footprintRadius": 0.3919048563131108,
+          "windEnvelope": 0.412781274572226
+        },
+        {
+          "id": 7996,
+          "scale": 0.4190877377986908,
+          "standingHeight": 0.08887448788957772,
+          "supportBurialSpan": 0.01960564360692718,
+          "conservativeExposedHeight": 0.06926884428265054,
+          "actualMaximumVertexHeightAboveGround": 0.08089347067285879,
+          "footprintRadius": 0.21023263861855154,
+          "windEnvelope": 0.22143154168091064
+        },
+        {
+          "id": 7997,
+          "scale": 0.47563600540161133,
+          "standingHeight": 0.1030076924209431,
+          "supportBurialSpan": 0.023486061448590778,
+          "conservativeExposedHeight": 0.07952163097235232,
+          "actualMaximumVertexHeightAboveGround": 0.09067830127361365,
+          "footprintRadius": 0.23859970936587196,
+          "windEnvelope": 0.25130970070429426
+        },
+        {
+          "id": 7998,
+          "scale": 0.44321519136428833,
+          "standingHeight": 0.09598637106918101,
+          "supportBurialSpan": 0.010973264223594015,
+          "conservativeExposedHeight": 0.085013106845587,
+          "actualMaximumVertexHeightAboveGround": 0.09033974440501247,
+          "footprintRadius": 0.22233601881498827,
+          "windEnvelope": 0.23417965802506185
+        },
+        {
+          "id": 7999,
+          "scale": 0.43652141094207764,
+          "standingHeight": 0.10604333965662727,
+          "supportBurialSpan": 0.021145767927330805,
+          "conservativeExposedHeight": 0.08489757172929646,
+          "actualMaximumVertexHeightAboveGround": 0.09996217959564935,
+          "footprintRadius": 0.21897812739137776,
+          "windEnvelope": 0.23064289475360675
+        },
+        {
+          "id": 8000,
+          "scale": 0.5503857731819153,
+          "standingHeight": 0.11919612433233512,
+          "supportBurialSpan": 0.02663645845355811,
+          "conservativeExposedHeight": 0.09255966587877701,
+          "actualMaximumVertexHeightAboveGround": 0.10899329104357869,
+          "footprintRadius": 0.2760974443249557,
+          "windEnvelope": 0.2908049061875755
+        },
+        {
+          "id": 8001,
+          "scale": 0.4445991516113281,
+          "standingHeight": 0.09428460523122695,
+          "supportBurialSpan": 0.016064451131720947,
+          "conservativeExposedHeight": 0.078220154099506,
+          "actualMaximumVertexHeightAboveGround": 0.08774992170216867,
+          "footprintRadius": 0.22303027347394497,
+          "windEnvelope": 0.2349108950035924
+        },
+        {
+          "id": 8002,
+          "scale": 0.6219759583473206,
+          "standingHeight": 0.1347002907329628,
+          "supportBurialSpan": 0.027488293430388833,
+          "conservativeExposedHeight": 0.10721199730257397,
+          "actualMaximumVertexHeightAboveGround": 0.12379743225190554,
+          "footprintRadius": 0.31201019520993484,
+          "windEnvelope": 0.32863069692453145
+        },
+        {
+          "id": 8003,
+          "scale": 0.4638608694076538,
+          "standingHeight": 0.10045757095640806,
+          "supportBurialSpan": 0.020522679064008065,
+          "conservativeExposedHeight": 0.0799348918924,
+          "actualMaximumVertexHeightAboveGround": 0.09706593801243879,
+          "footprintRadius": 0.2326927889603623,
+          "windEnvelope": 0.24508812397589844
+        },
+        {
+          "id": 8004,
+          "scale": 0.5499496459960938,
+          "standingHeight": 0.1191016729987453,
+          "supportBurialSpan": 0.024315252589097947,
+          "conservativeExposedHeight": 0.09478642040964735,
+          "actualMaximumVertexHeightAboveGround": 0.11216081860920024,
+          "footprintRadius": 0.2758786639580327,
+          "windEnvelope": 0.290574471587812
+        },
+        {
+          "id": 8005,
+          "scale": 0.536884069442749,
+          "standingHeight": 0.11627208298532143,
+          "supportBurialSpan": 0.023780553482072087,
+          "conservativeExposedHeight": 0.09249152950324935,
+          "actualMaximumVertexHeightAboveGround": 0.10675180908511184,
+          "footprintRadius": 0.2693244024367811,
+          "windEnvelope": 0.28367107046623874
+        },
+        {
+          "id": 8006,
+          "scale": 0.7200875878334045,
+          "standingHeight": 0.1749295469707704,
+          "supportBurialSpan": 0.03732548229778798,
+          "conservativeExposedHeight": 0.13760406467298242,
+          "actualMaximumVertexHeightAboveGround": 0.16564042152158387,
+          "footprintRadius": 0.3612272561871113,
+          "windEnvelope": 0.3804695063538961
+        },
+        {
+          "id": 8007,
+          "scale": 0.45454806089401245,
+          "standingHeight": 0.1104225204157076,
+          "supportBurialSpan": 0.02196906537640997,
+          "conservativeExposedHeight": 0.08845345503929763,
+          "actualMaximumVertexHeightAboveGround": 0.10421765799777827,
+          "footprintRadius": 0.22802107912447922,
+          "windEnvelope": 0.24016755637020706
+        },
+        {
+          "id": 8008,
+          "scale": 0.6993082761764526,
+          "standingHeight": 0.16988166719068454,
+          "supportBurialSpan": 0.03309008544567904,
+          "conservativeExposedHeight": 0.1367915817450055,
+          "actualMaximumVertexHeightAboveGround": 0.15661954116011634,
+          "footprintRadius": 0.350803449608412,
+          "windEnvelope": 0.3694904329993873
+        },
+        {
+          "id": 8009,
+          "scale": 0.6551913022994995,
+          "standingHeight": 0.13894415467136445,
+          "supportBurialSpan": 0.030791506254352452,
+          "conservativeExposedHeight": 0.108152648417012,
+          "actualMaximumVertexHeightAboveGround": 0.13368528187747675,
+          "footprintRadius": 0.32867245652630767,
+          "windEnvelope": 0.34618054187448233
+        },
+        {
+          "id": 8010,
+          "scale": 0.40901148319244385,
+          "standingHeight": 0.09936040374750921,
+          "supportBurialSpan": 0.014784309441925325,
+          "conservativeExposedHeight": 0.08457609430558388,
+          "actualMaximumVertexHeightAboveGround": 0.09439814534300983,
+          "footprintRadius": 0.20517795101449382,
+          "windEnvelope": 0.21610759542671984
+        },
+        {
+          "id": 8011,
+          "scale": 0.40533536672592163,
+          "standingHeight": 0.09846737156786095,
+          "supportBurialSpan": 0.017944440431281405,
+          "conservativeExposedHeight": 0.08052293113657955,
+          "actualMaximumVertexHeightAboveGround": 0.09325187177588568,
+          "footprintRadius": 0.20333385109239754,
+          "windEnvelope": 0.21416526196486224
+        },
+        {
+          "id": 8012,
+          "scale": 0.4410371482372284,
+          "standingHeight": 0.09352922348849954,
+          "supportBurialSpan": 0.02305534866448289,
+          "conservativeExposedHeight": 0.07047387482401665,
+          "actualMaximumVertexHeightAboveGround": 0.08694906116709489,
+          "footprintRadius": 0.22124341764266106,
+          "windEnvelope": 0.23302885497363957
+        },
+        {
+          "id": 8013,
+          "scale": 0.5334502458572388,
+          "standingHeight": 0.11552842556723897,
+          "supportBurialSpan": 0.028196781834006313,
+          "conservativeExposedHeight": 0.08733164373323266,
+          "actualMaximumVertexHeightAboveGround": 0.10268797320413214,
+          "footprintRadius": 0.26760184716297536,
+          "windEnvelope": 0.281856756226472
+        },
+        {
+          "id": 8014,
+          "scale": 0.5391759872436523,
+          "standingHeight": 0.11676843978171281,
+          "supportBurialSpan": 0.027251793988245954,
+          "conservativeExposedHeight": 0.08951664579346685,
+          "actualMaximumVertexHeightAboveGround": 0.10597932525452292,
+          "footprintRadius": 0.27047412809879073,
+          "windEnvelope": 0.28488204097739156
+        },
+        {
+          "id": 8015,
+          "scale": 0.43212559819221497,
+          "standingHeight": 0.09163938187511081,
+          "supportBurialSpan": 0.022453388081577152,
+          "conservativeExposedHeight": 0.06918599379353366,
+          "actualMaximumVertexHeightAboveGround": 0.08865069589816543,
+          "footprintRadius": 0.21677299650844886,
+          "windEnvelope": 0.22832029853722627
+        },
+        {
+          "id": 8016,
+          "scale": 0.575965940952301,
+          "standingHeight": 0.12473597838847023,
+          "supportBurialSpan": 0.029893059456229665,
+          "conservativeExposedHeight": 0.09484291893224056,
+          "actualMaximumVertexHeightAboveGround": 0.11262538811308209,
+          "footprintRadius": 0.28892956915619245,
+          "windEnvelope": 0.30432058673600915
+        },
+        {
+          "id": 8017,
+          "scale": 0.7465733885765076,
+          "standingHeight": 0.15832323782662366,
+          "supportBurialSpan": 0.009367567101980612,
+          "conservativeExposedHeight": 0.14895567072464305,
+          "actualMaximumVertexHeightAboveGround": 0.15662736847973058,
+          "footprintRadius": 0.37451368591038425,
+          "windEnvelope": 0.394463692206253
+        },
+        {
+          "id": 8018,
+          "scale": 0.49111029505729675,
+          "standingHeight": 0.10635893339341643,
+          "supportBurialSpan": 0.023313254050171484,
+          "conservativeExposedHeight": 0.08304567934324494,
+          "actualMaximumVertexHeightAboveGround": 0.09488373702351904,
+          "footprintRadius": 0.24636228615265732,
+          "windEnvelope": 0.2594857829558855
+        },
+        {
+          "id": 8019,
+          "scale": 0.6485885381698608,
+          "standingHeight": 0.14046373253668698,
+          "supportBurialSpan": 0.03362979732035809,
+          "conservativeExposedHeight": 0.10683393521632889,
+          "actualMaximumVertexHeightAboveGround": 0.1220922279222767,
+          "footprintRadius": 0.32536022283404764,
+          "windEnvelope": 0.34269186848055067
+        },
+        {
+          "id": 8020,
+          "scale": 0.6443952322006226,
+          "standingHeight": 0.15654174289844647,
+          "supportBurialSpan": 0.03341286979082536,
+          "conservativeExposedHeight": 0.1231288731076211,
+          "actualMaximumVertexHeightAboveGround": 0.14833380929073492,
+          "footprintRadius": 0.3232566781608524,
+          "windEnvelope": 0.3404762698796815
+        },
+        {
+          "id": 8021,
+          "scale": 0.5332616567611694,
+          "standingHeight": 0.1295442687948335,
+          "supportBurialSpan": 0.02525537895553054,
+          "conservativeExposedHeight": 0.10428888983930296,
+          "actualMaximumVertexHeightAboveGround": 0.12373591753918145,
+          "footprintRadius": 0.26750724266920134,
+          "windEnvelope": 0.281757112236633
+        },
+        {
+          "id": 8022,
+          "scale": 0.654930591583252,
+          "standingHeight": 0.15910107828363573,
+          "supportBurialSpan": 0.030779299959285078,
+          "conservativeExposedHeight": 0.12832177832435065,
+          "actualMaximumVertexHeightAboveGround": 0.15073272199886945,
+          "footprintRadius": 0.3285416726907301,
+          "windEnvelope": 0.34604279130193
+        },
+        {
+          "id": 8023,
+          "scale": 0.42429599165916443,
+          "standingHeight": 0.10307344114313907,
+          "supportBurialSpan": 0.019848204670364744,
+          "conservativeExposedHeight": 0.08322523647277433,
+          "actualMaximumVertexHeightAboveGround": 0.09720607140692406,
+          "footprintRadius": 0.21284532530185551,
+          "windEnvelope": 0.22418340382760082
+        },
+        {
+          "id": 8024,
+          "scale": 0.6902788281440735,
+          "standingHeight": 0.16768816006684611,
+          "supportBurialSpan": 0.03602590619854906,
+          "conservativeExposedHeight": 0.13166225386829705,
+          "actualMaximumVertexHeightAboveGround": 0.14998387429414373,
+          "footprintRadius": 0.34627388571544976,
+          "windEnvelope": 0.36471958332280285
+        },
+        {
+          "id": 8025,
+          "scale": 0.4801442325115204,
+          "standingHeight": 0.11664055108432211,
+          "supportBurialSpan": 0.025090484548492498,
+          "conservativeExposedHeight": 0.09155006653582962,
+          "actualMaximumVertexHeightAboveGround": 0.11018177989305622,
+          "footprintRadius": 0.2408612321815625,
+          "windEnvelope": 0.2536916928008379
+        },
+        {
+          "id": 8026,
+          "scale": 0.5096883177757263,
+          "standingHeight": 0.10808783970524355,
+          "supportBurialSpan": 0.026449558022934916,
+          "conservativeExposedHeight": 0.08163828168230863,
+          "actualMaximumVertexHeightAboveGround": 0.09487350254931881,
+          "footprintRadius": 0.25568183044886134,
+          "windEnvelope": 0.2693017709719817
+        },
+        {
+          "id": 8027,
+          "scale": 0.5824078917503357,
+          "standingHeight": 0.12350922838745343,
+          "supportBurialSpan": 0.03020853620350472,
+          "conservativeExposedHeight": 0.09330069218394871,
+          "actualMaximumVertexHeightAboveGround": 0.10979580941111311,
+          "footprintRadius": 0.29216113188631526,
+          "windEnvelope": 0.3077242918984031
+        },
+        {
+          "id": 8028,
+          "scale": 0.5133018493652344,
+          "standingHeight": 0.12469546967041012,
+          "supportBurialSpan": 0.02681600965831521,
+          "conservativeExposedHeight": 0.09787946001209491,
+          "actualMaximumVertexHeightAboveGround": 0.11643944553180408,
+          "footprintRadius": 0.2574945350743512,
+          "windEnvelope": 0.2712110367380963
+        },
+        {
+          "id": 8029,
+          "scale": 0.6733493208885193,
+          "standingHeight": 0.16357550615544775,
+          "supportBurialSpan": 0.029751525615020036,
+          "conservativeExposedHeight": 0.1338239805404277,
+          "actualMaximumVertexHeightAboveGround": 0.15553641227759707,
+          "footprintRadius": 0.33778130848200016,
+          "windEnvelope": 0.3557746141590994
+        },
+        {
+          "id": 8030,
+          "scale": 0.6938851475715637,
+          "standingHeight": 0.1471498246847523,
+          "supportBurialSpan": 0.030655993999754827,
+          "conservativeExposedHeight": 0.11649383068499747,
+          "actualMaximumVertexHeightAboveGround": 0.1381966128385549,
+          "footprintRadius": 0.3480829724067593,
+          "windEnvelope": 0.3666250384306461
+        },
+        {
+          "id": 8031,
+          "scale": 0.6317492127418518,
+          "standingHeight": 0.15346966876151785,
+          "supportBurialSpan": 0.02791867910219903,
+          "conservativeExposedHeight": 0.12555098965931882,
+          "actualMaximumVertexHeightAboveGround": 0.14338136749995345,
+          "footprintRadius": 0.3169128847279937,
+          "windEnvelope": 0.3337945482917607
+        },
+        {
+          "id": 8032,
+          "scale": 0.5582225918769836,
+          "standingHeight": 0.12089333102092187,
+          "supportBurialSpan": 0.028098317668514117,
+          "conservativeExposedHeight": 0.09279501335240775,
+          "actualMaximumVertexHeightAboveGround": 0.11646582022730989,
+          "footprintRadius": 0.28002873346572943,
+          "windEnvelope": 0.2949456115554723
+        },
+        {
+          "id": 8033,
+          "scale": 0.6684447526931763,
+          "standingHeight": 0.1447639596326885,
+          "supportBurialSpan": 0.030902171457332983,
+          "conservativeExposedHeight": 0.11386178817535553,
+          "actualMaximumVertexHeightAboveGround": 0.1370978882444005,
+          "footprintRadius": 0.3353209637379435,
+          "windEnvelope": 0.3531832090693718
+        },
+        {
+          "id": 8034,
+          "scale": 0.4154490828514099,
+          "standingHeight": 0.10092427793580122,
+          "supportBurialSpan": 0.01924096903090522,
+          "conservativeExposedHeight": 0.081683308904896,
+          "actualMaximumVertexHeightAboveGround": 0.0944401853978536,
+          "footprintRadius": 0.2084073310239954,
+          "windEnvelope": 0.21950900159693354
+        },
+        {
+          "id": 8035,
+          "scale": 0.4764299988746643,
+          "standingHeight": 0.10103486298030778,
+          "supportBurialSpan": 0.02205173178562303,
+          "conservativeExposedHeight": 0.07898313119468475,
+          "actualMaximumVertexHeightAboveGround": 0.09154797911085111,
+          "footprintRadius": 0.23899801102881876,
+          "windEnvelope": 0.2517292195376207
+        },
+        {
+          "id": 8036,
+          "scale": 0.7355154156684875,
+          "standingHeight": 0.17867740067569843,
+          "supportBurialSpan": 0.037138903849266214,
+          "conservativeExposedHeight": 0.14153849682643221,
+          "actualMaximumVertexHeightAboveGround": 0.16935781954205953,
+          "footprintRadius": 0.3689665257037017,
+          "windEnvelope": 0.38862103977802853
+        },
+        {
+          "id": 8037,
+          "scale": 0.40839093923568726,
+          "standingHeight": 0.08660605479406785,
+          "supportBurialSpan": 0.020455968715328066,
+          "conservativeExposedHeight": 0.06615008607873979,
+          "actualMaximumVertexHeightAboveGround": 0.07860987438107969,
+          "footprintRadius": 0.20486665917357053,
+          "windEnvelope": 0.21577972135016696
+        },
+        {
+          "id": 8038,
+          "scale": 0.7125616073608398,
+          "standingHeight": 0.17310127444278844,
+          "supportBurialSpan": 0.034456792215527,
+          "conservativeExposedHeight": 0.13864448222726145,
+          "actualMaximumVertexHeightAboveGround": 0.16425421011254127,
+          "footprintRadius": 0.3574518970194828,
+          "windEnvelope": 0.37649303720818955
+        },
+        {
+          "id": 8039,
+          "scale": 0.5177193880081177,
+          "standingHeight": 0.10979096100833419,
+          "supportBurialSpan": 0.023954862874981053,
+          "conservativeExposedHeight": 0.08583609813335313,
+          "actualMaximumVertexHeightAboveGround": 0.09729225060705238,
+          "footprintRadius": 0.2597105646102449,
+          "windEnvelope": 0.27354511216885613
+        },
+        {
+          "id": 8040,
+          "scale": 0.6872727870941162,
+          "standingHeight": 0.16695790806982624,
+          "supportBurialSpan": 0.03470953868035531,
+          "conservativeExposedHeight": 0.13224836938947093,
+          "actualMaximumVertexHeightAboveGround": 0.15228148141300646,
+          "footprintRadius": 0.34476592476901957,
+          "windEnvelope": 0.36313129465670047
+        },
+        {
+          "id": 8041,
+          "scale": 0.45462074875831604,
+          "standingHeight": 0.11044017834425371,
+          "supportBurialSpan": 0.02126014331819359,
+          "conservativeExposedHeight": 0.08918003502606012,
+          "actualMaximumVertexHeightAboveGround": 0.10470363049908982,
+          "footprintRadius": 0.2280575425189664,
+          "windEnvelope": 0.24020596213683432
+        },
+        {
+          "id": 8042,
+          "scale": 0.6748736500740051,
+          "standingHeight": 0.14615625516223124,
+          "supportBurialSpan": 0.03564422201126938,
+          "conservativeExposedHeight": 0.11051203315096186,
+          "actualMaximumVertexHeightAboveGround": 0.13050191883340223,
+          "footprintRadius": 0.33854597830620264,
+          "windEnvelope": 0.356580017255225
+        },
+        {
+          "id": 8043,
+          "scale": 0.5447883605957031,
+          "standingHeight": 0.11553138445535538,
+          "supportBurialSpan": 0.028341381891637152,
+          "conservativeExposedHeight": 0.08719000256371823,
+          "actualMaximumVertexHeightAboveGround": 0.1047577462936018,
+          "footprintRadius": 0.27328953869732475,
+          "windEnvelope": 0.2878474259594509
+        },
+        {
+          "id": 8044,
+          "scale": 0.6433861255645752,
+          "standingHeight": 0.13933705475912972,
+          "supportBurialSpan": 0.03267417276346629,
+          "conservativeExposedHeight": 0.10666288199566343,
+          "actualMaximumVertexHeightAboveGround": 0.12903966997791616,
+          "footprintRadius": 0.3227504663784269,
+          "windEnvelope": 0.3399430926521298
+        },
+        {
+          "id": 8045,
+          "scale": 0.6497709155082703,
+          "standingHeight": 0.140719798014946,
+          "supportBurialSpan": 0.02876222664428507,
+          "conservativeExposedHeight": 0.11195757137066092,
+          "actualMaximumVertexHeightAboveGround": 0.1292230086904529,
+          "footprintRadius": 0.3259533547376492,
+          "windEnvelope": 0.34331659598574515
+        },
+        {
+          "id": 8046,
+          "scale": 0.40513962507247925,
+          "standingHeight": 0.08774040950025347,
+          "supportBurialSpan": 0.02050209399782732,
+          "conservativeExposedHeight": 0.06723831550242615,
+          "actualMaximumVertexHeightAboveGround": 0.0844588929463077,
+          "footprintRadius": 0.20323565856472564,
+          "windEnvelope": 0.2140618388097955
+        },
+        {
+          "id": 8047,
+          "scale": 0.6453614234924316,
+          "standingHeight": 0.15677645796341766,
+          "supportBurialSpan": 0.031216310244971623,
+          "conservativeExposedHeight": 0.12556014771844604,
+          "actualMaximumVertexHeightAboveGround": 0.14774263297326184,
+          "footprintRadius": 0.3237413617398906,
+          "windEnvelope": 0.34098677211586653
+        },
+        {
+          "id": 8048,
+          "scale": 0.6122127771377563,
+          "standingHeight": 0.13258589494361217,
+          "supportBurialSpan": 0.029926821443020835,
+          "conservativeExposedHeight": 0.10265907350059134,
+          "actualMaximumVertexHeightAboveGround": 0.12075217277451511,
+          "footprintRadius": 0.30711255883961547,
+          "windEnvelope": 0.32347216788166466
+        },
+        {
+          "id": 8049,
+          "scale": 0.4404563307762146,
+          "standingHeight": 0.10699924246009446,
+          "supportBurialSpan": 0.02155809397760633,
+          "conservativeExposedHeight": 0.08544114848248813,
+          "actualMaximumVertexHeightAboveGround": 0.0989447925657887,
+          "footprintRadius": 0.22095205434001222,
+          "windEnvelope": 0.2327219710106226
+        },
+        {
+          "id": 8050,
+          "scale": 0.46448296308517456,
+          "standingHeight": 0.11283598784503507,
+          "supportBurialSpan": 0.022728776894986424,
+          "conservativeExposedHeight": 0.09010721095004864,
+          "actualMaximumVertexHeightAboveGround": 0.10592200511058802,
+          "footprintRadius": 0.23300485820863015,
+          "windEnvelope": 0.245416816871584
+        },
+        {
+          "id": 8051,
+          "scale": 0.734117865562439,
+          "standingHeight": 0.17833789641114695,
+          "supportBurialSpan": 0.03805086682713266,
+          "conservativeExposedHeight": 0.1402870295840143,
+          "actualMaximumVertexHeightAboveGround": 0.16988828183064264,
+          "footprintRadius": 0.3682654537803391,
+          "windEnvelope": 0.38788262238556526
+        },
+        {
+          "id": 8052,
+          "scale": 0.7540751695632935,
+          "standingHeight": 0.18318608739042974,
+          "supportBurialSpan": 0.039082494385683786,
+          "conservativeExposedHeight": 0.14410359300474596,
+          "actualMaximumVertexHeightAboveGround": 0.16391893923193446,
+          "footprintRadius": 0.37827690556332494,
+          "windEnvelope": 0.3984273751762722
+        },
+        {
+          "id": 8053,
+          "scale": 0.5237115621566772,
+          "standingHeight": 0.1272242819614008,
+          "supportBurialSpan": 0.025159791780416274,
+          "conservativeExposedHeight": 0.10206449018098451,
+          "actualMaximumVertexHeightAboveGround": 0.12070543426892577,
+          "footprintRadius": 0.26271649980875617,
+          "windEnvelope": 0.27671117082451024
+        },
+        {
+          "id": 8054,
+          "scale": 0.616984486579895,
+          "standingHeight": 0.1498829011206123,
+          "supportBurialSpan": 0.02881208103997368,
+          "conservativeExposedHeight": 0.12107082008063863,
+          "actualMaximumVertexHeightAboveGround": 0.14058288459223478,
+          "footprintRadius": 0.30950625585401903,
+          "windEnvelope": 0.32599337497728637
+        },
+        {
+          "id": 8055,
+          "scale": 0.6385086178779602,
+          "standingHeight": 0.138280741095198,
+          "supportBurialSpan": 0.031494856051385245,
+          "conservativeExposedHeight": 0.10678588504381276,
+          "actualMaximumVertexHeightAboveGround": 0.1329022138989966,
+          "footprintRadius": 0.3203036963626173,
+          "windEnvelope": 0.3373659854041806
+        },
+        {
+          "id": 8056,
+          "scale": 0.5234243869781494,
+          "standingHeight": 0.12715451902598862,
+          "supportBurialSpan": 0.02583591834980581,
+          "conservativeExposedHeight": 0.10131860067618281,
+          "actualMaximumVertexHeightAboveGround": 0.12069327799277785,
+          "footprintRadius": 0.26257244024775644,
+          "windEnvelope": 0.27655943734061517
+        },
+        {
+          "id": 8057,
+          "scale": 0.404045969247818,
+          "standingHeight": 0.08750355829151044,
+          "supportBurialSpan": 0.019965826300121226,
+          "conservativeExposedHeight": 0.06753773199138921,
+          "actualMaximumVertexHeightAboveGround": 0.07905852360557941,
+          "footprintRadius": 0.20268703323159903,
+          "windEnvelope": 0.21348398869994722
+        },
+        {
+          "id": 8058,
+          "scale": 0.4317253530025482,
+          "standingHeight": 0.10487824216462391,
+          "supportBurialSpan": 0.02087082352552949,
+          "conservativeExposedHeight": 0.08400741863909442,
+          "actualMaximumVertexHeightAboveGround": 0.09937847025367663,
+          "footprintRadius": 0.21657221611158017,
+          "windEnvelope": 0.2281088227496888
+        },
+        {
+          "id": 8059,
+          "scale": 0.4681828022003174,
+          "standingHeight": 0.10139356469682048,
+          "supportBurialSpan": 0.022672690093661463,
+          "conservativeExposedHeight": 0.07872087460315902,
+          "actualMaximumVertexHeightAboveGround": 0.09376591477815621,
+          "footprintRadius": 0.23486085844315438,
+          "windEnvelope": 0.24737168456478037
+        },
+        {
+          "id": 8060,
+          "scale": 0.5912548303604126,
+          "standingHeight": 0.12804706754009743,
+          "supportBurialSpan": 0.02799171097449027,
+          "conservativeExposedHeight": 0.10005535656560716,
+          "actualMaximumVertexHeightAboveGround": 0.11579002170936592,
+          "footprintRadius": 0.2965991411143166,
+          "windEnvelope": 0.3123987098755922
+        },
+        {
+          "id": 8061,
+          "scale": 0.7414965033531189,
+          "standingHeight": 0.18013037525371195,
+          "supportBurialSpan": 0.037455641035679665,
+          "conservativeExposedHeight": 0.14267473421803228,
+          "actualMaximumVertexHeightAboveGround": 0.1703398682417594,
+          "footprintRadius": 0.3719668994496713,
+          "windEnvelope": 0.39178124072757964
+        },
+        {
+          "id": 8062,
+          "scale": 0.45004183053970337,
+          "standingHeight": 0.09746480487247594,
+          "supportBurialSpan": 0.021371616361435475,
+          "conservativeExposedHeight": 0.07609318851104047,
+          "actualMaximumVertexHeightAboveGround": 0.0901648421058796,
+          "footprintRadius": 0.22576055796825184,
+          "windEnvelope": 0.2377866192906228
+        },
+        {
+          "id": 8063,
+          "scale": 0.4751533269882202,
+          "standingHeight": 0.10290315956602847,
+          "supportBurialSpan": 0.024037780729549985,
+          "conservativeExposedHeight": 0.07886537883647848,
+          "actualMaximumVertexHeightAboveGround": 0.09513896034182823,
+          "footprintRadius": 0.23835757687833023,
+          "windEnvelope": 0.2510546700375067
+        },
+        {
+          "id": 8064,
+          "scale": 0.596046507358551,
+          "standingHeight": 0.12640152245472863,
+          "supportBurialSpan": 0.030128157771853736,
+          "conservativeExposedHeight": 0.0962733646828749,
+          "actualMaximumVertexHeightAboveGround": 0.12077489073549064,
+          "footprintRadius": 0.29900285472335175,
+          "windEnvelope": 0.31493046714080813
+        },
+        {
+          "id": 8065,
+          "scale": 0.5018389225006104,
+          "standingHeight": 0.1064232455823444,
+          "supportBurialSpan": 0.024295464942765577,
+          "conservativeExposedHeight": 0.08212778063957882,
+          "actualMaximumVertexHeightAboveGround": 0.10324785509209922,
+          "footprintRadius": 0.25174423234848387,
+          "windEnvelope": 0.26515442057189276
+        },
+        {
+          "id": 8066,
+          "scale": 0.7919769287109375,
+          "standingHeight": 0.1679518096359942,
+          "supportBurialSpan": 0.00993574710722811,
+          "conservativeExposedHeight": 0.1580160625287661,
+          "actualMaximumVertexHeightAboveGround": 0.16025948695560466,
+          "footprintRadius": 0.39729007658986915,
+          "windEnvelope": 0.4184533606765036
+        },
+        {
+          "id": 8067,
+          "scale": 0.5129730701446533,
+          "standingHeight": 0.12461559994194737,
+          "supportBurialSpan": 0.026081083826348106,
+          "conservativeExposedHeight": 0.09853451611559927,
+          "actualMaximumVertexHeightAboveGround": 0.1165786762438632,
+          "footprintRadius": 0.2573296051161788,
+          "windEnvelope": 0.271037321109793
+        },
+        {
+          "id": 8068,
+          "scale": 0.7550405263900757,
+          "standingHeight": 0.16011883447429465,
+          "supportBurialSpan": 0.03335030822950147,
+          "conservativeExposedHeight": 0.12676852624479318,
+          "actualMaximumVertexHeightAboveGround": 0.14559132222210192,
+          "footprintRadius": 0.37876117053840835,
+          "windEnvelope": 0.3989374365098473
+        },
+        {
+          "id": 8069,
+          "scale": 0.6110153198242188,
+          "standingHeight": 0.12957590677145703,
+          "supportBurialSpan": 0.027005434423102104,
+          "conservativeExposedHeight": 0.10257047234835492,
+          "actualMaximumVertexHeightAboveGround": 0.11935618663203162,
+          "footprintRadius": 0.3065118621645459,
+          "windEnvelope": 0.32283947263644824
+        },
+        {
+          "id": 8070,
+          "scale": 0.7611541152000427,
+          "standingHeight": 0.1614153221203118,
+          "supportBurialSpan": 0.03679998737501311,
+          "conservativeExposedHeight": 0.12461533474529868,
+          "actualMaximumVertexHeightAboveGround": 0.14416823070726492,
+          "footprintRadius": 0.3818280126123361,
+          "windEnvelope": 0.4021676464952429
+        },
+        {
+          "id": 8071,
+          "scale": 0.6833769679069519,
+          "standingHeight": 0.14799780445191152,
+          "supportBurialSpan": 0.032980450314953114,
+          "conservativeExposedHeight": 0.1150173541369584,
+          "actualMaximumVertexHeightAboveGround": 0.13996603388824358,
+          "footprintRadius": 0.3428116124056935,
+          "windEnvelope": 0.36107287783626313
+        },
+        {
+          "id": 8072,
+          "scale": 0.422884464263916,
+          "standingHeight": 0.09158337957975204,
+          "supportBurialSpan": 0.02070191001376598,
+          "conservativeExposedHeight": 0.07088146956598607,
+          "actualMaximumVertexHeightAboveGround": 0.0833765356965368,
+          "footprintRadius": 0.21213724176225077,
+          "windEnvelope": 0.22343760131642157
+        },
+        {
+          "id": 8073,
+          "scale": 0.4620525538921356,
+          "standingHeight": 0.09798588792154192,
+          "supportBurialSpan": 0.022610355898498913,
+          "conservativeExposedHeight": 0.07537553202304301,
+          "actualMaximumVertexHeightAboveGround": 0.09021926523392909,
+          "footprintRadius": 0.23178565924027283,
+          "windEnvelope": 0.24413267227370847
+        },
+        {
+          "id": 8074,
+          "scale": 0.7989673614501953,
+          "standingHeight": 0.1730310222270557,
+          "supportBurialSpan": 0.041427098159773745,
+          "conservativeExposedHeight": 0.13160392406728194,
+          "actualMaximumVertexHeightAboveGround": 0.1565716119220515,
+          "footprintRadius": 0.4007967817193941,
+          "windEnvelope": 0.4221468648257806
+        },
+        {
+          "id": 8075,
+          "scale": 0.4306221902370453,
+          "standingHeight": 0.0932591259236493,
+          "supportBurialSpan": 0.022362501083976527,
+          "conservativeExposedHeight": 0.07089662483967277,
+          "actualMaximumVertexHeightAboveGround": 0.08625551816691668,
+          "footprintRadius": 0.21601882168339764,
+          "windEnvelope": 0.22752594949939192
+        },
+        {
+          "id": 8076,
+          "scale": 0.6380776762962341,
+          "standingHeight": 0.13818741279919494,
+          "supportBurialSpan": 0.03308630517197697,
+          "conservativeExposedHeight": 0.10510110762721797,
+          "actualMaximumVertexHeightAboveGround": 0.12503508562398724,
+          "footprintRadius": 0.3200875173202702,
+          "windEnvelope": 0.33713829069920725
+        },
+        {
+          "id": 8077,
+          "scale": 0.4509963095188141,
+          "standingHeight": 0.09767151478506861,
+          "supportBurialSpan": 0.021843802998788187,
+          "conservativeExposedHeight": 0.07582771178628042,
+          "actualMaximumVertexHeightAboveGround": 0.08866221297030419,
+          "footprintRadius": 0.22623936614178228,
+          "windEnvelope": 0.23829093314374739
+        },
+        {
+          "id": 8078,
+          "scale": 0.4851943552494049,
+          "standingHeight": 0.11786736806827117,
+          "supportBurialSpan": 0.023492750559345188,
+          "conservativeExposedHeight": 0.09437461750892598,
+          "actualMaximumVertexHeightAboveGround": 0.10848258399864974,
+          "footprintRadius": 0.2433945934154409,
+          "windEnvelope": 0.2563600039029507
+        },
+        {
+          "id": 8079,
+          "scale": 0.7558744549751282,
+          "standingHeight": 0.16369846370478797,
+          "supportBurialSpan": 0.03990977234328286,
+          "conservativeExposedHeight": 0.12378869136150511,
+          "actualMaximumVertexHeightAboveGround": 0.15558442403107953,
+          "footprintRadius": 0.37917950539061834,
+          "windEnvelope": 0.3993780556823621
+        },
+        {
+          "id": 8080,
+          "scale": 0.741125762462616,
+          "standingHeight": 0.15716797858752235,
+          "supportBurialSpan": 0.03843541115503335,
+          "conservativeExposedHeight": 0.118732567432489,
+          "actualMaximumVertexHeightAboveGround": 0.15229443437469992,
+          "footprintRadius": 0.37178091969263133,
+          "windEnvelope": 0.39158535399660666
+        },
+        {
+          "id": 8081,
+          "scale": 0.7607831954956055,
+          "standingHeight": 0.18481565573355052,
+          "supportBurialSpan": 0.03670529542681411,
+          "conservativeExposedHeight": 0.1481103603067364,
+          "actualMaximumVertexHeightAboveGround": 0.1758446914224221,
+          "footprintRadius": 0.3816419431544487,
+          "windEnvelope": 0.4019716652851393
+        },
+        {
+          "id": 8082,
+          "scale": 0.6172046065330505,
+          "standingHeight": 0.13366696706836462,
+          "supportBurialSpan": 0.028540442986814574,
+          "conservativeExposedHeight": 0.10512652408155004,
+          "actualMaximumVertexHeightAboveGround": 0.12393312223344755,
+          "footprintRadius": 0.30961667759722616,
+          "windEnvelope": 0.32610967878717106
+        },
+        {
+          "id": 8083,
+          "scale": 0.4635191261768341,
+          "standingHeight": 0.11260184472608895,
+          "supportBurialSpan": 0.020507585820766838,
+          "conservativeExposedHeight": 0.09209425890532211,
+          "actualMaximumVertexHeightAboveGround": 0.106713240664008,
+          "footprintRadius": 0.23252135569075,
+          "windEnvelope": 0.24490755861061977
+        },
+        {
+          "id": 8084,
+          "scale": 0.7208307981491089,
+          "standingHeight": 0.15286409565939285,
+          "supportBurialSpan": 0.033317020008385434,
+          "conservativeExposedHeight": 0.11954707565100742,
+          "actualMaximumVertexHeightAboveGround": 0.14701288104911703,
+          "footprintRadius": 0.3616000828093832,
+          "windEnvelope": 0.3808621931141053
+        },
+        {
+          "id": 8085,
+          "scale": 0.5619764924049377,
+          "standingHeight": 0.12170630696591117,
+          "supportBurialSpan": 0.025994626939858323,
+          "conservativeExposedHeight": 0.09571168002605285,
+          "actualMaximumVertexHeightAboveGround": 0.11058527038706834,
+          "footprintRadius": 0.2819118532564651,
+          "windEnvelope": 0.2969290434391819
+        },
+        {
+          "id": 8086,
+          "scale": 0.44184327125549316,
+          "standingHeight": 0.09370017521044827,
+          "supportBurialSpan": 0.02294255109769683,
+          "conservativeExposedHeight": 0.07075762411275144,
+          "actualMaximumVertexHeightAboveGround": 0.08625760789661951,
+          "footprintRadius": 0.221647804013093,
+          "windEnvelope": 0.23345478264133138
+        },
+        {
+          "id": 8087,
+          "scale": 0.6603326797485352,
+          "standingHeight": 0.14003446881472303,
+          "supportBurialSpan": 0.034467506171582674,
+          "conservativeExposedHeight": 0.10556696264314036,
+          "actualMaximumVertexHeightAboveGround": 0.12086659260004495,
+          "footprintRadius": 0.3312515950926665,
+          "windEnvelope": 0.3488970688262928
+        },
+        {
+          "id": 8088,
+          "scale": 0.5477607846260071,
+          "standingHeight": 0.13306651513225282,
+          "supportBurialSpan": 0.028417577970640373,
+          "conservativeExposedHeight": 0.10464893716161244,
+          "actualMaximumVertexHeightAboveGround": 0.12353100552503027,
+          "footprintRadius": 0.2747806358844349,
+          "windEnvelope": 0.2894179525489827
+        },
+        {
+          "id": 8089,
+          "scale": 0.6733139157295227,
+          "standingHeight": 0.14278735465682374,
+          "supportBurialSpan": 0.03192761847058323,
+          "conservativeExposedHeight": 0.11085973618624051,
+          "actualMaximumVertexHeightAboveGround": 0.13879103028906958,
+          "footprintRadius": 0.33776354771420564,
+          "windEnvelope": 0.3557559072912219
+        },
+        {
+          "id": 8090,
+          "scale": 0.6016187071800232,
+          "standingHeight": 0.1275831996093812,
+          "supportBurialSpan": 0.028888264017314036,
+          "conservativeExposedHeight": 0.09869493559206716,
+          "actualMaximumVertexHeightAboveGround": 0.11982091189144639,
+          "footprintRadius": 0.3017981125314927,
+          "windEnvelope": 0.31787462581150483
+        },
+        {
+          "id": 8091,
+          "scale": 0.5458284020423889,
+          "standingHeight": 0.11575194244983084,
+          "supportBurialSpan": 0.026692283497553593,
+          "conservativeExposedHeight": 0.08905965895227724,
+          "actualMaximumVertexHeightAboveGround": 0.11073425816992422,
+          "footprintRadius": 0.2738112687263585,
+          "windEnvelope": 0.28839694807661265
+        },
+        {
+          "id": 8092,
+          "scale": 0.6980965733528137,
+          "standingHeight": 0.15118560473007742,
+          "supportBurialSpan": 0.033032909029214075,
+          "conservativeExposedHeight": 0.11815269570086334,
+          "actualMaximumVertexHeightAboveGround": 0.13987698519796088,
+          "footprintRadius": 0.35019560676582917,
+          "windEnvelope": 0.36885021091675896
+        },
+        {
+          "id": 8093,
+          "scale": 0.6478948593139648,
+          "standingHeight": 0.15739190084568389,
+          "supportBurialSpan": 0.0233772323283441,
+          "conservativeExposedHeight": 0.13401466851733979,
+          "actualMaximumVertexHeightAboveGround": 0.15252087863269026,
+          "footprintRadius": 0.32501224334651857,
+          "windEnvelope": 0.3423253524395438
+        },
+        {
+          "id": 8094,
+          "scale": 0.42843693494796753,
+          "standingHeight": 0.0908571398115478,
+          "supportBurialSpan": 0.019839757383890877,
+          "conservativeExposedHeight": 0.07101738242765693,
+          "actualMaximumVertexHeightAboveGround": 0.07916736338526154,
+          "footprintRadius": 0.21492260257689005,
+          "windEnvelope": 0.2263713357896983
+        },
+        {
+          "id": 8095,
+          "scale": 0.7668296694755554,
+          "standingHeight": 0.16607101614583503,
+          "supportBurialSpan": 0.03386976419491594,
+          "conservativeExposedHeight": 0.13220125195091909,
+          "actualMaximumVertexHeightAboveGround": 0.15344779733943825,
+          "footprintRadius": 0.38467511751030137,
+          "windEnvelope": 0.40516641410348087
+        },
+        {
+          "id": 8096,
+          "scale": 0.6532012820243835,
+          "standingHeight": 0.14146270674130396,
+          "supportBurialSpan": 0.03450294683944355,
+          "conservativeExposedHeight": 0.10695975990186041,
+          "actualMaximumVertexHeightAboveGround": 0.1263195509287398,
+          "footprintRadius": 0.3276741757950709,
+          "windEnvelope": 0.34512908362898514
+        },
+        {
+          "id": 8097,
+          "scale": 0.7404227256774902,
+          "standingHeight": 0.16035210859124094,
+          "supportBurialSpan": 0.035531283217003384,
+          "conservativeExposedHeight": 0.12482082537423755,
+          "actualMaximumVertexHeightAboveGround": 0.14507892944553125,
+          "footprintRadius": 0.3714282458607525,
+          "windEnvelope": 0.39121389354776015
+        },
+        {
+          "id": 8098,
+          "scale": 0.42545297741889954,
+          "standingHeight": 0.09022434225303858,
+          "supportBurialSpan": 0.020827064733392575,
+          "conservativeExposedHeight": 0.069397277519646,
+          "actualMaximumVertexHeightAboveGround": 0.08220036600796576,
+          "footprintRadius": 0.21342571968511956,
+          "windEnvelope": 0.22479471529623668
+        },
+        {
+          "id": 8099,
+          "scale": 0.5126072764396667,
+          "standingHeight": 0.12452673835319178,
+          "supportBurialSpan": 0.023960019710571157,
+          "conservativeExposedHeight": 0.10056671864262062,
+          "actualMaximumVertexHeightAboveGround": 0.11194471171362119,
+          "footprintRadius": 0.2571461070825849,
+          "windEnvelope": 0.270844048301436
+        },
+        {
+          "id": 8100,
+          "scale": 0.5178813338279724,
+          "standingHeight": 0.12580795536793027,
+          "supportBurialSpan": 0.0268730831621935,
+          "conservativeExposedHeight": 0.09893487220573677,
+          "actualMaximumVertexHeightAboveGround": 0.11681891478321205,
+          "footprintRadius": 0.25979180367774934,
+          "windEnvelope": 0.27363067876822167
+        },
+        {
+          "id": 8101,
+          "scale": 0.4735725224018097,
+          "standingHeight": 0.1150440976920705,
+          "supportBurialSpan": 0.022282009437292416,
+          "conservativeExposedHeight": 0.09276208825477808,
+          "actualMaximumVertexHeightAboveGround": 0.10922638453152234,
+          "footprintRadius": 0.23756457653647572,
+          "windEnvelope": 0.2502194272826035
+        },
+        {
+          "id": 8102,
+          "scale": 0.4175496995449066,
+          "standingHeight": 0.10143457686715515,
+          "supportBurialSpan": 0.019657076860274403,
+          "conservativeExposedHeight": 0.08177750000688075,
+          "actualMaximumVertexHeightAboveGround": 0.09101880178560484,
+          "footprintRadius": 0.20946109172937807,
+          "windEnvelope": 0.22061889518476513
+        },
+        {
+          "id": 8103,
+          "scale": 0.7019121646881104,
+          "standingHeight": 0.15201194094980575,
+          "supportBurialSpan": 0.03563721961706179,
+          "conservativeExposedHeight": 0.11637472133274396,
+          "actualMaximumVertexHeightAboveGround": 0.13934626086929924,
+          "footprintRadius": 0.352109673348934,
+          "windEnvelope": 0.3708662381005581
+        },
+        {
+          "id": 8104,
+          "scale": 0.7469865083694458,
+          "standingHeight": 0.1617736160065174,
+          "supportBurialSpan": 0.0387107524535919,
+          "conservativeExposedHeight": 0.1230628635529255,
+          "actualMaximumVertexHeightAboveGround": 0.14775108903140222,
+          "footprintRadius": 0.3747209247682691,
+          "windEnvelope": 0.39468197049120046
+        },
+        {
+          "id": 8105,
+          "scale": 0.7496904134750366,
+          "standingHeight": 0.16235919620290507,
+          "supportBurialSpan": 0.03885050279053193,
+          "conservativeExposedHeight": 0.12350869341237314,
+          "actualMaximumVertexHeightAboveGround": 0.149256311008928,
+          "footprintRadius": 0.3760773211827965,
+          "windEnvelope": 0.396110620919473
+        },
+        {
+          "id": 8106,
+          "scale": 0.42952761054039,
+          "standingHeight": 0.09108843561428201,
+          "supportBurialSpan": 0.019889883541378772,
+          "conservativeExposedHeight": 0.07119855207290324,
+          "actualMaximumVertexHeightAboveGround": 0.0881316705363615,
+          "footprintRadius": 0.21546973289589255,
+          "windEnvelope": 0.22694761124736837
+        },
+        {
+          "id": 8107,
+          "scale": 0.6946646571159363,
+          "standingHeight": 0.1687536013938486,
+          "supportBurialSpan": 0.03069051498476183,
+          "conservativeExposedHeight": 0.13806308640908677,
+          "actualMaximumVertexHeightAboveGround": 0.15878395639311216,
+          "footprintRadius": 0.3484740083010629,
+          "windEnvelope": 0.36703690445438625
+        },
+        {
+          "id": 8108,
+          "scale": 0.7696772217750549,
+          "standingHeight": 0.1666877057742237,
+          "supportBurialSpan": 0.033995111923068144,
+          "conservativeExposedHeight": 0.13269259385115556,
+          "actualMaximumVertexHeightAboveGround": 0.1593292221832716,
+          "footprintRadius": 0.3861035736056111,
+          "windEnvelope": 0.4066709627667445
+        },
+        {
+          "id": 8109,
+          "scale": 0.5363273024559021,
+          "standingHeight": 0.1137370771030845,
+          "supportBurialSpan": 0.02522229060745884,
+          "conservativeExposedHeight": 0.08851478649562566,
+          "actualMaximumVertexHeightAboveGround": 0.11057366328177465,
+          "footprintRadius": 0.2690451038981138,
+          "windEnvelope": 0.28337689394630017
+        },
+        {
+          "id": 8110,
+          "scale": 0.4573076069355011,
+          "standingHeight": 0.11109289183584972,
+          "supportBurialSpan": 0.022584812071309468,
+          "conservativeExposedHeight": 0.08850807976454025,
+          "actualMaximumVertexHeightAboveGround": 0.10278697298759543,
+          "footprintRadius": 0.22940538745270384,
+          "windEnvelope": 0.2416256055546473
+        },
+        {
+          "id": 8111,
+          "scale": 0.5222081542015076,
+          "standingHeight": 0.11074287813859679,
+          "supportBurialSpan": 0.02760476663300704,
+          "conservativeExposedHeight": 0.08313811150558975,
+          "actualMaximumVertexHeightAboveGround": 0.1006245400485517,
+          "footprintRadius": 0.261962324983705,
+          "windEnvelope": 0.2759168217866759
+        },
+        {
+          "id": 8112,
+          "scale": 0.6269724369049072,
+          "standingHeight": 0.13295987743160897,
+          "supportBurialSpan": 0.031672980044314514,
+          "conservativeExposedHeight": 0.10128689738729446,
+          "actualMaximumVertexHeightAboveGround": 0.12882685210848255,
+          "footprintRadius": 0.3145166461895792,
+          "windEnvelope": 0.33127066428743596
+        },
+        {
+          "id": 8113,
+          "scale": 0.6553441882133484,
+          "standingHeight": 0.15920155254864715,
+          "supportBurialSpan": 0.031077997602381835,
+          "conservativeExposedHeight": 0.12812355494626532,
+          "actualMaximumVertexHeightAboveGround": 0.15015215443100371,
+          "footprintRadius": 0.3287491507508748,
+          "windEnvelope": 0.34626132153122596
+        },
+        {
+          "id": 8114,
+          "scale": 0.5070006251335144,
+          "standingHeight": 0.10980027554239064,
+          "supportBurialSpan": 0.024493117321625846,
+          "conservativeExposedHeight": 0.08530715822076479,
+          "actualMaximumVertexHeightAboveGround": 0.10436474191828138,
+          "footprintRadius": 0.25433356691116915,
+          "windEnvelope": 0.2678816866515588
+        },
+        {
+          "id": 8115,
+          "scale": 0.7064191699028015,
+          "standingHeight": 0.17160910346249997,
+          "supportBurialSpan": 0.03349293197978165,
+          "conservativeExposedHeight": 0.13811617148271832,
+          "actualMaximumVertexHeightAboveGround": 0.16136655632240737,
+          "footprintRadius": 0.3543705832088337,
+          "windEnvelope": 0.3732475845897087
+        },
+        {
+          "id": 8116,
+          "scale": 0.5983178615570068,
+          "standingHeight": 0.14534825240023674,
+          "supportBurialSpan": 0.02832497317530258,
+          "conservativeExposedHeight": 0.11702327922493416,
+          "actualMaximumVertexHeightAboveGround": 0.13962030774148215,
+          "footprintRadius": 0.300142264787905,
+          "windEnvelope": 0.31613057255193105
+        },
+        {
+          "id": 8117,
+          "scale": 0.5002359747886658,
+          "standingHeight": 0.10833526655622477,
+          "supportBurialSpan": 0.02596101336873513,
+          "conservativeExposedHeight": 0.08237425318748964,
+          "actualMaximumVertexHeightAboveGround": 0.0955484033479117,
+          "footprintRadius": 0.2509401240516872,
+          "windEnvelope": 0.26430747815130523
+        },
+        {
+          "id": 8118,
+          "scale": 0.47674497961997986,
+          "standingHeight": 0.11581477686129268,
+          "supportBurialSpan": 0.021126627874112458,
+          "conservativeExposedHeight": 0.09468814898718023,
+          "actualMaximumVertexHeightAboveGround": 0.10572254883556842,
+          "footprintRadius": 0.23915601907159653,
+          "windEnvelope": 0.2518956445263387
+        },
+        {
+          "id": 8119,
+          "scale": 0.7199748754501343,
+          "standingHeight": 0.17490216595979813,
+          "supportBurialSpan": 0.037421837469736374,
+          "conservativeExposedHeight": 0.13748032849006175,
+          "actualMaximumVertexHeightAboveGround": 0.16335621373057707,
+          "footprintRadius": 0.36117071475293727,
+          "windEnvelope": 0.38040995300851504
+        },
+        {
+          "id": 8120,
+          "scale": 0.44944217801094055,
+          "standingHeight": 0.0973349391294692,
+          "supportBurialSpan": 0.02285520991925738,
+          "conservativeExposedHeight": 0.07447972921021181,
+          "actualMaximumVertexHeightAboveGround": 0.08825748999467775,
+          "footprintRadius": 0.2254597461763386,
+          "windEnvelope": 0.2374697835258394
+        },
+        {
+          "id": 8121,
+          "scale": 0.7417954802513123,
+          "standingHeight": 0.1606494037482598,
+          "supportBurialSpan": 0.038552859464283884,
+          "conservativeExposedHeight": 0.12209654428397593,
+          "actualMaximumVertexHeightAboveGround": 0.14473585586848392,
+          "footprintRadius": 0.37211687926660253,
+          "windEnvelope": 0.3919392098341005
+        },
+        {
+          "id": 8122,
+          "scale": 0.4802102744579315,
+          "standingHeight": 0.10183653295592929,
+          "supportBurialSpan": 0.024282443995618408,
+          "conservativeExposedHeight": 0.07755408896031088,
+          "actualMaximumVertexHeightAboveGround": 0.09361635109577437,
+          "footprintRadius": 0.2408943616945529,
+          "windEnvelope": 0.2537265870931077
+        },
+        {
+          "id": 8123,
+          "scale": 0.7813117504119873,
+          "standingHeight": 0.16569008214058,
+          "supportBurialSpan": 0.036959597825569235,
+          "conservativeExposedHeight": 0.12873048431501077,
+          "actualMaximumVertexHeightAboveGround": 0.1588044792531591,
+          "footprintRadius": 0.391939959244745,
+          "windEnvelope": 0.41281824740537104
+        },
+        {
+          "id": 8124,
+          "scale": 0.578255832195282,
+          "standingHeight": 0.14047462068257305,
+          "supportBurialSpan": 0.027378252944499915,
+          "conservativeExposedHeight": 0.11309636773807313,
+          "actualMaximumVertexHeightAboveGround": 0.13210484268223743,
+          "footprintRadius": 0.2900782782085977,
+          "windEnvelope": 0.30553048648368075
+        },
+        {
+          "id": 8125,
+          "scale": 0.5304946899414062,
+          "standingHeight": 0.11488834577669849,
+          "supportBurialSpan": 0.02478616846618298,
+          "conservativeExposedHeight": 0.09010217731051551,
+          "actualMaximumVertexHeightAboveGround": 0.10162329770297474,
+          "footprintRadius": 0.26611921175580766,
+          "windEnvelope": 0.28029514216826895
+        },
+        {
+          "id": 8126,
+          "scale": 0.42317700386047363,
+          "standingHeight": 0.0897416844078871,
+          "supportBurialSpan": 0.02132495764031983,
+          "conservativeExposedHeight": 0.06841672676756727,
+          "actualMaximumVertexHeightAboveGround": 0.08295003704284198,
+          "footprintRadius": 0.21228399234867393,
+          "windEnvelope": 0.2235921691742375
+        },
+        {
+          "id": 8127,
+          "scale": 0.4113776981830597,
+          "standingHeight": 0.09993522398234936,
+          "supportBurialSpan": 0.020935666946867215,
+          "conservativeExposedHeight": 0.07899955703548214,
+          "actualMaximumVertexHeightAboveGround": 0.09393772668200162,
+          "footprintRadius": 0.20636494737861769,
+          "windEnvelope": 0.2173578220166761
+        },
+        {
+          "id": 8128,
+          "scale": 0.5451022386550903,
+          "standingHeight": 0.11805187811620799,
+          "supportBurialSpan": 0.013484521627802337,
+          "conservativeExposedHeight": 0.10456735648840565,
+          "actualMaximumVertexHeightAboveGround": 0.11374826911619351,
+          "footprintRadius": 0.27344699358487656,
+          "windEnvelope": 0.28801326832686297
+        },
+        {
+          "id": 8129,
+          "scale": 0.6800042986869812,
+          "standingHeight": 0.14420616104388845,
+          "supportBurialSpan": 0.030096419595757595,
+          "conservativeExposedHeight": 0.11410974144813085,
+          "actualMaximumVertexHeightAboveGround": 0.13012250561259542,
+          "footprintRadius": 0.34111973482171465,
+          "windEnvelope": 0.3592908754591938
+        },
+        {
+          "id": 8130,
+          "scale": 0.775490403175354,
+          "standingHeight": 0.18838845051586894,
+          "supportBurialSpan": 0.035836172896654084,
+          "conservativeExposedHeight": 0.15255227761921486,
+          "actualMaximumVertexHeightAboveGround": 0.17697526015967613,
+          "footprintRadius": 0.38901971825582804,
+          "windEnvelope": 0.40974244781257363
+        },
+        {
+          "id": 8131,
+          "scale": 0.7404364347457886,
+          "standingHeight": 0.16035507754118294,
+          "supportBurialSpan": 0.03837713729032233,
+          "conservativeExposedHeight": 0.12197794025086062,
+          "actualMaximumVertexHeightAboveGround": 0.13908690125725154,
+          "footprintRadius": 0.37143512292572345,
+          "windEnvelope": 0.39122113694778005
+        },
+        {
+          "id": 8132,
+          "scale": 0.5846080780029297,
+          "standingHeight": 0.12660759152343282,
+          "supportBurialSpan": 0.03034004573558402,
+          "conservativeExposedHeight": 0.0962675457878488,
+          "actualMaximumVertexHeightAboveGround": 0.11705360711809343,
+          "footprintRadius": 0.29326484101358463,
+          "windEnvelope": 0.3088867946155097
+        },
+        {
+          "id": 8133,
+          "scale": 0.6834695935249329,
+          "standingHeight": 0.1660340052844705,
+          "supportBurialSpan": 0.03542790416407726,
+          "conservativeExposedHeight": 0.13060610112039323,
+          "actualMaximumVertexHeightAboveGround": 0.15650119495156667,
+          "footprintRadius": 0.342858077444671,
+          "windEnvelope": 0.36112181802596277
+        },
+        {
+          "id": 8134,
+          "scale": 0.5567135810852051,
+          "standingHeight": 0.13524140143107255,
+          "supportBurialSpan": 0.028876566466990994,
+          "conservativeExposedHeight": 0.10636483496408156,
+          "actualMaximumVertexHeightAboveGround": 0.1289405049023542,
+          "footprintRadius": 0.27927174801412485,
+          "windEnvelope": 0.29414830217154286
+        },
+        {
+          "id": 8135,
+          "scale": 0.4290192723274231,
+          "standingHeight": 0.09291198467879974,
+          "supportBurialSpan": 0.020947564783709183,
+          "conservativeExposedHeight": 0.07196441989509056,
+          "actualMaximumVertexHeightAboveGround": 0.08202574905299642,
+          "footprintRadius": 0.21521472833674218,
+          "windEnvelope": 0.22667902282532615
+        },
+        {
+          "id": 8136,
+          "scale": 0.42533403635025024,
+          "standingHeight": 0.09019911883175508,
+          "supportBurialSpan": 0.01882544746148751,
+          "conservativeExposedHeight": 0.07137367137026757,
+          "actualMaximumVertexHeightAboveGround": 0.08272001639589055,
+          "footprintRadius": 0.21336605367142614,
+          "windEnvelope": 0.2247318709278032
+        },
+        {
+          "id": 8137,
+          "scale": 0.6511393189430237,
+          "standingHeight": 0.13808486456749397,
+          "supportBurialSpan": 0.028773053557885397,
+          "conservativeExposedHeight": 0.10931181100960857,
+          "actualMaximumVertexHeightAboveGround": 0.13443017898259502,
+          "footprintRadius": 0.32663980542287796,
+          "windEnvelope": 0.34403961327990523
+        },
+        {
+          "id": 8138,
+          "scale": 0.43253156542778015,
+          "standingHeight": 0.10507409385918284,
+          "supportBurialSpan": 0.02035903014257956,
+          "conservativeExposedHeight": 0.08471506371660328,
+          "actualMaximumVertexHeightAboveGround": 0.09757734456377243,
+          "footprintRadius": 0.21697664733243585,
+          "windEnvelope": 0.22853479765694595
+        },
+        {
+          "id": 8139,
+          "scale": 0.7630659341812134,
+          "standingHeight": 0.1853701972238816,
+          "supportBurialSpan": 0.03981375318684455,
+          "conservativeExposedHeight": 0.14555644403703705,
+          "actualMaximumVertexHeightAboveGround": 0.17279249879319925,
+          "footprintRadius": 0.3827870641729561,
+          "windEnvelope": 0.40317778586758307
+        },
+        {
+          "id": 8140,
+          "scale": 0.5211297869682312,
+          "standingHeight": 0.1265970960860629,
+          "supportBurialSpan": 0.02572308473137097,
+          "conservativeExposedHeight": 0.10087401135469193,
+          "actualMaximumVertexHeightAboveGround": 0.11755879997204044,
+          "footprintRadius": 0.26142136907303504,
+          "windEnvelope": 0.27534704964250195
+        },
+        {
+          "id": 8141,
+          "scale": 0.6030631065368652,
+          "standingHeight": 0.14650100599385096,
+          "supportBurialSpan": 0.025704884850818566,
+          "conservativeExposedHeight": 0.1207961211430324,
+          "actualMaximumVertexHeightAboveGround": 0.13203463284073136,
+          "footprintRadius": 0.3025226860768864,
+          "windEnvelope": 0.31863779673621
+        },
+        {
+          "id": 8142,
+          "scale": 0.621265172958374,
+          "standingHeight": 0.15092280035171046,
+          "supportBurialSpan": 0.03223602922960689,
+          "conservativeExposedHeight": 0.11868677112210357,
+          "actualMaximumVertexHeightAboveGround": 0.13776607921503148,
+          "footprintRadius": 0.3116536343413333,
+          "windEnvelope": 0.32825514238002146
+        },
+        {
+          "id": 8143,
+          "scale": 0.6183971166610718,
+          "standingHeight": 0.13392522698788512,
+          "supportBurialSpan": 0.032064657225998605,
+          "conservativeExposedHeight": 0.10186056976188651,
+          "actualMaximumVertexHeightAboveGround": 0.12112487784743475,
+          "footprintRadius": 0.3102148925488497,
+          "windEnvelope": 0.32673976010977157
+        },
+        {
+          "id": 8144,
+          "scale": 0.507432222366333,
+          "standingHeight": 0.10760939735044439,
+          "supportBurialSpan": 0.018324629192220776,
+          "conservativeExposedHeight": 0.08928476815822362,
+          "actualMaximumVertexHeightAboveGround": 0.09874593569746892,
+          "footprintRadius": 0.25455007485662356,
+          "windEnvelope": 0.2681097277800114
+        },
+        {
+          "id": 8145,
+          "scale": 0.4285213351249695,
+          "standingHeight": 0.09280414725351488,
+          "supportBurialSpan": 0.0203133265787665,
+          "conservativeExposedHeight": 0.07249082067474838,
+          "actualMaximumVertexHeightAboveGround": 0.0832308172383649,
+          "footprintRadius": 0.21496494137688502,
+          "windEnvelope": 0.22641592993938603
+        },
+        {
+          "id": 8146,
+          "scale": 0.6737622618675232,
+          "standingHeight": 0.16367582114435092,
+          "supportBurialSpan": 0.03188472722726399,
+          "conservativeExposedHeight": 0.13179109391708693,
+          "actualMaximumVertexHeightAboveGround": 0.1459470033995922,
+          "footprintRadius": 0.33798845763903757,
+          "windEnvelope": 0.3559927979649162
+        },
+        {
+          "id": 8147,
+          "scale": 0.5362838506698608,
+          "standingHeight": 0.1161420946117736,
+          "supportBurialSpan": 0.025397969537741538,
+          "conservativeExposedHeight": 0.09074412507403207,
+          "actualMaximumVertexHeightAboveGround": 0.104128588226712,
+          "footprintRadius": 0.2690233065921842,
+          "windEnvelope": 0.2833539355175414
+        },
+        {
+          "id": 8148,
+          "scale": 0.4519672095775604,
+          "standingHeight": 0.10979555897488588,
+          "supportBurialSpan": 0.021890584817967795,
+          "conservativeExposedHeight": 0.08790497415691809,
+          "actualMaximumVertexHeightAboveGround": 0.10469807648311003,
+          "footprintRadius": 0.22672641184313658,
+          "windEnvelope": 0.23880392333037403
+        },
+        {
+          "id": 8149,
+          "scale": 0.5861222743988037,
+          "standingHeight": 0.1269355184987664,
+          "supportBurialSpan": 0.025908798385236187,
+          "conservativeExposedHeight": 0.1010267201135302,
+          "actualMaximumVertexHeightAboveGround": 0.11721428955759738,
+          "footprintRadius": 0.2940244277897652,
+          "windEnvelope": 0.3096868438942293
+        },
+        {
+          "id": 8150,
+          "scale": 0.6465021967887878,
+          "standingHeight": 0.13710148610143852,
+          "supportBurialSpan": 0.029890698278023597,
+          "conservativeExposedHeight": 0.10721078782341492,
+          "actualMaximumVertexHeightAboveGround": 0.12904221597093146,
+          "footprintRadius": 0.32431362324631946,
+          "windEnvelope": 0.3415895174766528
+        },
+        {
+          "id": 8151,
+          "scale": 0.6357082724571228,
+          "standingHeight": 0.13767427498139223,
+          "supportBurialSpan": 0.029393352937394868,
+          "conservativeExposedHeight": 0.10828092204399736,
+          "actualMaximumVertexHeightAboveGround": 0.12850542671155507,
+          "footprintRadius": 0.31889892129103353,
+          "windEnvelope": 0.3358863792314203
+        },
+        {
+          "id": 8152,
+          "scale": 0.5513441562652588,
+          "standingHeight": 0.13393701698240723,
+          "supportBurialSpan": 0.02860290958333378,
+          "conservativeExposedHeight": 0.10533410739907345,
+          "actualMaximumVertexHeightAboveGround": 0.1217281915163847,
+          "footprintRadius": 0.2765782109669887,
+          "windEnvelope": 0.2913112828350535
+        },
+        {
+          "id": 8153,
+          "scale": 0.7494016885757446,
+          "standingHeight": 0.18205076729084546,
+          "supportBurialSpan": 0.0388406830141621,
+          "conservativeExposedHeight": 0.14321008427668336,
+          "actualMaximumVertexHeightAboveGround": 0.1595676770081611,
+          "footprintRadius": 0.3759324842144522,
+          "windEnvelope": 0.39595806861644517
+        },
+        {
+          "id": 8154,
+          "scale": 0.7191470861434937,
+          "standingHeight": 0.17470107263331325,
+          "supportBurialSpan": 0.03752821272059492,
+          "conservativeExposedHeight": 0.13717285991271833,
+          "actualMaximumVertexHeightAboveGround": 0.16434425614835746,
+          "footprintRadius": 0.360755459629823,
+          "windEnvelope": 0.3799725776194875
+        },
+        {
+          "id": 8155,
+          "scale": 0.4553634524345398,
+          "standingHeight": 0.09656735329772331,
+          "supportBurialSpan": 0.024084685071305678,
+          "conservativeExposedHeight": 0.07248266822641763,
+          "actualMaximumVertexHeightAboveGround": 0.09146444660453423,
+          "footprintRadius": 0.22843011498883717,
+          "windEnvelope": 0.2405983812061732
+        },
+        {
+          "id": 8156,
+          "scale": 0.47526708245277405,
+          "standingHeight": 0.11545575403365785,
+          "supportBurialSpan": 0.02106143161310814,
+          "conservativeExposedHeight": 0.09439432242054971,
+          "actualMaximumVertexHeightAboveGround": 0.10914904860162022,
+          "footprintRadius": 0.2384146415674477,
+          "windEnvelope": 0.25111477451115005
+        },
+        {
+          "id": 8157,
+          "scale": 0.401761531829834,
+          "standingHeight": 0.08700882150910916,
+          "supportBurialSpan": 0.01946960912091722,
+          "conservativeExposedHeight": 0.06753921238819194,
+          "actualMaximumVertexHeightAboveGround": 0.08013815555553794,
+          "footprintRadius": 0.2015410600550409,
+          "windEnvelope": 0.21227697056576184
+        },
+        {
+          "id": 8158,
+          "scale": 0.5123698711395264,
+          "standingHeight": 0.10865650745774835,
+          "supportBurialSpan": 0.02409980394354294,
+          "conservativeExposedHeight": 0.08455670351420541,
+          "actualMaximumVertexHeightAboveGround": 0.1054363633777955,
+          "footprintRadius": 0.2570270142574579,
+          "windEnvelope": 0.2707186115089175
+        },
+        {
+          "id": 8159,
+          "scale": 0.7879676818847656,
+          "standingHeight": 0.16710158252037743,
+          "supportBurialSpan": 0.03641128184161113,
+          "conservativeExposedHeight": 0.1306903006787663,
+          "actualMaximumVertexHeightAboveGround": 0.1472427241904004,
+          "footprintRadius": 0.39527886398897927,
+          "windEnvelope": 0.4163350125941625
+        },
+        {
+          "id": 8160,
+          "scale": 0.45410382747650146,
+          "standingHeight": 0.09834450474029233,
+          "supportBurialSpan": 0.021022662773319656,
+          "conservativeExposedHeight": 0.07732184196697267,
+          "actualMaximumVertexHeightAboveGround": 0.09113497555962047,
+          "footprintRadius": 0.2277982323191386,
+          "windEnvelope": 0.2399328387165188
+        },
+        {
+          "id": 8161,
+          "scale": 0.5536789894104004,
+          "standingHeight": 0.13450421368352083,
+          "supportBurialSpan": 0.027712816922668804,
+          "conservativeExposedHeight": 0.10679139676085203,
+          "actualMaximumVertexHeightAboveGround": 0.1275226479135696,
+          "footprintRadius": 0.27774946483238566,
+          "windEnvelope": 0.29254492833757295
+        },
+        {
+          "id": 8162,
+          "scale": 0.7463256120681763,
+          "standingHeight": 0.15827069271899374,
+          "supportBurialSpan": 0.03608493729206641,
+          "conservativeExposedHeight": 0.12218575542692733,
+          "actualMaximumVertexHeightAboveGround": 0.1468747280155338,
+          "footprintRadius": 0.3743893904361053,
+          "windEnvelope": 0.3943327756241542
+        },
+        {
+          "id": 8163,
+          "scale": 0.671451210975647,
+          "standingHeight": 0.16311440182207282,
+          "supportBurialSpan": 0.033912807924272315,
+          "conservativeExposedHeight": 0.1292015938978005,
+          "actualMaximumVertexHeightAboveGround": 0.1546109461138656,
+          "footprintRadius": 0.33682913398635106,
+          "windEnvelope": 0.35477171818677905
+        },
+        {
+          "id": 8164,
+          "scale": 0.5453994870185852,
+          "standingHeight": 0.11811625269603748,
+          "supportBurialSpan": 0.02547995445933493,
+          "conservativeExposedHeight": 0.09263629823670255,
+          "actualMaximumVertexHeightAboveGround": 0.10770059012165523,
+          "footprintRadius": 0.27359610629361586,
+          "windEnvelope": 0.28817032413512056
+        },
+        {
+          "id": 8165,
+          "scale": 0.5849035382270813,
+          "standingHeight": 0.12667157884892205,
+          "supportBurialSpan": 0.021111361820795427,
+          "conservativeExposedHeight": 0.10556021702812662,
+          "actualMaximumVertexHeightAboveGround": 0.11701336559022368,
+          "footprintRadius": 0.29341305671384943,
+          "windEnvelope": 0.3090429056324603
+        },
+        {
+          "id": 8166,
+          "scale": 0.4732164740562439,
+          "standingHeight": 0.10248369857313505,
+          "supportBurialSpan": 0.024564302939071414,
+          "conservativeExposedHeight": 0.07791939563406364,
+          "actualMaximumVertexHeightAboveGround": 0.0957378920865204,
+          "footprintRadius": 0.23738596719906768,
+          "windEnvelope": 0.2500313035868693
+        },
+        {
+          "id": 8167,
+          "scale": 0.4261005222797394,
+          "standingHeight": 0.1035118124319733,
+          "supportBurialSpan": 0.02048814476829275,
+          "conservativeExposedHeight": 0.08302366766368055,
+          "actualMaximumVertexHeightAboveGround": 0.09834428746046098,
+          "footprintRadius": 0.21375055635400736,
+          "windEnvelope": 0.22513685572152442
+        },
+        {
+          "id": 8168,
+          "scale": 0.5570620894432068,
+          "standingHeight": 0.1353260639224289,
+          "supportBurialSpan": 0.028164178261138595,
+          "conservativeExposedHeight": 0.10716188566129031,
+          "actualMaximumVertexHeightAboveGround": 0.12748814871935665,
+          "footprintRadius": 0.2794465749657989,
+          "windEnvelope": 0.29433244199726605
+        },
+        {
+          "id": 8169,
+          "scale": 0.6066884994506836,
+          "standingHeight": 0.12865833293141105,
+          "supportBurialSpan": 0.02965765432048606,
+          "conservativeExposedHeight": 0.09900067861092499,
+          "actualMaximumVertexHeightAboveGround": 0.11734036040091556,
+          "footprintRadius": 0.30434134085859027,
+          "windEnvelope": 0.320553329617994
+        },
+        {
+          "id": 8170,
+          "scale": 0.6508505940437317,
+          "standingHeight": 0.15810993202130735,
+          "supportBurialSpan": 0.031244452067291206,
+          "conservativeExposedHeight": 0.12686547995401615,
+          "actualMaximumVertexHeightAboveGround": 0.1490343766762927,
+          "footprintRadius": 0.3264949684545337,
+          "windEnvelope": 0.3438870609768775
+        },
+        {
+          "id": 8171,
+          "scale": 0.41549766063690186,
+          "standingHeight": 0.08811315263573805,
+          "supportBurialSpan": 0.021593362384501713,
+          "conservativeExposedHeight": 0.06651979025123633,
+          "actualMaximumVertexHeightAboveGround": 0.0807529548063306,
+          "footprintRadius": 0.20843169975421846,
+          "windEnvelope": 0.21953466842743882
+        },
+        {
+          "id": 8172,
+          "scale": 0.48515835404396057,
+          "standingHeight": 0.10506993150489949,
+          "supportBurialSpan": 0.02146094270132215,
+          "conservativeExposedHeight": 0.08360898880357734,
+          "actualMaximumVertexHeightAboveGround": 0.09738765126943671,
+          "footprintRadius": 0.2433765336448216,
+          "windEnvelope": 0.2563409821046376
+        },
+        {
+          "id": 8173,
+          "scale": 0.7804529666900635,
+          "standingHeight": 0.16550796284523916,
+          "supportBurialSpan": 0.03446982564357537,
+          "conservativeExposedHeight": 0.1310381372016638,
+          "actualMaximumVertexHeightAboveGround": 0.15076786613010262,
+          "footprintRadius": 0.39150915597473995,
+          "windEnvelope": 0.41236449563368976
+        },
+        {
+          "id": 8174,
+          "scale": 0.4516332745552063,
+          "standingHeight": 0.09577630736900172,
+          "supportBurialSpan": 0.021446857681325593,
+          "conservativeExposedHeight": 0.07432944968767613,
+          "actualMaximumVertexHeightAboveGround": 0.09268559958531908,
+          "footprintRadius": 0.22655889551052943,
+          "windEnvelope": 0.23862748355380234
+        },
+        {
+          "id": 8175,
+          "scale": 0.7432514429092407,
+          "standingHeight": 0.16096471914057886,
+          "supportBurialSpan": 0.038157390445787254,
+          "conservativeExposedHeight": 0.1228073286947916,
+          "actualMaximumVertexHeightAboveGround": 0.14923617900619246,
+          "footprintRadius": 0.37284725346679787,
+          "windEnvelope": 0.3927084904092573
+        },
+        {
+          "id": 8176,
+          "scale": 0.5319148898124695,
+          "standingHeight": 0.12921710118884805,
+          "supportBurialSpan": 0.026897309110747614,
+          "conservativeExposedHeight": 0.10231979207810044,
+          "actualMaximumVertexHeightAboveGround": 0.11442108738630874,
+          "footprintRadius": 0.2668316457865136,
+          "windEnvelope": 0.28104552691728685
+        },
+        {
+          "id": 8177,
+          "scale": 0.7598528861999512,
+          "standingHeight": 0.16113937498423558,
+          "supportBurialSpan": 0.033620121295824035,
+          "conservativeExposedHeight": 0.12751925368841155,
+          "actualMaximumVertexHeightAboveGround": 0.14863192255395852,
+          "footprintRadius": 0.3811752595454649,
+          "windEnvelope": 0.40148012186118026
+        },
+        {
+          "id": 8178,
+          "scale": 0.7643014788627625,
+          "standingHeight": 0.18567034581004987,
+          "supportBurialSpan": 0.032554845844043,
+          "conservativeExposedHeight": 0.15311549996600687,
+          "actualMaximumVertexHeightAboveGround": 0.17809143958123075,
+          "footprintRadius": 0.38340686712853184,
+          "windEnvelope": 0.4038306051676373
+        },
+        {
+          "id": 8179,
+          "scale": 0.7716224193572998,
+          "standingHeight": 0.16363529919703423,
+          "supportBurialSpan": 0.039989304184485874,
+          "conservativeExposedHeight": 0.12364599501254836,
+          "actualMaximumVertexHeightAboveGround": 0.15847046221872385,
+          "footprintRadius": 0.3870793693244212,
+          "windEnvelope": 0.407698738243481
+        },
+        {
+          "id": 8180,
+          "scale": 0.589494526386261,
+          "standingHeight": 0.14320481589297268,
+          "supportBurialSpan": 0.028522334389519344,
+          "conservativeExposedHeight": 0.11468248150345334,
+          "actualMaximumVertexHeightAboveGround": 0.13152480899268482,
+          "footprintRadius": 0.29571609607176663,
+          "windEnvelope": 0.3114686258199936
+        },
+        {
+          "id": 8181,
+          "scale": 0.7024416327476501,
+          "standingHeight": 0.15212660695995722,
+          "supportBurialSpan": 0.033968793621047766,
+          "conservativeExposedHeight": 0.11815781333890946,
+          "actualMaximumVertexHeightAboveGround": 0.1384674530613097,
+          "footprintRadius": 0.35237527755822434,
+          "windEnvelope": 0.371145990806544
+        },
+        {
+          "id": 8182,
+          "scale": 0.5228521823883057,
+          "standingHeight": 0.11323322072642017,
+          "supportBurialSpan": 0.027130080017824465,
+          "conservativeExposedHeight": 0.0861031407085957,
+          "actualMaximumVertexHeightAboveGround": 0.0984109729594167,
+          "footprintRadius": 0.2622853975359263,
+          "windEnvelope": 0.27625710412239335
+        },
+        {
+          "id": 8183,
+          "scale": 0.7669062614440918,
+          "standingHeight": 0.16263515989077737,
+          "supportBurialSpan": 0.03985599106444271,
+          "conservativeExposedHeight": 0.12277916882633466,
+          "actualMaximumVertexHeightAboveGround": 0.15697921251431612,
+          "footprintRadius": 0.38471353937329117,
+          "windEnvelope": 0.40520688266446164
+        },
+        {
+          "id": 8184,
+          "scale": 0.541168212890625,
+          "standingHeight": 0.11476367224534556,
+          "supportBurialSpan": 0.027352057199348412,
+          "conservativeExposedHeight": 0.08741161504599715,
+          "actualMaximumVertexHeightAboveGround": 0.10550290284768704,
+          "footprintRadius": 0.27147351514047935,
+          "windEnvelope": 0.28593466446550064
+        },
+        {
+          "id": 8185,
+          "scale": 0.4598567485809326,
+          "standingHeight": 0.09959040522073814,
+          "supportBurialSpan": 0.022270868324233195,
+          "conservativeExposedHeight": 0.07731953689650495,
+          "actualMaximumVertexHeightAboveGround": 0.09079981608113386,
+          "footprintRadius": 0.2306841477837659,
+          "windEnvelope": 0.24297248429530388
+        },
+        {
+          "id": 8186,
+          "scale": 0.442255437374115,
+          "standingHeight": 0.09378758185448505,
+          "supportBurialSpan": 0.022963860398442337,
+          "conservativeExposedHeight": 0.07082372145604271,
+          "actualMaximumVertexHeightAboveGround": 0.08806568842412821,
+          "footprintRadius": 0.22185456446645815,
+          "windEnvelope": 0.2336725570375818
+        },
+        {
+          "id": 8187,
+          "scale": 0.6584060192108154,
+          "standingHeight": 0.14258988794950356,
+          "supportBurialSpan": 0.03094212375704508,
+          "conservativeExposedHeight": 0.11164776419245848,
+          "actualMaximumVertexHeightAboveGround": 0.13032564478512687,
+          "footprintRadius": 0.33028509836170844,
+          "windEnvelope": 0.347879087686105
+        },
+        {
+          "id": 8188,
+          "scale": 0.6040163636207581,
+          "standingHeight": 0.1280916623227613,
+          "supportBurialSpan": 0.029003013416808887,
+          "conservativeExposedHeight": 0.09908864890595243,
+          "actualMaximumVertexHeightAboveGround": 0.11104675666157382,
+          "footprintRadius": 0.303000881294626,
+          "windEnvelope": 0.3191414649819415
+        },
+        {
+          "id": 8189,
+          "scale": 0.45669615268707275,
+          "standingHeight": 0.11094435238526323,
+          "supportBurialSpan": 0.021952417905752863,
+          "conservativeExposedHeight": 0.08899193447951037,
+          "actualMaximumVertexHeightAboveGround": 0.10464184065531512,
+          "footprintRadius": 0.22909865540485908,
+          "windEnvelope": 0.24130253416723804
+        },
+        {
+          "id": 8190,
+          "scale": 0.6099817156791687,
+          "standingHeight": 0.1321027177032677,
+          "supportBurialSpan": 0.028933357738257115,
+          "conservativeExposedHeight": 0.10316935996501059,
+          "actualMaximumVertexHeightAboveGround": 0.1205903822566099,
+          "footprintRadius": 0.30599336136602023,
+          "windEnvelope": 0.3222933517679915
+        },
+        {
+          "id": 8191,
+          "scale": 0.5022881627082825,
+          "standingHeight": 0.1220199351244316,
+          "supportBurialSpan": 0.02606695635306977,
+          "conservativeExposedHeight": 0.09595297877136183,
+          "actualMaximumVertexHeightAboveGround": 0.1146605158678442,
+          "footprintRadius": 0.25196959077755304,
+          "windEnvelope": 0.2653917836412405
+        }
+      ]
+    },
+    "baselineGrassSha256": "3ba002cc40c772a7b716e20cc20b29964697e1c242a405b39d43848c14ca3888",
+    "currentGrassSha256": "27c56d7f461a4093811d26bbad32fa9f9bd6af8a2ac514c2cc8f742347c47658",
+    "preservedUnselectedRows": 8185,
+    "preservedPrefixRows": 7965,
+    "changedRows": [
+      7977,
+      8004,
+      8005,
+      8034,
+      8068,
+      8136,
+      8189
+    ],
+    "unchangedSourceAuthoredTransformsSha256": "c23a6b26149933769ac5037ac6795f22d9dac46ef3593828e8a7a63e15c9e9c7",
+    "unchangedTreeShrubSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+    "unchangedRockSha256": "802eb08758ceba5159939301b4aa8a7fa0e926bcdff00fb3577e0087856b7bc4"
+  },
+  "sourceAuthoredTransformsSha256": "c23a6b26149933769ac5037ac6795f22d9dac46ef3593828e8a7a63e15c9e9c7",
+  "preparation": {
+    "order": [
+      "source",
+      "river-valley",
+      "bank-landform",
+      "coastal-continuity",
+      "outer-continuation",
+      "original-river-woodland",
+      "far-surround",
+      "regional-horizon",
+      "regional-layout"
+    ],
+    "localWoodlandFamily": "SM_BlackAlder_Forest_05_PP3_ExteriorPrototype",
+    "localWoodlandActors": 200,
+    "farLocalBounds": {
+      "min": [
+        -269.8999938964844,
+        -3.466612166433783,
+        -120.39999389648438
+      ],
+      "max": [
+        171.783935546875,
+        24.990640745121937,
+        239.68392944335938
+      ]
+    }
+  },
+  "villageFootprint": {
+    "minX": -21.427578718051578,
+    "maxX": 82.40871298897653,
+    "minZ": -19.969437122002,
+    "maxZ": 77.13642795293566
+  },
+  "edgeBands": [
+    {
+      "distanceFromVillageBoundary": 12,
+      "trees": 35,
+      "shrubs": 59,
+      "rocks": 47,
+      "grass": 164
+    },
+    {
+      "distanceFromVillageBoundary": 20,
+      "trees": 100,
+      "shrubs": 220,
+      "rocks": 221,
+      "grass": 637
+    },
+    {
+      "distanceFromVillageBoundary": 40,
+      "trees": 409,
+      "shrubs": 1066,
+      "rocks": 970,
+      "grass": 2789
+    },
+    {
+      "distanceFromVillageBoundary": 60,
+      "trees": 754,
+      "shrubs": 1586,
+      "rocks": 1599,
+      "grass": 5110
+    },
+    {
+      "distanceFromVillageBoundary": 100,
+      "trees": 1234,
+      "shrubs": 1615,
+      "rocks": 1645,
+      "grass": 8192
+    }
+  ],
+  "source": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+  "layoutPreparationMs": 33227.893408,
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "profile": "quest",
+  "version": "ealdholt-solstice-woodland-v7-root-contact",
+  "groundcoverVersion": "riparian-source-height-clusters-v3",
+  "riparianGrass": 227,
+  "groundcoverDiagnostics": {
+    "attempted": 98304,
+    "accepted": 227,
+    "rejected": {
+      "excess-soil-burial": 60271,
+      "unsupported-or-overlapping-footprint": 14212,
+      "cluster-opening": 21636,
+      "low-wet-bank": 492,
+      "root-rock-or-landmark-envelope": 755,
+      "existing-or-riparian-grass-spacing": 553,
+      "channel-range": 158
+    },
+    "heightQualification": {
+      "examined": 227,
+      "enlarged": 7,
+      "held": {
+        "unsupported-or-overlapping-footprint": 196,
+        "excess-soil-burial": 22,
+        "root-rock-or-landmark-envelope": 2
+      }
+    }
+  },
+  "riparianBounds": {
+    "minX": -66.67727661132812,
+    "maxX": 134.937255859375,
+    "minZ": 111.67322540283203,
+    "maxZ": 138.83091735839844
+  },
+  "groundcoverSource": {
+    "radius": 0.5016434976666795,
+    "minimumHeight": 0.21206654328852892,
+    "maximumHeight": 0.24292815197259188,
+    "families": [
+      "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+      "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+      "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+    ]
+  },
+  "sourceEnvelope": {
+    "minX": -50.3999977,
+    "maxX": 101.7839352344893,
+    "minZ": -50.3999977,
+    "maxZ": 101.7839352344893
+  },
+  "trees": 56287,
+  "shrubs": 8192,
+  "grass": 8192,
+  "cells": 732,
+  "bands": [
+    {
+      "radius": 250,
+      "trees": 2330,
+      "shrubs": 1714
+    },
+    {
+      "radius": 500,
+      "trees": 7399,
+      "shrubs": 2235
+    },
+    {
+      "radius": 1000,
+      "trees": 17821,
+      "shrubs": 3539
+    },
+    {
+      "radius": 2000,
+      "trees": 38291,
+      "shrubs": 6229
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "western-fort",
+      "x": 103.5607681274414,
+      "y": 13.759013742907932,
+      "z": -810.3999977,
+      "yaw": 3.141592653589793,
+      "radius": 140,
+      "foundationDepth": 2
+    },
+    {
+      "id": "temple-ruins",
+      "x": 1931.7839352344893,
+      "y": 155.88363455891286,
+      "z": -690.3999977,
+      "yaw": 0.18,
+      "radius": 55,
+      "foundationDepth": 15.419561681606211
+    }
+  ],
+  "attempts": 1027833,
+  "rejected": {
+    "natural-clearing": 388909,
+    "water": 164209,
+    "unsupported-or-alpine": 113126,
+    "landmark-clearing": 3856,
+    "trunk-spacing": 242148,
+    "shore-canopy": 1644,
+    "unsupported-root-footprint": 301,
+    "authored-canopy-clearance": 1549,
+    "authored-settlement": 144
+  },
+  "placementsSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+  "rocksSha256": "802eb08758ceba5159939301b4aa8a7fa0e926bcdff00fb3577e0087856b7bc4",
+  "groundcoverSha256": "27c56d7f461a4093811d26bbad32fa9f9bd6af8a2ac514c2cc8f742347c47658"
+}

@@ -1,0 +1,655 @@
+Ealdholt woodland ground, integration patch 1 of 2: valley blend dispatch, both valley adapters, pond-probe art version
+=====================================================================================================================
+
+Proposed by the Claude environment workflow on 2026-11-06 (round 2, after the second critique). NOT APPLIED.
+Read ground-README.md in this folder first. No village caller changes: those are in ground-02-village-callers.patch.
+
+Bases (git apply --check passes on both; none of these ten files differs between them):
+  * this branch ccr-4d3989a0-txe83y at 49be8e8, and
+  * origin/codex/play-baked-arenas at bff6ab9 (blobs recorded in ground-README.md).
+Needs the files committed directly on this branch: shared/legacy/aethelgard/environment/woodland-ground.ts
+(blend contract and GLSL generator) and the paired loaders main game/ and main-game-vr/ src/legacy/aethelgard/woodland-ground.ts.
+
+What it changes (Desktop and Quest in parity):
+  * river-surface.ts: a `woodland` option dispatches to patchEaldholtWoodlandValleySurface (woodland-ground.ts).
+    Without it the borrowed leafy_grass / stony_dirt_path material is byte-for-byte the previous one.
+  * river-valley.ts (both): meadow and bank, both with targets, select the woodland blend and art version
+    grounded-bank-earth-grass-rock-v4 (otherwise v2 and the old material). The valley owns its canopy uniforms
+    (texture reshaped to its frame at the first fill, tier selector, shade strength); applyCanopyCrowns computes the
+    requested tier now and the others when first selected; setCanopyQuality(tier, { shadowMaps }) is uniforms only;
+    fillEaldholtValleyCanopy returns { status, reason } and warns once; crowns centred in the source envelope never
+    frame the texture; at most 512 crowns.
+  * Pond probes record the art version of the valley they saw (pond-probe-authoring option valleyArtVersion); the
+    shared loader copies it; staleness is reported, never refused.
+Valley samplers: 8 custom including map, plus envMap and dfgLUT (+ one shadow map) = 12 Desktop, 11 Quest (unchanged).
+Revert: git apply -R (after reverting ground-02 if it was applied).
+
+diff --git a/main game/src/legacy/aethelgard/pond-probe-authoring.ts b/main game/src/legacy/aethelgard/pond-probe-authoring.ts
+index 6740197..336703e 100644
+--- a/main game/src/legacy/aethelgard/pond-probe-authoring.ts	
++++ b/main game/src/legacy/aethelgard/pond-probe-authoring.ts	
+@@ -7,6 +7,7 @@ import {
+ import { EALDHOLT_POND_PROBE, ealdholtWaterSourceName, isEaldholtPondProbeSurface,
+   type EaldholtPondProbeProfile } from '../../../../shared/legacy/aethelgard/environment/pond-probe';
+ import { encodeEaldholtProbeHdr } from '../../../../shared/legacy/aethelgard/environment/pond-probe-hdr';
++import { EALDHOLT_BANK_ART_VERSION } from '../../../../shared/legacy/aethelgard/environment/river-surface';
+ 
+ /** Public renderer state only. This function refuses an immersive renderer;
+  * neither the authoring path nor runtime should toggle XR to take a probe. */
+@@ -39,6 +40,8 @@ export interface EaldholtPondProbeCaptureOptions {
+   readonly profile: EaldholtPondProbeProfile;
+   readonly modelSha256: string;
+   readonly lightingVersion: string;
++  /** Art version of the outer valley the capture sees (the valley handle's artVersion); defaults to the borrowed-map valley. */
++  readonly valleyArtVersion?: string;
+ }
+ export interface EaldholtPondProbeCapture {
+   readonly hdrBytes: Uint8Array;
+@@ -49,6 +52,8 @@ export interface EaldholtPondProbeCapture {
+     readonly sourcePosition: readonly [number, number, number];
+     readonly sourceAxes: true; readonly hiddenWaterSurfaceCount: number;
+     readonly neutralFillAlreadyBaked: true; readonly realtime: false;
++    /** The outer valley the capture saw; runtimes warn when it differs from the current art. */
++    readonly valleyArtVersion: string;
+   };
+ }
+ 
+@@ -142,7 +147,7 @@ export function captureEaldholtPondProbe(renderer: WebGLRenderer, scene: Scene,
+       version: 1, format: 'radiance-rgbe', profile: options.profile, modelSha256: options.modelSha256,
+       lightingVersion: options.lightingVersion, ...settings,
+       sourcePosition: [sourcePosition.x, sourcePosition.y, sourcePosition.z], sourceAxes: true,
+-      hiddenWaterSurfaceCount: surfaces.length, neutralFillAlreadyBaked: true, realtime: false,
++      hiddenWaterSurfaceCount: surfaces.length, neutralFillAlreadyBaked: true, realtime: false, valleyArtVersion: options.valleyArtVersion ?? EALDHOLT_BANK_ART_VERSION,
+     } };
+   } finally { geometry.dispose(); material.dispose(); output.dispose(); cube.dispose(); }
+ }
+diff --git a/main game/src/legacy/aethelgard/river-valley.test.ts b/main game/src/legacy/aethelgard/river-valley.test.ts
+index cbe4223..83c4614 100644
+--- a/main game/src/legacy/aethelgard/river-valley.test.ts	
++++ b/main game/src/legacy/aethelgard/river-valley.test.ts	
+@@ -1,7 +1,8 @@
+ import assert from 'node:assert/strict';
+ import test from 'node:test';
+ import { Box3, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, ShaderLib, Texture } from 'three';
+-import { createEaldholtRiverValley, EALDHOLT_BANK_ART_VERSION } from './river-valley';
++import { createEaldholtRiverValley, EALDHOLT_BANK_ART_VERSION, fillEaldholtValleyCanopy } from './river-valley';
++import { EALDHOLT_WOODLAND_BANK_ART_VERSION, EALDHOLT_WOODLAND_FLOOR } from '../../../../shared/legacy/aethelgard/environment/woodland-ground';
+ 
+ test('river adapter ignores display-root scale, includes actual bounds and disposes only owned state',()=>{
+   const root=new Group();root.scale.setScalar(.02);root.position.set(2,3,-4);root.rotation.y=.4;
+@@ -57,3 +58,71 @@ test('grass option is borrowed only by outside land and preserves source geometr
+  for(let i=0;i<3;i++)assert.deepEqual(Array.from((handle.object.children[i]as Mesh).geometry.getAttribute('position').array),Array.from((baseline.object.children[i]as Mesh).geometry.getAttribute('position').array));assert.equal((handle.object.children[1]as Mesh).material instanceof MeshPhysicalMaterial,true);
+  assert.deepEqual(maps.map(t=>({source:t.source,sourceVersion:t.source.version,version:t.version,flipY:t.flipY})),before);handle.dispose();baseline.dispose();assert.equal(disposed,0);earth.albedo.dispose();for(const texture of maps)texture.dispose();geometry.dispose();sourceMaterial.dispose();
+ });
++
++function woodlandFixture(){
++ const root=new Group(),geometry=new PlaneGeometry(20,20,4,4);geometry.rotateX(-Math.PI/2);const sourceMaterial=new MeshStandardMaterial(),source=new Mesh(geometry,sourceMaterial);source.name='LandscapeComponent_0';root.add(source);
++ const bank={albedo:new Texture(),normal:new Texture(),orm:new Texture(),meanLuminance:.082,source:'Poly Haven brown_mud_rocks_01',cacheKey:':polyhaven-woodland-ground-v2:bank',tileMetres:1.3,targetLuminance:.06};
++ const meadow={albedo:new Texture(),normal:new Texture(),meanLuminance:.248,source:'Poly Haven forrest_ground_01',cacheKey:':polyhaven-woodland-ground-v2:meadow',tileMetres:2,targetLuminance:.07};
++ const forest={albedo:new Texture(),meanLuminance:.05,source:'Poly Haven forest_leaves_03',cacheKey:':polyhaven-woodland-ground-v2:woodland',tileMetres:2.3,targetLuminance:.055};
++ const release=()=>{for(const texture of [bank.albedo,bank.normal,bank.orm,meadow.albedo,meadow.normal,forest.albedo])texture.dispose();geometry.dispose();sourceMaterial.dispose();};
++ return{root,bank,meadow,forest,release};
++}
++function compiled(handle:ReturnType<typeof createEaldholtRiverValley>){
++ const material=(handle.object.children[0]as Mesh).material as MeshStandardMaterial,shader={uniforms:{}as Record<string,{value:unknown}>,vertexShader:ShaderLib.standard.vertexShader,fragmentShader:ShaderLib.standard.fragmentShader};
++ material.onBeforeCompile(shader as never,null as never);return{material,shader};
++}
++
++test('meadow and bank load as one unit: both select the woodland blend and art version; a meadow without the bank keeps the earlier material',()=>{
++ const {root,bank,meadow,release}=woodlandFixture();
++ const handle=createEaldholtRiverValley(root,bank,{profile:'quest',grassMaps:meadow}),{material,shader}=compiled(handle);
++ assert.equal(handle.artVersion,EALDHOLT_WOODLAND_BANK_ART_VERSION);assert.match(shader.fragmentShader,/CROWNFALL_WOODLAND_VALLEY_SURFACE/);
++ assert.equal(material.map,bank.albedo);assert.equal(shader.uniforms.uEaldholtValleyGrassAlbedo.value,meadow.albedo);assert.equal(shader.uniforms.uEaldholtValleyGrassOrm,undefined);
++ assert.equal((shader.uniforms.uEaldholtValleyBank.value as Float32Array).length,64*4);assert.equal(shader.uniforms.uEaldholtValleyCanopy,undefined);
++ const key=material.customProgramCacheKey();for(const part of [EALDHOLT_WOODLAND_BANK_ART_VERSION,':polyhaven-woodland-ground-v2:meadow',':tiles-1.3-2-0',':targets-0.06-0.07-0',':sections-64'])assert.ok(key.includes(part),part);
++ assert.equal(material.userData.crownfallRiverSurface.earthSource,'Poly Haven brown_mud_rocks_01');assert.equal(material.userData.crownfallRiverSurface.bankSections,64);
++ assert.equal(handle.canopyTextureBytes,0);assert.equal(handle.applyCanopyCrowns([]),null);assert.equal(handle.setCanopyQuality('low'),false);handle.dispose();
++ // The leafy fallback passes a borrowed earth without targets: byte-for-byte the earlier material.
++ const leafy={albedo:new Texture(),normal:new Texture(),orm:new Texture(),meanLuminance:.244},earth={albedo:new Texture(),meanLuminance:.053};
++ const fallback=createEaldholtRiverValley(root,earth,{profile:'quest',grassMaps:leafy,forestMaps:woodlandFixture().forest}),plain=compiled(fallback);
++ assert.equal(fallback.artVersion,EALDHOLT_BANK_ART_VERSION);assert.doesNotMatch(plain.shader.fragmentShader,/CROWNFALL_WOODLAND_VALLEY_SURFACE/);assert.match(plain.shader.fragmentShader,/ealdholtWeights/);
++ assert.equal(fallback.canopyTextureBytes,0,'no floor without the woodland ground set');fallback.dispose();
++ const mixed=createEaldholtRiverValley(root,earth,{profile:'quest',grassMaps:meadow});assert.equal(mixed.artVersion,EALDHOLT_BANK_ART_VERSION);mixed.dispose();
++ for(const texture of [leafy.albedo,leafy.normal,leafy.orm,earth.albedo])texture.dispose();release();
++});
++
++test('woodland floor: owned canopy uniforms, frame-shaped texture with fine texels, lazy tiers, unshadowed shade, refused refill keeps the field, disposal releases',()=>{
++ const {root,bank,meadow,forest,release}=woodlandFixture();
++ let borrowed=0;forest.albedo.addEventListener('dispose',()=>borrowed++);
++ const handle=createEaldholtRiverValley(root,bank,{profile:'quest',grassMaps:meadow,forestMaps:forest}),{material,shader}=compiled(handle);
++ const canopy=shader.uniforms.uEaldholtValleyCanopy as {value:Texture&{image:{data:Uint8Array;width:number;height:number}}},select=shader.uniforms.uEaldholtValleyCanopySelect as {value:{toArray():number[]}};
++ const shade=shader.uniforms.uEaldholtValleyCanopyShade as {value:number},frame=shader.uniforms.uEaldholtValleyCanopyFrame as {value:{toArray():number[]}};
++ assert.equal(handle.canopyTextureBytes,128*128*4);assert.ok(canopy.value.image.data.every(value=>value===0));assert.ok(material.customProgramCacheKey().includes(':tiles-1.3-2-2.3'));
++ // A belt along both banks of the river, south of the source envelope.
++ // Plus one source-belt crown inside the envelope (centre 0,0), which counts for density but never frames the texture.
++ const crowns=[...[-36,-24,-12,0,12,24].flatMap(x=>[{minX:x-3.5,maxX:x+3.5,minZ:16.5,maxZ:23.5},{minX:x+2.5,maxX:x+9.5,minZ:33.5,maxZ:40.5}]),{minX:-4,maxX:4,minZ:-4,maxZ:4}];
++ const first=canopy.value,program=material.customProgramCacheKey(),tiers={low:4,medium:8,high:13};
++ const stats=handle.applyCanopyCrowns(crowns,tiers,'high')!;assert.equal(stats.high!.crowns,13);assert.equal(stats.low,undefined,'only the selected tier is computed at load');
++ const texture=canopy.value,[x0,z0,sx,sz]=frame.value.toArray();
++ void first;assert.equal(texture.image.width*texture.image.height,128*128);assert.equal(handle.canopyTextureBytes,128*128*4);
++ assert.ok(1/sx/texture.image.width<=1.5&&1/sz/texture.image.height<=1.5,`texels ${1/sx/texture.image.width} x ${1/sz/texture.image.height} m`);assert.ok(z0>0,`source-envelope crowns never frame the texture (frame z ${z0})`);
++ const channel=(c:number)=>{let n=0;for(let i=c;i<texture.image.data.length;i+=4)if(texture.image.data[i]>0)n++;return n;};
++ assert.ok(channel(2)>0&&channel(0)===0&&channel(1)===0);assert.deepEqual(select.value.toArray(),[0,0,1,0]);assert.equal(shade.value,0);
++ assert.equal(handle.setCanopyQuality('low',{shadowMaps:false}),true);assert.ok(channel(0)>0&&channel(0)<channel(2),'the low tier fills on first selection and covers fewer crowns');
++ assert.deepEqual(select.value.toArray(),[1,0,0,0]);assert.equal(shade.value,EALDHOLT_WOODLAND_FLOOR.shade);assert.equal(material.customProgramCacheKey(),program);
++ assert.equal(handle.setCanopyQuality('medium',{shadowMaps:true}),true);assert.equal(shade.value,0);assert.ok(channel(1)>=channel(0));void x0;
++ assert.throws(()=>handle.applyCanopyCrowns(crowns,{low:3,medium:2,high:1}),/prefixes/);assert.ok(channel(2)>0,'a refused refill keeps the previous field');
++ assert.throws(()=>handle.applyCanopyCrowns(Array.from({length:513},()=>crowns[0])),/Too many/);
++ let owned=0;texture.addEventListener('dispose',()=>owned++);handle.dispose();handle.dispose();assert.equal(owned,1);assert.equal(borrowed,0);
++ assert.equal(handle.applyCanopyCrowns([]),null);assert.equal(handle.setCanopyQuality('high'),false);release();
++});
++
++test('caller guard: a failed or absent canopy fill reports fallback with its reason, keeps zero cover and warns once; a valid fill reports ready',t=>{
++ const warnings:string[]=[];t.mock.method(console,'warn',(message:string)=>{warnings.push(message);});
++ assert.deepEqual(fillEaldholtValleyCanopy({applyCanopyCrowns(){throw Error('Too many canopy crowns.');}},[]),{status:'fallback',reason:'Too many canopy crowns.'});assert.equal(warnings.length,1);
++ assert.deepEqual(fillEaldholtValleyCanopy({applyCanopyCrowns(){return null;}},[]),{status:'fallback',reason:'no woodland floor maps'});assert.equal(warnings.length,1);
++ const {root,bank,meadow,forest,release}=woodlandFixture(),handle=createEaldholtRiverValley(root,bank,{profile:'quest',grassMaps:meadow,forestMaps:forest}),{shader}=compiled(handle);
++ const canopy=shader.uniforms.uEaldholtValleyCanopy as {value:{image:{data:Uint8Array}}};
++ assert.equal(fillEaldholtValleyCanopy(handle,[{minX:0,maxX:500,minZ:0,maxZ:1}]).status,'fallback');assert.ok(canopy.value.image.data.every(value=>value===0));assert.equal(warnings.length,2);
++ assert.deepEqual(fillEaldholtValleyCanopy(handle,[{minX:-4,maxX:4,minZ:16,maxZ:24}],undefined,'low'),{status:'ready',reason:null});assert.ok(canopy.value.image.data.some(value=>value>0));
++ handle.dispose();release();
++});
+diff --git a/main game/src/legacy/aethelgard/river-valley.ts b/main game/src/legacy/aethelgard/river-valley.ts
+index 5620d97..b1abb5f 100644
+--- a/main game/src/legacy/aethelgard/river-valley.ts	
++++ b/main game/src/legacy/aethelgard/river-valley.ts	
+@@ -1,4 +1,4 @@
+-import { BufferAttribute, BufferGeometry, Color, Group, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Vector3, type Object3D, type Texture } from 'three';
++import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, Group, LinearFilter, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, NoColorSpace, RGBAFormat, UnsignedByteType, Vector3, Vector4, type Object3D, type Texture } from 'three';
+ import { collectEaldholtTerrainEdges, type EaldholtValleyMesh } from '../../../../shared/legacy/aethelgard/environment/river-valley';
+ import { createEaldholtCoastalValleyBuffers, createEaldholtCoastalInspectionView, type EaldholtCoastalInspectionView } from '../../../../shared/legacy/aethelgard/environment/coastal-valley';
+ import { EALDHOLT_WATER_LOOK as WATER, EALDHOLT_REGIONAL_WATER_ENV_INTENSITY } from '../../../../shared/legacy/aethelgard/environment/water-look';
+@@ -6,20 +6,51 @@ import { patchEaldholtWaterRipples } from '../../../../shared/legacy/aethelgard/
+ import { patchEaldholtRiverSurface, EALDHOLT_BANK_ART_VERSION, EALDHOLT_VALLEY_GRASS_CACHE_KEY } from '../../../../shared/legacy/aethelgard/environment/river-surface';
+ export { EALDHOLT_BANK_ART_VERSION } from '../../../../shared/legacy/aethelgard/environment/river-surface';
+ import { createEaldholtCoastalWaterShoreAttributes, patchEaldholtWaterShoreColor, EALDHOLT_WATER_SHORE_ATTRIBUTES, EALDHOLT_WATER_SHORE_CACHE_KEY } from '../../../../shared/legacy/aethelgard/environment/water-shore-color';
++import { createEaldholtBankExposureSections, createEaldholtCanopyCoverField, ealdholtCanopyTierSelector, EALDHOLT_CANOPY_MAX_CROWNS, EALDHOLT_CANOPY_TIERS, EALDHOLT_WOODLAND_BANK_ART_VERSION,
++  EALDHOLT_WOODLAND_FLOOR, EALDHOLT_WOODLAND_GROUND_CACHE_KEY, type EaldholtCanopyCrown, type EaldholtCanopyTier, type EaldholtCanopyTierCounts, type EaldholtCanopyTierStats } from '../../../../shared/legacy/aethelgard/environment/woodland-ground';
+ import type { EaldholtBorrowedSurfaceMaps } from './ground-albedo-detail';
+ 
+ export interface EaldholtRiverValley {
+   readonly object:Object3D;readonly triangles:number;readonly drawCalls:3;readonly bufferBytes:number;
+   readonly bounds:{min:readonly[number,number,number];max:readonly[number,number,number]};
+   readonly sourceJoinVertices:number;readonly viewpoint:EaldholtCoastalInspectionView;
++  /** EALDHOLT_WOODLAND_BANK_ART_VERSION with the woodland ground set, else EALDHOLT_BANK_ART_VERSION. */
++  readonly artVersion:string;
++  /** Owned RGBA canopy texture bytes (zero without woodland floor maps). */
++  readonly canopyTextureBytes:number;
++  /** Fill the owned canopy from woodland footprints in valley-local metres (the bank
++   * landform's complete HIGH protectedFootprints, in instance order) with the foliage tier
++   * prefixes (river woodland crownfallFoliageDensity.counts). Computes `tier` (default:
++   * the selected one) now; other tiers fill when first selected. Null without floor maps.
++   * Throws on invalid input and keeps the previous field. */
++  applyCanopyCrowns(crowns:readonly EaldholtCanopyCrown[],tiers?:EaldholtCanopyTierCounts,tier?:EaldholtCanopyTier):Readonly<Partial<Record<EaldholtCanopyTier,EaldholtCanopyTierStats>>>|null;
++  /** Select the active foliage tier's canopy (filling it on first use) and whether shadow
++   * maps shade the ground; without them the crowns' shade is approximated. Uniforms only. */
++  setCanopyQuality(tier:EaldholtCanopyTier,options?:{readonly shadowMaps?:boolean}):boolean;
+   update(elapsedSeconds:number,animated:boolean):void;dispose():void;
+ }
+ 
++/** Caller guard for the woodland floor: fills the canopy from complete HIGH footprints and
++ * the woodland's tier prefixes. Any failure (or a valley without floor maps) keeps zero
++ * cover, so the meadow continues under the trees; the reason is returned and logged once. */
++export function fillEaldholtValleyCanopy(valley:Pick<EaldholtRiverValley,'applyCanopyCrowns'>,crowns:readonly EaldholtCanopyCrown[],tiers?:EaldholtCanopyTierCounts,tier?:EaldholtCanopyTier):{readonly status:'ready'|'fallback';readonly reason:string|null}{
++  try{
++    if(valley.applyCanopyCrowns(crowns,tiers,tier))return{status:'ready',reason:null};
++    return{status:'fallback',reason:'no woodland floor maps'};
++  }catch(error){
++    const reason=error instanceof Error?error.message:String(error);
++    console.warn(`Ealdholt woodland floor canopy kept zero cover: ${reason}`);
++    return{status:'fallback',reason};
++  }
++}
++
+ /** Original outside-only landscape proposal. Add object to privateModel BEFORE
+  * composite framing/comfort bounds. It is real terrain, never a bounds exclusion.
+  * Surface maps are borrowed: dispose this handle before the ground-map owner.
+  * The model root's miniature/display scale is ignored during source-edge intake. */
+-export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtBorrowedSurfaceMaps,options:{profile?:'desktop'|'quest';environment?:Texture|null;rockMaps?:EaldholtBorrowedSurfaceMaps;grassMaps?:EaldholtBorrowedSurfaceMaps}={}):EaldholtRiverValley {
++/** Optional provenance and targets a woodland ground loader attaches to borrowed maps. */
++export type EaldholtValleySurfaceMaps = EaldholtBorrowedSurfaceMaps & { readonly source?: string; readonly cacheKey?: string; readonly tileMetres?: number; readonly targetLuminance?: number };
++export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtValleySurfaceMaps,options:{profile?:'desktop'|'quest';environment?:Texture|null;rockMaps?:EaldholtBorrowedSurfaceMaps;grassMaps?:EaldholtValleySurfaceMaps;forestMaps?:EaldholtValleySurfaceMaps}={}):EaldholtRiverValley {
+   privateModel.updateWorldMatrix(true,true);
+   const inverse=new Matrix4().copy(privateModel.matrixWorld).invert(),point=new Vector3();
+   const terrain:{mesh:Mesh;frame:Matrix4}[]=[];
+@@ -39,15 +70,51 @@ export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtBo
+   const landMaterial=new MeshStandardMaterial({name:'Ealdholt proposed valley earth',vertexColors:true,color:0xffffff,roughness:.94,metalness:0,
+     map:maps?.albedo??null,normalMap:maps?.normal??null,roughnessMap:maps?.orm??null,metalnessMap:null,aoMap:maps?.orm??null,aoMapIntensity:.8});
+   landMaterial.normalScale.set(.25,.25);
++  const profile=options.profile??'desktop',canopySize=profile==='quest'?128:256;
++  // The woodland ground set is one unit: meadow and bank both carry targets, else the borrowed path runs unchanged.
++  const woodlandGround=!!(maps?.albedo&&maps.targetLuminance!==undefined&&options.grassMaps?.albedo&&options.grassMaps.targetLuminance!==undefined);
++  const forest=woodlandGround&&options.forestMaps?.albedo&&options.forestMaps.targetLuminance!==undefined?options.forestMaps:undefined;
++  // Owned canopy uniforms (RGBA = low/medium/high tier); the texture is reshaped to its frame at the first fill.
++  const canopy=forest?{texture:{value:null as DataTexture|null},frame:{value:new Vector4(0,0,1,1)},select:{value:new Vector4(...ealdholtCanopyTierSelector('high'))},shade:{value:0}}:null;
++  const canopyBounds={minX:data.bounds.min[0],maxX:data.bounds.max[0],minZ:data.bounds.min[2],maxZ:data.bounds.max[2]};
++  const canopyExclusion={minX:edges.minX,maxX:edges.maxX,minZ:edges.minZ,maxZ:edges.maxZ};
++  const canopyTexture=(width:number,height:number)=>{const texture=new DataTexture(new Uint8Array(width*height*4),width,height,RGBAFormat,UnsignedByteType);texture.name='Ealdholt valley canopy cover (low/medium/high)';
++    texture.colorSpace=NoColorSpace;texture.wrapS=texture.wrapT=ClampToEdgeWrapping;texture.magFilter=texture.minFilter=LinearFilter;texture.generateMipmaps=false;texture.flipY=false;texture.needsUpdate=true;return texture;};
++  if(canopy)canopy.texture.value=canopyTexture(canopySize,canopySize);
++  let canopyState:{crowns:readonly EaldholtCanopyCrown[];tiers?:EaldholtCanopyTierCounts;computed:Set<EaldholtCanopyTier>}|null=null,selectedTier:EaldholtCanopyTier='high';
++  const artVersion=woodlandGround?EALDHOLT_WOODLAND_BANK_ART_VERSION:EALDHOLT_BANK_ART_VERSION;
+   if (maps?.albedo) {
+-    const mean=maps.meanLuminance??.06,margin=options.profile==='quest'?30:70,rock=options.rockMaps,grass=options.grassMaps;
+-    landMaterial.onBeforeCompile=shader=>patchEaldholtRiverSurface(shader,mean,edges.maxZ,margin,'attribute',{
+-      earthNormal:maps.normal,earthOrm:maps.orm,rock,grass,waterHeight:data.shape.seaLevel,
+-    });
+-    const mapContract=[!!maps.normal,!!maps.orm,!!rock?.albedo,!!rock?.normal,!!rock?.orm,!!grass?.albedo,!!grass?.normal,!!grass?.orm].map(Number).join('');
+-    landMaterial.customProgramCacheKey=()=>':ealdholt-coastal-valley-surface:'+EALDHOLT_BANK_ART_VERSION+':'+mapContract+(grass?.albedo?EALDHOLT_VALLEY_GRASS_CACHE_KEY:'');
+-    landMaterial.userData.crownfallRiverSurface={version:EALDHOLT_BANK_ART_VERSION,sourceMetres:true,photographicRgbRetained:true,
+-      earthMapsBorrowed:true,rockMapsBorrowed:!!rock,extraTextureBytes:0,grassFromSourcePalette:!grass?.albedo,grassMapsBorrowed:!!grass?.albedo,grassSource:grass?.albedo?'Poly Haven leafy_grass':null};
++    const mean=maps.meanLuminance??.06,margin=profile==='quest'?30:70,rock=options.rockMaps,grass=options.grassMaps;
++    if(woodlandGround){
++      // Waterline and outer-bend cut-bank sections of the actual channel (inlet flare excluded).
++      const sections=createEaldholtBankExposureSections(data.shape.channelSamples,64);
++      landMaterial.onBeforeCompile=shader=>patchEaldholtRiverSurface(shader,mean,edges.maxZ,margin,'attribute',{earthNormal:maps.normal,earthOrm:maps.orm,rock,waterHeight:data.shape.seaLevel,
++        woodland:{bank:{tileMetres:maps.tileMetres??2,targetLuminance:maps.targetLuminance!},meadow:{albedo:grass!.albedo,normal:grass!.normal,meanLuminance:grass!.meanLuminance??.25,targetLuminance:grass!.targetLuminance!,tileMetres:grass!.tileMetres},
++          sections,forest:forest&&{albedo:forest.albedo,meanLuminance:forest.meanLuminance??.05,targetLuminance:forest.targetLuminance!,tileMetres:forest.tileMetres},canopy:canopy??undefined}});
++      const mapContract=[!!maps.normal,!!maps.orm,!!rock?.albedo,!!rock?.normal,!!grass!.normal,!!forest].map(Number).join('');
++      landMaterial.customProgramCacheKey=()=>':ealdholt-coastal-valley-surface:'+artVersion+':'+mapContract+(grass!.cacheKey??EALDHOLT_WOODLAND_GROUND_CACHE_KEY)+':tiles-'+(maps.tileMetres??2)+'-'+(grass!.tileMetres??2)+'-'+(forest?.tileMetres??0)
++        +':targets-'+maps.targetLuminance+'-'+grass!.targetLuminance+'-'+(forest?.targetLuminance??0)+':sections-'+sections.count;
++      landMaterial.userData.crownfallRiverSurface={version:artVersion,sourceMetres:true,photographicRgbRetained:true,earthMapsBorrowed:true,earthSource:maps.source??null,rockMapsBorrowed:!!rock,extraTextureBytes:0,
++        grassFromSourcePalette:false,grassMapsBorrowed:true,grassSource:grass!.source??null,bankSections:sections.count,forestMapsBorrowed:!!forest,forestSource:forest?.source??null};
++    }else{
++      landMaterial.onBeforeCompile=shader=>patchEaldholtRiverSurface(shader,mean,edges.maxZ,margin,'attribute',{
++        earthNormal:maps.normal,earthOrm:maps.orm,rock,grass,waterHeight:data.shape.seaLevel,
++      });
++      const mapContract=[!!maps.normal,!!maps.orm,!!rock?.albedo,!!rock?.normal,!!rock?.orm,!!grass?.albedo,!!grass?.normal,!!grass?.orm].map(Number).join('');
++      landMaterial.customProgramCacheKey=()=>':ealdholt-coastal-valley-surface:'+EALDHOLT_BANK_ART_VERSION+':'+mapContract+(grass?.albedo?EALDHOLT_VALLEY_GRASS_CACHE_KEY:'');
++      landMaterial.userData.crownfallRiverSurface={version:EALDHOLT_BANK_ART_VERSION,sourceMetres:true,photographicRgbRetained:true,
++        earthMapsBorrowed:true,rockMapsBorrowed:!!rock,extraTextureBytes:0,grassFromSourcePalette:!grass?.albedo,grassMapsBorrowed:!!grass?.albedo,grassSource:grass?.albedo?'Poly Haven leafy_grass':null};
++    }
++  }
++  // Compute one tier channel into the current canopy texture; a tier with an already computed crown count copies it.
++  function fillTier(tier:EaldholtCanopyTier){
++    const state=canopyState,texture=canopy?.texture.value;if(!state||!texture||state.computed.has(tier))return null;
++    const counts=state.tiers??{low:state.crowns.length,medium:state.crowns.length,high:state.crowns.length},channel=EALDHOLT_CANOPY_TIERS.indexOf(tier),pixels=texture.image.data as Uint8Array;
++    const twin=[...state.computed].find(other=>counts[other]===counts[tier]);
++    if(twin){const from=EALDHOLT_CANOPY_TIERS.indexOf(twin);for(let i=channel;i<pixels.length;i+=4)pixels[i]=pixels[i-channel+from];state.computed.add(tier);texture.needsUpdate=true;return null;}
++    const field=createEaldholtCanopyCoverField(canopyBounds,state.crowns,canopySize,state.tiers,{frameExclusion:canopyExclusion,compute:[tier]});
++    if(field.width!==texture.image.width||field.height!==texture.image.height)throw Error('Canopy tier layout changed.');
++    for(let i=channel;i<pixels.length;i+=4)pixels[i]=field.data[i];state.computed.add(tier);texture.needsUpdate=true;return field.tiers;
+   }
+   const waterMaterial=new MeshPhysicalMaterial({name:'Ealdholt proposed regional river',color:new Color().setRGB(...WATER.linearBaseColor),metalness:0,roughness:WATER.roughness,ior:WATER.ior,specularIntensity:WATER.specularIntensity,envMapIntensity:EALDHOLT_REGIONAL_WATER_ENV_INTENSITY,envMap:options.environment??null});
+   const ripple={time:{value:0},metresPerWorldUnit:{value:1},worldToSource:{value:new Matrix4()},sourceToWorldRotation:{value:new Matrix4()}};
+@@ -62,8 +129,28 @@ export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtBo
+   const object=new Group();object.name='House Ealdholt Proposed Coastal Valley';object.add(land,water,sea);
+   object.userData.crownfallRiverValley={profile:options.profile??'desktop',georeferenced:false,sourceGeometryUntouched:true};
+   let disposed=false;
+-  return {object,triangles:data.triangles,drawCalls:3,bufferBytes:data.bufferBytes+shore.byteLength,bounds:data.bounds,sourceJoinVertices:data.sourceJoinVertices,viewpoint:createEaldholtCoastalInspectionView(data.shape),
++  return {object,triangles:data.triangles,drawCalls:3,bufferBytes:data.bufferBytes+shore.byteLength,bounds:data.bounds,sourceJoinVertices:data.sourceJoinVertices,viewpoint:createEaldholtCoastalInspectionView(data.shape),artVersion,
++    get canopyTextureBytes(){const image=canopy?.texture.value?.image;return image?image.width*image.height*4:0;},
++    applyCanopyCrowns(crowns,tiers,tier){
++      if(disposed||!canopy?.texture.value)return null;
++      if(crowns.length>EALDHOLT_CANOPY_MAX_CROWNS)throw RangeError('Too many canopy crowns.');
++      const wanted=tier??selectedTier,copy=crowns.map(c=>({minX:c.minX,maxX:c.maxX,minZ:c.minZ,maxZ:c.maxZ})),frozen=tiers&&{low:tiers.low,medium:tiers.medium,high:tiers.high};
++      const field=createEaldholtCanopyCoverField(canopyBounds,copy,canopySize,frozen,{frameExclusion:canopyExclusion,compute:[wanted]});
++      // The texture keeps size x size texels shaped to the frame; a new shape replaces the owned texture.
++      let texture=canopy.texture.value;
++      if(texture.image.width!==field.width||texture.image.height!==field.height){const next=canopyTexture(field.width,field.height);texture.dispose();canopy.texture.value=texture=next;}
++      (texture.image.data as Uint8Array).set(field.data);texture.needsUpdate=true;canopy.frame.value.fromArray(field.frame);
++      canopyState={crowns:copy,tiers:frozen,computed:new Set(field.computed)};
++      return field.tiers;
++    },
++    setCanopyQuality(tier,qualityOptions){
++      if(disposed||!canopy)return false;
++      const selector=ealdholtCanopyTierSelector(tier);selectedTier=tier;
++      canopy.shade.value=qualityOptions?.shadowMaps===false?EALDHOLT_WOODLAND_FLOOR.shade:0;
++      try{fillTier(tier);}catch(error){console.warn(`Ealdholt woodland floor canopy kept its previous tier: ${error instanceof Error?error.message:String(error)}`);return false;}
++      canopy.select.value.fromArray(selector);return true;
++    },
+     update(elapsedSeconds,animated){if(!disposed&&animated&&Number.isFinite(elapsedSeconds))ripple.time.value=Math.max(0,elapsedSeconds);},
+-    dispose(){if(disposed)return;disposed=true;object.removeFromParent();object.clear();landGeometry.dispose();waterGeometry.dispose();seaGeometry.dispose();landMaterial.dispose();waterMaterial.dispose();},
++    dispose(){if(disposed)return;disposed=true;object.removeFromParent();object.clear();landGeometry.dispose();waterGeometry.dispose();seaGeometry.dispose();landMaterial.dispose();waterMaterial.dispose();canopy?.texture.value?.dispose();canopyState=null;},
+   };
+ }
+diff --git a/main-game-vr/src/legacy/aethelgard/river-valley.test.ts b/main-game-vr/src/legacy/aethelgard/river-valley.test.ts
+index c8394fe..32b5f2b 100644
+--- a/main-game-vr/src/legacy/aethelgard/river-valley.test.ts
++++ b/main-game-vr/src/legacy/aethelgard/river-valley.test.ts
+@@ -1,7 +1,8 @@
+ import assert from 'node:assert/strict';
+ import test from 'node:test';
+ import { Box3, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, ShaderLib, Texture } from '@iwsdk/core';
+-import { createEaldholtRiverValley, EALDHOLT_BANK_ART_VERSION } from './river-valley';
++import { createEaldholtRiverValley, EALDHOLT_BANK_ART_VERSION, fillEaldholtValleyCanopy } from './river-valley';
++import { EALDHOLT_WOODLAND_BANK_ART_VERSION, EALDHOLT_WOODLAND_FLOOR } from '../../../../shared/legacy/aethelgard/environment/woodland-ground';
+ 
+ test('river adapter ignores display-root scale, includes actual bounds and disposes only owned state',()=>{
+   const root=new Group();root.scale.setScalar(.02);root.position.set(2,3,-4);root.rotation.y=.4;
+@@ -57,3 +58,71 @@ test('grass option is borrowed only by outside land and preserves source geometr
+  for(let i=0;i<3;i++)assert.deepEqual(Array.from((handle.object.children[i]as Mesh).geometry.getAttribute('position').array),Array.from((baseline.object.children[i]as Mesh).geometry.getAttribute('position').array));assert.equal((handle.object.children[1]as Mesh).material instanceof MeshPhysicalMaterial,true);
+  assert.deepEqual(maps.map(t=>({source:t.source,sourceVersion:t.source.version,version:t.version,flipY:t.flipY})),before);handle.dispose();baseline.dispose();assert.equal(disposed,0);earth.albedo.dispose();for(const texture of maps)texture.dispose();geometry.dispose();sourceMaterial.dispose();
+ });
++
++function woodlandFixture(){
++ const root=new Group(),geometry=new PlaneGeometry(20,20,4,4);geometry.rotateX(-Math.PI/2);const sourceMaterial=new MeshStandardMaterial(),source=new Mesh(geometry,sourceMaterial);source.name='LandscapeComponent_0';root.add(source);
++ const bank={albedo:new Texture(),normal:new Texture(),orm:new Texture(),meanLuminance:.082,source:'Poly Haven brown_mud_rocks_01',cacheKey:':polyhaven-woodland-ground-v2:bank',tileMetres:1.3,targetLuminance:.06};
++ const meadow={albedo:new Texture(),normal:new Texture(),meanLuminance:.248,source:'Poly Haven forrest_ground_01',cacheKey:':polyhaven-woodland-ground-v2:meadow',tileMetres:2,targetLuminance:.07};
++ const forest={albedo:new Texture(),meanLuminance:.05,source:'Poly Haven forest_leaves_03',cacheKey:':polyhaven-woodland-ground-v2:woodland',tileMetres:2.3,targetLuminance:.055};
++ const release=()=>{for(const texture of [bank.albedo,bank.normal,bank.orm,meadow.albedo,meadow.normal,forest.albedo])texture.dispose();geometry.dispose();sourceMaterial.dispose();};
++ return{root,bank,meadow,forest,release};
++}
++function compiled(handle:ReturnType<typeof createEaldholtRiverValley>){
++ const material=(handle.object.children[0]as Mesh).material as MeshStandardMaterial,shader={uniforms:{}as Record<string,{value:unknown}>,vertexShader:ShaderLib.standard.vertexShader,fragmentShader:ShaderLib.standard.fragmentShader};
++ material.onBeforeCompile(shader as never,null as never);return{material,shader};
++}
++
++test('meadow and bank load as one unit: both select the woodland blend and art version; a meadow without the bank keeps the earlier material',()=>{
++ const {root,bank,meadow,release}=woodlandFixture();
++ const handle=createEaldholtRiverValley(root,bank,{profile:'quest',grassMaps:meadow}),{material,shader}=compiled(handle);
++ assert.equal(handle.artVersion,EALDHOLT_WOODLAND_BANK_ART_VERSION);assert.match(shader.fragmentShader,/CROWNFALL_WOODLAND_VALLEY_SURFACE/);
++ assert.equal(material.map,bank.albedo);assert.equal(shader.uniforms.uEaldholtValleyGrassAlbedo.value,meadow.albedo);assert.equal(shader.uniforms.uEaldholtValleyGrassOrm,undefined);
++ assert.equal((shader.uniforms.uEaldholtValleyBank.value as Float32Array).length,64*4);assert.equal(shader.uniforms.uEaldholtValleyCanopy,undefined);
++ const key=material.customProgramCacheKey();for(const part of [EALDHOLT_WOODLAND_BANK_ART_VERSION,':polyhaven-woodland-ground-v2:meadow',':tiles-1.3-2-0',':targets-0.06-0.07-0',':sections-64'])assert.ok(key.includes(part),part);
++ assert.equal(material.userData.crownfallRiverSurface.earthSource,'Poly Haven brown_mud_rocks_01');assert.equal(material.userData.crownfallRiverSurface.bankSections,64);
++ assert.equal(handle.canopyTextureBytes,0);assert.equal(handle.applyCanopyCrowns([]),null);assert.equal(handle.setCanopyQuality('low'),false);handle.dispose();
++ // The leafy fallback passes a borrowed earth without targets: byte-for-byte the earlier material.
++ const leafy={albedo:new Texture(),normal:new Texture(),orm:new Texture(),meanLuminance:.244},earth={albedo:new Texture(),meanLuminance:.053};
++ const fallback=createEaldholtRiverValley(root,earth,{profile:'quest',grassMaps:leafy,forestMaps:woodlandFixture().forest}),plain=compiled(fallback);
++ assert.equal(fallback.artVersion,EALDHOLT_BANK_ART_VERSION);assert.doesNotMatch(plain.shader.fragmentShader,/CROWNFALL_WOODLAND_VALLEY_SURFACE/);assert.match(plain.shader.fragmentShader,/ealdholtWeights/);
++ assert.equal(fallback.canopyTextureBytes,0,'no floor without the woodland ground set');fallback.dispose();
++ const mixed=createEaldholtRiverValley(root,earth,{profile:'quest',grassMaps:meadow});assert.equal(mixed.artVersion,EALDHOLT_BANK_ART_VERSION);mixed.dispose();
++ for(const texture of [leafy.albedo,leafy.normal,leafy.orm,earth.albedo])texture.dispose();release();
++});
++
++test('woodland floor: owned canopy uniforms, frame-shaped texture with fine texels, lazy tiers, unshadowed shade, refused refill keeps the field, disposal releases',()=>{
++ const {root,bank,meadow,forest,release}=woodlandFixture();
++ let borrowed=0;forest.albedo.addEventListener('dispose',()=>borrowed++);
++ const handle=createEaldholtRiverValley(root,bank,{profile:'quest',grassMaps:meadow,forestMaps:forest}),{material,shader}=compiled(handle);
++ const canopy=shader.uniforms.uEaldholtValleyCanopy as {value:Texture&{image:{data:Uint8Array;width:number;height:number}}},select=shader.uniforms.uEaldholtValleyCanopySelect as {value:{toArray():number[]}};
++ const shade=shader.uniforms.uEaldholtValleyCanopyShade as {value:number},frame=shader.uniforms.uEaldholtValleyCanopyFrame as {value:{toArray():number[]}};
++ assert.equal(handle.canopyTextureBytes,128*128*4);assert.ok(canopy.value.image.data.every(value=>value===0));assert.ok(material.customProgramCacheKey().includes(':tiles-1.3-2-2.3'));
++ // A belt along both banks of the river, south of the source envelope.
++ // Plus one source-belt crown inside the envelope (centre 0,0), which counts for density but never frames the texture.
++ const crowns=[...[-36,-24,-12,0,12,24].flatMap(x=>[{minX:x-3.5,maxX:x+3.5,minZ:16.5,maxZ:23.5},{minX:x+2.5,maxX:x+9.5,minZ:33.5,maxZ:40.5}]),{minX:-4,maxX:4,minZ:-4,maxZ:4}];
++ const first=canopy.value,program=material.customProgramCacheKey(),tiers={low:4,medium:8,high:13};
++ const stats=handle.applyCanopyCrowns(crowns,tiers,'high')!;assert.equal(stats.high!.crowns,13);assert.equal(stats.low,undefined,'only the selected tier is computed at load');
++ const texture=canopy.value,[x0,z0,sx,sz]=frame.value.toArray();
++ void first;assert.equal(texture.image.width*texture.image.height,128*128);assert.equal(handle.canopyTextureBytes,128*128*4);
++ assert.ok(1/sx/texture.image.width<=1.5&&1/sz/texture.image.height<=1.5,`texels ${1/sx/texture.image.width} x ${1/sz/texture.image.height} m`);assert.ok(z0>0,`source-envelope crowns never frame the texture (frame z ${z0})`);
++ const channel=(c:number)=>{let n=0;for(let i=c;i<texture.image.data.length;i+=4)if(texture.image.data[i]>0)n++;return n;};
++ assert.ok(channel(2)>0&&channel(0)===0&&channel(1)===0);assert.deepEqual(select.value.toArray(),[0,0,1,0]);assert.equal(shade.value,0);
++ assert.equal(handle.setCanopyQuality('low',{shadowMaps:false}),true);assert.ok(channel(0)>0&&channel(0)<channel(2),'the low tier fills on first selection and covers fewer crowns');
++ assert.deepEqual(select.value.toArray(),[1,0,0,0]);assert.equal(shade.value,EALDHOLT_WOODLAND_FLOOR.shade);assert.equal(material.customProgramCacheKey(),program);
++ assert.equal(handle.setCanopyQuality('medium',{shadowMaps:true}),true);assert.equal(shade.value,0);assert.ok(channel(1)>=channel(0));void x0;
++ assert.throws(()=>handle.applyCanopyCrowns(crowns,{low:3,medium:2,high:1}),/prefixes/);assert.ok(channel(2)>0,'a refused refill keeps the previous field');
++ assert.throws(()=>handle.applyCanopyCrowns(Array.from({length:513},()=>crowns[0])),/Too many/);
++ let owned=0;texture.addEventListener('dispose',()=>owned++);handle.dispose();handle.dispose();assert.equal(owned,1);assert.equal(borrowed,0);
++ assert.equal(handle.applyCanopyCrowns([]),null);assert.equal(handle.setCanopyQuality('high'),false);release();
++});
++
++test('caller guard: a failed or absent canopy fill reports fallback with its reason, keeps zero cover and warns once; a valid fill reports ready',t=>{
++ const warnings:string[]=[];t.mock.method(console,'warn',(message:string)=>{warnings.push(message);});
++ assert.deepEqual(fillEaldholtValleyCanopy({applyCanopyCrowns(){throw Error('Too many canopy crowns.');}},[]),{status:'fallback',reason:'Too many canopy crowns.'});assert.equal(warnings.length,1);
++ assert.deepEqual(fillEaldholtValleyCanopy({applyCanopyCrowns(){return null;}},[]),{status:'fallback',reason:'no woodland floor maps'});assert.equal(warnings.length,1);
++ const {root,bank,meadow,forest,release}=woodlandFixture(),handle=createEaldholtRiverValley(root,bank,{profile:'quest',grassMaps:meadow,forestMaps:forest}),{shader}=compiled(handle);
++ const canopy=shader.uniforms.uEaldholtValleyCanopy as {value:{image:{data:Uint8Array}}};
++ assert.equal(fillEaldholtValleyCanopy(handle,[{minX:0,maxX:500,minZ:0,maxZ:1}]).status,'fallback');assert.ok(canopy.value.image.data.every(value=>value===0));assert.equal(warnings.length,2);
++ assert.deepEqual(fillEaldholtValleyCanopy(handle,[{minX:-4,maxX:4,minZ:16,maxZ:24}],undefined,'low'),{status:'ready',reason:null});assert.ok(canopy.value.image.data.some(value=>value>0));
++ handle.dispose();release();
++});
+diff --git a/main-game-vr/src/legacy/aethelgard/river-valley.ts b/main-game-vr/src/legacy/aethelgard/river-valley.ts
+index 97a191d..729ded6 100644
+--- a/main-game-vr/src/legacy/aethelgard/river-valley.ts
++++ b/main-game-vr/src/legacy/aethelgard/river-valley.ts
+@@ -1,4 +1,4 @@
+-import { BufferAttribute, BufferGeometry, Color, Group, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Vector3, type Object3D, type Texture } from '@iwsdk/core';
++import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, Group, LinearFilter, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, NoColorSpace, RGBAFormat, UnsignedByteType, Vector3, Vector4, type Object3D, type Texture } from '@iwsdk/core';
+ import { collectEaldholtTerrainEdges, type EaldholtValleyMesh } from '../../../../shared/legacy/aethelgard/environment/river-valley';
+ import { createEaldholtCoastalValleyBuffers, createEaldholtCoastalInspectionView, type EaldholtCoastalInspectionView } from '../../../../shared/legacy/aethelgard/environment/coastal-valley';
+ import { EALDHOLT_WATER_LOOK as WATER, EALDHOLT_REGIONAL_WATER_ENV_INTENSITY } from '../../../../shared/legacy/aethelgard/environment/water-look';
+@@ -6,20 +6,51 @@ import { patchEaldholtWaterRipples } from '../../../../shared/legacy/aethelgard/
+ import { patchEaldholtRiverSurface, EALDHOLT_BANK_ART_VERSION, EALDHOLT_VALLEY_GRASS_CACHE_KEY } from '../../../../shared/legacy/aethelgard/environment/river-surface';
+ export { EALDHOLT_BANK_ART_VERSION } from '../../../../shared/legacy/aethelgard/environment/river-surface';
+ import { createEaldholtCoastalWaterShoreAttributes, patchEaldholtWaterShoreColor, EALDHOLT_WATER_SHORE_ATTRIBUTES, EALDHOLT_WATER_SHORE_CACHE_KEY } from '../../../../shared/legacy/aethelgard/environment/water-shore-color';
++import { createEaldholtBankExposureSections, createEaldholtCanopyCoverField, ealdholtCanopyTierSelector, EALDHOLT_CANOPY_MAX_CROWNS, EALDHOLT_CANOPY_TIERS, EALDHOLT_WOODLAND_BANK_ART_VERSION,
++  EALDHOLT_WOODLAND_FLOOR, EALDHOLT_WOODLAND_GROUND_CACHE_KEY, type EaldholtCanopyCrown, type EaldholtCanopyTier, type EaldholtCanopyTierCounts, type EaldholtCanopyTierStats } from '../../../../shared/legacy/aethelgard/environment/woodland-ground';
+ import type { EaldholtBorrowedSurfaceMaps } from './ground-albedo-detail';
+ 
+ export interface EaldholtRiverValley {
+   readonly object:Object3D;readonly triangles:number;readonly drawCalls:3;readonly bufferBytes:number;
+   readonly bounds:{min:readonly[number,number,number];max:readonly[number,number,number]};
+   readonly sourceJoinVertices:number;readonly viewpoint:EaldholtCoastalInspectionView;
++  /** EALDHOLT_WOODLAND_BANK_ART_VERSION with the woodland ground set, else EALDHOLT_BANK_ART_VERSION. */
++  readonly artVersion:string;
++  /** Owned RGBA canopy texture bytes (zero without woodland floor maps). */
++  readonly canopyTextureBytes:number;
++  /** Fill the owned canopy from woodland footprints in valley-local metres (the bank
++   * landform's complete HIGH protectedFootprints, in instance order) with the foliage tier
++   * prefixes (river woodland crownfallFoliageDensity.counts). Computes `tier` (default:
++   * the selected one) now; other tiers fill when first selected. Null without floor maps.
++   * Throws on invalid input and keeps the previous field. */
++  applyCanopyCrowns(crowns:readonly EaldholtCanopyCrown[],tiers?:EaldholtCanopyTierCounts,tier?:EaldholtCanopyTier):Readonly<Partial<Record<EaldholtCanopyTier,EaldholtCanopyTierStats>>>|null;
++  /** Select the active foliage tier's canopy (filling it on first use) and whether shadow
++   * maps shade the ground; without them the crowns' shade is approximated. Uniforms only. */
++  setCanopyQuality(tier:EaldholtCanopyTier,options?:{readonly shadowMaps?:boolean}):boolean;
+   update(elapsedSeconds:number,animated:boolean):void;dispose():void;
+ }
+ 
++/** Caller guard for the woodland floor: fills the canopy from complete HIGH footprints and
++ * the woodland's tier prefixes. Any failure (or a valley without floor maps) keeps zero
++ * cover, so the meadow continues under the trees; the reason is returned and logged once. */
++export function fillEaldholtValleyCanopy(valley:Pick<EaldholtRiverValley,'applyCanopyCrowns'>,crowns:readonly EaldholtCanopyCrown[],tiers?:EaldholtCanopyTierCounts,tier?:EaldholtCanopyTier):{readonly status:'ready'|'fallback';readonly reason:string|null}{
++  try{
++    if(valley.applyCanopyCrowns(crowns,tiers,tier))return{status:'ready',reason:null};
++    return{status:'fallback',reason:'no woodland floor maps'};
++  }catch(error){
++    const reason=error instanceof Error?error.message:String(error);
++    console.warn(`Ealdholt woodland floor canopy kept zero cover: ${reason}`);
++    return{status:'fallback',reason};
++  }
++}
++
+ /** Original outside-only landscape proposal. Add object to privateModel BEFORE
+  * composite framing/comfort bounds. It is real terrain, never a bounds exclusion.
+  * Surface maps are borrowed: dispose this handle before the ground-map owner.
+  * The model root's miniature/display scale is ignored during source-edge intake. */
+-export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtBorrowedSurfaceMaps,options:{profile?:'desktop'|'quest';environment?:Texture|null;rockMaps?:EaldholtBorrowedSurfaceMaps;grassMaps?:EaldholtBorrowedSurfaceMaps}={}):EaldholtRiverValley {
++/** Optional provenance and targets a woodland ground loader attaches to borrowed maps. */
++export type EaldholtValleySurfaceMaps = EaldholtBorrowedSurfaceMaps & { readonly source?: string; readonly cacheKey?: string; readonly tileMetres?: number; readonly targetLuminance?: number };
++export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtValleySurfaceMaps,options:{profile?:'desktop'|'quest';environment?:Texture|null;rockMaps?:EaldholtBorrowedSurfaceMaps;grassMaps?:EaldholtValleySurfaceMaps;forestMaps?:EaldholtValleySurfaceMaps}={}):EaldholtRiverValley {
+   privateModel.updateWorldMatrix(true,true);
+   const inverse=new Matrix4().copy(privateModel.matrixWorld).invert(),point=new Vector3();
+   const terrain:{mesh:Mesh;frame:Matrix4}[]=[];
+@@ -39,15 +70,51 @@ export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtBo
+   const landMaterial=new MeshStandardMaterial({name:'Ealdholt proposed valley earth',vertexColors:true,color:0xffffff,roughness:.94,metalness:0,
+     map:maps?.albedo??null,normalMap:maps?.normal??null,roughnessMap:maps?.orm??null,metalnessMap:null,aoMap:maps?.orm??null,aoMapIntensity:.8});
+   landMaterial.normalScale.set(.25,.25);
++  const profile=options.profile??'quest',canopySize=profile==='quest'?128:256;
++  // The woodland ground set is one unit: meadow and bank both carry targets, else the borrowed path runs unchanged.
++  const woodlandGround=!!(maps?.albedo&&maps.targetLuminance!==undefined&&options.grassMaps?.albedo&&options.grassMaps.targetLuminance!==undefined);
++  const forest=woodlandGround&&options.forestMaps?.albedo&&options.forestMaps.targetLuminance!==undefined?options.forestMaps:undefined;
++  // Owned canopy uniforms (RGBA = low/medium/high tier); the texture is reshaped to its frame at the first fill.
++  const canopy=forest?{texture:{value:null as DataTexture|null},frame:{value:new Vector4(0,0,1,1)},select:{value:new Vector4(...ealdholtCanopyTierSelector('high'))},shade:{value:0}}:null;
++  const canopyBounds={minX:data.bounds.min[0],maxX:data.bounds.max[0],minZ:data.bounds.min[2],maxZ:data.bounds.max[2]};
++  const canopyExclusion={minX:edges.minX,maxX:edges.maxX,minZ:edges.minZ,maxZ:edges.maxZ};
++  const canopyTexture=(width:number,height:number)=>{const texture=new DataTexture(new Uint8Array(width*height*4),width,height,RGBAFormat,UnsignedByteType);texture.name='Ealdholt valley canopy cover (low/medium/high)';
++    texture.colorSpace=NoColorSpace;texture.wrapS=texture.wrapT=ClampToEdgeWrapping;texture.magFilter=texture.minFilter=LinearFilter;texture.generateMipmaps=false;texture.flipY=false;texture.needsUpdate=true;return texture;};
++  if(canopy)canopy.texture.value=canopyTexture(canopySize,canopySize);
++  let canopyState:{crowns:readonly EaldholtCanopyCrown[];tiers?:EaldholtCanopyTierCounts;computed:Set<EaldholtCanopyTier>}|null=null,selectedTier:EaldholtCanopyTier='high';
++  const artVersion=woodlandGround?EALDHOLT_WOODLAND_BANK_ART_VERSION:EALDHOLT_BANK_ART_VERSION;
+   if (maps?.albedo) {
+-    const mean=maps.meanLuminance??.06,margin=options.profile==='quest'?30:70,rock=options.rockMaps,grass=options.grassMaps;
+-    landMaterial.onBeforeCompile=shader=>patchEaldholtRiverSurface(shader,mean,edges.maxZ,margin,'attribute',{
+-      earthNormal:maps.normal,earthOrm:maps.orm,rock,grass,waterHeight:data.shape.seaLevel,
+-    });
+-    const mapContract=[!!maps.normal,!!maps.orm,!!rock?.albedo,!!rock?.normal,!!rock?.orm,!!grass?.albedo,!!grass?.normal,!!grass?.orm].map(Number).join('');
+-    landMaterial.customProgramCacheKey=()=>':ealdholt-coastal-valley-surface:'+EALDHOLT_BANK_ART_VERSION+':'+mapContract+(grass?.albedo?EALDHOLT_VALLEY_GRASS_CACHE_KEY:'');
+-    landMaterial.userData.crownfallRiverSurface={version:EALDHOLT_BANK_ART_VERSION,sourceMetres:true,photographicRgbRetained:true,
+-      earthMapsBorrowed:true,rockMapsBorrowed:!!rock,extraTextureBytes:0,grassFromSourcePalette:!grass?.albedo,grassMapsBorrowed:!!grass?.albedo,grassSource:grass?.albedo?'Poly Haven leafy_grass':null};
++    const mean=maps.meanLuminance??.06,margin=profile==='quest'?30:70,rock=options.rockMaps,grass=options.grassMaps;
++    if(woodlandGround){
++      // Waterline and outer-bend cut-bank sections of the actual channel (inlet flare excluded).
++      const sections=createEaldholtBankExposureSections(data.shape.channelSamples,64);
++      landMaterial.onBeforeCompile=shader=>patchEaldholtRiverSurface(shader,mean,edges.maxZ,margin,'attribute',{earthNormal:maps.normal,earthOrm:maps.orm,rock,waterHeight:data.shape.seaLevel,
++        woodland:{bank:{tileMetres:maps.tileMetres??2,targetLuminance:maps.targetLuminance!},meadow:{albedo:grass!.albedo,normal:grass!.normal,meanLuminance:grass!.meanLuminance??.25,targetLuminance:grass!.targetLuminance!,tileMetres:grass!.tileMetres},
++          sections,forest:forest&&{albedo:forest.albedo,meanLuminance:forest.meanLuminance??.05,targetLuminance:forest.targetLuminance!,tileMetres:forest.tileMetres},canopy:canopy??undefined}});
++      const mapContract=[!!maps.normal,!!maps.orm,!!rock?.albedo,!!rock?.normal,!!grass!.normal,!!forest].map(Number).join('');
++      landMaterial.customProgramCacheKey=()=>':ealdholt-coastal-valley-surface:'+artVersion+':'+mapContract+(grass!.cacheKey??EALDHOLT_WOODLAND_GROUND_CACHE_KEY)+':tiles-'+(maps.tileMetres??2)+'-'+(grass!.tileMetres??2)+'-'+(forest?.tileMetres??0)
++        +':targets-'+maps.targetLuminance+'-'+grass!.targetLuminance+'-'+(forest?.targetLuminance??0)+':sections-'+sections.count;
++      landMaterial.userData.crownfallRiverSurface={version:artVersion,sourceMetres:true,photographicRgbRetained:true,earthMapsBorrowed:true,earthSource:maps.source??null,rockMapsBorrowed:!!rock,extraTextureBytes:0,
++        grassFromSourcePalette:false,grassMapsBorrowed:true,grassSource:grass!.source??null,bankSections:sections.count,forestMapsBorrowed:!!forest,forestSource:forest?.source??null};
++    }else{
++      landMaterial.onBeforeCompile=shader=>patchEaldholtRiverSurface(shader,mean,edges.maxZ,margin,'attribute',{
++        earthNormal:maps.normal,earthOrm:maps.orm,rock,grass,waterHeight:data.shape.seaLevel,
++      });
++      const mapContract=[!!maps.normal,!!maps.orm,!!rock?.albedo,!!rock?.normal,!!rock?.orm,!!grass?.albedo,!!grass?.normal,!!grass?.orm].map(Number).join('');
++      landMaterial.customProgramCacheKey=()=>':ealdholt-coastal-valley-surface:'+EALDHOLT_BANK_ART_VERSION+':'+mapContract+(grass?.albedo?EALDHOLT_VALLEY_GRASS_CACHE_KEY:'');
++      landMaterial.userData.crownfallRiverSurface={version:EALDHOLT_BANK_ART_VERSION,sourceMetres:true,photographicRgbRetained:true,
++        earthMapsBorrowed:true,rockMapsBorrowed:!!rock,extraTextureBytes:0,grassFromSourcePalette:!grass?.albedo,grassMapsBorrowed:!!grass?.albedo,grassSource:grass?.albedo?'Poly Haven leafy_grass':null};
++    }
++  }
++  // Compute one tier channel into the current canopy texture; a tier with an already computed crown count copies it.
++  function fillTier(tier:EaldholtCanopyTier){
++    const state=canopyState,texture=canopy?.texture.value;if(!state||!texture||state.computed.has(tier))return null;
++    const counts=state.tiers??{low:state.crowns.length,medium:state.crowns.length,high:state.crowns.length},channel=EALDHOLT_CANOPY_TIERS.indexOf(tier),pixels=texture.image.data as Uint8Array;
++    const twin=[...state.computed].find(other=>counts[other]===counts[tier]);
++    if(twin){const from=EALDHOLT_CANOPY_TIERS.indexOf(twin);for(let i=channel;i<pixels.length;i+=4)pixels[i]=pixels[i-channel+from];state.computed.add(tier);texture.needsUpdate=true;return null;}
++    const field=createEaldholtCanopyCoverField(canopyBounds,state.crowns,canopySize,state.tiers,{frameExclusion:canopyExclusion,compute:[tier]});
++    if(field.width!==texture.image.width||field.height!==texture.image.height)throw Error('Canopy tier layout changed.');
++    for(let i=channel;i<pixels.length;i+=4)pixels[i]=field.data[i];state.computed.add(tier);texture.needsUpdate=true;return field.tiers;
+   }
+   const waterMaterial=new MeshPhysicalMaterial({name:'Ealdholt proposed regional river',color:new Color().setRGB(...WATER.linearBaseColor),metalness:0,roughness:WATER.roughness,ior:WATER.ior,specularIntensity:WATER.specularIntensity,envMapIntensity:EALDHOLT_REGIONAL_WATER_ENV_INTENSITY,envMap:options.environment??null});
+   const ripple={time:{value:0},metresPerWorldUnit:{value:1},worldToSource:{value:new Matrix4()},sourceToWorldRotation:{value:new Matrix4()}};
+@@ -62,8 +129,28 @@ export function createEaldholtRiverValley(privateModel:Object3D,maps?:EaldholtBo
+   const object=new Group();object.name='House Ealdholt Proposed Coastal Valley';object.add(land,water,sea);
+   object.userData.crownfallRiverValley={profile:options.profile??'quest',georeferenced:false,sourceGeometryUntouched:true};
+   let disposed=false;
+-  return {object,triangles:data.triangles,drawCalls:3,bufferBytes:data.bufferBytes+shore.byteLength,bounds:data.bounds,sourceJoinVertices:data.sourceJoinVertices,viewpoint:createEaldholtCoastalInspectionView(data.shape),
++  return {object,triangles:data.triangles,drawCalls:3,bufferBytes:data.bufferBytes+shore.byteLength,bounds:data.bounds,sourceJoinVertices:data.sourceJoinVertices,viewpoint:createEaldholtCoastalInspectionView(data.shape),artVersion,
++    get canopyTextureBytes(){const image=canopy?.texture.value?.image;return image?image.width*image.height*4:0;},
++    applyCanopyCrowns(crowns,tiers,tier){
++      if(disposed||!canopy?.texture.value)return null;
++      if(crowns.length>EALDHOLT_CANOPY_MAX_CROWNS)throw RangeError('Too many canopy crowns.');
++      const wanted=tier??selectedTier,copy=crowns.map(c=>({minX:c.minX,maxX:c.maxX,minZ:c.minZ,maxZ:c.maxZ})),frozen=tiers&&{low:tiers.low,medium:tiers.medium,high:tiers.high};
++      const field=createEaldholtCanopyCoverField(canopyBounds,copy,canopySize,frozen,{frameExclusion:canopyExclusion,compute:[wanted]});
++      // The texture keeps size x size texels shaped to the frame; a new shape replaces the owned texture.
++      let texture=canopy.texture.value;
++      if(texture.image.width!==field.width||texture.image.height!==field.height){const next=canopyTexture(field.width,field.height);texture.dispose();canopy.texture.value=texture=next;}
++      (texture.image.data as Uint8Array).set(field.data);texture.needsUpdate=true;canopy.frame.value.fromArray(field.frame);
++      canopyState={crowns:copy,tiers:frozen,computed:new Set(field.computed)};
++      return field.tiers;
++    },
++    setCanopyQuality(tier,qualityOptions){
++      if(disposed||!canopy)return false;
++      const selector=ealdholtCanopyTierSelector(tier);selectedTier=tier;
++      canopy.shade.value=qualityOptions?.shadowMaps===false?EALDHOLT_WOODLAND_FLOOR.shade:0;
++      try{fillTier(tier);}catch(error){console.warn(`Ealdholt woodland floor canopy kept its previous tier: ${error instanceof Error?error.message:String(error)}`);return false;}
++      canopy.select.value.fromArray(selector);return true;
++    },
+     update(elapsedSeconds,animated){if(!disposed&&animated&&Number.isFinite(elapsedSeconds))ripple.time.value=Math.max(0,elapsedSeconds);},
+-    dispose(){if(disposed)return;disposed=true;object.removeFromParent();object.clear();landGeometry.dispose();waterGeometry.dispose();seaGeometry.dispose();landMaterial.dispose();waterMaterial.dispose();},
++    dispose(){if(disposed)return;disposed=true;object.removeFromParent();object.clear();landGeometry.dispose();waterGeometry.dispose();seaGeometry.dispose();landMaterial.dispose();waterMaterial.dispose();canopy?.texture.value?.dispose();canopyState=null;},
+   };
+ }
+diff --git a/shared/legacy/aethelgard/environment/pond-probe-config.ts b/shared/legacy/aethelgard/environment/pond-probe-config.ts
+index 6d9b10b..16625ba 100644
+--- a/shared/legacy/aethelgard/environment/pond-probe-config.ts
++++ b/shared/legacy/aethelgard/environment/pond-probe-config.ts
+@@ -61,7 +61,9 @@ export async function loadEaldholtPondProbeIdentity(config: EaldholtPondProbeRun
+   if (data.format !== 'radiance-rgbe' || data.width !== size.width || data.height !== size.height || data.cubeFaceSize !== size.cubeFaceSize) {
+     throw Error('Private pond probe metadata has the wrong profile dimensions or radiance format.');
+   }
+-  // Copy only the audited identity, not unrelated metadata/source positions.
++  // Copy only the audited identity, not unrelated metadata/source positions. The optional valley art
++  // version lets callers warn when the probe still reflects an older outer-valley ground.
++  const valleyArtVersion = typeof data.valleyArtVersion === 'string' && data.valleyArtVersion.length <= 160 && !/[\u0000-\u001f\u007f]/.test(data.valleyArtVersion) ? data.valleyArtVersion : undefined;
+   return Object.freeze({ version: 1, profile: config.profile, modelSha256: config.modelSha256,
+-    lightingVersion: config.lightingVersion, sourceAxes: true, neutralFillAlreadyBaked: true, realtime: false });
++    lightingVersion: config.lightingVersion, sourceAxes: true, neutralFillAlreadyBaked: true, realtime: false, ...(valleyArtVersion ? { valleyArtVersion } : {}) });
+ }
+diff --git a/shared/legacy/aethelgard/environment/pond-probe.ts b/shared/legacy/aethelgard/environment/pond-probe.ts
+index 3fce52b..61266ee 100644
+--- a/shared/legacy/aethelgard/environment/pond-probe.ts
++++ b/shared/legacy/aethelgard/environment/pond-probe.ts
+@@ -21,6 +21,9 @@ export interface EaldholtPondProbeIdentity {
+   readonly sourceAxes: true;
+   readonly neutralFillAlreadyBaked: true;
+   readonly realtime: false;
++  /** Valley art version recorded at authoring time (EALDHOLT_BANK_ART_VERSION); absent in older probes.
++   * Not part of the identity check: a stale value is reported, never refused. */
++  readonly valleyArtVersion?: string;
+ }
+ 
+ export function validateEaldholtPondProbeIdentity(identity: EaldholtPondProbeIdentity,
+diff --git a/shared/legacy/aethelgard/environment/river-surface.ts b/shared/legacy/aethelgard/environment/river-surface.ts
+index b4d1c37..32070a0 100644
+--- a/shared/legacy/aethelgard/environment/river-surface.ts
++++ b/shared/legacy/aethelgard/environment/river-surface.ts
+@@ -1,14 +1,22 @@
+ /** Outside-valley PBR material only. Source village maps, geometry, palette
+  * attributes and placements remain borrowed and unchanged. */
+ import { EALDHOLT_VALLEY_GRASS_CACHE_KEY } from './grass-maps';
++import { patchEaldholtWoodlandValleySurface, type EaldholtWoodlandValleyOptions } from './woodland-ground';
++/** Art version of the borrowed leafy_grass/stony_dirt_path valley (unchanged); the
++ * woodland ground set reports EALDHOLT_WOODLAND_BANK_ART_VERSION instead. */
+ export const EALDHOLT_BANK_ART_VERSION = 'grounded-bank-earth-grass-rock-v2';
+ export { EALDHOLT_VALLEY_GRASS_CACHE_KEY } from './grass-maps';
++export { EALDHOLT_WOODLAND_BANK_ART_VERSION } from './woodland-ground';
+ export interface EaldholtRiverSurfaceShader { uniforms:Record<string,{value:unknown}>;vertexShader:string;fragmentShader:string }
+ export interface EaldholtRiverSurfaceOptions {
+   readonly earthNormal?:unknown;readonly earthOrm?:unknown;
+   readonly rock?:{readonly albedo:unknown;readonly normal?:unknown;readonly orm?:unknown;readonly meanLuminance?:number};
+   readonly grass?:{readonly albedo:unknown;readonly normal?:unknown;readonly orm?:unknown;readonly meanLuminance?:number};
+   readonly waterHeight?:number;
++  /** The woodland ground set (meadow sward, bank soil in the `map` slot, optional woodland
++   * floor): a separate blend (woodland-ground.ts). Without it the borrowed
++   * leafy_grass/stony_dirt_path path below is byte-for-byte the previous material. */
++  readonly woodland?:EaldholtWoodlandValleyOptions;
+ }
+ const clamp=(value:number)=>Math.max(0,Math.min(1,value));
+ const smooth=(low:number,high:number,value:number)=>{const t=clamp((value-low)/(high-low));return t*t*(3-2*t);};
+@@ -25,6 +33,7 @@ export function ealdholtRiverMaterialWeights(palette:readonly number[],normalY:n
+ 
+ export function patchEaldholtRiverSurface(shader:EaldholtRiverSurfaceShader,meanLuminance:number,sourceMaxZ:number,margin:number,
+   wetness:'river'|'attribute'='river',options:EaldholtRiverSurfaceOptions={}):void {
++  if(options.woodland){patchEaldholtWoodlandValleySurface(shader,meanLuminance,wetness,options);return;}
+   const waterHeight=options.waterHeight??0,rockMean=options.rock?.meanLuminance??meanLuminance,grassMean=options.grass?.meanLuminance??meanLuminance,hasGrass=!!options.grass?.albedo;
+   if(![meanLuminance,sourceMaxZ,margin,waterHeight,rockMean].every(Number.isFinite)||meanLuminance<=0||meanLuminance>1||rockMean<=0||rockMean>1||margin<=0)throw Error('Invalid river surface parameters.');
+   if(options.grass&&(!hasGrass||!Number.isFinite(grassMean)||grassMean<=0||grassMean>1))throw Error('Invalid grass surface parameters.');
+diff --git a/shared/legacy/tests/pond-probe-config.test.ts b/shared/legacy/tests/pond-probe-config.test.ts
+index d3637ee..8d016c7 100644
+--- a/shared/legacy/tests/pond-probe-config.test.ts
++++ b/shared/legacy/tests/pond-probe-config.test.ts
+@@ -56,3 +56,11 @@ test('configured missing metadata and cancellation reject instead of falling bac
+   const late = new AbortController();
+   await assert.rejects(loadEaldholtPondProbeIdentity(config, late.signal, (async () => { late.abort(); return Response.json(metadata()); }) as typeof fetch));
+ });
++
++test('a recorded valley art version is copied for staleness warnings, never checked as identity, and malformed values are dropped', async () => {
++  const config = readEaldholtPondProbeConfig(JSON.stringify({ quest: entry() }), 'quest')!, signal = new AbortController().signal;
++  const load = (extra: Record<string, unknown>) => loadEaldholtPondProbeIdentity(config, signal, (async () => Response.json({ ...metadata(), ...extra })) as typeof fetch);
++  assert.equal((await load({ valleyArtVersion: 'grounded-bank-earth-grass-rock-v3' })).valleyArtVersion, 'grounded-bank-earth-grass-rock-v3');
++  assert.equal((await load({ valleyArtVersion: 'grounded-bank-earth-grass-rock-v2' })).valleyArtVersion, 'grounded-bank-earth-grass-rock-v2');
++  for (const malformed of [undefined, 3, 'x'.repeat(161), 'bad\u0000value']) assert.equal('valleyArtVersion' in (await load({ valleyArtVersion: malformed })), false);
++});
+diff --git a/shared/legacy/tests/river-surface.test.ts b/shared/legacy/tests/river-surface.test.ts
+index 4dd3ec7..2f024a3 100644
+--- a/shared/legacy/tests/river-surface.test.ts
++++ b/shared/legacy/tests/river-surface.test.ts
+@@ -1,6 +1,7 @@
+ import assert from 'node:assert/strict';
+ import test from 'node:test';
+-import { EALDHOLT_BANK_ART_VERSION,ealdholtRiverMaterialWeights,patchEaldholtRiverSurface } from '../aethelgard/environment/river-surface';
++import { EALDHOLT_BANK_ART_VERSION,EALDHOLT_WOODLAND_BANK_ART_VERSION,ealdholtRiverMaterialWeights,patchEaldholtRiverSurface } from '../aethelgard/environment/river-surface';
++import { createEaldholtBankExposureSections } from '../aethelgard/environment/woodland-ground';
+ function fixture(){return{uniforms:{} as Record<string,{value:unknown}>,vertexShader:'#include <common>\n#include <begin_vertex>',
+  fragmentShader:'#include <common>\n#include <map_fragment>\n#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <lights_physical_fragment>\n#include <aomap_fragment>'};}
+ 
+@@ -59,3 +60,15 @@ test('optional actual grass maps affect only the grass contribution with aligned
+  const fallback=fixture();patchEaldholtRiverSurface(fallback,.053,100,30,'attribute');assert.equal(fallback.uniforms.uEaldholtValleyGrassAlbedo,undefined);assert.match(fallback.fragmentShader,/ealdholtGrassPhoto=mix/);
+  const invalid=fixture(),before=JSON.stringify(invalid);assert.throws(()=>patchEaldholtRiverSurface(invalid,.053,100,30,'attribute',{grass:{...grass,meanLuminance:NaN}}),/grass surface/);assert.equal(JSON.stringify(invalid),before);
+ });
++
++test('the woodland ground option selects its own blend; without it the borrowed leafy/stony path is unchanged',()=>{
++ const samples:number[]=[];for(let i=0;i<=20;i++)samples.push(-100+i*10,95,106,.4);
++ const grass={albedo:{},normal:{},orm:{},meanLuminance:.244},rock={albedo:{},normal:{},meanLuminance:.12};
++ const borrowed=fixture();patchEaldholtRiverSurface(borrowed,.053,100,30,'attribute',{earthNormal:{},earthOrm:{},rock,grass,waterHeight:2});
++ assert.doesNotMatch(borrowed.fragmentShader,/CROWNFALL_WOODLAND_VALLEY_SURFACE/);assert.match(borrowed.fragmentShader,/ealdholtWeights\.y\*ealdholtGrassPhoto\*ealdholtGrassReflectance/);
++ const woodland=fixture();patchEaldholtRiverSurface(woodland,.082,100,30,'attribute',{earthNormal:{},earthOrm:{},rock,waterHeight:2,
++   woodland:{bank:{tileMetres:1.3,targetLuminance:.06},meadow:{albedo:{},normal:{},meanLuminance:.248,targetLuminance:.07},sections:createEaldholtBankExposureSections(samples,64)}});
++ assert.match(woodland.fragmentShader,/CROWNFALL_WOODLAND_VALLEY_SURFACE/);assert.match(woodland.fragmentShader,new RegExp(EALDHOLT_WOODLAND_BANK_ART_VERSION));
++ assert.doesNotMatch(woodland.fragmentShader,/ealdholtWeights|uEaldholtValleyMargin/);assert.equal(woodland.uniforms.uEaldholtValleyPhotoMean.value,.082);
++ assert.notEqual(EALDHOLT_WOODLAND_BANK_ART_VERSION,EALDHOLT_BANK_ART_VERSION);assert.match(EALDHOLT_WOODLAND_BANK_ART_VERSION,/earth-grass-rock/);
++});

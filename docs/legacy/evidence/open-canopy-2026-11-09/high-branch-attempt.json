@@ -1,0 +1,33 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-09T14:26:37.967Z",
+  "views": [],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, normal-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "reducedActionabilityWaits": true,
+  "domActivatedControls": true,
+  "directCompositorCapture": true,
+  "controlExecutionRealm": "main-page-dom",
+  "quality": "low",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "renderScale": 50,
+  "reducedMotion": "no-preference",
+  "environmentOnly": true,
+  "persistentCaptureProfile": true,
+  "extraCaptureTabsClosed": 0,
+  "graphicsMessages": [
+    "[.WebGL-0x3394009c2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x3394009c2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x3394009c2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x3394009c2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "captureError": "cdpSession.send: Target page, context or browser has been closed",
+  "failure": "cdpSession.send: Target page, context or browser has been closed",
+  "finishedAt": "2026-11-09T14:40:28.969Z"
+}

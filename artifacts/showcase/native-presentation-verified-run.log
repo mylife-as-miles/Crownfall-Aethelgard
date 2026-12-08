@@ -1,0 +1,13 @@
+PASS Default battle/replay/arena backing and transparent frame preserve actual Play/seek/save/archive/open/arena actions
+FAIL native presentation:1groups
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Hand pinch did not produce the expected state for Showcase_First
+    at pinch (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:110:11)
+    at Object.menuPinch (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:112:70)
+    at press (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-presentation.mjs:6:43)
+    at file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-presentation.mjs:31:3
+
+Node.js v24.19.0

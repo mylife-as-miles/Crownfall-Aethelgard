@@ -1,0 +1,956 @@
+{
+  "scope": "Fresh deterministic CPU fixture. PublicLure/startRaid and publicresolver select the actualsource burn; normalframeAt/150m localalarm/exact affectedhomes/fullfinitefire physics and NPC receipts run without outcome, position or receipt override. This is not the owned liveworld/capture.",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "siteIdentity": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+  "reportSha256": "a4ca3913bb266b00938512313c7590b2fb1c4cd25131ab051b0670c9d14ece96",
+  "events": {
+    "ignition": 620,
+    "firstWater": 630,
+    "secondWater": 634,
+    "collapse": 640,
+    "allLocalFiresOut": 649,
+    "timberProduced": 656,
+    "rebuildOrdered": 656,
+    "firstRepairLabour": 673,
+    "rebuilt": 852
+  },
+  "residents": 100,
+  "certifiedEvacuations": 15,
+  "timber": {
+    "producedTimber": 12,
+    "allocatedTimber": 12,
+    "availableTimber": 0
+  },
+  "sourceChecks": {
+    "sourceInstances": 24358,
+    "waterStations": 24,
+    "fireStations": 3,
+    "repairStations": 24,
+    "carryCapabilities": 2,
+    "refuges": 15,
+    "held": []
+  },
+  "persistence": {
+    "wireReloadsBeforeMinutes": [
+      560,
+      625,
+      652,
+      655,
+      670,
+      720
+    ],
+    "activeCheckpointRoundtripMinutes": [
+      651,
+      652,
+      655,
+      656,
+      670,
+      720
+    ]
+  },
+  "samples": [
+    {
+      "minute": 540,
+      "phase": "sound",
+      "structuralDamage": 0,
+      "collapsedAt": null,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": null,
+        "navigationStatus": "waiting",
+        "navigationReason": "destination-unmapped",
+        "ordinaryWork": null,
+        "emergency": null
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 620,
+      "phase": "burning",
+      "structuralDamage": 0,
+      "collapsedAt": null,
+      "allLocalFires": 1,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": null,
+        "navigationStatus": "waiting",
+        "navigationReason": "destination-unmapped",
+        "ordinaryWork": null,
+        "emergency": null
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 630,
+      "phase": "burning",
+      "structuralDamage": 328,
+      "collapsedAt": null,
+      "allLocalFires": 1,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          12.377703322825926,
+          1,
+          49.099999999999994
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "evacuating",
+          "stationId": null,
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 634,
+      "phase": "burning",
+      "structuralDamage": 491,
+      "collapsedAt": null,
+      "allLocalFires": 1,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          2.8875508699429084,
+          1.0882777133850254,
+          40.72902794148663
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "evacuating",
+          "stationId": null,
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 640,
+      "phase": "burning",
+      "structuralDamage": 738,
+      "collapsedAt": 640,
+      "allLocalFires": 1,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -8.5,
+          1.0490930002450511,
+          30.099999999999994
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "sheltered",
+          "stationId": null,
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 649,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -8.5,
+          1.0490930002450511,
+          30.099999999999994
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "sheltered",
+          "stationId": null,
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 650,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -4.6652151825377555,
+          1.083970913539486,
+          29.01252370848083
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": null
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 651,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -1.7999999999999963,
+          1,
+          28.19999999999996
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": {
+          "qualified": true,
+          "stationId": "ealdholt-community-wood-processing-v1",
+          "leaseId": "work-lease:0:ealdholt-master-mason",
+          "certificateSha256": "aa887cde72e0dd89c6e3db7878f8b20a8c4295d4263b2b4b032ea7d0db831ad6",
+          "source": {
+            "profile": "desktop",
+            "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+            "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site"
+          },
+          "phase": "face",
+          "clip": "work_chop_wood",
+          "yawRadians": 0,
+          "elapsedSeconds": 0,
+          "body": {
+            "radius": 1.2995946346693779,
+            "height": 2.5067386833713874,
+            "margin": 0.005,
+            "lift": 0.02
+          },
+          "clipMeasurement": {
+            "radiusMetres": 1.2495946346693778,
+            "heightMetres": 2.4567386833713876,
+            "minimumBodyYMetres": 0,
+            "placedBelowGround": false
+          },
+          "clipMeasurements": {
+            "work_chop_wood": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 2.4567386833713876,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            },
+            "work_chop_wood_enter": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 1.7960745913040033,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            },
+            "work_chop_wood_exit": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 1.7960861898445863,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            }
+          },
+          "files": {
+            "crowd-v1/residents/ealdholt-master-mason.json": "bd3f50556d424e80fa25ba834a17291fee72e769546d5d7b32d36187268ad9c3",
+            "crowd-v1/residents/ealdholt-master-mason.glb": "b2de2868af1228e003ed5794d86d5851663c4b2bc67e56e019ae33c5e0b855b5",
+            "crowd-v1/clips/crowd-clips-adult-male-v1.glb": "ecbb7f4646cb008ea06b02fa46029948e37ff826dd00bdcb6cac021a70d124e5",
+            "crowd-v1/residents/ealdholt-woodcutter.json": "44555fd2ab8f56bbf190bea32e80572020a1895f58af71dd043580fdf07672d2",
+            "crowd-v1/props/crowd-props-craft-v1.glb": "9295ac763d90a7622b90d32f7d7f6e590a627481984f5680e5cd4932b6895873",
+            "crowd-v1/props/crowd-props-workplace-v1.glb": "e0fba22ea8442981124d53973427a37849c638d015c2de16288c53fcad394548",
+            "crowd-v1/props/crowd-props-everyday-v1.glb": "7136c2a4f0e88504352021ef81444deccdd21c47431de2ebdcf207cdd63626bc"
+          }
+        },
+        "emergency": null
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 652,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -1.7999999999999963,
+          1,
+          28.19999999999996
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": {
+          "qualified": true,
+          "stationId": "ealdholt-community-wood-processing-v1",
+          "leaseId": "work-lease:0:ealdholt-master-mason",
+          "certificateSha256": "aa887cde72e0dd89c6e3db7878f8b20a8c4295d4263b2b4b032ea7d0db831ad6",
+          "source": {
+            "profile": "desktop",
+            "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+            "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site"
+          },
+          "phase": "face",
+          "clip": "work_chop_wood",
+          "yawRadians": 0,
+          "elapsedSeconds": 4,
+          "body": {
+            "radius": 1.2995946346693779,
+            "height": 2.5067386833713874,
+            "margin": 0.005,
+            "lift": 0.02
+          },
+          "clipMeasurement": {
+            "radiusMetres": 1.2495946346693778,
+            "heightMetres": 2.4567386833713876,
+            "minimumBodyYMetres": 0,
+            "placedBelowGround": false
+          },
+          "clipMeasurements": {
+            "work_chop_wood": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 2.4567386833713876,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            },
+            "work_chop_wood_enter": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 1.7960745913040033,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            },
+            "work_chop_wood_exit": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 1.7960861898445863,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            }
+          },
+          "files": {
+            "crowd-v1/residents/ealdholt-master-mason.json": "bd3f50556d424e80fa25ba834a17291fee72e769546d5d7b32d36187268ad9c3",
+            "crowd-v1/residents/ealdholt-master-mason.glb": "b2de2868af1228e003ed5794d86d5851663c4b2bc67e56e019ae33c5e0b855b5",
+            "crowd-v1/clips/crowd-clips-adult-male-v1.glb": "ecbb7f4646cb008ea06b02fa46029948e37ff826dd00bdcb6cac021a70d124e5",
+            "crowd-v1/residents/ealdholt-woodcutter.json": "44555fd2ab8f56bbf190bea32e80572020a1895f58af71dd043580fdf07672d2",
+            "crowd-v1/props/crowd-props-craft-v1.glb": "9295ac763d90a7622b90d32f7d7f6e590a627481984f5680e5cd4932b6895873",
+            "crowd-v1/props/crowd-props-workplace-v1.glb": "e0fba22ea8442981124d53973427a37849c638d015c2de16288c53fcad394548",
+            "crowd-v1/props/crowd-props-everyday-v1.glb": "7136c2a4f0e88504352021ef81444deccdd21c47431de2ebdcf207cdd63626bc"
+          }
+        },
+        "emergency": null
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 655,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -1.7999999999999963,
+          1,
+          28.19999999999996
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": {
+          "qualified": true,
+          "stationId": "ealdholt-community-wood-processing-v1",
+          "leaseId": "work-lease:0:ealdholt-master-mason",
+          "certificateSha256": "aa887cde72e0dd89c6e3db7878f8b20a8c4295d4263b2b4b032ea7d0db831ad6",
+          "source": {
+            "profile": "desktop",
+            "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+            "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site"
+          },
+          "phase": "release",
+          "clip": "work_chop_wood",
+          "yawRadians": 0,
+          "elapsedSeconds": 0,
+          "body": {
+            "radius": 1.2995946346693779,
+            "height": 2.5067386833713874,
+            "margin": 0.005,
+            "lift": 0.02
+          },
+          "clipMeasurement": {
+            "radiusMetres": 1.2495946346693778,
+            "heightMetres": 2.4567386833713876,
+            "minimumBodyYMetres": 0,
+            "placedBelowGround": false
+          },
+          "clipMeasurements": {
+            "work_chop_wood": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 2.4567386833713876,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            },
+            "work_chop_wood_enter": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 1.7960745913040033,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            },
+            "work_chop_wood_exit": {
+              "radiusMetres": 1.2495946346693778,
+              "heightMetres": 1.7960861898445863,
+              "minimumBodyYMetres": 0,
+              "placedBelowGround": false
+            }
+          },
+          "files": {
+            "crowd-v1/residents/ealdholt-master-mason.json": "bd3f50556d424e80fa25ba834a17291fee72e769546d5d7b32d36187268ad9c3",
+            "crowd-v1/residents/ealdholt-master-mason.glb": "b2de2868af1228e003ed5794d86d5851663c4b2bc67e56e019ae33c5e0b855b5",
+            "crowd-v1/clips/crowd-clips-adult-male-v1.glb": "ecbb7f4646cb008ea06b02fa46029948e37ff826dd00bdcb6cac021a70d124e5",
+            "crowd-v1/residents/ealdholt-woodcutter.json": "44555fd2ab8f56bbf190bea32e80572020a1895f58af71dd043580fdf07672d2",
+            "crowd-v1/props/crowd-props-craft-v1.glb": "9295ac763d90a7622b90d32f7d7f6e590a627481984f5680e5cd4932b6895873",
+            "crowd-v1/props/crowd-props-workplace-v1.glb": "e0fba22ea8442981124d53973427a37849c638d015c2de16288c53fcad394548",
+            "crowd-v1/props/crowd-props-everyday-v1.glb": "7136c2a4f0e88504352021ef81444deccdd21c47431de2ebdcf207cdd63626bc"
+          }
+        },
+        "emergency": null
+      },
+      "timber": {
+        "producedTimber": 0,
+        "allocatedTimber": 0,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 656,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -1.7999999999999963,
+          1,
+          28.19999999999996
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "held",
+          "stationId": null,
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 657,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -5.636664638429912,
+          1.0146269008367037,
+          29.28800937507712
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "held",
+          "stationId": null,
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 660,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          -1.4496598608969504,
+          1.0080820946519242,
+          28.99771181185895
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "to-repair",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 670,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          18.410727282887542,
+          1,
+          44.00727282887542
+        ],
+        "navigationStatus": "travelling",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "to-repair",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": null,
+          "contactPoint": null,
+          "contactSourceActor": null,
+          "yawRadians": null,
+          "actionStartedAbsoluteMinute": null,
+          "actionElapsedSeconds": null,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 673,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 1,
+        "timber": 12,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          15.300000000000002,
+          0.9999999999999964,
+          39.9
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "repairing",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": "work_chisel",
+          "contactPoint": [
+            14.861738975040481,
+            1.9539519999999966,
+            39.92599041149019
+          ],
+          "contactSourceActor": "prop_stone_block",
+          "yawRadians": -1.6022220919932,
+          "actionStartedAbsoluteMinute": 673,
+          "actionElapsedSeconds": 5.6935197858297215,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 720,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 48,
+        "timber": 12,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          15.300000000000002,
+          0.9999999999999964,
+          39.9
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "repairing",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": "work_chisel",
+          "contactPoint": [
+            14.861738975040481,
+            1.9539519999999966,
+            39.92599041149019
+          ],
+          "contactSourceActor": "prop_stone_block",
+          "yawRadians": -1.6022220919932,
+          "actionStartedAbsoluteMinute": 720,
+          "actionElapsedSeconds": 193.69351978582972,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 800,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 128,
+        "timber": 12,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          15.300000000000002,
+          0.9999999999999964,
+          39.9
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "repairing",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": "work_chisel",
+          "contactPoint": [
+            14.861738975040481,
+            1.9539519999999966,
+            39.92599041149019
+          ],
+          "contactSourceActor": "prop_stone_block",
+          "yawRadians": -1.6022220919932,
+          "actionStartedAbsoluteMinute": 800,
+          "actionElapsedSeconds": 513.6935197858297,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 851,
+      "phase": "charred",
+      "structuralDamage": 1000,
+      "collapsedAt": 640,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 179,
+        "timber": 12,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          15.300000000000002,
+          0.9999999999999964,
+          39.9
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "repairing",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": "work_chisel",
+          "contactPoint": [
+            14.861738975040481,
+            1.9539519999999966,
+            39.92599041149019
+          ],
+          "contactSourceActor": "prop_stone_block",
+          "yawRadians": -1.6022220919932,
+          "actionStartedAbsoluteMinute": 851,
+          "actionElapsedSeconds": 717.6935197858297,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    },
+    {
+      "minute": 852,
+      "phase": "sound",
+      "structuralDamage": 0,
+      "collapsedAt": null,
+      "allLocalFires": 0,
+      "repair": {
+        "requestedAt": 656,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": 852,
+        "attempts": []
+      },
+      "mason": {
+        "position": [
+          15.300000000000002,
+          0.9999999999999964,
+          39.9
+        ],
+        "navigationStatus": "at-threshold",
+        "navigationReason": null,
+        "ordinaryWork": null,
+        "emergency": {
+          "incidentId": "building-fire:raid-540-0:6:620",
+          "phase": "repairing",
+          "stationId": "disaster-ealdholt-master-mason-repair-u2gmkg",
+          "clip": "work_chisel",
+          "contactPoint": [
+            14.861738975040481,
+            1.9539519999999966,
+            39.92599041149019
+          ],
+          "contactSourceActor": "prop_stone_block",
+          "yawRadians": -1.6022220919932,
+          "actionStartedAbsoluteMinute": 852,
+          "actionElapsedSeconds": 721.6935197858297,
+          "waterUnits": 0,
+          "qualified": true
+        }
+      },
+      "timber": {
+        "producedTimber": 12,
+        "allocatedTimber": 12,
+        "availableTimber": 0
+      }
+    }
+  ]
+}

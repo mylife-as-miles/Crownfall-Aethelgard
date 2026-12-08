@@ -1,0 +1,1502 @@
+{
+  "passed": true,
+  "scope": "Desktop Chromium SwiftShader/model=none; no physical headset/performance claim",
+  "checks": [
+    "Showcase/system/stage are lazy: none loaded during cold menu startup",
+    "Legal computer exhibition renders and advances; pause/step/seek/end/restart/speed/camera/save work with redundant hero suspended",
+    "Local replay open/import/export/delete work; deletion defaults Cancel; illegal import preserves saved bytes and unrelated data",
+    "External archive conflict preserves bytes; visible Reload archive recovers, keeps the active record and permits retry-save",
+    "All four original 3D arena variants select correctly; original supplied artwork is available uncropped",
+    "Keyboard Home and simulated standard-controller D-pad/A/B preserve category origin and route focus",
+    "Three detail flows fit 1280×720, 1920×1080 and 844×390 with no page overflow, offscreen controls or stage/sidebar overlap",
+    "Context-loss fallback keeps playback controls usable; explicit Retry creates one fresh 3D stage",
+    "Back restores Play; no browser JavaScript errors"
+  ],
+  "layouts": [
+    {
+      "name": "AI Battles",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 24,
+          "width": 68.6875
+        },
+        {
+          "key": "camera-board",
+          "height": 24,
+          "width": 48.75
+        },
+        {
+          "key": "camera-side",
+          "height": 24,
+          "width": 47.859375
+        },
+        {
+          "key": "move-1",
+          "height": 25.34375,
+          "width": 144.4375
+        },
+        {
+          "key": "move-2",
+          "height": 25.34375,
+          "width": 144.4375
+        },
+        {
+          "key": "move-3",
+          "height": 25.34375,
+          "width": 144.4375
+        },
+        {
+          "key": "move-4",
+          "height": 25.34375,
+          "width": 144.4375
+        },
+        {
+          "key": "new-exhibition",
+          "height": 30.8125,
+          "width": 292.4375
+        },
+        {
+          "key": "open-archive",
+          "height": 24,
+          "width": 292.4375
+        },
+        {
+          "key": "timeline",
+          "height": 24,
+          "width": 676.25
+        },
+        {
+          "key": "transport-play",
+          "height": 34.546875,
+          "width": 42.234375
+        },
+        {
+          "key": "transport-next",
+          "height": 30.953125,
+          "width": 31.359375
+        },
+        {
+          "key": "transport-last",
+          "height": 30.953125,
+          "width": 31.359375
+        },
+        {
+          "key": "speed-0.5",
+          "height": 24.34375,
+          "width": 32.953125
+        },
+        {
+          "key": "speed-1",
+          "height": 24.34375,
+          "width": 24
+        },
+        {
+          "key": "speed-2",
+          "height": 24.34375,
+          "width": 24
+        },
+        {
+          "key": "speed-4",
+          "height": 24.34375,
+          "width": 24
+        },
+        {
+          "key": "save",
+          "height": 24,
+          "width": 77.015625
+        },
+        {
+          "key": "back",
+          "height": 24,
+          "width": 52.625
+        },
+        {
+          "key": "reload-archive",
+          "height": 24,
+          "width": 69.34375
+        },
+        {
+          "key": "import",
+          "height": 24,
+          "width": 62.8125
+        },
+        {
+          "key": "export",
+          "height": 24,
+          "width": 54.671875
+        },
+        {
+          "key": "export-json",
+          "height": 24,
+          "width": 61
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 11
+        },
+        {
+          "text": "Board",
+          "size": 11
+        },
+        {
+          "text": "Detail",
+          "size": 11
+        },
+        {
+          "text": "White to move",
+          "size": 11.136
+        },
+        {
+          "text": "1.e4",
+          "size": 11.904
+        },
+        {
+          "text": "e5",
+          "size": 11.904
+        },
+        {
+          "text": "2.Nf3",
+          "size": 11.904
+        },
+        {
+          "text": "Nc6",
+          "size": 11.904
+        },
+        {
+          "text": "New exhibition",
+          "size": 12.032
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 11
+        },
+        {
+          "text": "Reload archive",
+          "size": 11
+        },
+        {
+          "text": "Import replay",
+          "size": 11
+        },
+        {
+          "text": "Export PGN",
+          "size": 11
+        },
+        {
+          "text": "Export JSON",
+          "size": 11
+        }
+      ],
+      "timelineHeight": 24,
+      "transportOverlap": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 104.953125,
+        "y": 187.90625,
+        "width": 720,
+        "height": 334.078125
+      },
+      "info": {
+        "x": 847.359375,
+        "y": 187.90625,
+        "width": 327.6875,
+        "height": 414
+      },
+      "overlap": false
+    },
+    {
+      "name": "Arenas",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 24,
+          "width": 68.6875
+        },
+        {
+          "key": "camera-board",
+          "height": 24,
+          "width": 48.75
+        },
+        {
+          "key": "camera-side",
+          "height": 24,
+          "width": 47.859375
+        },
+        {
+          "key": "arena-0",
+          "height": 57.46875,
+          "width": 292.4375
+        },
+        {
+          "key": "arena-1",
+          "height": 57.46875,
+          "width": 292.4375
+        },
+        {
+          "key": "arena-2",
+          "height": 57.46875,
+          "width": 292.4375
+        },
+        {
+          "key": "arena-3",
+          "height": 57.46875,
+          "width": 292.4375
+        },
+        {
+          "key": "artwork",
+          "height": 24,
+          "width": 292.4375
+        },
+        {
+          "key": "watch-arena",
+          "height": 30.8125,
+          "width": 292.4375
+        },
+        {
+          "key": "back",
+          "height": 24,
+          "width": 52.625
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 11
+        },
+        {
+          "text": "Board",
+          "size": 11
+        },
+        {
+          "text": "Detail",
+          "size": 11
+        },
+        {
+          "text": "Watch exhibition",
+          "size": 12.032
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 11
+        }
+      ],
+      "transportOverlap": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 104.953125,
+        "y": 187.90625,
+        "width": 720,
+        "height": 334.078125
+      },
+      "info": {
+        "x": 847.359375,
+        "y": 187.90625,
+        "width": 327.6875,
+        "height": 414
+      },
+      "overlap": false
+    },
+    {
+      "name": "Match Replays",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 24,
+          "width": 68.6875
+        },
+        {
+          "key": "camera-board",
+          "height": 24,
+          "width": 48.75
+        },
+        {
+          "key": "camera-side",
+          "height": 24,
+          "width": 47.859375
+        },
+        {
+          "key": "replay-replay-ab1912bd-6157-4902-8a0b-5d226b25b2ca",
+          "height": 39.75,
+          "width": 271.53125
+        },
+        {
+          "key": "delete-replay-ab1912bd-6157-4902-8a0b-5d226b25b2ca",
+          "height": 39.75,
+          "width": 24
+        },
+        {
+          "key": "replay-replay-78b87103-716b-48d8-a67d-36a777b30435",
+          "height": 39.75,
+          "width": 271.53125
+        },
+        {
+          "key": "delete-replay-78b87103-716b-48d8-a67d-36a777b30435",
+          "height": 39.75,
+          "width": 24
+        },
+        {
+          "key": "new-exhibition",
+          "height": 30.8125,
+          "width": 292.4375
+        },
+        {
+          "key": "timeline",
+          "height": 24,
+          "width": 676.25
+        },
+        {
+          "key": "transport-play",
+          "height": 34.546875,
+          "width": 42.234375
+        },
+        {
+          "key": "transport-next",
+          "height": 30.953125,
+          "width": 31.359375
+        },
+        {
+          "key": "transport-last",
+          "height": 30.953125,
+          "width": 31.359375
+        },
+        {
+          "key": "speed-0.5",
+          "height": 24.34375,
+          "width": 32.953125
+        },
+        {
+          "key": "speed-1",
+          "height": 24.34375,
+          "width": 24
+        },
+        {
+          "key": "speed-2",
+          "height": 24.34375,
+          "width": 24
+        },
+        {
+          "key": "speed-4",
+          "height": 24.34375,
+          "width": 24
+        },
+        {
+          "key": "save",
+          "height": 24,
+          "width": 77.015625
+        },
+        {
+          "key": "back",
+          "height": 24,
+          "width": 52.625
+        },
+        {
+          "key": "reload-archive",
+          "height": 24,
+          "width": 69.34375
+        },
+        {
+          "key": "import",
+          "height": 24,
+          "width": 62.8125
+        },
+        {
+          "key": "export",
+          "height": 24,
+          "width": 54.671875
+        },
+        {
+          "key": "export-json",
+          "height": 24,
+          "width": 61
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 11
+        },
+        {
+          "text": "Board",
+          "size": 11
+        },
+        {
+          "text": "Detail",
+          "size": 11
+        },
+        {
+          "text": "White to move",
+          "size": 11.136
+        },
+        {
+          "text": "Local import",
+          "size": 11
+        },
+        {
+          "text": "Nov 2 · 4 plies",
+          "size": 11
+        },
+        {
+          "text": "Exhibition 393",
+          "size": 11
+        },
+        {
+          "text": "Nov 2 · 19 plies",
+          "size": 11
+        },
+        {
+          "text": "New exhibition",
+          "size": 12.032
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 11
+        },
+        {
+          "text": "Reload archive",
+          "size": 11
+        },
+        {
+          "text": "Import replay",
+          "size": 11
+        },
+        {
+          "text": "Export PGN",
+          "size": 11
+        },
+        {
+          "text": "Export JSON",
+          "size": 11
+        }
+      ],
+      "timelineHeight": 24,
+      "transportOverlap": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 104.953125,
+        "y": 187.90625,
+        "width": 720,
+        "height": 334.078125
+      },
+      "info": {
+        "x": 847.359375,
+        "y": 187.90625,
+        "width": 327.6875,
+        "height": 414
+      },
+      "overlap": false
+    },
+    {
+      "name": "AI Battles",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 28.875,
+          "width": 93.796875
+        },
+        {
+          "key": "camera-board",
+          "height": 28.875,
+          "width": 67.71875
+        },
+        {
+          "key": "camera-side",
+          "height": 28.875,
+          "width": 66.5625
+        },
+        {
+          "key": "move-1",
+          "height": 38.03125,
+          "width": 217.390625
+        },
+        {
+          "key": "move-2",
+          "height": 38.03125,
+          "width": 217.390625
+        },
+        {
+          "key": "move-3",
+          "height": 38.03125,
+          "width": 217.390625
+        },
+        {
+          "key": "move-4",
+          "height": 38.03125,
+          "width": 217.390625
+        },
+        {
+          "key": "new-exhibition",
+          "height": 45.59375,
+          "width": 439.625
+        },
+        {
+          "key": "open-archive",
+          "height": 28.71875,
+          "width": 439.625
+        },
+        {
+          "key": "timeline",
+          "height": 24,
+          "width": 1016.375
+        },
+        {
+          "key": "transport-play",
+          "height": 51.828125,
+          "width": 63.359375
+        },
+        {
+          "key": "transport-next",
+          "height": 46.4375,
+          "width": 47.03125
+        },
+        {
+          "key": "transport-last",
+          "height": 46.4375,
+          "width": 47.03125
+        },
+        {
+          "key": "speed-0.5",
+          "height": 35.03125,
+          "width": 47.390625
+        },
+        {
+          "key": "speed-1",
+          "height": 35.03125,
+          "width": 31.4375
+        },
+        {
+          "key": "speed-2",
+          "height": 35.03125,
+          "width": 34.328125
+        },
+        {
+          "key": "speed-4",
+          "height": 35.03125,
+          "width": 34.4375
+        },
+        {
+          "key": "save",
+          "height": 34.203125,
+          "width": 112.0625
+        },
+        {
+          "key": "back",
+          "height": 33.96875,
+          "width": 78.953125
+        },
+        {
+          "key": "reload-archive",
+          "height": 27.625,
+          "width": 100.375
+        },
+        {
+          "key": "import",
+          "height": 27.625,
+          "width": 90.90625
+        },
+        {
+          "key": "export",
+          "height": 27.625,
+          "width": 79.125
+        },
+        {
+          "key": "export-json",
+          "height": 27.625,
+          "width": 88.296875
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 14.4
+        },
+        {
+          "text": "Board",
+          "size": 14.4
+        },
+        {
+          "text": "Detail",
+          "size": 14.4
+        },
+        {
+          "text": "White to move",
+          "size": 16.704
+        },
+        {
+          "text": "1.e4",
+          "size": 17.856
+        },
+        {
+          "text": "e5",
+          "size": 17.856
+        },
+        {
+          "text": "2.Nf3",
+          "size": 17.856
+        },
+        {
+          "text": "Nc6",
+          "size": 17.856
+        },
+        {
+          "text": "New exhibition",
+          "size": 18.048
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 13.632
+        },
+        {
+          "text": "Reload archive",
+          "size": 15.936
+        },
+        {
+          "text": "Import replay",
+          "size": 15.936
+        },
+        {
+          "text": "Export PGN",
+          "size": 15.936
+        },
+        {
+          "text": "Export JSON",
+          "size": 15.936
+        }
+      ],
+      "timelineHeight": 24,
+      "transportOverlap": false,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 157.4375,
+        "y": 281.875,
+        "width": 1080,
+        "height": 501.109375
+      },
+      "info": {
+        "x": 1271.03125,
+        "y": 281.875,
+        "width": 491.53125,
+        "height": 621
+      },
+      "overlap": false
+    },
+    {
+      "name": "Arenas",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 28.875,
+          "width": 93.796875
+        },
+        {
+          "key": "camera-board",
+          "height": 28.875,
+          "width": 67.71875
+        },
+        {
+          "key": "camera-side",
+          "height": 28.875,
+          "width": 66.5625
+        },
+        {
+          "key": "arena-0",
+          "height": 88.5,
+          "width": 439.625
+        },
+        {
+          "key": "arena-1",
+          "height": 88.5,
+          "width": 439.625
+        },
+        {
+          "key": "arena-2",
+          "height": 88.5,
+          "width": 439.625
+        },
+        {
+          "key": "arena-3",
+          "height": 88.5,
+          "width": 439.625
+        },
+        {
+          "key": "artwork",
+          "height": 28.71875,
+          "width": 439.625
+        },
+        {
+          "key": "watch-arena",
+          "height": 45.59375,
+          "width": 439.625
+        },
+        {
+          "key": "back",
+          "height": 33.96875,
+          "width": 78.953125
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 14.4
+        },
+        {
+          "text": "Board",
+          "size": 14.4
+        },
+        {
+          "text": "Detail",
+          "size": 14.4
+        },
+        {
+          "text": "Watch exhibition",
+          "size": 18.048
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 13.632
+        }
+      ],
+      "transportOverlap": false,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 157.4375,
+        "y": 281.875,
+        "width": 1080,
+        "height": 501.109375
+      },
+      "info": {
+        "x": 1271.03125,
+        "y": 281.875,
+        "width": 491.53125,
+        "height": 621
+      },
+      "overlap": false
+    },
+    {
+      "name": "Match Replays",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 28.875,
+          "width": 93.796875
+        },
+        {
+          "key": "camera-board",
+          "height": 28.875,
+          "width": 67.71875
+        },
+        {
+          "key": "camera-side",
+          "height": 28.875,
+          "width": 66.5625
+        },
+        {
+          "key": "replay-replay-ab1912bd-6157-4902-8a0b-5d226b25b2ca",
+          "height": 60.625,
+          "width": 421.125
+        },
+        {
+          "key": "delete-replay-ab1912bd-6157-4902-8a0b-5d226b25b2ca",
+          "height": 60.625,
+          "width": 24.1875
+        },
+        {
+          "key": "replay-replay-78b87103-716b-48d8-a67d-36a777b30435",
+          "height": 60.625,
+          "width": 421.125
+        },
+        {
+          "key": "delete-replay-78b87103-716b-48d8-a67d-36a777b30435",
+          "height": 60.625,
+          "width": 24.1875
+        },
+        {
+          "key": "new-exhibition",
+          "height": 45.59375,
+          "width": 439.625
+        },
+        {
+          "key": "timeline",
+          "height": 24,
+          "width": 1016.375
+        },
+        {
+          "key": "transport-play",
+          "height": 51.828125,
+          "width": 63.359375
+        },
+        {
+          "key": "transport-next",
+          "height": 46.4375,
+          "width": 47.03125
+        },
+        {
+          "key": "transport-last",
+          "height": 46.4375,
+          "width": 47.03125
+        },
+        {
+          "key": "speed-0.5",
+          "height": 35.03125,
+          "width": 47.390625
+        },
+        {
+          "key": "speed-1",
+          "height": 35.03125,
+          "width": 31.4375
+        },
+        {
+          "key": "speed-2",
+          "height": 35.03125,
+          "width": 34.328125
+        },
+        {
+          "key": "speed-4",
+          "height": 35.03125,
+          "width": 34.4375
+        },
+        {
+          "key": "save",
+          "height": 34.203125,
+          "width": 112.0625
+        },
+        {
+          "key": "back",
+          "height": 33.96875,
+          "width": 78.953125
+        },
+        {
+          "key": "reload-archive",
+          "height": 27.625,
+          "width": 100.375
+        },
+        {
+          "key": "import",
+          "height": 27.625,
+          "width": 90.90625
+        },
+        {
+          "key": "export",
+          "height": 27.625,
+          "width": 79.125
+        },
+        {
+          "key": "export-json",
+          "height": 27.625,
+          "width": 88.296875
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 14.4
+        },
+        {
+          "text": "Board",
+          "size": 14.4
+        },
+        {
+          "text": "Detail",
+          "size": 14.4
+        },
+        {
+          "text": "White to move",
+          "size": 16.704
+        },
+        {
+          "text": "Local import",
+          "size": 16.32
+        },
+        {
+          "text": "Nov 2 · 4 plies",
+          "size": 13.056
+        },
+        {
+          "text": "Exhibition 393",
+          "size": 16.32
+        },
+        {
+          "text": "Nov 2 · 19 plies",
+          "size": 13.056
+        },
+        {
+          "text": "New exhibition",
+          "size": 18.048
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 13.632
+        },
+        {
+          "text": "Reload archive",
+          "size": 15.936
+        },
+        {
+          "text": "Import replay",
+          "size": 15.936
+        },
+        {
+          "text": "Export PGN",
+          "size": 15.936
+        },
+        {
+          "text": "Export JSON",
+          "size": 15.936
+        }
+      ],
+      "timelineHeight": 24,
+      "transportOverlap": false,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 157.4375,
+        "y": 281.875,
+        "width": 1080,
+        "height": 501.109375
+      },
+      "info": {
+        "x": 1271.03125,
+        "y": 281.875,
+        "width": 491.53125,
+        "height": 621
+      },
+      "overlap": false
+    },
+    {
+      "name": "AI Battles",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 24,
+          "width": 59.375
+        },
+        {
+          "key": "camera-board",
+          "height": 24,
+          "width": 39.4375
+        },
+        {
+          "key": "camera-side",
+          "height": 24,
+          "width": 38.546875
+        },
+        {
+          "key": "move-1",
+          "height": 24,
+          "width": 81
+        },
+        {
+          "key": "move-2",
+          "height": 24,
+          "width": 81.015625
+        },
+        {
+          "key": "move-3",
+          "height": 24,
+          "width": 81
+        },
+        {
+          "key": "move-4",
+          "height": 24,
+          "width": 81.015625
+        },
+        {
+          "key": "new-exhibition",
+          "height": 24,
+          "width": 163.015625
+        },
+        {
+          "key": "open-archive",
+          "height": 24,
+          "width": 163.015625
+        },
+        {
+          "key": "timeline",
+          "height": 32,
+          "width": 359.265625
+        },
+        {
+          "key": "transport-play",
+          "height": 24,
+          "width": 30
+        },
+        {
+          "key": "transport-next",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "transport-last",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "speed-0.5",
+          "height": 24,
+          "width": 27.015625
+        },
+        {
+          "key": "speed-1",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "speed-2",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "speed-4",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "save",
+          "height": 24,
+          "width": 72.375
+        },
+        {
+          "key": "back",
+          "height": 24,
+          "width": 36.5625
+        },
+        {
+          "key": "reload-archive",
+          "height": 24,
+          "width": 69.34375
+        },
+        {
+          "key": "import",
+          "height": 24,
+          "width": 62.8125
+        },
+        {
+          "key": "export",
+          "height": 24,
+          "width": 54.671875
+        },
+        {
+          "key": "export-json",
+          "height": 24,
+          "width": 61
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 11
+        },
+        {
+          "text": "Board",
+          "size": 11
+        },
+        {
+          "text": "Detail",
+          "size": 11
+        },
+        {
+          "text": "White to move",
+          "size": 11
+        },
+        {
+          "text": "1.e4",
+          "size": 11
+        },
+        {
+          "text": "e5",
+          "size": 11
+        },
+        {
+          "text": "2.Nf3",
+          "size": 11
+        },
+        {
+          "text": "Nc6",
+          "size": 11
+        },
+        {
+          "text": "New exhibition",
+          "size": 11
+        },
+        {
+          "text": "Saved on this device.",
+          "size": 11
+        },
+        {
+          "text": "Reload archive",
+          "size": 11
+        },
+        {
+          "text": "Import replay",
+          "size": 11
+        },
+        {
+          "text": "Export PGN",
+          "size": 11
+        },
+        {
+          "text": "Export JSON",
+          "size": 11
+        }
+      ],
+      "timelineHeight": 32,
+      "transportOverlap": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 129.75,
+        "y": 105.296875,
+        "width": 393.265625,
+        "height": 175.5
+      },
+      "info": {
+        "x": 535.25,
+        "y": 105.296875,
+        "width": 178.984375,
+        "height": 220.34375
+      },
+      "overlap": false
+    },
+    {
+      "name": "Arenas",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 24,
+          "width": 59.375
+        },
+        {
+          "key": "camera-board",
+          "height": 24,
+          "width": 39.4375
+        },
+        {
+          "key": "camera-side",
+          "height": 24,
+          "width": 38.546875
+        },
+        {
+          "key": "arena-0",
+          "height": 32,
+          "width": 79.5
+        },
+        {
+          "key": "arena-1",
+          "height": 32,
+          "width": 79.515625
+        },
+        {
+          "key": "arena-2",
+          "height": 32,
+          "width": 79.5
+        },
+        {
+          "key": "arena-3",
+          "height": 32,
+          "width": 79.515625
+        },
+        {
+          "key": "artwork",
+          "height": 24,
+          "width": 163.015625
+        },
+        {
+          "key": "watch-arena",
+          "height": 24,
+          "width": 163.015625
+        },
+        {
+          "key": "back",
+          "height": 24,
+          "width": 36.5625
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 11
+        },
+        {
+          "text": "Board",
+          "size": 11
+        },
+        {
+          "text": "Detail",
+          "size": 11
+        },
+        {
+          "text": "Watch exhibition",
+          "size": 11
+        },
+        {
+          "text": "Local archive. No online account or clou",
+          "size": 11
+        }
+      ],
+      "transportOverlap": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 129.75,
+        "y": 105.296875,
+        "width": 393.265625,
+        "height": 175.5
+      },
+      "info": {
+        "x": 535.25,
+        "y": 105.296875,
+        "width": 178.984375,
+        "height": 220.34375
+      },
+      "overlap": false
+    },
+    {
+      "name": "Match Replays",
+      "targetSizes": [
+        {
+          "key": "camera-cinematic",
+          "height": 24,
+          "width": 59.375
+        },
+        {
+          "key": "camera-board",
+          "height": 24,
+          "width": 39.4375
+        },
+        {
+          "key": "camera-side",
+          "height": 24,
+          "width": 38.546875
+        },
+        {
+          "key": "replay-replay-ab1912bd-6157-4902-8a0b-5d226b25b2ca",
+          "height": 34,
+          "width": 139.828125
+        },
+        {
+          "key": "delete-replay-ab1912bd-6157-4902-8a0b-5d226b25b2ca",
+          "height": 34,
+          "width": 24
+        },
+        {
+          "key": "replay-replay-78b87103-716b-48d8-a67d-36a777b30435",
+          "height": 34,
+          "width": 139.828125
+        },
+        {
+          "key": "delete-replay-78b87103-716b-48d8-a67d-36a777b30435",
+          "height": 34,
+          "width": 24
+        },
+        {
+          "key": "new-exhibition",
+          "height": 24,
+          "width": 163.015625
+        },
+        {
+          "key": "timeline",
+          "height": 32,
+          "width": 359.265625
+        },
+        {
+          "key": "transport-first",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "transport-previous",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "transport-play",
+          "height": 24,
+          "width": 30
+        },
+        {
+          "key": "transport-next",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "transport-last",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "speed-0.5",
+          "height": 24,
+          "width": 27.015625
+        },
+        {
+          "key": "speed-1",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "speed-2",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "speed-4",
+          "height": 24,
+          "width": 24
+        },
+        {
+          "key": "save",
+          "height": 24,
+          "width": 72.375
+        },
+        {
+          "key": "back",
+          "height": 24,
+          "width": 36.5625
+        },
+        {
+          "key": "reload-archive",
+          "height": 24,
+          "width": 69.34375
+        },
+        {
+          "key": "import",
+          "height": 24,
+          "width": 62.8125
+        },
+        {
+          "key": "export",
+          "height": 24,
+          "width": 54.671875
+        },
+        {
+          "key": "export-json",
+          "height": 24,
+          "width": 61
+        }
+      ],
+      "primaryText": [
+        {
+          "text": "Cinematic",
+          "size": 11
+        },
+        {
+          "text": "Board",
+          "size": 11
+        },
+        {
+          "text": "Detail",
+          "size": 11
+        },
+        {
+          "text": "White to move",
+          "size": 11
+        },
+        {
+          "text": "Local import",
+          "size": 11
+        },
+        {
+          "text": "Nov 2 · 4 plies",
+          "size": 11
+        },
+        {
+          "text": "Exhibition 393",
+          "size": 11
+        },
+        {
+          "text": "Nov 2 · 19 plies",
+          "size": 11
+        },
+        {
+          "text": "New exhibition",
+          "size": 11
+        },
+        {
+          "text": "Local archive. No online account or clou",
+          "size": 11
+        },
+        {
+          "text": "Reload archive",
+          "size": 11
+        },
+        {
+          "text": "Import replay",
+          "size": 11
+        },
+        {
+          "text": "Export PGN",
+          "size": 11
+        },
+        {
+          "text": "Export JSON",
+          "size": 11
+        }
+      ],
+      "timelineHeight": 32,
+      "transportOverlap": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "overflow": false,
+      "bad": [],
+      "stage": {
+        "x": 129.75,
+        "y": 105.296875,
+        "width": 393.265625,
+        "height": 175.5
+      },
+      "info": {
+        "x": 535.25,
+        "y": 105.296875,
+        "width": 178.984375,
+        "height": 220.34375
+      },
+      "overlap": false
+    }
+  ],
+  "downloads": [
+    "crownfall-replay.pgn",
+    "crownfall-replay.json"
+  ],
+  "errors": []
+}

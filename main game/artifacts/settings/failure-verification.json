@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Desktop settings recovery through actual pointer and keyboard input after storage/fullscreen/audio fault preparation",
+  "checks": [
+    "Storage refusal preserves the saved record, applies live changes, reports this-visit-only, cancels reset safely and persists pending values on a real retry selection",
+    "A browser fullscreen rejection is explained without pretending the display changed or trapping Back",
+    "A real suspended AudioContext with a refused resume remains silent, shows Test Sound recovery guidance and resumes on an actual retry without creating another graph"
+  ],
+  "errors": []
+}

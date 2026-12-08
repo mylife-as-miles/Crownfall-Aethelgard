@@ -1,0 +1,52 @@
+{
+  "sourceCommit": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "passed": false,
+  "startedAt": "2026-11-12T05:24:37.637Z",
+  "finishedAt": "2026-11-12T06:00:36.573Z",
+  "browserClosed": true,
+  "acceptedImage": false,
+  "shaderErrorMessages": 0,
+  "failureCategory": "host 30-minute High readiness bound expired",
+  "remainingReadinessReasons": [
+    "all requested High detail cells",
+    "usage fits source-derived carved regional resource pool",
+    "original-source complete-tree readiness",
+    "measured full-source and density cohorts",
+    "current source-derived near roles",
+    "fixed complete-source budgets",
+    "actual scanned shrub source readiness",
+    "actual canonical natural bank submissions",
+    "complete High wind/weather material graph",
+    "completed preparation queue",
+    "actual main-bank stage2/map/floor/weather link"
+  ],
+  "cleanupPreservedAllOriginalStrings": false,
+  "cleanupOnlyDifference": "fullscreen true to false; every canonical, observer and other stored string remained byte-identical",
+  "allOriginalStringsSha256": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+  "actualSettings": {
+    "quality": "high",
+    "renderScale": 100,
+    "motion": false,
+    "visitOnly": true,
+    "giVolumeActive": false
+  },
+  "lastObserved": {
+    "detailReadyCells": 0,
+    "detailRequestedCells": 8,
+    "activeWindSlots": 298,
+    "activeWindReadySlots": 298,
+    "materialProgramsPending": 2,
+    "ownedColourMaterials": 234,
+    "ownedShadowMaterials": 60,
+    "materialGraphPending": true,
+    "gpu": {
+      "pending": false,
+      "submitted": 42,
+      "completed": 42,
+      "deferred": 3,
+      "failures": 0,
+      "preparationPolls": 3
+    }
+  },
+  "scope": "Sanitized exact-report subset and explicitly labelled root preservation comparison. No PNG acceptance, world/pose changes, hardware performance or visual score inferred. Original failed report retained privately."
+}

@@ -1,0 +1,130 @@
+{
+  "recordedAt": "2026-11-11T14:22:02.533769+00:00",
+  "baselineUnchanged": {
+    "path": "/workspace/scratch/village-final-verification.json",
+    "sha256": "88bb7364e61f7187a11b6eb0d79c359ab291ab42cdf476eb952330824001898e"
+  },
+  "headAtStart": "ebec19df02d3fce6fe3ad968bf931b2f202053b0",
+  "headAtRecord": "cfa812d261561b1877d1de49902a0bc60bdcfb3f",
+  "allCommandsExitZero": true,
+  "runtimeSha256": {
+    "shared/legacy/aethelgard/environment/world-preparation-pump.ts": "645fddcc6bb8b569084cd4b514851fdda7a855442e6e7560ccf8bf58f530f614",
+    "shared/legacy/aethelgard/environment/world-preparation-queue.ts": "812e1b5f3cdb011c0db54290d54686e981f9a74e75c463acdfe4c122fedbedf5",
+    "main game/src/legacy/aethelgard/village-view.ts": "7d6d7e88dec0c16a5e1ea8cb6e1a9b2d5853019af50db221ffd9ece755cdaf15",
+    "shared/legacy/aethelgard/characters/village-site.ts": "29c589e7a7602fe1676658299f49689c80b1ede4432f53bd2a9b058ff2aa5982",
+    "scripts/characters/village-source-authoring.mts": "e5574de35cb23ff6b1670c9714801465e53640e9c468ab7809efb3d8aa6d1e78",
+    "scripts/characters/village-source-geometry.mts": "2c0c38b08deebbf854a8cdc227bd1766892a42ce3672e34991c18ce109d26f9c",
+    "scripts/characters/integrate-village-commute-motion.mts": "3ac492c8ba88fd51742637aa9a85d2e9dc0c7bbc586ba29988de1a56d6748d21"
+  },
+  "typechecks": [
+    {
+      "cwd": "main game",
+      "command": "npm run typecheck",
+      "log": "/workspace/scratch/post-pump-v4-desktop-typecheck.log",
+      "wallSeconds": 31.91,
+      "passed": true
+    },
+    {
+      "cwd": "main-game-vr",
+      "command": "npm run typecheck",
+      "log": "/workspace/scratch/post-pump-v4-native-typecheck.log",
+      "wallSeconds": 23.931,
+      "passed": true
+    }
+  ],
+  "focused": {
+    "command": [
+      "node",
+      "main-game-vr/node_modules/tsx/dist/cli.mjs",
+      "--test",
+      "--test-concurrency=2",
+      "shared/legacy/aethelgard/characters/village-site.test.ts",
+      "scripts/characters/village-source-authoring.test.ts",
+      "scripts/characters/commute-motion-assets.test.ts",
+      "shared/legacy/aethelgard/environment/world-preparation-pump.test.ts",
+      "shared/legacy/aethelgard/environment/world-preparation-queue.test.ts",
+      "shared/legacy/aethelgard/environment/regional-detail-service.test.ts",
+      "shared/legacy/aethelgard/environment/regional-detail-focus.test.ts",
+      "main game/src/legacy/aethelgard/world-gpu-frame.test.ts",
+      "main game/src/legacy/aethelgard/regional-forest-lifecycle.test.ts",
+      "main-game-vr/src/legacy/aethelgard/regional-forest-lifecycle.test.ts",
+      "main game/src/legacy/aethelgard/world-environment.test.ts",
+      "main game/scripts/actual-world-capture-gates.test.mjs",
+      "main game/scripts/actual-world-daylight.test.mjs",
+      "main game/scripts/actual-world-canvas-readback.test.mjs"
+    ],
+    "environment": {
+      "CROWNFALL_SOURCE_SITE_MODEL": "/workspace/private-assets/crownfall/recovered-2026-11-11/elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "CROWNFALL_SOURCE_SITE_CANDIDATE": "/workspace/private-assets/crownfall/new-source-sites-2026-11-11/tall-v4-release-ready/ealdholt-population-desktop-new-candidate-fresh-exterior-v4-tall.json",
+      "CROWNFALL_FRESH_COMMUTE_FIXTURE": "/workspace/private-assets/crownfall/new-motion-evidence-2026-11-11/fresh-candidate-integration-v4-release-ready"
+    },
+    "log": "/workspace/scratch/post-pump-v4-focused-tests.log",
+    "total": 92,
+    "passed": 88,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 4,
+    "testMilliseconds": 63111.501251,
+    "wallSeconds": 63.498,
+    "actualSourceGeometryTestRan": true,
+    "actualFreshMotionFixtureTestRan": true,
+    "measuredFreshCapsuleHeightMetres": 3.5,
+    "ordinaryWalkQualified": 100,
+    "movingRolePlansQualified": 40,
+    "historicalSkips": [
+      "prior-world commute-source safety proof",
+      "prior-world integration wrong-provenance guard",
+      "prior v5 public-site allocation reproduction",
+      "prior public-site inventory hash rejection"
+    ],
+    "unavailableHistoricalFixtureVariables": [
+      "CROWNFALL_COMMUTE_MOTION_FIXTURE",
+      "CROWNFALL_PUBLIC_SITE_FIXTURE"
+    ]
+  },
+  "builds": {
+    "command": "npm run build",
+    "sequential": true,
+    "log": "/workspace/scratch/post-pump-v4-both-builds.log",
+    "wallSeconds": 116.013,
+    "bundlerSeconds": [
+      7.07,
+      47.5
+    ],
+    "bothPassed": true
+  },
+  "sync": {
+    "command": "npm run check:sync",
+    "log": "/workspace/scratch/post-pump-v4-sync.log",
+    "wallSeconds": 4.195,
+    "passed": true,
+    "environmentFilesIdentical": 455,
+    "sharedModulesPlatformFree": 132
+  },
+  "actualPrivateInputs": {
+    "sourceCandidate": {
+      "path": "/workspace/private-assets/crownfall/new-source-sites-2026-11-11/tall-v4-release-ready/ealdholt-population-desktop-new-candidate-fresh-exterior-v4-tall.json",
+      "bytes": 1696139,
+      "sha256": "37ac5f35d043aa1f680c311ca42df3ab5225c373115c327794763a04ac2499c6"
+    },
+    "integratedSite": {
+      "path": "/workspace/private-assets/crownfall/new-motion-evidence-2026-11-11/fresh-candidate-integration-v4-release-ready/desktop-fresh-commute-sites.json",
+      "bytes": 2093545,
+      "sha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475"
+    }
+  },
+  "warnings": [
+    "existing large production chunks",
+    "existing Vite native-config extension warning",
+    "Jolt node:module browser externalization",
+    "existing Zod pure-annotation removal",
+    "existing Athenaion aqueduct variable-import warning",
+    "existing static/dynamic import chunking warnings"
+  ],
+  "limitations": [
+    "Full Native suite not rerun for this bounded delta, per root; preserved518 baseline records1116/1116.",
+    "No physical Quest/T1000 performance or AAA visual claim.",
+    "Actual-scene screenshots/capture acceptance are root-owned and separate.",
+    "Checker made no source/index/private asset/config/save/commit/push edits."
+  ]
+}

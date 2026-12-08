@@ -1,0 +1,550 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "wn",
+  "bytes": 336784,
+  "sha256": "8f3200d114d0a59f21707e7af92a3b81a0995b4f8b10f384353c36db7d71e176",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Aethelgard Knight",
+  "kingdom": "ivory",
+  "kind": "n",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-rigged.glb",
+      "sha256": "c6f3e9c4482231818097e050fc94b0208e17767c0c790a156791bc9576a5ad29",
+      "bytes": 977324
+    },
+    {
+      "role": "attack",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-charged-slash.glb",
+      "sha256": "b1c986562fe09142d1cdde64d45464d9ec52bf4e8b1ea4b6d3fe3f87e5b456cf",
+      "bytes": 47140
+    },
+    {
+      "role": "death",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-dying-backwards.glb",
+      "sha256": "2562d415c53bd408dbe9ebc5b5c6fc87e6d16e371c8fdf5396a75eb2991ff5b0",
+      "bytes": 45032
+    },
+    {
+      "role": "moved",
+      "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+      "sha256": "bfda362bbe3c2df42d335bc35396af0e47365e4d233a3eba8ce258f32d1231d3",
+      "bytes": 4575192,
+      "fromFigure": "bn"
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "attack",
+        "blade",
+        "slash"
+      ],
+      "fps": 30,
+      "duration": 2.0,
+      "markers": [
+        {
+          "name": "foot_left_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 3,
+          "time": 0.1
+        },
+        {
+          "name": "clash",
+          "frame": 15,
+          "time": 0.5
+        },
+        {
+          "name": "contact",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "impact",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 60,
+          "time": 2.0
+        }
+      ],
+      "source": {
+        "maker": "rork",
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-charged-slash.glb",
+        "seconds": [
+          0.0,
+          2.0167
+        ],
+        "action": "Charged Slash"
+      },
+      "contact": {
+        "driver": "RightHand",
+        "frame": 35,
+        "reachMetres": 0.4501
+      }
+    },
+    {
+      "id": "death.backward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "death",
+        "backward"
+      ],
+      "fps": 30,
+      "duration": 2.2666666666666666,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 12,
+          "time": 0.4
+        },
+        {
+          "name": "land",
+          "frame": 37,
+          "time": 1.2333333333333334
+        },
+        {
+          "name": "end",
+          "frame": 68,
+          "time": 2.2666666666666666
+        }
+      ],
+      "source": {
+        "maker": "rork",
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-dying-backwards.glb",
+        "seconds": [
+          0.0,
+          2.2667
+        ],
+        "action": "Dying Backwards"
+      }
+    },
+    {
+      "id": "defend.block",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "defense",
+        "block",
+        "shield",
+        "right"
+      ],
+      "fps": 30,
+      "duration": 1.6666666666666667,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "guard",
+          "frame": 15,
+          "time": 0.5
+        },
+        {
+          "name": "end",
+          "frame": 50,
+          "time": 1.6666666666666667
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "action": "Block9",
+        "actionId": 145,
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+        "movedFrom": "bn",
+        "seconds": [
+          0.8333,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "hit.front",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "hit",
+        "front",
+        "heavy"
+      ],
+      "fps": 30,
+      "duration": 1.6333333333333333,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 7,
+          "time": 0.23333333333333334
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 12,
+          "time": 0.4
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 13,
+          "time": 0.43333333333333335
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 21,
+          "time": 0.7
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 24,
+          "time": 0.8
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 32,
+          "time": 1.0666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 32,
+          "time": 1.0666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 49,
+          "time": 1.6333333333333333
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "action": "Hit Reaction",
+        "actionId": 178,
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+        "movedFrom": "bn",
+        "seconds": [
+          0.0,
+          1.6333
+        ]
+      }
+    },
+    {
+      "id": "hit.back",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "hit",
+        "back"
+      ],
+      "fps": 30,
+      "duration": 1.5666666666666667,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 4,
+          "time": 0.13333333333333333
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 27,
+          "time": 0.9
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "end",
+          "frame": 47,
+          "time": 1.5666666666666667
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "action": "Shot in the Back and Fall",
+        "actionId": 180,
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+        "movedFrom": "bn",
+        "seconds": [
+          0.0,
+          1.5667
+        ]
+      }
+    },
+    {
+      "id": "death.forward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "death",
+        "forward",
+        "back"
+      ],
+      "fps": 30,
+      "duration": 4.666666666666667,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 15,
+          "time": 0.5
+        },
+        {
+          "name": "land",
+          "frame": 87,
+          "time": 2.9
+        },
+        {
+          "name": "end",
+          "frame": 140,
+          "time": 4.666666666666667
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "action": "Shot in the Back and Fall",
+        "actionId": 180,
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+        "movedFrom": "bn",
+        "seconds": [
+          0.0,
+          4.6667
+        ],
+        "fall": "right"
+      }
+    },
+    {
+      "id": "hit.left",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "hit",
+        "left"
+      ],
+      "fps": 30,
+      "duration": 1.7,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 6,
+          "time": 0.2
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 23,
+          "time": 0.7666666666666667
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 49,
+          "time": 1.6333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 51,
+          "time": 1.7
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "action": "Slap Reaction",
+        "actionId": 173,
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+        "movedFrom": "bn",
+        "seconds": [
+          0.2333,
+          1.9333
+        ]
+      }
+    },
+    {
+      "id": "hit.right",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wn",
+      "tags": [
+        "hit",
+        "right",
+        "derived"
+      ],
+      "fps": 30,
+      "duration": 1.7,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 4,
+          "time": 0.13333333333333333
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 23,
+          "time": 0.7666666666666667
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 49,
+          "time": 1.6333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 51,
+          "time": 1.7
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "action": "Slap Reaction",
+        "actionId": 173,
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+        "movedFrom": "bn",
+        "seconds": [
+          0.2333,
+          1.9333
+        ],
+        "mirrored": true
+      },
+      "derived": "Slap Reaction (173) mirrored: struck from the right"
+    }
+  ]
+}

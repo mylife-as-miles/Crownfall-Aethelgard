@@ -1,0 +1,5 @@
+
+> typecheck
+> cd "main game" && npx tsc -b && cd ../main-game-vr && npx tsc --noEmit
+
+src/legacy/aethelgard/world-environment-colour-progress.test.ts(50,76): error TS2740: Type 'MeshStandardMaterial[]' is missing the following properties from type 'MeshStandardMaterial': isMeshStandardMaterial, setValues, isMaterial, uuid, and 116 more.

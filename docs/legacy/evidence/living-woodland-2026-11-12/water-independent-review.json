@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "37f03dbadbfef404b35342a46da79da5e3e351bc",
+  "baselineCommit": "767496b687cf9a4529e305e2358d307c80b74a7f",
+  "decision": "clear-for-feature-branch-integration",
+  "remainingP1P2": [],
+  "scope": "Independent read-only source review of broad river field; no application/root/config/profile/save/source-asset edits; no browser, image reads, scene or model parse by reviewer.",
+  "implementation": {
+    "boundedTwoDimensionalField": "Two fixed cubic-corner octaves at 0.45/0.9 lattice cells per metre; rotations (.8,.6) and (.9238795325,-.3826834324); weights .65/.35; physical height bound +/-0.0176 metres.",
+    "analyticGradient": "Each emitted gradient is the transpose of the corresponding scaled rotation Jacobian times the exact cubic lattice gradient, multiplied by 2*heightAmplitude and octave weight. Cubic interpolation is C1 at integer boundaries, including negative coordinates.",
+    "firstOrderFiltering": "dFdx/dFdy operate only on advected source lattice coordinates, not a derivative-built tangent/normal/velocity. Per-octave visibility is bounded [0,1].",
+    "identity": "Only live material program suffix advances v6-first-order-shear -> v7-bounded-2d-broad. No terrain/occupancy/placement/persistent bake/shore identities changed.",
+    "unchanged": "Proven byte-identical cfRiverSurface through remaining shader insertion code: six-second phase handoff, westward advection, bank-speed shear, source tangent conversion, shoreline contact, standard PBR hook and unresolved roughness floor. Fine phase and analytic derivative lines are byte-identical.",
+    "allocationAndCost": "No new sampler, texture, uniform, geometry, persistent GPU buffer, CPU upload, render pass or ownership path. Added work is fixed scalar/vector/integer fragment arithmetic: two octaves/four corners at each of the existing two phase evaluations. Instruction/register cost and device timing were not measured; no performance benefit is claimed.",
+    "platforms": "Both unchanged Desktop and Native river adapters import the same shared patch and live program key. Source pond never opts in; regional sea retains the existing shore.y>0 channel gate."
+  },
+  "independentChecks": {
+    "focused": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 13748.532241,
+      "log": "focused.tap",
+      "command": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=2 shared/legacy/tests/river-broad-field.test.ts shared/legacy/tests/river-flow-shader.test.ts shared/legacy/tests/water-shore-color.test.ts shared/legacy/aethelgard/environment/water-ripples.test.ts 'main game/src/legacy/aethelgard/river-valley.test.ts' main-game-vr/src/legacy/aethelgard/river-valley.test.ts"
+    },
+    "provenance": "provenance.json",
+    "gitDiffCheck": "pass",
+    "finalWorktreeClean": true
+  },
+  "authorEvidenceReviewed": {
+    "gpu": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "author-gpu.log",
+      "reviewerReranBrowser": false,
+      "scope": "Actual r185 complete standard-PBR compile/link variants plus production GLSL scalar float attachments on software WebGL2; not actual world visual/hardware/performance proof. Existing seam/transport/contact/pond/sea/full-rain tests remain active.",
+      "samples": [
+        {
+          "time": -1,
+          "old": {
+            "time": -1,
+            "rms": 0.018011123012076618,
+            "maximum": 0.038734794887578645,
+            "carrierPower": 0.7466172934891768
+          },
+          "current": {
+            "time": -1,
+            "rms": 0.016451296399302418,
+            "maximum": 0.042682060837110666,
+            "carrierPower": 0.17322852677736647
+          },
+          "rmsRatio": 0.9133964821778008,
+          "maximumRatio": 1.1019049141989343,
+          "normalizedCarrierRatio": 0.232017833350491,
+          "substitutingV6ForCurrentWouldFailCarrierAssertion": true
+        },
+        {
+          "time": 0,
+          "old": {
+            "time": 0,
+            "rms": 0.018096008323587515,
+            "maximum": 0.03846632246265367,
+            "carrierPower": 0.748853934841334
+          },
+          "current": {
+            "time": 0,
+            "rms": 0.0164701954014997,
+            "maximum": 0.04237580102634269,
+            "carrierPower": 0.18172822380180645
+          },
+          "rmsRatio": 0.9101562680003511,
+          "maximumRatio": 1.1016338010342597,
+          "normalizedCarrierRatio": 0.24267512707976988,
+          "substitutingV6ForCurrentWouldFailCarrierAssertion": true
+        },
+        {
+          "time": 0.75,
+          "old": {
+            "time": 0.75,
+            "rms": 0.016009168608387605,
+            "maximum": 0.03756238660711538,
+            "carrierPower": 0.7105419088944717
+          },
+          "current": {
+            "time": 0.75,
+            "rms": 0.014075918857024937,
+            "maximum": 0.03477212986180749,
+            "carrierPower": 0.15668887449709837
+          },
+          "rmsRatio": 0.8792410899870347,
+          "maximumRatio": 0.9257167342828175,
+          "normalizedCarrierRatio": 0.2205202431210423,
+          "substitutingV6ForCurrentWouldFailCarrierAssertion": true
+        },
+        {
+          "time": 1.7,
+          "old": {
+            "time": 1.7,
+            "rms": 0.015440770862336034,
+            "maximum": 0.03767888036039814,
+            "carrierPower": 0.6956146343162487
+          },
+          "current": {
+            "time": 1.7,
+            "rms": 0.013115921482632558,
+            "maximum": 0.03300612858704697,
+            "carrierPower": 0.14238904724095994
+          },
+          "rmsRatio": 0.8494343708334942,
+          "maximumRatio": 0.8759848560080251,
+          "normalizedCarrierRatio": 0.2046953014163088,
+          "substitutingV6ForCurrentWouldFailCarrierAssertion": true
+        },
+        {
+          "time": 3,
+          "old": {
+            "time": 3,
+            "rms": 0.018096008327556878,
+            "maximum": 0.03846632246265367,
+            "carrierPower": 0.7488539349664353
+          },
+          "current": {
+            "time": 3,
+            "rms": 0.016470195400459454,
+            "maximum": 0.04237580102634269,
+            "carrierPower": 0.18172822412908665
+          },
+          "rmsRatio": 0.9101562677432232,
+          "maximumRatio": 1.1016338010342597,
+          "normalizedCarrierRatio": 0.24267512747627076,
+          "substitutingV6ForCurrentWouldFailCarrierAssertion": true
+        },
+        {
+          "time": 5.9,
+          "old": {
+            "time": 5.9,
+            "rms": 0.017772026428980847,
+            "maximum": 0.0384523598711306,
+            "carrierPower": 0.7432699459062906
+          },
+          "current": {
+            "time": 5.9,
+            "rms": 0.016057097018766186,
+            "maximum": 0.041155910417345475,
+            "carrierPower": 0.17780602749382535
+          },
+          "rmsRatio": 0.9035040029302384,
+          "maximumRatio": 1.0703090929991181,
+          "normalizedCarrierRatio": 0.23922133334346152,
+          "substitutingV6ForCurrentWouldFailCarrierAssertion": true
+        }
+      ],
+      "negativeControl": "Frozen v6 is verified byte-identical to baseline after header and export-name changes. All six recorded current carrier checks would fail if v6 output were substituted. This substitution is a numeric control of recorded GPU samples, not a second GPU execution."
+    },
+    "types": {
+      "desktop": "author-desktop-types.log",
+      "native": "author-native-types.log",
+      "scope": "Author reports both complete nonincremental typechecks passed. Logs are empty because tsc emitted no diagnostics; reviewer did not rerun types."
+    }
+  },
+  "licence": {
+    "referenceRepository": "SamG-Coder/BakedVoxelLighting",
+    "revision": "22f3dc468c951707ef46e07113758336e98257d5",
+    "cachedSources": {
+      "river-kernels.js": {
+        "bytes": 4125,
+        "sha256": "652e15f9eb5798b63bcb450134682a382afe37f9ee3881ac557d8e37e245a529"
+      },
+      "river.js": {
+        "bytes": 10378,
+        "sha256": "1ffc5e24d9031173caa57728a7200beda7d06b40dea6371c27466ed5a30b56e5"
+      },
+      "LICENSE": {
+        "bytes": 1067,
+        "sha256": "fe0b20ff40201e73a266d3fd499156eab0752ad1fc0f7f8558c24f347dc740c2"
+      }
+    },
+    "notice": "MIT Copyright (c) 2026 SamG-Coder; exact notice matches committed Desktop asset and both canonical root app assets. Documentation distinguishes adapted interpolation/two-scale method from Crownfall rotated bounded hashing/analytic derivatives. No demo terrain, depth, reflection pass or assets imported."
+  },
+  "limits": [
+    "No matching Crownfall world capture or visual acceptance for this patch yet.",
+    "No physical Quest, frame-rate, device performance, GPU timing or memory/register-pressure measurement.",
+    "The existing geometric bank/depth seam is outside this shader change.",
+    "Root centralized builds/sync and capture acceptance remain separate integration checks."
+  ]
+}

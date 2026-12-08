@@ -1,0 +1,390 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "fps": 30,
+  "figures": {
+    "wn": {
+      "figure": "Aethelgard Knight",
+      "kingdom": "ivory",
+      "kind": "n",
+      "weapon": "longsword and heater shield",
+      "rig": {
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-rigged.glb",
+        "sha256": "c6f3e9c4482231818097e050fc94b0208e17767c0c790a156791bc9576a5ad29",
+        "made": "Rork generated figure, rigged by Rork's pipeline on the same 24-joint humanoid",
+        "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-charged-slash.glb",
+          "sha256": "b1c986562fe09142d1cdde64d45464d9ec52bf4e8b1ea4b6d3fe3f87e5b456cf",
+          "bytes": 47140,
+          "action": "Charged Slash",
+          "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+        },
+        {
+          "role": "death",
+          "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-dying-backwards.glb",
+          "sha256": "2562d415c53bd408dbe9ebc5b5c6fc87e6d16e371c8fdf5396a75eb2991ff5b0",
+          "bytes": 45032,
+          "action": "Dying Backwards",
+          "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+        }
+      ],
+      "moved": {
+        "fromFigure": "bn",
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "method": "combat_retarget.retarget: world-space rotation deltas from the donor rig's bind pose onto this rig's, pelvis path scaled by leg length, planted feet held with two-bone IK; falls pivot on the planted feet"
+      }
+    },
+    "wr": {
+      "figure": "Aethelgard Rook",
+      "kingdom": "ivory",
+      "kind": "r",
+      "weapon": "warhammer and tower shield",
+      "rig": {
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-rigged.glb",
+        "sha256": "7de1709310d9491e64ca06c5fb233e3ef755bcf493268eec5f803cb880ee8ba9",
+        "made": "Rork generated figure, rigged by Rork's pipeline on the same 24-joint humanoid",
+        "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-heavy-hammer-swing.glb",
+          "sha256": "763b3e3012cc935b212b7000a8cdb2566a7d5034a68d3b0b73b8c071e9b9e0a2",
+          "bytes": 40616,
+          "action": "Heavy Hammer Swing",
+          "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+        },
+        {
+          "role": "death",
+          "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-knock-down.glb",
+          "sha256": "71a9118080dec18baffca9ca27988ecc09bb20ce85c3d4f13d42340d4f0ec996",
+          "bytes": 56864,
+          "action": "Knock Down",
+          "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+        }
+      ]
+    },
+    "wk": {
+      "figure": "Aethelgard King",
+      "kingdom": "ivory",
+      "kind": "k",
+      "weapon": "greatsword",
+      "rig": {
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-rigged.glb",
+        "sha256": "d0e09201d4ddc3a083279b9635605994dfae6a5afdca0085504d0c9aeec48ec7",
+        "made": "Rork generated figure, rigged by Rork's pipeline on the same 24-joint humanoid",
+        "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-sword-judgment.glb",
+          "sha256": "a21b4e4f488bf9780960dbf71f12fc7a375398cffa42ca1386c09ecefb628697",
+          "bytes": 72260,
+          "action": "Sword Judgment",
+          "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+        },
+        {
+          "role": "death",
+          "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-dead.glb",
+          "sha256": "c3ef8ad1284d198b6eae93dc0dcf89523e69da7d566438f9ea0cb1869f5d4c98",
+          "bytes": 53084,
+          "action": "Dead",
+          "licence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output."
+        }
+      ]
+    },
+    "bn": {
+      "figure": "Solforiz Knight, the Dune Reaver",
+      "kingdom": "sun",
+      "kind": "n",
+      "weapon": "hooked cleaver and riveted buckler",
+      "rig": {
+        "url": "/models/solforiz/n-rigged.glb",
+        "sha256": "d27b72e6b0fbc52388ad62e11d6ba74b27dd56e9e25925befa64ba31b751a601",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/solforiz/n-attack.glb",
+          "sha256": "48d87a01857882608bccecd40c3290f0067ff1e09dfe46e70ab5c2407809384a",
+          "bytes": 43568,
+          "action": "Charged Slash",
+          "task": "01a1c64e-f0fc-77d5-b919-d081a0d68f9d",
+          "actionId": 242,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/solforiz/n-death.glb",
+          "sha256": "bed1fc3d799d0c1f8daf5afa80d4603abbeb74e96214b1679839fbd26233e364",
+          "bytes": 43572,
+          "action": "Dying Backwards",
+          "task": "01a1c64e-f0fc-77d5-b919-d081a0d68f9d",
+          "actionId": 189,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ],
+      "purchase": {
+        "task": "01a1cc47-048c-731b-9acd-a83ef647c00c",
+        "rigTask": "01a1c64d-5096-7568-bda2-ee36b7e9c683",
+        "bought": "2026-11-11",
+        "credits": 12,
+        "file": {
+          "url": "meshy:animation/01a1cc47-048c-731b-9acd-a83ef647c00c/merged_animations.glb",
+          "sha256": "bfda362bbe3c2df42d335bc35396af0e47365e4d233a3eba8ce258f32d1231d3",
+          "bytes": 4575192
+        },
+        "actions": [
+          {
+            "actionId": 145,
+            "action": "Block9",
+            "clip": "defend.block"
+          },
+          {
+            "actionId": 178,
+            "action": "Hit Reaction",
+            "clip": "hit.front"
+          },
+          {
+            "actionId": 180,
+            "action": "Shot in the Back and Fall",
+            "clip": "hit.back"
+          },
+          {
+            "actionId": 180,
+            "action": "Shot in the Back and Fall",
+            "clip": "death.forward"
+          },
+          {
+            "actionId": 173,
+            "action": "Slap Reaction",
+            "clip": "hit.side"
+          }
+        ],
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      }
+    },
+    "br": {
+      "figure": "Solforiz Rook, the Furnace Bastion",
+      "kingdom": "sun",
+      "kind": "r",
+      "weapon": "piston maul and furnace shield",
+      "rig": {
+        "url": "/models/solforiz/r-rigged.glb",
+        "sha256": "2cb3034df3eacc7af4dfcf85206a8657609673be7271c544058a9f8f08863533",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c64e-e320-753a-8ad2-8eec51a4278d",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/solforiz/r-attack.glb",
+          "sha256": "1ce791654a62f6247a69f7ecafe08d3315f1ed991f73aa7bb7d81af233aa726d",
+          "bytes": 40152,
+          "action": "Heavy Hammer Swing",
+          "task": "01a1c653-4e84-706f-aa2a-09d549cc0b57",
+          "actionId": 128,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/solforiz/r-death.glb",
+          "sha256": "ebf22cd55ede461bb609f686a08b14227ca4fd4d3bfa9a93a3a710f11e750878",
+          "bytes": 52848,
+          "action": "Knock Down",
+          "task": "01a1c653-4e84-706f-aa2a-09d549cc0b57",
+          "actionId": 187,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ]
+    },
+    "bk": {
+      "figure": "Solforiz King, the Scorched Sovereign",
+      "kingdom": "sun",
+      "kind": "k",
+      "weapon": "sovereign sunblade",
+      "rig": {
+        "url": "/models/solforiz/k-rigged.glb",
+        "sha256": "2e50b8ecea60fc5f5f2d5062088356e28a18f87148f6201905e1dc7055f9dade",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c646-af39-7711-a82f-eff4c7b47240",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/solforiz/k-attack.glb",
+          "sha256": "8d7d31992085ce126de32a1c0696c431a2b2d1195388ae21edfa9d38aa1a3da8",
+          "bytes": 61964,
+          "action": "Sword Judgment",
+          "task": "01a1c64b-9bcc-7520-8d0d-0a54f3538889",
+          "actionId": 102,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/solforiz/k-death.glb",
+          "sha256": "f8dac7063ce99e4b42ebbeb9fafbbfed6c5f7b3ea79af96258d1fec9b913e482",
+          "bytes": 50316,
+          "action": "Dead",
+          "task": "01a1c64b-9bcc-7520-8d0d-0a54f3538889",
+          "actionId": 8,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ]
+    },
+    "en": {
+      "figure": "Korvenia Knight, the Eclipse Cuirassier",
+      "kingdom": "empire",
+      "kind": "n",
+      "weapon": "cavalry sabre",
+      "rig": {
+        "url": "/models/korvenia/n-rigged.glb",
+        "sha256": "3ef2ff7b777ae4063332031e69e3281643ff56cb83745044acdba174cea2583d",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c5d9-1aec-76fb-94ad-6017917136aa",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/korvenia/n-attack.glb",
+          "sha256": "ccbf543782e08edc3a1943f641cce88d9956403e85c2417bcbcd7d9cf8613000",
+          "bytes": 43580,
+          "action": "Charged Slash",
+          "task": "01a1c5db-dd08-770f-ab46-576dc5081def",
+          "actionId": 242,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/korvenia/n-death.glb",
+          "sha256": "01a4105aa763666550fe44e060bf57a26fa5a79ebfab4bad15268e11e99d4706",
+          "bytes": 43576,
+          "action": "Dying Backwards",
+          "task": "01a1c5db-dd08-770f-ab46-576dc5081def",
+          "actionId": 189,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ]
+    },
+    "kn": {
+      "figure": "Kwind-09 Knight, the Expressway Courier",
+      "kingdom": "kwind",
+      "kind": "n",
+      "weapon": "none: he kicks",
+      "rig": {
+        "url": "/models/kwind09/n-rigged.glb",
+        "sha256": "e6c0a190c5cdd811016d217868316a5ceb25ca4c6d62bdb65043f178cade1fb0",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c4aa-48be-775b-9bfe-4a8baa8a5069",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/kwind09/n-attack.glb",
+          "sha256": "0b0faad14d7c49447708d98bcea6783a6b512e03bfcc0272d63e7bbfb6098dda",
+          "bytes": 50804,
+          "action": "Lunge Roundhouse Kick",
+          "task": "01a1c4f2-34ab-770b-bf17-5c2add86fcb4",
+          "actionId": 208,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/kwind09/n-death.glb",
+          "sha256": "ce2ab3c936095852d3f60d94d2cd457a61c371f377a0fe20ad5e8ed0e39459ec",
+          "bytes": 47272,
+          "action": "Knock Down",
+          "task": "01a1c4f2-34ab-770b-bf17-5c2add86fcb4",
+          "actionId": 187,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ]
+    },
+    "kr": {
+      "figure": "Kwind-09 Rook, the Foundry Bulwark",
+      "kingdom": "kwind",
+      "kind": "r",
+      "weapon": "steam maul",
+      "rig": {
+        "url": "/models/kwind09/r-rigged.glb",
+        "sha256": "a979472a614d13a1eea9d533ccf2a8e1661216b8135fcfbee1823366d0ce9a56",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c4aa-605b-7253-ae56-b3a693250fd3",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/kwind09/r-attack.glb",
+          "sha256": "6677cb684448c02ea3d5a79b0b8f28353f360545aa38c39af3ac61c4620df8f1",
+          "bytes": 50628,
+          "action": "Charged Ground Slam",
+          "task": "01a1c4f2-0ec9-7303-ad43-393ed86f4c15",
+          "actionId": 127,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/kwind09/r-death.glb",
+          "sha256": "e94712650b98715efdf8bdacd7f60dea0a92ab014a4ffa8d6967601169d49304",
+          "bytes": 54868,
+          "action": "Fall Dead from Abdominal Injury",
+          "task": "01a1c4f2-0ec9-7303-ad43-393ed86f4c15",
+          "actionId": 188,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ]
+    },
+    "kk": {
+      "figure": "Kwind-09 King, the Chairman",
+      "kingdom": "kwind",
+      "kind": "k",
+      "weapon": "arc cane",
+      "rig": {
+        "url": "/models/kwind09/k-rigged.glb",
+        "sha256": "de4ec4f974eb40705e2a5b0814f5743f6f90bc4798e529febf946988f3cec0aa",
+        "made": "Meshy image-to-3D (meshy-t2.5, meshy-n1 texture) and Meshy auto-rig: 24-joint humanoid",
+        "task": "01a1c4aa-0109-7591-bb02-cd9b20222804",
+        "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+      },
+      "clips": [
+        {
+          "role": "attack",
+          "url": "/models/kwind09/k-attack.glb",
+          "sha256": "e3d87bb9d8fecd1923a30b0228e186131713c1d451ba3f6cb3fb5fc7418dc8b7",
+          "bytes": 62056,
+          "action": "Sword Judgment",
+          "task": "01a1c4f2-0166-759a-b13c-aaab29d3d820",
+          "actionId": 102,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        },
+        {
+          "role": "death",
+          "url": "/models/kwind09/k-death.glb",
+          "sha256": "9713cd0ae145351159ca06ad5483ced6db15cd3e410541c1828f4c7005b5ebb3",
+          "bytes": 50412,
+          "action": "Dead",
+          "task": "01a1c4f2-0166-759a-b13c-aaab29d3d820",
+          "actionId": 8,
+          "licence": "Generated with the Crownfall creator's Meshy account (meshy.ai); Meshy's terms of service govern the output."
+        }
+      ]
+    }
+  },
+  "method": {
+    "own": "each figure's own strike and death retargeted from its own rig: authored motion, limb lengths reset to the rig's",
+    "markers": "read off the baked motion: contact where the strike's driver is fastest in front of the body (the Charged Slash's first swing is its clash), ready the last still frame before that run of speed, guard where the guarding hand reaches 95% of its travel, hit/land/recovery as combat-v2",
+    "cut": "a strike runs from just before anything moves (at most 1.6s before the blow) to 0.45s after its recovery; a guard keeps 0.5s of the arm coming up; a side hit keeps 1.5s after the blow; a hit from behind ends where its fall begins"
+  }
+}

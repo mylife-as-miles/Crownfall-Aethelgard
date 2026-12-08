@@ -1,0 +1,231 @@
+{
+  "reviewer": "forest_visual_critic",
+  "timestampUtc": "2026-11-11T21:18:07.302119+00:00",
+  "scope": "Independent visual-only comparison of actual Riverside forest, bank, water, sky and scene coherence. Same authored camera; Low/50%, static 09:00 clear weather and Reduce Motion; 480 x 300 original canvases.",
+  "records": {
+    "baseline": {
+      "sourceCommit": "60fa6dab657bb8e77a39d9ddb93c30cd6ca80f2e",
+      "originalPng": "/workspace/private-assets/crownfall/evidence-complete-forest-scanned-shrubs-2026-11-11-02/riverside-combined.png",
+      "originalPngBytes": 339661,
+      "originalPngSha256": "5f9228392cb6bcd23b126a555a09aafce1c06f5b0dce52dd05349968104d8ccc",
+      "captureRecord": "/workspace/private-assets/crownfall/evidence-complete-forest-scanned-shrubs-2026-11-11-02/preview-verification.json",
+      "captureRecordSha256": "696d38f65e478f38ffa5b991f1a929fc40dc76a0372a8f2388741f78c2728de4",
+      "capturePassed": true,
+      "browserClosed": true,
+      "exactCanvasFrame": 57,
+      "canvasWidth": 480,
+      "canvasHeight": 300,
+      "camera": {
+        "selectedView": "riverside",
+        "cameraPosition": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+        "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+        "cameraYaw": "1.361591",
+        "cameraPitch": "1.434110",
+        "cameraDistance": "122.491827",
+        "cameraFov": "64.000"
+      },
+      "world": {
+        "hour": 9,
+        "minute": 0,
+        "day": 0,
+        "weather": "clear",
+        "windStrength": 0,
+        "cloudMotionSeconds": 0
+      },
+      "captureScope": "Actual Desktop visit-only environmental preview with original release GLB and paired pond; Low/50% and normal Reduce Motion preference, same authored Riverside camera and static09:00 as baseline. Reuses task-owned derived caches while preserving its pre-existing bound village byte-for-byte. No world, pose, camera, clock or weather override. Actual software-rendered art evidence only; not motion, device performance or100completed jobs.",
+      "sourceGlbSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+      "savedVillageUnchanged": true,
+      "readiness": {
+        "detailRequestedCells": 3,
+        "detailReadyCells": 3,
+        "detailPendingCells": 0,
+        "detailReady": true,
+        "readyCanopies": 15,
+        "canopyPreparation": "ready"
+      },
+      "normalRestoration": null,
+      "scores": {
+        "foliageSilhouette": 6.0,
+        "bankAndGround": 3.5,
+        "waterIntegration": 5.0,
+        "depthAndAtmosphere": 5.0,
+        "coherence": 5.5
+      },
+      "weightedScore": 4.975
+    },
+    "current": {
+      "sourceCommit": "f2b8dc1f3efdd809d75269d5805f2747a87ddba6",
+      "originalPng": "/workspace/private-assets/crownfall/evidence-forest-normals-flow-2026-11-11-01/riverside-combined.png",
+      "originalPngBytes": 338644,
+      "originalPngSha256": "abd65f0d0dfc66267a82abd2609c47f3f86416bd77f7df65cd6bf16c8391ca6e",
+      "captureRecord": "/workspace/private-assets/crownfall/evidence-forest-normals-flow-2026-11-11-01/preview-verification.json",
+      "captureRecordSha256": "aa8a2c03d4df0f80fd45d73cad23b452e007819ba058f2e67cb552416377677d",
+      "capturePassed": true,
+      "browserClosed": true,
+      "exactCanvasFrame": 56,
+      "canvasWidth": 480,
+      "canvasHeight": 300,
+      "camera": {
+        "selectedView": "riverside",
+        "cameraPosition": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+        "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+        "cameraYaw": "1.361591",
+        "cameraPitch": "1.434110",
+        "cameraDistance": "122.491827",
+        "cameraFov": "64.000"
+      },
+      "world": {
+        "hour": 9,
+        "minute": 0,
+        "day": 0,
+        "weather": "clear",
+        "windStrength": 0,
+        "cloudMotionSeconds": 0
+      },
+      "captureScope": "Actual Desktop visit-only environmental preview of generated source normal restoration, per-actor HLOD, riparian scale and first-order river flow with original release GLB and paired pond; Low/50% and normal Reduce Motion preference, same authored Riverside camera and static09:00 as baseline. Reuses task-owned derived caches while preserving its pre-existing bound village byte-for-byte. No world, pose, camera, clock or weather override. Actual software-rendered art evidence only; not motion, device performance or100completed jobs.",
+      "sourceGlbSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+      "savedVillageUnchanged": true,
+      "readiness": {
+        "detailRequestedCells": 3,
+        "detailReadyCells": 3,
+        "detailPendingCells": 0,
+        "detailReady": true,
+        "readyCanopies": 15,
+        "canopyPreparation": "ready"
+      },
+      "normalRestoration": {
+        "generator": "bvl-regional-normal-rgb-linear-alpha-v1",
+        "status": "ready",
+        "error": "",
+        "size": 256,
+        "maps": 6,
+        "materials": 7,
+        "textureBytes": 2097144,
+        "retainedBufferBytes": 4194288,
+        "maximumRetainedBufferBytes": 4194304,
+        "sourceDecodedBytes": 6291456,
+        "sourceTextureBytesEstimate": 8388600,
+        "sourcePixels": [
+          {
+            "map": "oak",
+            "png": "e5bc028617c40ed9f59230c2c532e58e34eba22267177889e95738e0e471bb51",
+            "canonical": "4f82183474f6c28103303389ef572931f917c0cb8eb42d27d88fdceb3eefbdeb",
+            "decoded": "3185cd57075069cb26f884a3d9c4d4bc7b41dbd6c4dd952ea41fda6ac0d00c17"
+          },
+          {
+            "map": "birch",
+            "png": "cf8a946858b62aa353ee45e2a23c65a4d56c6a54729e7f5e652e3015d7da2a57",
+            "canonical": "d9fed9451773f097f3ba2deaec6eca4deb7ecd5bca8eab2dfc171204fb3f9288",
+            "decoded": "76cd19b5987202e8fc49b26ffd3f05fc53ffa78edf8b8b6de0f740d60ba38e5b"
+          },
+          {
+            "map": "ash",
+            "png": "27a09e9ffca0b21c849d1898f8d2d48f3a939749f383d3aa8e255d6fdca80fb6",
+            "canonical": "2891adff4cd973c40bc02e70dc514636cb1278b7adfab598c56c67de3776b246",
+            "decoded": "23b85cd3f287b202db060bfabfe79cda2458e1a1093bf6fbffe281aae6b5cf56"
+          },
+          {
+            "map": "pine",
+            "png": "90979c7be101e9d9e8cad83899fd03e10758622dd926c83636cbc81733d91180",
+            "canonical": "7ac605406e194e705ec9e3ecc98f1a2c8e43ec1d325b0cd795e1cc297cddddc2",
+            "decoded": "79834110bf440a0fbb91feba78f0c9b426c37288b50fe995c7b6ef818be1b47a"
+          },
+          {
+            "map": "hazel",
+            "png": "5130e2e0ac83e1615edb53a21918ff12521cc65c8e04adcd87cc5dff3137372a",
+            "canonical": "833fb68e23e0b88b9825b5a003f791c901d1f471733c2a9ad0c07292c9b53cc3",
+            "decoded": "0076760b4ab5e0eb31f0d0dbf2d66211bd771d795f1ccd406fa896405b023ae7"
+          },
+          {
+            "map": "bramble",
+            "png": "ded37a1e216af75de22fde0f97563cfc267900146cf3edc9733203bd6c206719",
+            "canonical": "38357f2e0f0f7eee6ffa27763fd3bf84b66cd8c59129145d8abc484633821797",
+            "decoded": "31e97537b0a029e894ddabd2a7a1421d9b3eacc1a541b704b73724eb02408144"
+          }
+        ]
+      },
+      "scores": {
+        "foliageSilhouette": 6.0,
+        "bankAndGround": 3.5,
+        "waterIntegration": 5.0,
+        "depthAndAtmosphere": 5.0,
+        "coherence": 5.5
+      },
+      "weightedScore": 4.975
+    }
+  },
+  "sameCameraAndWorldMetadata": true,
+  "weights": {
+    "foliageSilhouette": 0.3,
+    "bankAndGround": 0.25,
+    "waterIntegration": 0.2,
+    "depthAndAtmosphere": 0.15,
+    "coherence": 0.1
+  },
+  "currentWeightedScore": 4.975,
+  "baselineWeightedScore": 4.975,
+  "weightedDelta": 0.0,
+  "roundedPublicScopeScore": "5.0/10 for this Low static Riverside view",
+  "visualVerdict": "No confidently discernible material art improvement or obvious new regression in the two permitted thumbnail previews. The supplied technical normal/flow changes do not justify a higher visual score by themselves.",
+  "categoryNotes": {
+    "foliageSilhouette": "The left foreground retains finer leafy shape, but lower-centre bright-green broad patches and thin hanging dark foliage shapes still read as cards rather than layered crown volume. Silhouette quality appears essentially unchanged.",
+    "bankAndGround": "The right bank remains a wide, comparatively uniform brown corridor, with sparse and unevenly readable small ground cover. Natural shore-to-forest layering remains weak at this scale.",
+    "waterIntegration": "The river is easy to follow into depth, but regular visible bands and an abrupt bank/water edge remain. A still at fixed phase cannot establish direction, speed, wind response or improved flow.",
+    "depthAndAtmosphere": "The distant horizon and receding tree corridor provide depth. Repeated soft cloud blobs/bands and limited separation between successive forest layers still flatten the atmosphere.",
+    "coherence": "The basic woodland/river scene remains coherent. The realistic fine foreground leaves coexist with flatter large green masses and broad bare banks, giving uneven asset/detail language."
+  },
+  "visibleImprovements": [
+    "No material visual delta can be assigned confidently at 480 x 300/JPEG70. Very small shading or clump differences are below a reliable basis for changing the score."
+  ],
+  "visibleRegressions": [
+    "No obvious new large regression is evident in this bounded comparison."
+  ],
+  "dominantRemainingActions": [
+    {
+      "priority": 1,
+      "action": "Improve the broad flat lower-centre and mid-distance crown silhouettes: qualify source-shaped leaf clusters, preserve openings and crown volume across near/far handoffs, and remove conspicuous hanging card shapes."
+    },
+    {
+      "priority": 2,
+      "action": "Break up the broad bare bank with qualified low vegetation, damp/leafy/earth material transitions and small contact-grounded detail, preserving the river margin and all gameplay/source guards."
+    },
+    {
+      "priority": 3,
+      "action": "Reduce the conspicuous regular water striping and refine the wet shore contact/depth transition; verify flow and wind separately with real motion evidence after the static art pass."
+    }
+  ],
+  "technicalContextNotArtProof": {
+    "newNormalStatus": "ready",
+    "maps": 6,
+    "textureBytes": 2097144,
+    "retainedBufferBytes": 4194288,
+    "threeDetailCellsSettled": true,
+    "sourceOfContext": "Stored accepted capture record; not a new code/GPU/material audit by this visual task.",
+    "effectOnScore": "None by itself."
+  },
+  "previewHandling": {
+    "originalsRetained": true,
+    "originalsUnmodified": true,
+    "previewsCreated": 2,
+    "previewsViewed": 2,
+    "viewsPerPreview": 1,
+    "maximumDimension": 480,
+    "maximumAllowedDimension": 600,
+    "upscaled": false,
+    "format": "JPEG",
+    "quality": 70,
+    "temporaryPreviewHashesBeforeDeletion": {
+      "baseline": "1b73954ca99cba08d75eb3547abb9ae6c79bba44591dc9b04b41ccc732c42517",
+      "current": "f1c8aa35d0aa7fd14611b2e5656ed2b27f09e8d34dc06aab624ede86fafa0a63"
+    },
+    "temporaryPreviewsDeleted": true
+  },
+  "limitations": [
+    "Low/software rendering and the 480 x 300/JPEG70 preview prevent close leaf/PBR, temporal aliasing and precise contact inspection. These limits do not explain away the broad silhouettes and bare banks that are plainly visible.",
+    "No new browser or screenshot, crops, enlarged pixels, image generation/editing, source changes or heavy tests were performed. Only the two specifically permitted temporary previews were visually inspected once each.",
+    "No NPC, full-game, actual hardware, physical Quest, motion, flow, streaming, complete warm-cache or 9/10 AAA acceptance claim follows from these stills.",
+    "Task counts, source proof, restored normal-map bytes and lower submitted triangle totals do not determine the art score."
+  ]
+}

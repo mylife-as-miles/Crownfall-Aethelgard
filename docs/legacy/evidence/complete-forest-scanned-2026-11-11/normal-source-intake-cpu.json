@@ -1,0 +1,545 @@
+{
+  "scope": "CPU parse of actual unchanged source GLBs; no scene/renderer/GPU/image generation",
+  "sources": [
+    {
+      "file": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/regional-v1/vegetation-desktop.glb",
+      "bytes": 12105552,
+      "sha256": "c90f2e95c9c3a4c8404b0c92969d680300143653b85e9142173f3182bb4bc881",
+      "qualifiedFamilies": [
+        {
+          "family": "tree-oak-0",
+          "sourceMaterial": "oak foliage",
+          "cards": 373,
+          "vertices": 1492,
+          "triangles": 746,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/oak.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-oak-1",
+          "sourceMaterial": "oak foliage",
+          "cards": 533,
+          "vertices": 2132,
+          "triangles": 1066,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/oak.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-oak-2",
+          "sourceMaterial": "oak foliage",
+          "cards": 573,
+          "vertices": 2292,
+          "triangles": 1146,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/oak.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-birch-0",
+          "sourceMaterial": "birch foliage",
+          "cards": 453,
+          "vertices": 1812,
+          "triangles": 906,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/birch.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-birch-1",
+          "sourceMaterial": "birch foliage",
+          "cards": 613,
+          "vertices": 2452,
+          "triangles": 1226,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/birch.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-birch-2",
+          "sourceMaterial": "birch foliage",
+          "cards": 693,
+          "vertices": 2772,
+          "triangles": 1386,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/birch.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-ash-0",
+          "sourceMaterial": "ash foliage",
+          "cards": 413,
+          "vertices": 1652,
+          "triangles": 826,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-ash-1",
+          "sourceMaterial": "ash foliage",
+          "cards": 573,
+          "vertices": 2292,
+          "triangles": 1146,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-ash-2",
+          "sourceMaterial": "ash foliage",
+          "cards": 613,
+          "vertices": 2452,
+          "triangles": 1226,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-pine-0",
+          "sourceMaterial": "pine foliage",
+          "cards": 247,
+          "vertices": 988,
+          "triangles": 494,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/pine.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-pine-1",
+          "sourceMaterial": "pine foliage",
+          "cards": 338,
+          "vertices": 1352,
+          "triangles": 676,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/pine.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-pine-2",
+          "sourceMaterial": "pine foliage",
+          "cards": 377,
+          "vertices": 1508,
+          "triangles": 754,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/pine.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "hazel",
+          "sourceMaterial": "hazel foliage",
+          "cards": 240,
+          "vertices": 960,
+          "triangles": 480,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/hazel.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "bramble",
+          "sourceMaterial": "bramble foliage",
+          "cards": 330,
+          "vertices": 1320,
+          "triangles": 660,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/bramble.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "elder",
+          "sourceMaterial": "ash foliage",
+          "cards": 300,
+          "vertices": 1200,
+          "triangles": 600,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        }
+      ],
+      "sourceAssetBytesChanged": 0
+    },
+    {
+      "file": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/regional-v1/vegetation-quest.glb",
+      "bytes": 4247216,
+      "sha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+      "qualifiedFamilies": [
+        {
+          "family": "tree-oak-0",
+          "sourceMaterial": "oak foliage",
+          "cards": 373,
+          "vertices": 1492,
+          "triangles": 746,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/oak.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-oak-1",
+          "sourceMaterial": "oak foliage",
+          "cards": 533,
+          "vertices": 2132,
+          "triangles": 1066,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/oak.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-oak-2",
+          "sourceMaterial": "oak foliage",
+          "cards": 573,
+          "vertices": 2292,
+          "triangles": 1146,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/oak.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-birch-0",
+          "sourceMaterial": "birch foliage",
+          "cards": 453,
+          "vertices": 1812,
+          "triangles": 906,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/birch.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-birch-1",
+          "sourceMaterial": "birch foliage",
+          "cards": 613,
+          "vertices": 2452,
+          "triangles": 1226,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/birch.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-birch-2",
+          "sourceMaterial": "birch foliage",
+          "cards": 693,
+          "vertices": 2772,
+          "triangles": 1386,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/birch.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-ash-0",
+          "sourceMaterial": "ash foliage",
+          "cards": 413,
+          "vertices": 1652,
+          "triangles": 826,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-ash-1",
+          "sourceMaterial": "ash foliage",
+          "cards": 573,
+          "vertices": 2292,
+          "triangles": 1146,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-ash-2",
+          "sourceMaterial": "ash foliage",
+          "cards": 613,
+          "vertices": 2452,
+          "triangles": 1226,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-pine-0",
+          "sourceMaterial": "pine foliage",
+          "cards": 247,
+          "vertices": 988,
+          "triangles": 494,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/pine.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-pine-1",
+          "sourceMaterial": "pine foliage",
+          "cards": 338,
+          "vertices": 1352,
+          "triangles": 676,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/pine.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "tree-pine-2",
+          "sourceMaterial": "pine foliage",
+          "cards": 377,
+          "vertices": 1508,
+          "triangles": 754,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/pine.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "hazel",
+          "sourceMaterial": "hazel foliage",
+          "cards": 240,
+          "vertices": 960,
+          "triangles": 480,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/hazel.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "bramble",
+          "sourceMaterial": "bramble foliage",
+          "cards": 330,
+          "vertices": 1320,
+          "triangles": 660,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/bramble.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        },
+        {
+          "family": "elder",
+          "sourceMaterial": "ash foliage",
+          "cards": 300,
+          "vertices": 1200,
+          "triangles": 600,
+          "uvPattern": "[0,0],[1,0],[0,1],[1,1]",
+          "map": "textures/ash.png",
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "sourceNormalTexturePresent": false,
+          "sourceAoTexturePresent": false
+        }
+      ],
+      "sourceAssetBytesChanged": 0
+    }
+  ],
+  "meaningfulChecks": {
+    "focusedTests": 46,
+    "failed": 0,
+    "desktopTypes": 0,
+    "nativeTypes": 0,
+    "physicalHardwareOrVisualScoreClaim": false
+  },
+  "newAssetFiles": 0,
+  "newPublishedAssetBytes": 0,
+  "limitations": [
+    "Material runtime classes/image decode require actual integration validation; tests separately exercise both adapters with actual approved texture pixels.",
+    "One heavy Forest01 full-detail source cap and near impostor coverage are unchanged.",
+    "This restores approximate missing surface normals, not geometry silhouettes or measured AO."
+  ]
+}

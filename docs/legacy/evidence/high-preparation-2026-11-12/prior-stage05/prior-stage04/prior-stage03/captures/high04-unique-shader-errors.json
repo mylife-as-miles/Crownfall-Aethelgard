@@ -1,0 +1,274 @@
+{
+  "events": 53,
+  "exactUniqueMessages": 22,
+  "redefinitionMentions": {
+    "cfDirectionalWorld": 53
+  },
+  "uniqueMessages": [
+    {
+      "sha256": "ed4403d5cbcc56ee60c9cc6326c355bbccf9d9181cb551945c532dcee1119643",
+      "bytes": 118,
+      "occurrences": 7,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1921: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "8fc0a19c65cd59381f58473606e3a6ff756e6214aa308aa5ced854aea6459bb4",
+      "bytes": 118,
+      "occurrences": 6,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1926: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "a8eb27403e47134e818cd2cb3141d669a01d515a80741bf9f9167ba6794e3814",
+      "bytes": 118,
+      "occurrences": 6,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1922: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "7bbe0655d17944a4ca173c358c3f4caad0b592c3ba3691fef97fa905acb15363",
+      "bytes": 118,
+      "occurrences": 5,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1920: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "02f2271a06f87f6e8a54f847f4919d5e355497d966b379989867bfd0bbcda9be",
+      "bytes": 118,
+      "occurrences": 3,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1923: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "1758b1a9a8843a08f228ea3ec82d7aa0c4cbce82584c757104c29a1f0615ad87",
+      "bytes": 118,
+      "occurrences": 3,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1912: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "3d0468f0bf55d2cf7f01bff88c60c1cc9a980009da4a4a53ff9d55f07d5dfb6b",
+      "bytes": 118,
+      "occurrences": 3,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1913: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "5990018bb652e22e06bf49fd74a3c9c35994e73d7ed4ee042720910cd2bd8bdf",
+      "bytes": 118,
+      "occurrences": 2,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1932: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "7d814a2ee96445f28e82798d3019c4463602080f3f5bb537c731e09e3bff3a0f",
+      "bytes": 118,
+      "occurrences": 2,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1907: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "8b6f317a8df305e4c84df947ad0697743db95e2f937cf97a589dc0957be4ea4a",
+      "bytes": 118,
+      "occurrences": 2,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1943: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "e57ef0293623dbbb22fee01d18a4d5188b02d96b7f892cb69e64e0208e4db81b",
+      "bytes": 118,
+      "occurrences": 2,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1916: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "e7af4a274a560c6824296f8d0067425eba5862606e109fffd18b0a97bbfbf35b",
+      "bytes": 118,
+      "occurrences": 2,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1914: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "10704c971596837d9e8e688e5fa4002d90d20e5e5131bfc4ee8adfbcdacb4f7c",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1953: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "15ea6facbae3de66f992dd00d5015b4ee4e9cc8123035d565d7472a037c24e9f",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:2091: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "2d737f7b21f37a967e4f2409c1bb86efc75aeadccc069723c187485328c6602b",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1962: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "7f2d636bcae50261f8942702c41285e3bbae5f0547f19e0fc9cf412ce97bee9e",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1905: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "9f62812b7595bafbe0657ac2a45364d1bf79c0c5f5e13176fe02c28bf4de295c",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1911: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "b822005761dbdb0a53c854a58fd1085ede118c2fb3328ebe38477b292a25d533",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1915: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "ba121cc65ac4ccb2b03b4b7df01827fdab5ac18a83d3ada8f2ec86bd006e2c95",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1940: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "c018f483055888767acd20a8bcccb78fa6f050e6487f036c4beb13242fa98f6f",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1909: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "dc766ead5b74bb6c61ac347a2cc8027a0757db4372ccf6d6b8e48e91acd0ff69",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:2070: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    },
+    {
+      "sha256": "fe233a35f2afdf14bf8e02996870bd0dbfbd5430206516df9c09257370e868d9",
+      "bytes": 118,
+      "occurrences": 1,
+      "diagnosticLines": [
+        "World shader compilation failed: Fragment shader is not compiled.",
+        "ERROR: 0:1917: 'cfDirectionalWorld' : redefinition"
+      ],
+      "redefinedVariables": [
+        "cfDirectionalWorld"
+      ]
+    }
+  ],
+  "scope": "Exact message identities/counts plus bounded diagnostic lines only; full shader/program dumps excluded."
+}

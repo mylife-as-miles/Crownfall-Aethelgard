@@ -1,0 +1,1146 @@
+{
+ "about": "Flipbook atlases. fire, flare and explosion are baked from JangaFX EmberGen VDB simulations (CC0); dust, scuff, smokePuff and smoke are Crownfall's own Mantaflow simulations. See docs/play/VFX_LIBRARY.md.",
+ "license": "CC0-1.0",
+ "own_simulations": {
+  "id": "own-simulation",
+  "license": "Made for Crownfall with the scripts in this repository; no third-party data. The JangaFX licence above covers only the three packs.",
+  "solver": "Blender 5.2.3 as a Python module (bpy), Mantaflow gas solver on the CPU, replay cache, wavelet noise at twice the base grid",
+  "scripts": [
+   "scripts/vfx/sim_gas.py",
+   "scripts/vfx/manta_bases.py",
+   "scripts/vfx/pack_sims.py",
+   "scripts/vfx/pack.py",
+   "scripts/vfx/manifest.py"
+  ],
+  "reproduce": "python sim_gas.py <effect> <frames>/<effect> for fallDust, stepDust, musket and mist; python3 pack_sims.py <frames> <packed>; python3 manifest.py <packed> manifest.json. Each atlas records its preset (render.settings) and pack_spec below.",
+  "note": "manta_bases.py repairs a fault in the bpy module (Mantaflow classes built without their parents' methods); the stand-alone Blender program does not need it. Mantaflow is multithreaded: a re-run gives the same motion, not the same bytes."
+ },
+ "source": {
+  "page": "https://jangafx.com/software/embergen/download/free-vdb-animations",
+  "retrieved": "2026-11-10",
+  "page_sha256": "86ebb2c650b08fa971ed36397a3b38d7adc687416e4dad66e34c5c859fb18d33",
+  "statement": "We have generated numerous volumetric simulations with EmberGen and exported them as VDBs for you to use in your own projects (Blender, Houdini, Octane, Arnold, etc). These free VDB simulations are licensed as CC0 (Public Domain) so you are free to use them however you want!",
+  "pack_readme": "You are free to use these VDBs in any project however you please, both commercially and non-commercially, and we've licensed them under CC0 - Public Domain (read more in LICENSE.txt).",
+  "pack_license": "Each archive carries LICENSE.txt, the CC0 1.0 Universal legal code headed \"Creative Commons - Public Domain - CC0: https://creativecommons.org/publicdomain/zero/1.0/\". A copy is at main game/public/licenses/JangaFX-EmberGen-VDB-CC0.txt.",
+  "author": "JangaFX (EmberGen)"
+ },
+ "packs": [
+  {
+   "name": "SmallCampfireVDB.zip",
+   "url": "https://www.mediafire.com/file/9xx9icyomy2txv7/SmallCampfireVDB.zip/file",
+   "bytes": 62400968,
+   "sha256": "fce2ad670a4738957f15b742410162e26bb84790e8bddb72ec2a4bd64bcebe30",
+   "grids": [
+    "density",
+    "flames"
+   ],
+   "vdb_frames": 200,
+   "license_file_sha256": "64473bdcf2041c5d4f2580ffdddc15d0c20e2440bed4119d032a3ec92363a21c"
+  },
+  {
+   "name": "Fire_01.rar",
+   "url": "https://www.mediafire.com/file/j9yvua10nfvhkvu/Fire_01.rar/file",
+   "bytes": 67880563,
+   "sha256": "c130c42bf2ffc52254691e2d870c5c54cfda40e73bde4831d1603ccee94fb681",
+   "grids": [
+    "flames",
+    "temperature"
+   ],
+   "vdb_frames": 101,
+   "license_file_sha256": "094b20f5c01aa6c1afc88216dec286f5e681fb1d3861c356ccb237b13f42cb0a"
+  },
+  {
+   "name": "GroundExplosionVDB.zip",
+   "url": "https://www.mediafire.com/file/vm64xg0vta64qgl/GroundExplosionVDB.zip/file",
+   "bytes": 694118838,
+   "sha256": "47c2c1d352b3c0dce31e462d09ede9f8bc95b5333ca9764564073b02113dc7b9",
+   "grids": [
+    "density",
+    "flames"
+   ],
+   "vdb_frames": 200,
+   "license_file_sha256": "64473bdcf2041c5d4f2580ffdddc15d0c20e2440bed4119d032a3ec92363a21c"
+  }
+ ],
+ "pipeline": {
+  "renderer": "Blender 5.2.3 as a Python module (bpy), Cycles on the CPU, OpenImageDenoise, transparent film, 32-bit float EXR",
+  "camera": "orthographic, level with the ground, square frame fitted to the visible volume by a 64 px prepass",
+  "lighting": "smoke and dust: white world (0.6) plus a white sun (3.0, 50 degrees elevation, from upper left); fire: emission only, no lights",
+  "sampling": "fire: 96 samples; smoke, dust and explosion: 64 samples, ray-marched volumes (step rate 3), 2 volume bounces",
+  "colour": "smoke and dust keep luminance only (neutral grey) and are sRGB-encoded; fire is tone-mapped per channel with 1 - exp(-x) and its alpha is max(coverage, brightest channel); the explosion fireball is recoloured from log brightness through a fire palette because its emission saturates the render ramp",
+  "scripts": "scripts/vfx/ (render_vdb.py for the VDB packs, sim_gas.py for the own simulations, pack.py, manifest.py and helpers); each atlas records its render settings and pack_spec below",
+  "packing": "256 px cells (desktop) and a 2x box downsample to 128 px (Quest), straight alpha, colour bled into empty texels, outer texel ring of every cell cleared, lossy WebP with exact RGB under alpha",
+  "loops": "the last frames cross-fade into the frames that precede the first, so the final frame flows into frame 0",
+  "ktx2": "not produced: the repository has a KTX2 loader but no encoder (toktx or basisu) to make one with"
+ },
+ "atlases": [
+  {
+   "id": "fire",
+   "frames": 64,
+   "cols": 8,
+   "rows": 8,
+   "loop": true,
+   "fps": 24,
+   "pivot": [
+    0.5,
+    0.0596
+   ],
+   "additive": 1.0,
+   "kind": "fire",
+   "files": {
+    "desktop": "fire-256.webp",
+    "quest": "fire-128.webp"
+   },
+   "bytes": {
+    "desktop": 745742,
+    "quest": 281260
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     2048
+    ],
+    "quest": [
+     1024,
+     1024
+    ]
+   },
+   "render": {
+    "samples": 96,
+    "cell_px": 256,
+    "source_frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79
+    ],
+    "loop_first": 16,
+    "crossfade": 16,
+    "exposure": 0.7,
+    "sim_units_across_cell": 111.96,
+    "settings": {
+     "mode": "fire",
+     "grids": {
+      "emit": "flames"
+     },
+     "res": 256,
+     "samples": 96,
+     "rot_x_deg": 0,
+     "sun": 0,
+     "ambient": 0,
+     "emit_strength": 4,
+     "biased": false
+    },
+    "pack_spec": {
+     "kind": "fire",
+     "frames": 64,
+     "cols": 8,
+     "loop": true,
+     "crossfade": 16,
+     "first": 16,
+     "fps": 24,
+     "exposure": 0.7,
+     "additive": 1.0,
+     "quality": 50,
+     "alpha_quality": 75
+    }
+   },
+   "pack": "SmallCampfireVDB.zip",
+   "pass": "flames grid only, emissive"
+  },
+  {
+   "id": "smoke",
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "loop": true,
+   "fps": 12,
+   "pivot": [
+    0.5,
+    0.0216
+   ],
+   "additive": 0.0,
+   "kind": "smoke",
+   "files": {
+    "desktop": "smoke-256.webp",
+    "quest": "smoke-128.webp"
+   },
+   "bytes": {
+    "desktop": 164792,
+    "quest": 43664
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     1280
+    ],
+    "quest": [
+     1024,
+     640
+    ]
+   },
+   "render": {
+    "samples": 48,
+    "cell_px": 256,
+    "source_frames": null,
+    "loop_first": 10,
+    "crossfade": 10,
+    "exposure": 1.0,
+    "sim_units_across_cell": 3.7,
+    "settings": {
+     "effect": "mist",
+     "solver": "Blender 5.2.3 LTS Mantaflow gas, replay cache",
+     "domain": [
+      5.0,
+      5.0,
+      1.2
+     ],
+     "res": 96,
+     "noise": 2,
+     "fps": 12,
+     "frames": 50,
+     "warm": 45,
+     "vorticity": 0.45,
+     "alpha": -0.5,
+     "beta": 0.0,
+     "dissolve": 9,
+     "noise_strength": 1.2,
+     "noise_pos": 2.2,
+     "emitters": [
+      {
+       "kind": "ring",
+       "radius": [
+        0.34,
+        0.34
+       ],
+       "height": 0.2,
+       "z": 0.12,
+       "on": [
+        1,
+        9999
+       ],
+       "density": 0.55,
+       "normal": 0.95,
+       "random": 0.5,
+       "tex": 0.8,
+       "texanim": true
+      }
+     ],
+     "forces": [
+      {
+       "type": "FORCE",
+       "shape": "LINE",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "falloff": 1.0,
+       "keys": [
+        [
+         1,
+         2.5
+        ]
+       ]
+      },
+      {
+       "type": "TURBULENCE",
+       "size": 0.4,
+       "keys": [
+        [
+         1,
+         2.0
+        ]
+       ]
+      },
+      {
+       "type": "WIND",
+       "rot": [
+        180,
+        0,
+        0
+       ],
+       "keys": [
+        [
+         1,
+         0.15
+        ]
+       ]
+      }
+     ],
+     "frame": {
+      "side": 3.7,
+      "cx": 0.0,
+      "bottom": -0.08
+     },
+     "density": 16.0,
+     "anisotropy": 0.2,
+     "samples": 48,
+     "res_px": 256
+    },
+    "pack_spec": {
+     "kind": "smoke",
+     "frames": 40,
+     "cols": 8,
+     "loop": true,
+     "first": 10,
+     "crossfade": 10,
+     "fps": 12,
+     "bottom_fade": 0.012,
+     "alpha_gain": 1.0,
+     "side_fade": 0.16,
+     "colour_blur": 1.0,
+     "quality": 55,
+     "alpha_quality": 70
+    }
+   },
+   "pack": "own-simulation",
+   "sim": "scripts/vfx/sim_gas.py mist",
+   "pass": "a low ground mist creeping outward, a loop cut from the settled flow, density only, lit white"
+  },
+  {
+   "id": "flare",
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "loop": false,
+   "fps": 30,
+   "pivot": [
+    0.5,
+    0.0625
+   ],
+   "additive": 1.0,
+   "kind": "fire",
+   "files": {
+    "desktop": "flare-256.webp",
+    "quest": "flare-128.webp"
+   },
+   "bytes": {
+    "desktop": 474764,
+    "quest": 161626
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     1536
+    ],
+    "quest": [
+     1024,
+     768
+    ]
+   },
+   "render": {
+    "samples": 96,
+    "cell_px": 256,
+    "source_frames": [
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     61,
+     63,
+     65,
+     67,
+     69,
+     71,
+     73,
+     75,
+     77,
+     79,
+     81,
+     83,
+     85,
+     87,
+     89,
+     91,
+     93,
+     95,
+     97
+    ],
+    "loop_first": 0,
+    "crossfade": 0,
+    "exposure": 0.55,
+    "sim_units_across_cell": 148.56,
+    "settings": {
+     "mode": "fire",
+     "grids": {
+      "emit": "flames"
+     },
+     "res": 256,
+     "samples": 96,
+     "rot_x_deg": 0,
+     "sun": 0,
+     "ambient": 0,
+     "emit_strength": 4,
+     "emit_scale": 3.0,
+     "biased": false
+    },
+    "pack_spec": {
+     "kind": "fire",
+     "frames": 48,
+     "cols": 8,
+     "loop": false,
+     "fps": 30,
+     "exposure": 0.55,
+     "additive": 1.0,
+     "quality": 50,
+     "alpha_quality": 75,
+     "pivot_from_content": true,
+     "bottom_fade": 0.16,
+     "fade_tail": 8
+    }
+   },
+   "pack": "Fire_01.rar",
+   "pass": "flames grid only, emissive"
+  },
+  {
+   "id": "explosion",
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "loop": false,
+   "fps": 24,
+   "pivot": [
+    0.5,
+    0.0448
+   ],
+   "additive": 0.35,
+   "kind": "explosion",
+   "files": {
+    "desktop": "explosion-256.webp",
+    "quest": "explosion-128.webp"
+   },
+   "bytes": {
+    "desktop": 293266,
+    "quest": 99890
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     1536
+    ],
+    "quest": [
+     1024,
+     768
+    ]
+   },
+   "render": {
+    "samples": 64,
+    "cell_px": 256,
+    "source_frames": [
+     1,
+     3,
+     6,
+     8,
+     11,
+     13,
+     15,
+     18,
+     20,
+     22,
+     25,
+     27,
+     30,
+     32,
+     34,
+     37,
+     39,
+     42,
+     44,
+     46,
+     49,
+     51,
+     53,
+     56,
+     58,
+     61,
+     63,
+     65,
+     68,
+     70,
+     72,
+     75,
+     77,
+     80,
+     82,
+     84,
+     87,
+     89,
+     92,
+     94,
+     96,
+     99,
+     101,
+     103,
+     106,
+     108,
+     111,
+     113
+    ],
+    "loop_first": 0,
+    "crossfade": 0,
+    "exposure": 1.0,
+    "sim_units_across_cell": 278.16,
+    "settings": {
+     "mode": "explosion",
+     "grids": {
+      "emit": "flames",
+      "density": "density"
+     },
+     "res": 256,
+     "samples": 64,
+     "rot_x_deg": 0,
+     "density": 5,
+     "albedo": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "volume_bounces": 2,
+     "biased": true,
+     "emit_strength": 14,
+     "step_rate": 3.0
+    },
+    "pack_spec": {
+     "kind": "explosion",
+     "frames": 48,
+     "cols": 8,
+     "loop": false,
+     "fps": 24,
+     "exposure": 1.0,
+     "tone": "palette",
+     "soot_gain": 0.45,
+     "additive": 0.35,
+     "quality": 50,
+     "alpha_quality": 75,
+     "fade_tail": 10,
+     "alpha_blur": 0.4
+    }
+   },
+   "pack": "GroundExplosionVDB.zip",
+   "pass": "flames emissive plus density as soot"
+  },
+  {
+   "id": "dust",
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "loop": false,
+   "fps": 24,
+   "pivot": [
+    0.5,
+    0.0212
+   ],
+   "additive": 0.0,
+   "kind": "smoke",
+   "files": {
+    "desktop": "dust-256.webp",
+    "quest": "dust-128.webp"
+   },
+   "bytes": {
+    "desktop": 150686,
+    "quest": 42224
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     1024
+    ],
+    "quest": [
+     1024,
+     512
+    ]
+   },
+   "render": {
+    "samples": 48,
+    "cell_px": 256,
+    "source_frames": null,
+    "loop_first": 0,
+    "crossfade": 0,
+    "exposure": 1.0,
+    "sim_units_across_cell": 3.3,
+    "settings": {
+     "effect": "fallDust",
+     "solver": "Blender 5.2.3 LTS Mantaflow gas, replay cache",
+     "domain": [
+      4.4,
+      4.4,
+      1.1
+     ],
+     "res": 128,
+     "noise": 2,
+     "fps": 24,
+     "frames": 34,
+     "warm": 1,
+     "vorticity": 0.55,
+     "alpha": -1.5,
+     "beta": 0.0,
+     "dissolve": 22,
+     "noise_strength": 1.3,
+     "noise_pos": 2.4,
+     "emitters": [
+      {
+       "kind": "ring",
+       "radius": [
+        0.42,
+        0.26
+       ],
+       "height": 0.08,
+       "z": 0.05,
+       "on": [
+        1,
+        3
+       ],
+       "density": 1.0,
+       "normal": 6.0,
+       "random": 1.0,
+       "tex": 0.9
+      }
+     ],
+     "forces": [
+      {
+       "type": "FORCE",
+       "shape": "LINE",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "falloff": 1.0,
+       "keys": [
+        [
+         1,
+         54
+        ],
+        [
+         5,
+         20
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "TURBULENCE",
+       "size": 0.3,
+       "keys": [
+        [
+         1,
+         0.8
+        ]
+       ]
+      },
+      {
+       "type": "WIND",
+       "rot": [
+        180,
+        0,
+        0
+       ],
+       "keys": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         8,
+         1.8
+        ]
+       ]
+      }
+     ],
+     "frame": {
+      "side": 3.3,
+      "cx": 0.0,
+      "bottom": -0.07
+     },
+     "density": 20.0,
+     "anisotropy": 0.3,
+     "samples": 48,
+     "res_px": 256
+    },
+    "pack_spec": {
+     "kind": "smoke",
+     "frames": 32,
+     "cols": 8,
+     "loop": false,
+     "fps": 24,
+     "fade_tail": 9,
+     "bottom_fade": 0.012,
+     "alpha_gain": 1.0
+    }
+   },
+   "pack": "own-simulation",
+   "sim": "scripts/vfx/sim_gas.py fallDust",
+   "pass": "a body hitting the stone: a thin radial sheet along the floor, density only, lit white"
+  },
+  {
+   "id": "scuff",
+   "frames": 16,
+   "cols": 8,
+   "rows": 2,
+   "loop": false,
+   "fps": 30,
+   "pivot": [
+    0.5,
+    0.0231
+   ],
+   "additive": 0.0,
+   "kind": "smoke",
+   "files": {
+    "desktop": "scuff-256.webp",
+    "quest": "scuff-128.webp"
+   },
+   "bytes": {
+    "desktop": 132160,
+    "quest": 33586
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     512
+    ],
+    "quest": [
+     1024,
+     256
+    ]
+   },
+   "render": {
+    "samples": 48,
+    "cell_px": 256,
+    "source_frames": null,
+    "loop_first": 0,
+    "crossfade": 0,
+    "exposure": 1.0,
+    "sim_units_across_cell": 1.3,
+    "settings": {
+     "effect": "stepDust",
+     "solver": "Blender 5.2.3 LTS Mantaflow gas, replay cache",
+     "domain": [
+      4.4,
+      4.4,
+      1.1
+     ],
+     "res": 128,
+     "noise": 2,
+     "fps": 30,
+     "frames": 18,
+     "warm": 1,
+     "vorticity": 0.55,
+     "alpha": -1.5,
+     "beta": 0.0,
+     "dissolve": 14,
+     "noise_strength": 1.3,
+     "noise_pos": 2.4,
+     "emitters": [
+      {
+       "kind": "ring",
+       "radius": [
+        0.3,
+        0.2
+       ],
+       "height": 0.08,
+       "z": 0.05,
+       "on": [
+        1,
+        2
+       ],
+       "density": 1.0,
+       "normal": 5.0,
+       "random": 1.0,
+       "tex": 0.7
+      }
+     ],
+     "forces": [
+      {
+       "type": "FORCE",
+       "shape": "LINE",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "falloff": 1.0,
+       "keys": [
+        [
+         1,
+         34
+        ],
+        [
+         4,
+         12
+        ],
+        [
+         8,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "WIND",
+       "rot": [
+        0,
+        90,
+        0
+       ],
+       "keys": [
+        [
+         1,
+         10
+        ],
+        [
+         6,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "TURBULENCE",
+       "size": 0.3,
+       "keys": [
+        [
+         1,
+         0.9
+        ]
+       ]
+      },
+      {
+       "type": "WIND",
+       "rot": [
+        180,
+        0,
+        0
+       ],
+       "keys": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         6,
+         1.0
+        ]
+       ]
+      }
+     ],
+     "frame": {
+      "side": 1.3,
+      "cx": 0.05,
+      "bottom": -0.03
+     },
+     "density": 20.0,
+     "anisotropy": 0.3,
+     "samples": 48,
+     "res_px": 256
+    },
+    "pack_spec": {
+     "kind": "smoke",
+     "frames": 16,
+     "cols": 8,
+     "loop": false,
+     "fps": 30,
+     "fade_tail": 5,
+     "bottom_fade": 0.012,
+     "alpha_gain": 1.0
+    }
+   },
+   "pack": "own-simulation",
+   "sim": "scripts/vfx/sim_gas.py stepDust",
+   "pass": "a foot scuffing the stone: one small low kick, density only, lit white"
+  },
+  {
+   "id": "smokePuff",
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "loop": false,
+   "fps": 13,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "additive": 0.0,
+   "kind": "smoke",
+   "files": {
+    "desktop": "smokePuff-256.webp",
+    "quest": "smokePuff-128.webp"
+   },
+   "bytes": {
+    "desktop": 239692,
+    "quest": 78240
+   },
+   "cell": {
+    "desktop": 256,
+    "quest": 128
+   },
+   "atlas": {
+    "desktop": [
+     2048,
+     1536
+    ],
+    "quest": [
+     1024,
+     768
+    ]
+   },
+   "render": {
+    "samples": 48,
+    "cell_px": 256,
+    "source_frames": null,
+    "loop_first": 0,
+    "crossfade": 0,
+    "exposure": 1.0,
+    "sim_units_across_cell": 2.6,
+    "settings": {
+     "effect": "musket",
+     "solver": "Blender 5.2.3 LTS Mantaflow gas, replay cache",
+     "domain": [
+      3.0,
+      3.6,
+      3.0
+     ],
+     "res": 80,
+     "noise": 2,
+     "fps": 13,
+     "frames": 48,
+     "warm": 1,
+     "vorticity": 0.7,
+     "alpha": 0.0,
+     "beta": 0.35,
+     "dissolve": 70,
+     "noise_strength": 1.6,
+     "noise_pos": 2.0,
+     "floor": false,
+     "emitters": [
+      {
+       "kind": "disc",
+       "radius": [
+        0.09,
+        0.09
+       ],
+       "z": 1.25,
+       "y": 1.3,
+       "on": [
+        1,
+        4
+       ],
+       "density": 1.0,
+       "coord": [
+        0.0,
+        -4.0,
+        0.0
+       ],
+       "random": 1.5,
+       "tex": 0.25,
+       "temperature": 0.4
+      }
+     ],
+     "forces": [
+      {
+       "type": "WIND",
+       "rot": [
+        90,
+        0,
+        0
+       ],
+       "keys": [
+        [
+         1,
+         30
+        ],
+        [
+         4,
+         10
+        ],
+        [
+         7,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "TURBULENCE",
+       "size": 0.45,
+       "keys": [
+        [
+         1,
+         5
+        ],
+        [
+         8,
+         2.5
+        ],
+        [
+         20,
+         1.4
+        ]
+       ]
+      }
+     ],
+     "frame": {
+      "side": 2.6,
+      "cx": 0.0,
+      "bottom": -0.05,
+      "pivot_z": 1.25
+     },
+     "density": 11.0,
+     "anisotropy": 0.35,
+     "samples": 48,
+     "res_px": 256
+    },
+    "pack_spec": {
+     "kind": "smoke",
+     "frames": 48,
+     "cols": 8,
+     "loop": false,
+     "fps": 13,
+     "fade_tail": 12,
+     "alpha_gain": 3.0,
+     "edge_fade": 0.2,
+     "colour_blur": 1.5,
+     "alpha_blur": 0.6,
+     "quality": 50,
+     "alpha_quality": 60
+    }
+   },
+   "pack": "own-simulation",
+   "sim": "scripts/vfx/sim_gas.py musket",
+   "pass": "a musket discharge seen down the line of the shot: jet, bloom, hanging haze, density only, lit white"
+  }
+ ]
+}

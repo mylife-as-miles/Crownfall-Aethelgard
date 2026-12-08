@@ -1,0 +1,16 @@
+{
+  "method": "Enabled game Camera buttons activated through DOM; real source scene unchanged",
+  "cameraYaw": "-1.570796",
+  "cameraPitch": "1.470797",
+  "cameraPosition": "[-150.97412813153107,14.16162064254339,139.36642787531449]",
+  "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+  "selectedView": "riverside",
+  "regionalForest": "{\"rocks\":{\"status\":\"ready\",\"error\":\"\",\"placed\":4096,\"visible\":358,\"near\":0,\"far\":358,\"renderedRocks\":358,\"submittedRendererFrame\":743,\"drawCalls\":3,\"triangles\":227046},\"forestFloor\":{\"status\":\"ready\",\"error\":\"\",\"materials\":1,\"fieldBytes\":262144},\"status\":\"ready\",\"error\":\"\",\"actors\":56287,\"shrubs\":8192,\"totalInstances\":64479,\"cells\":733,\"visibleActors\":40671,\"visibleTrees\":39811,\"visibleShrubs\":860,\"renderedFarTrees\":39811,\"renderedFarShrubs\":860,\"submittedRendererFrame\":743,\"detailCells\":0,\"readyPrototypes\":15,\"nearPreparing\":2,\"levels\":[0,0,0,40671],\"placementsBytes\":1547496,\"impostorBytes\":5242920,\"drawCalls\":15,\"species\":[2500,7961,7714,1726,5331,5341,2108,6302,6260,1493,4847,4704,2736,2704,2752],\"landmarks\":[{\"id\":\"western-fort\",\"x\":103.5607681274414,\"y\":13.759013742907932,\"z\":-810.3999977,\"yaw\":3.141592653589793,\"radius\":140,\"foundationDepth\":2},{\"id\":\"temple-ruins\",\"x\":1931.7839352344893,\"y\":155.88363455891286,\"z\":-690.3999977,\"yaw\":0.18,\"radius\":55,\"foundationDepth\":15.419561681606211}],\"residentLimit\":3}",
+  "regionalLandmarks": "{\"status\":\"ready\",\"error\":\"\",\"loaded\":2,\"rendered\":[\"temple-ruins\"],\"submittedRendererFrame\":743,\"triangles\":115325,\"drawCalls\":15,\"lods\":{\"far\":2,\"full\":0},\"placements\":[{\"id\":\"western-fort\",\"x\":103.5607681274414,\"y\":13.759013742907932,\"z\":-810.3999977,\"yaw\":3.141592653589793,\"radius\":140,\"foundationDepth\":2},{\"id\":\"temple-ruins\",\"x\":1931.7839352344893,\"y\":155.88363455891286,\"z\":-690.3999977,\"yaw\":0.18,\"radius\":55,\"foundationDepth\":15.419561681606211}]}",
+  "worldEnvironment": "{\"status\":\"ready\",\"error\":\"\",\"clock\":\"existing-persisted-village-clock\",\"hour\":12,\"minute\":18,\"day\":0,\"weather\":\"clear\",\"rain\":0,\"wetness\":0,\"daylight\":1,\"cloudVolume\":[64,24,64],\"cloudBytes\":98304,\"cloudSteps\":12,\"cloudBackend\":\"cpu-worker\",\"cloudFallbackReason\":\"WebGPU adapter unavailable; use CPU worker.\",\"cloudDensityBuilds\":1,\"cloudDensityRestores\":0,\"materials\":180,\"materialProgramsPending\":0,\"surfaceWeather\":\"global-lighting-fallback\",\"surfaceWeatherError\":\"\",\"nativeAmbientFallback\":false,\"cache\":{\"available\":true,\"hits\":0,\"misses\":1,\"writes\":1,\"invalid\":0,\"evicted\":0,\"bytes\":798067,\"entries\":2,\"warning\":\"\"}}",
+  "worldGpuFrame": "{\"pending\":false,\"submitted\":41,\"completed\":41,\"deferred\":12,\"failures\":0}",
+  "worldWebglErrors": "[]",
+  "renderFrames": "41",
+  "renderTriangles": "6848685",
+  "populationDrawn": "0"
+}

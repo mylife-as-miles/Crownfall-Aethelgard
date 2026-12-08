@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "sourcePin": "efa4f3f010a7aaa428454d5c986c73a9a3565d5f",
+  "expected": "reject-old-handedness",
+  "startedUtc": "2026-11-11T23:55:39.798Z",
+  "browserClosed": true,
+  "modules": {
+    "factory": {
+      "path": "main game/src/legacy/aethelgard/environment-asset-loader.ts",
+      "url": "http://127.0.0.1:4191/src/legacy/aethelgard/environment-asset-loader.ts",
+      "bytes": 4645,
+      "sourceSha256": "4a8c2502f220e3858d9a5ad9c4edbc2089f25ab71039da332b97d477eae5ebef",
+      "servedSha256": "74974114ef6b713853111e60fc371cebef72546e7c2504b7be9ffec01a3a1073",
+      "sourceMapMatches": true
+    },
+    "prepare": {
+      "path": "main game/src/legacy/aethelgard/natural-riparian-source.ts",
+      "url": "http://127.0.0.1:4191/src/legacy/aethelgard/natural-riparian-source.ts",
+      "bytes": 7434,
+      "sourceSha256": "f84fba04148f3ec0e2ac67596519e0ff48a3240ed8ce02af8b717e3a809bdb44",
+      "servedSha256": "8b456fb939e66018b962a6e1db30a533176b0cebdc5bf8114ccb308615a7819a",
+      "sourceMapMatches": true
+    },
+    "policy": {
+      "path": "shared/legacy/aethelgard/environment/natural-riparian-policy.ts",
+      "url": "http://127.0.0.1:4191/@fs//workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/natural-riparian-policy.ts",
+      "bytes": 4997,
+      "sourceSha256": "d919fceb0815614046b9da792942cf15214409949981a59145845f2d8d311bf3",
+      "servedSha256": "71044a171863f536105d5f1a1e3fe6dcca1a3b99bcbbe7d75bac75b73c934d64",
+      "sourceMapMatches": true
+    },
+    "data": {
+      "path": "shared/legacy/aethelgard/environment/natural-riparian-asset-data.ts",
+      "url": "http://127.0.0.1:4191/@fs//workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/natural-riparian-asset-data.ts",
+      "bytes": 21377,
+      "sourceSha256": "c19c34e5f1632b2eef2a21ff39cf9877f4497e4a53096c913f79c9e9cd919067",
+      "servedSha256": "7385b92989b15aaf6f283d96ec4f8deda341790b396cedfb6f9b6dc2a52adbab",
+      "sourceMapMatches": true
+    },
+    "program": {
+      "path": "main game/src/legacy/aethelgard/natural-riparian-program.ts",
+      "url": "http://127.0.0.1:4191/src/legacy/aethelgard/natural-riparian-program.ts",
+      "bytes": 2583,
+      "sourceSha256": "70a3fff9a70ad05291a70580d0a8efa590711ed827d1903a7f4c0f14828cc682",
+      "servedSha256": "18d01d349eade72ee5e164c824ac6b9f303885ea9f3c6e587ff714b8ca44fb1a",
+      "sourceMapMatches": true
+    }
+  },
+  "profiles": [],
+  "blocked": [],
+  "requests": [
+    "/src/legacy/aethelgard/environment-asset-loader.ts",
+    "/src/legacy/aethelgard/natural-riparian-source.ts",
+    "/node_modules/.vite/deps/three.js",
+    "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js",
+    "/node_modules/.vite/deps/three_examples_jsm_loaders_DRACOLoader__js.js",
+    "/node_modules/.vite/deps/three_examples_jsm_loaders_KTX2Loader__js.js",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/natural-riparian-policy.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/world-bake-cache.ts",
+    "/src/legacy/aethelgard/natural-riparian-program.ts",
+    "/node_modules/.vite/deps/KTX2Loader-BXAl7bGl.js",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/natural-riparian-asset-data.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/regional-riparian-groundcover.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/regional-groundcover-policy.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/natural-riparian-manifest.ts",
+    "/node_modules/.vite/deps/three_addons_loaders_DRACOLoader__js.js",
+    "/node_modules/.vite/deps/three.core-BSRHhj7W.js",
+    "/node_modules/.vite/deps/three_examples_jsm_utils_BufferGeometryUtils__js.js",
+    "/node_modules/.vite/deps/three_examples_jsm_utils_SkeletonUtils__js.js",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/far-surround.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/far-mainland-relief.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/river-valley.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/environment/kernel/noise.ts",
+    "/@fs/workspace/Crownfall-resident-lives/shared/legacy/environment/kernel/prng.ts",
+    "/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-desktop-v1.glb",
+    "/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-desktop-v1.glb",
+    "/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-native-v1.glb",
+    "/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-native-v1.glb"
+  ],
+  "scope": "Actual Desktop environment GLTFLoader parsing both canonical profile files; not IWSDK/Native runtime, world draw, renderer or visual proof.",
+  "actual": {
+    "profiles": [
+      {
+        "profile": "desktop",
+        "parser": "Desktop environment GLTFLoader",
+        "nativeRuntime": false,
+        "meshes": [
+          {
+            "name": "grass_medium_02_e",
+            "attributes": [
+              "normal",
+              "position",
+              "uv"
+            ],
+            "primitiveAttributes": {
+              "POSITION": 0,
+              "NORMAL": 1,
+              "TEXCOORD_0": 2
+            },
+            "normalScale": [
+              1,
+              -1
+            ],
+            "normalMapType": 0,
+            "normalTexture": {
+              "index": 1
+            },
+            "materialAssociation": {
+              "materials": 0
+            }
+          },
+          {
+            "name": "shrub_03_b",
+            "attributes": [
+              "normal",
+              "position",
+              "uv"
+            ],
+            "primitiveAttributes": {
+              "POSITION": 4,
+              "NORMAL": 5,
+              "TEXCOORD_0": 6
+            },
+            "normalScale": [
+              1,
+              -1
+            ],
+            "normalMapType": 0,
+            "normalTexture": {
+              "index": 4
+            },
+            "materialAssociation": {
+              "materials": 1
+            }
+          }
+        ],
+        "mutations": [],
+        "asset": {
+          "file": "natural-bank-desktop-v1.glb",
+          "bytes": 1044428,
+          "sha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+          "url": "http://127.0.0.1:4191/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-desktop-v1.glb"
+        },
+        "prepare": {
+          "passed": false,
+          "error": "Error: Natural bank canonical material binding mismatch."
+        },
+        "passed": true,
+        "cleanup": {
+          "geometries": 2,
+          "materials": 2,
+          "textures": 6,
+          "bitmapsClosed": 6
+        }
+      },
+      {
+        "profile": "native",
+        "parser": "Desktop environment GLTFLoader",
+        "nativeRuntime": false,
+        "meshes": [
+          {
+            "name": "grass_medium_02_e",
+            "attributes": [
+              "normal",
+              "position",
+              "uv"
+            ],
+            "primitiveAttributes": {
+              "POSITION": 0,
+              "NORMAL": 1,
+              "TEXCOORD_0": 2
+            },
+            "normalScale": [
+              1,
+              -1
+            ],
+            "normalMapType": 0,
+            "normalTexture": {
+              "index": 1
+            },
+            "materialAssociation": {
+              "materials": 0
+            }
+          },
+          {
+            "name": "shrub_03_b",
+            "attributes": [
+              "normal",
+              "position",
+              "uv"
+            ],
+            "primitiveAttributes": {
+              "POSITION": 4,
+              "NORMAL": 5,
+              "TEXCOORD_0": 6
+            },
+            "normalScale": [
+              1,
+              -1
+            ],
+            "normalMapType": 0,
+            "normalTexture": {
+              "index": 4
+            },
+            "materialAssociation": {
+              "materials": 1
+            }
+          }
+        ],
+        "mutations": [],
+        "asset": {
+          "file": "natural-bank-native-v1.glb",
+          "bytes": 391464,
+          "sha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+          "url": "http://127.0.0.1:4191/assets/legacy/environment/aethelgard/natural-bank-plants-v1/natural-bank-native-v1.glb"
+        },
+        "prepare": {
+          "passed": false,
+          "error": "Error: Natural bank canonical material binding mismatch."
+        },
+        "passed": true,
+        "cleanup": {
+          "geometries": 2,
+          "materials": 2,
+          "textures": 6,
+          "bitmapsClosed": 6
+        }
+      }
+    ],
+    "rendererCreated": false,
+    "cameraCreated": false,
+    "worldActivated": false,
+    "screenshotTaken": false,
+    "storageBefore": {
+      "local": {},
+      "session": {}
+    },
+    "decoder": {
+      "pending": 0,
+      "loaded": 2,
+      "lateReleased": 0,
+      "retired": true,
+      "decodersReleased": true
+    },
+    "storageAfter": {
+      "local": {},
+      "session": {}
+    },
+    "domCanvasCount": 0
+  },
+  "finishedUtc": "2026-11-11T23:55:41.850Z"
+}

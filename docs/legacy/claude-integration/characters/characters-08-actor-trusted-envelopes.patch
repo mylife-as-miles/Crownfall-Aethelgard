@@ -1,0 +1,288 @@
+Ealdholt population, integration patch 8: trusted publisher envelopes (set-up time)
+==================================================================================
+
+Proposed by the Claude character workflow, motion and runtime fixer (8 November 2026). NOT APPLIED.
+Base: the current Codex files (be83840) plus patches 1 to 7 (it extends patch 5's `envelopes` option).
+Read population-README.md ("Set-up cost") first.
+
+Why: with patch 5 a supplied envelope is still checked at 9 evenly spaced times, and each check skins the whole mesh on
+the CPU. For a crowd resident with 8 planned clips that is 72 skinned samples and about 120 to 145 ms per actor set in
+Node on this container (the engineering critic measured 89 ms a set, 208 ms at most, in headless Chromium), which is a
+dropped frame every time a resident enters presence. The crowd publisher (scripts/characters/crowd_motion_publish.ts)
+now computes every resident's per-clip envelopes offline and gates each one against the skinned mesh sampled at 60
+frames a second (resident JSON `envelopes` and `envelopeGate`). With `trustEnvelopes: true` the owner uses those boxes
+as given; the set then costs 6 to 10 ms in the same Node probe (clone, geometry support, track qualification). Without
+the flag nothing changes. Motions without a supplied envelope are still measured. The crowd adapters pass the flag only
+when every planned clip has a published envelope and the gate passed.
+
+Changes: `createEaldholtResidentActors` options gain `trustEnvelopes?: boolean`; `qualifyEnvelope` returns a trusted box
+after its track scan (which still bounds crossfades through the reach box). One test file per app.
+
+    for p in 01-actor-morph-support 02-actor-work-motion 03-test-globs 04-actor-transitions 05-actor-work-transitions-envelopes \
+             06-crowd-shared-library-presence 07-crowd-role-loops-envelopes 08-actor-trusted-envelopes; do
+      git apply --check "$PATCHES/characters-$p.patch" && git apply "$PATCHES/characters-$p.patch" || break
+    done
+
+Verified 8 November 2026 on a clean export of codex/play-baked-arenas be83840 with patches 1 to 7 applied first:
+git apply --check passes; resident-actors*.test.ts 38 of 38 in each app (tsx).
+
+diff --git a/main game/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts b/main game/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts
+new file mode 100644
+index 0000000..f4a5c12
+--- /dev/null
++++ b/main game/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts	
+@@ -0,0 +1,80 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, Quaternion, QuaternionKeyframeTrack,
++  Skeleton, SkinnedMesh, Uint16BufferAttribute, VectorKeyframeTrack, type Object3D } from 'three';
++import { createEaldholtResidentActors, type EaldholtResidentEnvelope, type EaldholtResidentFrame,
++  type EaldholtResidentMotion } from './resident-actors';
++
++// Trusted publisher envelopes (characters-08; docs/legacy/claude-integration/characters/population-README.md): the crowd
++// publisher samples every clip on every resident's skinned mesh at 60 frames a second and gates its conservative
++// envelope offline (resident JSON `envelopeGate`). With `trustEnvelopes: true` the owner uses those boxes as given: no
++// skinning at set-up, so a set costs a few milliseconds instead of tens. Without the flag nothing changes (each supplied
++// envelope is checked at 9 times, patch 5). Requires characters-01 to 05.
++
++const BODY = ['root', 'hips', 'spine', 'head'] as const;
++function skeleton(faceZ: number): { rig: Group; bones: Bone[] } {
++  const rig = new Group(); rig.name = 'Rig';
++  const bones = BODY.map(name => { const b = new Bone(); b.name = name; return b; });
++  bones[1].position.y = 0.95; bones[2].position.y = 0.3; bones[3].position.y = 0.45;
++  for (let i = 1; i < bones.length; i++) bones[i - 1].add(bones[i]);
++  const jaw = new Bone(); jaw.name = 'face_jaw'; jaw.position.set(0, -0.05, faceZ); bones[3].add(jaw);
++  rig.add(bones[0]);
++  return { rig, bones: [...bones, jaw] };
++}
++/** A resident: one skinned mesh over the archetype skeleton, no clips of its own. */
++function resident(faceZ: number): Object3D {
++  const scene = new Group(), { rig, bones } = skeleton(faceZ); scene.add(rig);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-0.2, 0, 0, 0.2, 0, 0, 0, 1.25, 0.1, 0, 1.62, 0.12], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0], 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2, 1, 3, 2]);
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Crowd'; rig.add(mesh);
++  scene.updateMatrixWorld(true); mesh.bind(new Skeleton(bones), new Matrix4());
++  return scene;
++}
++const q = (deg: number) => { const r = deg * Math.PI / 360; return [Math.sin(r), 0, 0, Math.cos(r)]; };
++const bend = (name: string, deg: number, seconds = 1) => new AnimationClip(name, seconds,
++  [new QuaternionKeyframeTrack('spine.quaternion', [0, seconds / 2, seconds], [...q(0), ...q(deg), ...q(0)])]);
++const stride = (name: string) => new AnimationClip(name, 1, [new VectorKeyframeTrack('hips.position', [0, 0.5, 1], [0, 0.95, 0, 0, 0.9, 0, 0, 0.95, 0]),
++  new QuaternionKeyframeTrack('spine.quaternion', [0, 0.5, 1], [...q(0), ...q(6), ...q(0)])]);
++/** The clips-only library: skeleton nodes, no mesh, and more clips than any one resident plays. */
++function library() {
++  const scene = new Group(); scene.add(skeleton(0.09).rig);
++  const clips = { idle: bend('idle', 4, 3), walk: stride('walk_b'), talk: bend('talk', 8, 2), start: bend('walk_b_start', 3, 0.8), stop: bend('walk_b_stop', 3, 0.7),
++    work: bend('work_hoe', 40, 2.2), workEnter: bend('work_hoe_enter', 20, 0.9), workExit: bend('work_hoe_exit', 20, 0.9) };
++  const unused = [bend('work_reap', 60), bend('guard_stand_watch', 2), bend('carry_sack_walk', 5)];
++  return { scene, animations: [...Object.values(clips), ...unused], clips };
++}
++const frame = (id: string, motion: EaldholtResidentMotion, extra: Record<string, unknown> = {}): EaldholtResidentFrame =>
++
++test('trusted envelopes are used as given: no set-up sampling, the same bounds, the same playback', () => {
++  const lib = library(), scene = resident(0.09), c = lib.clips;
++  const clips = { idle: c.idle, walk: c.walk, talk: c.talk, start: c.start, stop: c.stop, work: c.work, workEnter: c.workEnter, workExit: c.workExit };
++  const measured = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'm', position: [0, 0, 0], yawRadians: 0 }], { clips });
++  const envelopes: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>> = {};
++  for (const motion of Object.keys(clips) as EaldholtResidentMotion[]) {
++    measured.update(0, frame('m', motion)); const box = measured.actors[0].bounds;
++    envelopes[motion] = { min: [box.min.x - 0.01, box.min.y - 0.01, box.min.z - 0.01], max: [box.max.x + 0.01, box.max.y + 0.01, box.max.z + 0.01] };
++  }
++  measured.dispose();
++  const checked = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'v', position: [0, 0, 0], yawRadians: 0 }], { clips, envelopes });
++  const trusted = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 't', position: [0, 0, 0], yawRadians: 0 }], { clips, envelopes, trustEnvelopes: true });
++  try {
++    assert.equal(checked.metrics.envelopeSamples, 9 * Object.keys(clips).length, 'without the flag each envelope is still checked at 9 times');
++    assert.equal(trusted.metrics.envelopeSamples, 0, 'trusted envelopes are not sampled at set-up');
++    for (const motion of Object.keys(clips) as EaldholtResidentMotion[]) {
++      for (let t = 0; t < 1.2; t += 0.2) { checked.update(0.2, frame('v', motion)); trusted.update(0.2, frame('t', motion)); }
++      assert.equal(trusted.actors[0].activeMotion, motion); assert.equal(trusted.actors[0].status, 'ready');
++      assert.ok(trusted.bounds.equals(checked.bounds), `${motion}: the same bounds as the checked set`);
++      assert.ok(apart(spine(trusted.actors[0].model), spine(checked.actors[0].model)) < 1e-6, `${motion}: the same pose`);
++    }
++  } finally { checked.dispose(); trusted.dispose(); }
++  // the flag never replaces a missing envelope: motions without one are still measured
++  const partial = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'p', position: [0, 0, 0], yawRadians: 0 }],
++    { clips, envelopes: { idle: envelopes.idle }, trustEnvelopes: true });
++  try { assert.ok(partial.metrics.envelopeSamples > 0, 'motions without a supplied envelope are measured as before'); } finally { partial.dispose(); }
++  // a malformed trusted envelope is still refused
++  assert.throws(() => createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'x', position: [0, 0, 0], yawRadians: 0 }],
++    { clips, envelopes: { ...envelopes, work: { min: [0, 0, 0], max: [0, 1, 1] } }, trustEnvelopes: true }), /finite box/);
++});
+diff --git a/main game/src/legacy/aethelgard/resident-actors.ts b/main game/src/legacy/aethelgard/resident-actors.ts
+index c79103c..521344c 100644
+--- a/main game/src/legacy/aethelgard/resident-actors.ts	
++++ b/main game/src/legacy/aethelgard/resident-actors.ts	
+@@ -207,7 +207,7 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+   support: Support[], staticBounds: Map<Mesh, Box3>, morphSubsets: Map<Mesh, MorphSubset> = new Map(),
+-  precomputed: Box3 | null = null): QualifiedClip {
++  precomputed: Box3 | null = null, trusted = false): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+   for (const node of nodes) if (!node.matrixAutoUpdate || !finite3(node.position.toArray()) || !finite3(node.scale.toArray()) || Math.min(node.scale.x, node.scale.y, node.scale.z) <= 0 || Math.abs(node.quaternion.lengthSq() - 1) > 1e-4) throw Error('Resident envelope requires finite positive-scale TRS nodes.');
+@@ -220,6 +220,9 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+       if (property === 'quaternion' && (track.ValueTypeName !== 'quaternion' || Math.abs(Math.hypot(v[at], v[at + 1], v[at + 2], v[at + 3]) - 1) > 1e-4)) throw Error('Resident rotation tracks need normalized quaternion interpolation.');
+     }
+   }
++  // A trusted envelope (the asset publisher sampled the skinned clip densely and gated it offline) is used as given:
++  // no skinning at setup, only the track scan above that bounds crossfades (patch 8).
++  if (precomputed && trusted) return { ...qualified, bounds: precomputed.clone(), samples: 0, padding: 0, translation, scale };
+   const keys = [...keyTimes].sort((a, b) => a - b), times: number[] = [];
+   // A precomputed envelope (measured offline at every frame with its own between-frame margin) is checked at a few
+   // evenly spaced times instead of being re-measured at every key and midpoint (multi-second setups on LOD0 files).
+@@ -300,7 +303,10 @@ export interface EaldholtResidentClips {
+ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+   placements: readonly EaldholtResidentPlacement[], options: { readonly clips: EaldholtResidentClips;
+     /** Optional offline envelopes per motion (manifest `envelopes`): each is checked at a few times, not re-measured. */
+-    readonly envelopes?: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>> }): EaldholtResidentActors {
++    readonly envelopes?: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>>;
++    /** The envelopes were sampled densely on the skinned clip and gated by the asset publisher: use them as given, with
++     * no setup sampling (patch 8; set-up time then no longer grows with the vertex count). Default false. */
++    readonly trustEnvelopes?: boolean }): EaldholtResidentActors {
+   const started = performance.now(), object = new Group(), bounds = new Box3(), rows: Actor[] = [], byId = new Map<string, Actor>();
+   object.name = 'Ealdholt resident actors';
+   const sourceNodes: Object3D[] = []; template.scene.traverse(node => sourceNodes.push(node));
+@@ -330,7 +336,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+         const given = options.envelopes?.[motion];
+         if (given && !(finite3(given.min) && finite3(given.max) && given.min.every((v, i) => v < given.max[i]))) throw Error('Resident precomputed envelope must be a finite box.');
+         const box = given ? new Box3(new Vector3().fromArray(given.min), new Vector3().fromArray(given.max)) : null;
+-        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphSubsets, box); qualified.set(motion, q);
++        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphSubsets, box, options.trustEnvelopes === true); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
+       // A crossfade blends two poses, which need not lie inside either clip's sampled envelope. The reach box bounds
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts b/main-game-vr/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts
+new file mode 100644
+index 0000000..402aee4
+--- /dev/null
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts
+@@ -0,0 +1,80 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, Quaternion, QuaternionKeyframeTrack,
++  Skeleton, SkinnedMesh, Uint16BufferAttribute, VectorKeyframeTrack, type Object3D } from '@iwsdk/core';
++import { createEaldholtResidentActors, type EaldholtResidentEnvelope, type EaldholtResidentFrame,
++  type EaldholtResidentMotion } from './resident-actors';
++
++// Trusted publisher envelopes (characters-08; docs/legacy/claude-integration/characters/population-README.md): the crowd
++// publisher samples every clip on every resident's skinned mesh at 60 frames a second and gates its conservative
++// envelope offline (resident JSON `envelopeGate`). With `trustEnvelopes: true` the owner uses those boxes as given: no
++// skinning at set-up, so a set costs a few milliseconds instead of tens. Without the flag nothing changes (each supplied
++// envelope is checked at 9 times, patch 5). Requires characters-01 to 05.
++
++const BODY = ['root', 'hips', 'spine', 'head'] as const;
++function skeleton(faceZ: number): { rig: Group; bones: Bone[] } {
++  const rig = new Group(); rig.name = 'Rig';
++  const bones = BODY.map(name => { const b = new Bone(); b.name = name; return b; });
++  bones[1].position.y = 0.95; bones[2].position.y = 0.3; bones[3].position.y = 0.45;
++  for (let i = 1; i < bones.length; i++) bones[i - 1].add(bones[i]);
++  const jaw = new Bone(); jaw.name = 'face_jaw'; jaw.position.set(0, -0.05, faceZ); bones[3].add(jaw);
++  rig.add(bones[0]);
++  return { rig, bones: [...bones, jaw] };
++}
++/** A resident: one skinned mesh over the archetype skeleton, no clips of its own. */
++function resident(faceZ: number): Object3D {
++  const scene = new Group(), { rig, bones } = skeleton(faceZ); scene.add(rig);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-0.2, 0, 0, 0.2, 0, 0, 0, 1.25, 0.1, 0, 1.62, 0.12], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0], 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2, 1, 3, 2]);
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Crowd'; rig.add(mesh);
++  scene.updateMatrixWorld(true); mesh.bind(new Skeleton(bones), new Matrix4());
++  return scene;
++}
++const q = (deg: number) => { const r = deg * Math.PI / 360; return [Math.sin(r), 0, 0, Math.cos(r)]; };
++const bend = (name: string, deg: number, seconds = 1) => new AnimationClip(name, seconds,
++  [new QuaternionKeyframeTrack('spine.quaternion', [0, seconds / 2, seconds], [...q(0), ...q(deg), ...q(0)])]);
++const stride = (name: string) => new AnimationClip(name, 1, [new VectorKeyframeTrack('hips.position', [0, 0.5, 1], [0, 0.95, 0, 0, 0.9, 0, 0, 0.95, 0]),
++  new QuaternionKeyframeTrack('spine.quaternion', [0, 0.5, 1], [...q(0), ...q(6), ...q(0)])]);
++/** The clips-only library: skeleton nodes, no mesh, and more clips than any one resident plays. */
++function library() {
++  const scene = new Group(); scene.add(skeleton(0.09).rig);
++  const clips = { idle: bend('idle', 4, 3), walk: stride('walk_b'), talk: bend('talk', 8, 2), start: bend('walk_b_start', 3, 0.8), stop: bend('walk_b_stop', 3, 0.7),
++    work: bend('work_hoe', 40, 2.2), workEnter: bend('work_hoe_enter', 20, 0.9), workExit: bend('work_hoe_exit', 20, 0.9) };
++  const unused = [bend('work_reap', 60), bend('guard_stand_watch', 2), bend('carry_sack_walk', 5)];
++  return { scene, animations: [...Object.values(clips), ...unused], clips };
++}
++const frame = (id: string, motion: EaldholtResidentMotion, extra: Record<string, unknown> = {}): EaldholtResidentFrame =>
++
++test('trusted envelopes are used as given: no set-up sampling, the same bounds, the same playback', () => {
++  const lib = library(), scene = resident(0.09), c = lib.clips;
++  const clips = { idle: c.idle, walk: c.walk, talk: c.talk, start: c.start, stop: c.stop, work: c.work, workEnter: c.workEnter, workExit: c.workExit };
++  const measured = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'm', position: [0, 0, 0], yawRadians: 0 }], { clips });
++  const envelopes: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>> = {};
++  for (const motion of Object.keys(clips) as EaldholtResidentMotion[]) {
++    measured.update(0, frame('m', motion)); const box = measured.actors[0].bounds;
++    envelopes[motion] = { min: [box.min.x - 0.01, box.min.y - 0.01, box.min.z - 0.01], max: [box.max.x + 0.01, box.max.y + 0.01, box.max.z + 0.01] };
++  }
++  measured.dispose();
++  const checked = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'v', position: [0, 0, 0], yawRadians: 0 }], { clips, envelopes });
++  const trusted = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 't', position: [0, 0, 0], yawRadians: 0 }], { clips, envelopes, trustEnvelopes: true });
++  try {
++    assert.equal(checked.metrics.envelopeSamples, 9 * Object.keys(clips).length, 'without the flag each envelope is still checked at 9 times');
++    assert.equal(trusted.metrics.envelopeSamples, 0, 'trusted envelopes are not sampled at set-up');
++    for (const motion of Object.keys(clips) as EaldholtResidentMotion[]) {
++      for (let t = 0; t < 1.2; t += 0.2) { checked.update(0.2, frame('v', motion)); trusted.update(0.2, frame('t', motion)); }
++      assert.equal(trusted.actors[0].activeMotion, motion); assert.equal(trusted.actors[0].status, 'ready');
++      assert.ok(trusted.bounds.equals(checked.bounds), `${motion}: the same bounds as the checked set`);
++      assert.ok(apart(spine(trusted.actors[0].model), spine(checked.actors[0].model)) < 1e-6, `${motion}: the same pose`);
++    }
++  } finally { checked.dispose(); trusted.dispose(); }
++  // the flag never replaces a missing envelope: motions without one are still measured
++  const partial = createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'p', position: [0, 0, 0], yawRadians: 0 }],
++    { clips, envelopes: { idle: envelopes.idle }, trustEnvelopes: true });
++  try { assert.ok(partial.metrics.envelopeSamples > 0, 'motions without a supplied envelope are measured as before'); } finally { partial.dispose(); }
++  // a malformed trusted envelope is still refused
++  assert.throws(() => createEaldholtResidentActors({ scene, animations: lib.animations }, [{ residentId: 'x', position: [0, 0, 0], yawRadians: 0 }],
++    { clips, envelopes: { ...envelopes, work: { min: [0, 0, 0], max: [0, 1, 1] } }, trustEnvelopes: true }), /finite box/);
++});
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors.ts b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+index 7705e17..62b8783 100644
+--- a/main-game-vr/src/legacy/aethelgard/resident-actors.ts
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+@@ -207,7 +207,7 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+   support: Support[], staticBounds: Map<Mesh, Box3>, morphSubsets: Map<Mesh, MorphSubset> = new Map(),
+-  precomputed: Box3 | null = null): QualifiedClip {
++  precomputed: Box3 | null = null, trusted = false): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+   for (const node of nodes) if (!node.matrixAutoUpdate || !finite3(node.position.toArray()) || !finite3(node.scale.toArray()) || Math.min(node.scale.x, node.scale.y, node.scale.z) <= 0 || Math.abs(node.quaternion.lengthSq() - 1) > 1e-4) throw Error('Resident envelope requires finite positive-scale TRS nodes.');
+@@ -220,6 +220,9 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+       if (property === 'quaternion' && (track.ValueTypeName !== 'quaternion' || Math.abs(Math.hypot(v[at], v[at + 1], v[at + 2], v[at + 3]) - 1) > 1e-4)) throw Error('Resident rotation tracks need normalized quaternion interpolation.');
+     }
+   }
++  // A trusted envelope (the asset publisher sampled the skinned clip densely and gated it offline) is used as given:
++  // no skinning at setup, only the track scan above that bounds crossfades (patch 8).
++  if (precomputed && trusted) return { ...qualified, bounds: precomputed.clone(), samples: 0, padding: 0, translation, scale };
+   const keys = [...keyTimes].sort((a, b) => a - b), times: number[] = [];
+   // A precomputed envelope (measured offline at every frame with its own between-frame margin) is checked at a few
+   // evenly spaced times instead of being re-measured at every key and midpoint (multi-second setups on LOD0 files).
+@@ -300,7 +303,10 @@ export interface EaldholtResidentClips {
+ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+   placements: readonly EaldholtResidentPlacement[], options: { readonly clips: EaldholtResidentClips;
+     /** Optional offline envelopes per motion (manifest `envelopes`): each is checked at a few times, not re-measured. */
+-    readonly envelopes?: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>> }): EaldholtResidentActors {
++    readonly envelopes?: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>>;
++    /** The envelopes were sampled densely on the skinned clip and gated by the asset publisher: use them as given, with
++     * no setup sampling (patch 8; set-up time then no longer grows with the vertex count). Default false. */
++    readonly trustEnvelopes?: boolean }): EaldholtResidentActors {
+   const started = performance.now(), object = new Group(), bounds = new Box3(), rows: Actor[] = [], byId = new Map<string, Actor>();
+   object.name = 'Ealdholt resident actors';
+   const sourceNodes: Object3D[] = []; template.scene.traverse(node => sourceNodes.push(node));
+@@ -330,7 +336,7 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+         const given = options.envelopes?.[motion];
+         if (given && !(finite3(given.min) && finite3(given.max) && given.min.every((v, i) => v < given.max[i]))) throw Error('Resident precomputed envelope must be a finite box.');
+         const box = given ? new Box3(new Vector3().fromArray(given.min), new Vector3().fromArray(given.max)) : null;
+-        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphSubsets, box); qualified.set(motion, q);
++        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphSubsets, box, options.trustEnvelopes === true); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
+       // A crossfade blends two poses, which need not lie inside either clip's sampled envelope. The reach box bounds

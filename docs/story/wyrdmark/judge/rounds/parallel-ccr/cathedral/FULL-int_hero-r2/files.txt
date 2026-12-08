@@ -1,0 +1,10 @@
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/target.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/ref1_cathedral-a-12.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/ref2_cathedral-b-30.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/ref3_cathedral-b-52.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/current_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/current_board.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/current_pier.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/current_altar.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/previous_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/cathedral/FULL-int_hero-r2/previous_verdict.txt

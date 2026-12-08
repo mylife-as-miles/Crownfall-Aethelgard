@@ -1,0 +1,101 @@
+id,label,household,home_anchor,work_place,work_anchor,home_work_route_m,asset_kind,asset_file_issues,cached_0950_position,cached_0950_body_qualified,cached_0950_hold,body_ready_observed,submission_observed
+ealdholt-village-smith,Village smith,ealdholt-smithy-household,candidate-v1-door-49-positive-1005,smithy-forge,,,existing-set,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-smithy-spinner,Spinner and dyer,ealdholt-smithy-household,candidate-v1-door-49-positive-1005,smithy-house,candidate-v1-door-49-positive-1005,0,existing-set,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-smithy-child,Household child,ealdholt-smithy-household,candidate-v1-door-49-positive-1005,smithy-forge,,,existing-set,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-smithy-elder,Household elder,ealdholt-smithy-household,candidate-v1-door-49-positive-1005,smithy-house,candidate-v1-door-49-positive-1005,0,existing-set,0,False,False,destination-reserved,unknown,unknown
+ealdholt-house-steward,House steward,ealdholt-hall-household,candidate-v1-door-31-positive-1005,proposed-house-hall,candidate-v1-door-31-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-hall-cook,Hall cook,ealdholt-hall-household,candidate-v1-door-31-positive-1005,proposed-house-hall,candidate-v1-door-31-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-hall-page,Hall page,ealdholt-hall-household,candidate-v1-door-31-positive-1005,proposed-house-hall,candidate-v1-door-31-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-hall-elder,Elder of the hall,ealdholt-hall-household,candidate-v1-door-31-positive-1005,proposed-house-hall,candidate-v1-door-31-positive-1005,0,crowd,0,True,False,motion-floor-unqualified:crowd:sit,unknown,unknown
+ealdholt-hall-groom,Hall groom,ealdholt-hall-household,candidate-v1-door-31-positive-1005,proposed-house-hall,candidate-v1-door-31-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-house-messenger,House messenger,ealdholt-hall-household,candidate-v1-door-31-positive-1005,proposed-road-beyond,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-village-reeve,Village reeve,ealdholt-reeve-farm-household,candidate-v1-door-48-positive-1405,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-dairy-keeper,Dairy keeper,ealdholt-reeve-farm-household,candidate-v1-door-48-positive-1405,proposed-home-reeve-farm,candidate-v1-door-48-positive-1405,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-reeve-elder-son,Reeve's elder son,ealdholt-reeve-farm-household,candidate-v1-door-48-positive-1405,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-reeve-daughter,Reeve's daughter,ealdholt-reeve-farm-household,candidate-v1-door-48-positive-1405,village-pond,,,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-reeve-younger-son,Reeve's younger son,ealdholt-reeve-farm-household,candidate-v1-door-48-positive-1405,village-well,candidate-v1-well-1-720-14,3.648700311130672,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-parish-priest,Parish priest,ealdholt-church-house-household,candidate-v1-door-3-positive-1005,proposed-church,,,crowd,0,True,False,locomotion-requires-moving-state,unknown,unknown
+ealdholt-church-keeper,Church-house keeper,ealdholt-church-house-household,candidate-v1-door-3-positive-1005,proposed-church,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-church-ward,Church ward,ealdholt-church-house-household,candidate-v1-door-3-positive-1005,proposed-church,,,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-parish-clerk,Parish clerk,ealdholt-clerk-household,candidate-v1-door-47-positive-1405,proposed-church,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-clerk-weaver,Weaver of the clerk's house,ealdholt-clerk-household,candidate-v1-door-47-positive-1405,proposed-home-clerk,candidate-v1-door-47-positive-1405,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-clerk-daughter,Clerk's daughter,ealdholt-clerk-household,candidate-v1-door-47-positive-1405,village-well,candidate-v1-well-1-720-14,0.6891975355105604,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-healer,Healer and herbalist,ealdholt-healer-household,candidate-v1-door-46-positive-1005,proposed-herb-garden,,,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-thatcher,Thatcher,ealdholt-healer-household,candidate-v1-door-46-positive-1005,village-courtyard,candidate-v1-well-1-320-13,1.1810355323479897,crowd,0,False,False,corridor-reserved,unknown,unknown
+ealdholt-healer-apprentice,Healer's apprentice,ealdholt-healer-household,candidate-v1-door-46-positive-1005,proposed-herb-garden,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-midwife,Midwife,ealdholt-midwife-household,candidate-v1-door-23-positive-1005,village-courtyard,candidate-v1-well-1-320-9,1.1323909791267113,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-cobbler,Cobbler,ealdholt-midwife-household,candidate-v1-door-23-positive-1005,proposed-home-midwife,candidate-v1-door-23-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-cobbler-apprentice,Cobbler's apprentice,ealdholt-midwife-household,candidate-v1-door-23-positive-1005,proposed-home-midwife,candidate-v1-door-23-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-midwife-mother,Midwife's mother,ealdholt-midwife-household,candidate-v1-door-23-positive-1005,proposed-home-midwife,candidate-v1-door-23-positive-1005,0,crowd,0,False,False,corridor-reserved,unknown,unknown
+ealdholt-master-mason,Master mason,ealdholt-mason-household,candidate-v1-door-14-positive-1005,churchyard,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-baker,Baker,ealdholt-mason-household,candidate-v1-door-14-positive-1005,proposed-bakehouse,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-mason-apprentice,Mason's apprentice,ealdholt-mason-household,candidate-v1-door-14-positive-1005,churchyard,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-guard-captain,Guard captain,ealdholt-captain-household,candidate-v1-door-56-positive-1005,proposed-guard-yard,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-brewster,Brewster and alewife,ealdholt-captain-household,candidate-v1-door-56-positive-1005,village-courtyard,candidate-v1-well-0-560-1,30.613573706433378,crowd,0,True,True,,unknown,unknown
+ealdholt-captain-daughter,Captain's daughter,ealdholt-captain-household,candidate-v1-door-56-positive-1005,village-well,candidate-v1-well-0-720-1,29.166125414937365,crowd,0,False,False,corridor-reserved,unknown,unknown
+ealdholt-retired-guard,Retired guard,ealdholt-captain-household,candidate-v1-door-56-positive-1005,proposed-home-captain,candidate-v1-door-56-positive-1005,0,crowd,0,False,False,corridor-reserved,unknown,unknown
+ealdholt-guard-serjeant,Guard serjeant,ealdholt-serjeant-household,candidate-v1-door-54-positive-1005,proposed-guard-yard,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-potter,Potter,ealdholt-serjeant-household,candidate-v1-door-54-positive-1005,proposed-home-serjeant,candidate-v1-door-54-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-serjeant-son,Serjeant's son,ealdholt-serjeant-household,candidate-v1-door-54-positive-1005,village-well,candidate-v1-well-0-560-5,6.213462139816491,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-gate-ward,Gate-ward,ealdholt-gate-ward-household,candidate-v1-door-49-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-poultry-seller,Poultry and egg seller,ealdholt-gate-ward-household,candidate-v1-door-49-positive-1005,village-courtyard,candidate-v1-well-1-720-14,6.652868392569495,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-gate-ward-son,Gate-ward's son,ealdholt-gate-ward-household,candidate-v1-door-49-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-gate-ward-daughter,Gate-ward's daughter,ealdholt-gate-ward-household,candidate-v1-door-49-positive-1005,village-courtyard,candidate-v1-well-1-720-14,6.652868392569495,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-spearman-husband,Spearman of the watch,ealdholt-spearman-household,candidate-v1-door-31-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-field-worker,Field worker,ealdholt-spearman-household,candidate-v1-door-31-positive-1005,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-spearman-son,Spearman's son,ealdholt-spearman-household,candidate-v1-door-31-positive-1005,village-well,candidate-v1-well-1-720-11,2.5374109056098537,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-spearman-mother,Spearman's mother,ealdholt-spearman-household,candidate-v1-door-31-positive-1005,proposed-home-spearman,candidate-v1-door-31-positive-1005,0,crowd,0,True,False,motion-floor-unqualified:crowd:sit,unknown,unknown
+ealdholt-archer,Lookout and archer,ealdholt-archer-household,candidate-v1-door-48-positive-1405,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-netmaker,Rope and net maker,ealdholt-archer-household,candidate-v1-door-48-positive-1405,proposed-home-archer,candidate-v1-door-48-positive-1405,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-archer-daughter,Archer's daughter,ealdholt-archer-household,candidate-v1-door-48-positive-1405,village-well,candidate-v1-well-1-720-14,3.648700311130672,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-fletcher,Fletcher,ealdholt-archer-household,candidate-v1-door-48-positive-1405,proposed-home-archer,candidate-v1-door-48-positive-1405,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-reeve-guard-son,Reeve's guard son,ealdholt-watch-house-household,candidate-v1-door-3-positive-1005,proposed-watch-post,,,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-garrison-spearman,Spearman from the garrison town,ealdholt-watch-house-household,candidate-v1-door-3-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-widower-spearman,Widowed spearman,ealdholt-watch-house-household,candidate-v1-door-3-positive-1005,proposed-watch-post,,,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-lookout,Lookout of the watch,ealdholt-watch-house-household,candidate-v1-door-3-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-miller,Miller,ealdholt-mill-household,candidate-v1-door-47-positive-1405,proposed-mill,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-flour-seller,Flour and meal seller,ealdholt-mill-household,candidate-v1-door-47-positive-1405,village-courtyard,candidate-v1-well-1-720-14,0.6891975355105604,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-miller-apprentice,Miller's apprentice,ealdholt-mill-household,candidate-v1-door-47-positive-1405,proposed-mill,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-miller-son,Miller's son,ealdholt-mill-household,candidate-v1-door-47-positive-1405,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-miller-mother,Miller's mother,ealdholt-mill-household,candidate-v1-door-47-positive-1405,proposed-home-mill,candidate-v1-door-47-positive-1405,0,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-carpenter,Carpenter,ealdholt-carpenter-household,candidate-v1-door-46-positive-1005,proposed-home-carpenter,candidate-v1-door-46-positive-1005,0,crowd,0,False,False,awaiting-decision-boundary,unknown,unknown
+ealdholt-basket-weaver,Basket weaver,ealdholt-carpenter-household,candidate-v1-door-46-positive-1005,proposed-home-carpenter,candidate-v1-door-46-positive-1005,0,crowd,0,True,True,,unknown,unknown
+ealdholt-carpenter-apprentice,Carpenter's apprentice,ealdholt-carpenter-household,candidate-v1-door-46-positive-1005,proposed-home-carpenter,candidate-v1-door-46-positive-1005,0,crowd,0,False,False,awaiting-decision-boundary,unknown,unknown
+ealdholt-lame-craftsman,Carpenter's lame brother,ealdholt-carpenter-household,candidate-v1-door-46-positive-1005,proposed-home-carpenter,candidate-v1-door-46-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-master-weaver,Master weaver,ealdholt-weaver-household,candidate-v1-door-23-positive-1005,proposed-home-weaver,candidate-v1-door-23-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-fuller,Fuller,ealdholt-weaver-household,candidate-v1-door-23-positive-1005,riverside-bank,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-weaver-apprentice,Weaver's apprentice,ealdholt-weaver-household,candidate-v1-door-23-positive-1005,proposed-home-weaver,candidate-v1-door-23-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-weaver-mother,Master weaver's mother,ealdholt-weaver-household,candidate-v1-door-23-positive-1005,proposed-home-weaver,candidate-v1-door-23-positive-1005,0,crowd,0,False,False,corridor-reserved,unknown,unknown
+ealdholt-tanner,Tanner,ealdholt-tanner-household,candidate-v1-door-14-positive-1005,proposed-tannery,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-saddler,Saddler and leatherworker,ealdholt-tanner-household,candidate-v1-door-14-positive-1005,proposed-home-tanner,candidate-v1-door-14-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-tanner-son,Tanner's son,ealdholt-tanner-household,candidate-v1-door-14-positive-1005,village-well,candidate-v1-well-0-560-5,1.1109710632986238,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-guard-recruit,Guard recruit,ealdholt-tanner-household,candidate-v1-door-14-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-cooper,Cooper,ealdholt-cooper-household,candidate-v1-door-56-positive-1005,proposed-home-cooper,candidate-v1-door-56-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-pedlar,Pedlar and market trader,ealdholt-cooper-household,candidate-v1-door-56-positive-1005,village-courtyard,candidate-v1-well-0-720-1,29.166125414937365,crowd,0,False,False,corridor-reserved,unknown,unknown
+ealdholt-candle-maker,Candle maker,ealdholt-cooper-household,candidate-v1-door-56-positive-1005,proposed-home-cooper,candidate-v1-door-56-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-cooper-son,Cooper's son,ealdholt-cooper-household,candidate-v1-door-56-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-east-farmer,East farm farmer,ealdholt-farm-east-household,candidate-v1-door-54-positive-1005,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-east-farmer-partner,East farm farmer's partner,ealdholt-farm-east-household,candidate-v1-door-54-positive-1005,proposed-home-farm-east,candidate-v1-door-54-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-east-farmhand,East farm farmhand,ealdholt-farm-east-household,candidate-v1-door-54-positive-1005,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-east-daughter,East farm daughter,ealdholt-farm-east-household,candidate-v1-door-54-positive-1005,village-well,candidate-v1-well-0-560-5,6.213462139816491,crowd,0,True,True,,unknown,unknown
+ealdholt-east-grandmother,East farm grandmother,ealdholt-farm-east-household,candidate-v1-door-54-positive-1005,proposed-home-farm-east,candidate-v1-door-54-positive-1005,0,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-shepherd,Shepherd,ealdholt-shepherd-household,candidate-v1-door-49-positive-1005,proposed-pasture,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-shepherd-partner,"Shepherd's partner, a dairy keeper",ealdholt-shepherd-household,candidate-v1-door-49-positive-1005,proposed-home-shepherd,candidate-v1-door-49-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-shepherd-son,Shepherd's son,ealdholt-shepherd-household,candidate-v1-door-49-positive-1005,proposed-pasture,,,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-shepherd-aunt,Shepherd's aunt,ealdholt-shepherd-household,candidate-v1-door-49-positive-1005,proposed-home-shepherd,candidate-v1-door-49-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-shepherd-brother,Shepherd's brother,ealdholt-shepherd-household,candidate-v1-door-49-positive-1005,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-west-farmer,West farm farmer,ealdholt-farm-west-household,candidate-v1-door-31-positive-1005,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-west-farmer-partner,West farm farmer's partner,ealdholt-farm-west-household,candidate-v1-door-31-positive-1005,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-west-ox-driver,West farm ox driver,ealdholt-farm-west-household,candidate-v1-door-31-positive-1005,proposed-fields,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-west-son,West farm son,ealdholt-farm-west-household,candidate-v1-door-31-positive-1005,village-well,candidate-v1-well-1-720-11,2.5374109056098537,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-orchard-keeper,Orchard keeper and beekeeper,ealdholt-orchard-household,candidate-v1-door-48-positive-1405,proposed-home-orchard,candidate-v1-door-48-positive-1405,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-gardener,Vegetable gardener,ealdholt-orchard-household,candidate-v1-door-48-positive-1405,proposed-home-orchard,candidate-v1-door-48-positive-1405,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-convalescent,Convalescent daughter,ealdholt-orchard-household,candidate-v1-door-48-positive-1405,proposed-home-orchard,candidate-v1-door-48-positive-1405,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-orchard-son,Orchard son,ealdholt-orchard-household,candidate-v1-door-48-positive-1405,proposed-watch-post,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-butcher,Butcher,ealdholt-butcher-household,candidate-v1-door-3-positive-1005,proposed-home-butcher,candidate-v1-door-3-positive-1005,0,crowd,0,False,False,life-resource-unavailable,unknown,unknown
+ealdholt-sausage-seller,Sausage maker and market seller,ealdholt-butcher-household,candidate-v1-door-3-positive-1005,village-courtyard,candidate-v1-well-1-720-14,6.87308070787099,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-swineherd,Swineherd,ealdholt-butcher-household,candidate-v1-door-3-positive-1005,woodland-edge,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-milkmaid,Milkmaid,ealdholt-butcher-household,candidate-v1-door-3-positive-1005,proposed-home-butcher,candidate-v1-door-3-positive-1005,0,crowd,0,False,False,activity-indoors,unknown,unknown
+ealdholt-elder-herdsman,Old herdsman,ealdholt-cottage-household,candidate-v1-door-47-positive-1405,proposed-home-cottage,candidate-v1-door-47-positive-1405,0,crowd,0,False,False,destination-reserved,unknown,unknown
+ealdholt-woodcutter,Woodcutter,ealdholt-cottage-household,candidate-v1-door-47-positive-1405,woodland-edge,,,crowd,0,False,False,destination-unmapped,unknown,unknown
+ealdholt-laundress,Laundress,ealdholt-cottage-household,candidate-v1-door-47-positive-1405,riverside-bank,,,crowd,0,False,False,destination-unmapped,unknown,unknown

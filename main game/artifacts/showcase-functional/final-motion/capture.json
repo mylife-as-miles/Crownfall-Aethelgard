@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "actions": [
+    {
+      "seconds": 0.001,
+      "label": "Overview to live exhibition"
+    },
+    {
+      "seconds": 10.409,
+      "label": "Pause after actual AI moves"
+    },
+    {
+      "seconds": 11.187,
+      "label": "Explicit resume"
+    },
+    {
+      "seconds": 13.322,
+      "label": "Resumed interpolation advances"
+    },
+    {
+      "seconds": 14.045,
+      "label": "Return to overview"
+    },
+    {
+      "seconds": 15.672,
+      "label": "Open contrasting arena"
+    },
+    {
+      "seconds": 22.289,
+      "label": "Clip complete"
+    },
+    {
+      "label": "Final WebM duration",
+      "seconds": 10
+    }
+  ],
+  "errors": [],
+  "segmentStartSeconds": 7.225,
+  "quality": "high",
+  "renderScale": 100,
+  "motion": true,
+  "renderer": "Desktop Chromium SwiftShader; menu GLB disabled for bounded Showcase recording. No physical hardware performance claim.",
+  "raw": "artifacts/showcase-functional/final-motion/raw-final-motion.webm",
+  "clip": "artifacts/showcase-functional/final-motion/showcase-final-motion.webm",
+  "priorRecordingPreserved": "artifacts/showcase-functional/revision/showcase-motion.webm",
+  "coveragePassed": true,
+  "coverageNote": "Selected one continuous actual-speed11.8-second window containing pause, explicit resume, resumed move interpolation and menu transitions. No speed change or retiming.",
+  "clipWindow": {
+    "sourceStartSeconds": 17.334,
+    "startRelativeToExhibitionEntrySeconds": 10.109,
+    "durationSeconds": 11.8
+  },
+  "coveredActions": [
+    {
+      "seconds": 10.409,
+      "label": "Pause after actual AI moves",
+      "clipSeconds": 0.3
+    },
+    {
+      "seconds": 11.187,
+      "label": "Explicit resume",
+      "clipSeconds": 1.078
+    },
+    {
+      "seconds": 13.322,
+      "label": "Resumed interpolation advances",
+      "clipSeconds": 3.213
+    },
+    {
+      "seconds": 14.045,
+      "label": "Return to overview",
+      "clipSeconds": 3.936
+    },
+    {
+      "seconds": 15.672,
+      "label": "Open contrasting arena",
+      "clipSeconds": 5.563
+    }
+  ]
+}

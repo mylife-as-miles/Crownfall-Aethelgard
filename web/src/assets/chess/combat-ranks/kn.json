@@ -1,0 +1,173 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "kn",
+  "bytes": 97616,
+  "sha256": "579ab225a30725564b3df2319c87ad59b63f58b107f82bb6aa778b471cc57dc0",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Kwind-09 Knight, the Expressway Courier",
+  "kingdom": "kwind",
+  "kind": "n",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "/models/kwind09/n-rigged.glb",
+      "sha256": "e6c0a190c5cdd811016d217868316a5ceb25ca4c6d62bdb65043f178cade1fb0",
+      "bytes": 1019512
+    },
+    {
+      "role": "attack",
+      "url": "/models/kwind09/n-attack.glb",
+      "sha256": "0b0faad14d7c49447708d98bcea6783a6b512e03bfcc0272d63e7bbfb6098dda",
+      "bytes": 50804
+    },
+    {
+      "role": "death",
+      "url": "/models/kwind09/n-death.glb",
+      "sha256": "ce2ab3c936095852d3f60d94d2cd457a61c371f377a0fe20ad5e8ed0e39459ec",
+      "bytes": 47272
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "kn",
+      "tags": [
+        "attack",
+        "kick",
+        "unarmed"
+      ],
+      "fps": 30,
+      "duration": 2.533333333333333,
+      "markers": [
+        {
+          "name": "foot_left_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 14,
+          "time": 0.4666666666666667
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 22,
+          "time": 0.7333333333333333
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "ready",
+          "frame": 40,
+          "time": 1.3333333333333333
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 42,
+          "time": 1.4
+        },
+        {
+          "name": "contact",
+          "frame": 48,
+          "time": 1.6
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 48,
+          "time": 1.6
+        },
+        {
+          "name": "impact",
+          "frame": 48,
+          "time": 1.6
+        },
+        {
+          "name": "recovery",
+          "frame": 72,
+          "time": 2.4
+        },
+        {
+          "name": "end",
+          "frame": 76,
+          "time": 2.533333333333333
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/kwind09/n-attack.glb",
+        "seconds": [
+          0.4667,
+          3.0
+        ],
+        "task": "01a1c4f2-34ab-770b-bf17-5c2add86fcb4",
+        "action": "Lunge Roundhouse Kick",
+        "actionId": 208
+      },
+      "contact": {
+        "driver": "LeftFoot",
+        "frame": 48,
+        "reachMetres": 0.5457
+      }
+    },
+    {
+      "id": "death.backward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "kn",
+      "tags": [
+        "death",
+        "backward"
+      ],
+      "fps": 30,
+      "duration": 2.5,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 3,
+          "time": 0.1
+        },
+        {
+          "name": "land",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 75,
+          "time": 2.5
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/kwind09/n-death.glb",
+        "seconds": [
+          0.0,
+          2.5
+        ],
+        "task": "01a1c4f2-34ab-770b-bf17-5c2add86fcb4",
+        "action": "Knock Down",
+        "actionId": 187
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-11-12T03:40:39.257554+00:00",
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "userRequest": "Use high graphics",
+  "lowCapturePassed": false,
+  "lowCaptureFailure": "Error: all requested detail, preserved primary trees plus source-qualified L1 extra, actual natural bank plants, packed floor and materials timed out",
+  "lowCaptureBrowserClosed": true,
+  "lowCapturePreservation": {
+    "savedVillageByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "blankStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0
+  },
+  "decision": "Proceed with independently qualified High03. Low acceptance is not a technical prerequisite for High; Low failed capture stays retained and is not a comparison baseline. Same source remains clean and frozen. High gates and normal preference restoration unchanged.",
+  "preparedHelper": "high-riverside-capture-preparation-2026-11-12-03/capture-high-riverside.mjs"
+}

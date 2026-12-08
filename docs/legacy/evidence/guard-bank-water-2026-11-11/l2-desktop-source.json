@@ -1,0 +1,245 @@
+{
+  "profile": {
+    "version": "wood-l2-root-attributes-v1",
+    "ratio": 0.12,
+    "error": 0.008,
+    "minimumSaving": 0.1,
+    "minimumSourceTriangles": 256
+  },
+  "limits": "Meshoptimizer relative error estimate, not a Hausdorff/silhouette guarantee or measured FPS. Pixel estimates use original recorded maximum actor scale; future rescaling/projections must be checked separately. No image pixels or renderer used. L0/L1 and captures are unchanged.",
+  "rootContactPreserved": true,
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "rows": [
+    {
+      "family": "SM_BlackAlder_Field_04_PP_cell_1_-1",
+      "material": "Elderbloom_material_29",
+      "source": 99,
+      "l1": 97,
+      "maximumActorScale": 1.0000000557762732,
+      "geometryUsers": 43,
+      "sourceInstances": 351,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 99,
+          "selectedTriangles": 97,
+          "heldAtL1": true,
+          "error": 0,
+          "maximumSourceMetres": 0,
+          "low300pxAt123_9m": 0,
+          "vr1832pxAt80_5m": 0
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_04_PP_cell_1_-1",
+      "material": "Elderbloom_material_30",
+      "source": 2920,
+      "l1": 986,
+      "maximumActorScale": 1.0000000557762732,
+      "geometryUsers": 43,
+      "sourceInstances": 351,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 334,
+          "selectedTriangles": 334,
+          "heldAtL1": false,
+          "error": 0.007939944043755531,
+          "maximumSourceMetres": 0.07863388827561658,
+          "low300pxAt123_9m": 0.16488848630758182,
+          "vr1832pxAt80_5m": 0.894765734912606
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_04_PP_cell_1_-1",
+      "material": "Elderbloom_material_32",
+      "source": 19,
+      "l1": 10,
+      "maximumActorScale": 1.0000000557762732,
+      "geometryUsers": 43,
+      "sourceInstances": 351,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 13,
+          "selectedTriangles": 10,
+          "heldAtL1": true,
+          "error": 0.007669335696846247,
+          "maximumSourceMetres": 0.016674583278241582,
+          "low300pxAt123_9m": 0.03496516396241263,
+          "vr1832pxAt80_5m": 0.18973811531514645
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_05_PP_cell_0_2",
+      "material": "Elderbloom_material_33",
+      "source": 1393,
+      "l1": 473,
+      "maximumActorScale": 1.000000415783355,
+      "geometryUsers": 34,
+      "sourceInstances": 71,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 296,
+          "selectedTriangles": 296,
+          "heldAtL1": false,
+          "error": 0.007838282734155655,
+          "maximumSourceMetres": 0.07031539263918601,
+          "low300pxAt123_9m": 0.147445317924001,
+          "vr1832pxAt80_5m": 0.8001105547514831
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_05_PP_cell_0_2",
+      "material": "Elderbloom_material_35",
+      "source": 145,
+      "l1": 95,
+      "maximumActorScale": 1.000000415783355,
+      "geometryUsers": 34,
+      "sourceInstances": 71,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 115,
+          "selectedTriangles": 95,
+          "heldAtL1": true,
+          "error": 0.007462495472282171,
+          "maximumSourceMetres": 0.03132713811052057,
+          "low300pxAt123_9m": 0.06569030855102774,
+          "vr1832pxAt80_5m": 0.35646780756815954
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_02_cell_0_-1",
+      "material": "Elderbloom_material_36",
+      "source": 3918,
+      "l1": 1350,
+      "maximumActorScale": 1.0000003618887356,
+      "geometryUsers": 19,
+      "sourceInstances": 21,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 1016,
+          "selectedTriangles": 1016,
+          "heldAtL1": false,
+          "error": 0.007795555517077446,
+          "maximumSourceMetres": 0.11357811554404985,
+          "low300pxAt123_9m": 0.23816351906806635,
+          "vr1832pxAt80_5m": 1.292391973147201
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_02_cell_0_-1",
+      "material": "Elderbloom_material_38",
+      "source": 3998,
+      "l1": 1398,
+      "maximumActorScale": 1.0000003618887356,
+      "geometryUsers": 19,
+      "sourceInstances": 21,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 479,
+          "selectedTriangles": 479,
+          "heldAtL1": false,
+          "error": 0.007713422179222107,
+          "maximumSourceMetres": 0.041479836986466574,
+          "low300pxAt123_9m": 0.08697964303902521,
+          "vr1832pxAt80_5m": 0.4719941699329613
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_01_cell_0_-1",
+      "material": "Elderbloom_material_36",
+      "source": 3941,
+      "l1": 1346,
+      "maximumActorScale": 0.33758899569511414,
+      "geometryUsers": 2,
+      "sourceInstances": 5,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 445,
+          "selectedTriangles": 445,
+          "heldAtL1": false,
+          "error": 0.006132693495601416,
+          "maximumSourceMetres": 0.03923420913351688,
+          "low300pxAt123_9m": 0.08227075498067087,
+          "vr1832pxAt80_5m": 0.44644143560622934
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_01_cell_0_-1",
+      "material": "Elderbloom_material_38",
+      "source": 3999,
+      "l1": 1398,
+      "maximumActorScale": 0.33758899569511414,
+      "geometryUsers": 2,
+      "sourceInstances": 5,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 478,
+          "selectedTriangles": 478,
+          "heldAtL1": false,
+          "error": 0.005617691203951836,
+          "maximumSourceMetres": 0.01572681545945518,
+          "low300pxAt123_9m": 0.03297777653394195,
+          "vr1832pxAt80_5m": 0.17895357715355212
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_05_PP3_ExteriorPrototype",
+      "material": "MI_BlackAlder_Forest_05_Tileable_SM_BlackAlder_Forest_05_PP3",
+      "source": 1393,
+      "l1": 473,
+      "maximumActorScale": 1,
+      "geometryUsers": 1,
+      "sourceInstances": 1,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 296,
+          "selectedTriangles": 296,
+          "heldAtL1": false,
+          "error": 0.007838282734155655,
+          "maximumSourceMetres": 0.0703153634032283,
+          "low300pxAt123_9m": 0.14744525661871752,
+          "vr1832pxAt80_5m": 0.8001102220789705
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_05_PP3_ExteriorPrototype",
+      "material": "MI_BlackAlder_Forest_05_Decoration_SM_BlackAlder_Forest_05_PP3",
+      "source": 145,
+      "l1": 95,
+      "maximumActorScale": 1,
+      "geometryUsers": 1,
+      "sourceInstances": 1,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 115,
+          "selectedTriangles": 95,
+          "heldAtL1": true,
+          "error": 0.007462495472282171,
+          "maximumSourceMetres": 0.031327125085223395,
+          "low300pxAt123_9m": 0.06569028123810221,
+          "vr1832pxAt80_5m": 0.3564676593548401
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "4e6d42d6e747ba610a30a77a7d0d99641b8a78e4",
+  "startedAt": "2026-11-12T06:49:47.641Z",
+  "passed": false,
+  "checks": [
+    {
+      "name": "typechecks",
+      "program": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "log": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-02/typechecks.log",
+      "exitCode": 2,
+      "error": null,
+      "elapsedMilliseconds": 41285,
+      "summary": []
+    }
+  ],
+  "scope": "Source-pinned colour publication batching in both render adapters, exact authored bank lookup with full PBR program and uploaded uniform evidence, and household morning responsibility classification. Required both app types/builds/sync, environment regressions with coordinated mandatory real GPU checks, and complete existing character suite. Actual High world image and hardware measurements remain separate.",
+  "failure": "Error: Required check failed: typechecks",
+  "finishedAt": "2026-11-12T06:50:28.928Z"
+}

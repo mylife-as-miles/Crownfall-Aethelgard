@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-09T09:47:02.109Z",
+  "views": [],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "reducedActionabilityWaits": true,
+  "domActivatedControls": true,
+  "directCompositorCapture": true,
+  "quality": "low",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "renderScale": 50,
+  "environmentOnly": true,
+  "persistentCaptureProfile": true,
+  "graphicsMessages": [
+    "[.WebGL-0x22ec01c36a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x22ec01c37c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x22ec01c37c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "captureError": "locator.evaluateAll: TypeError: Cannot read properties of undefined (reading 'click')\n    at eval (eval at evaluate (:302:30), <anonymous>:1:189)\n    at UtilityScript.evaluate (<anonymous>:304:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+  "failure": "locator.evaluateAll: TypeError: Cannot read properties of undefined (reading 'click')\n    at eval (eval at evaluate (:302:30), <anonymous>:1:189)\n    at UtilityScript.evaluate (<anonymous>:304:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+  "finishedAt": "2026-11-09T10:11:50.649Z"
+}

@@ -1,0 +1,225 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-08T16:52:58.196Z",
+  "views": [
+    {
+      "id": "well",
+      "registered": 100,
+      "drawn": 3,
+      "ready": 11,
+      "selected": 3,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 20,
+        "unmapped": 80,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 81,
+        "motion-floor-unqualified:crowd:sit": 7,
+        "motion-floor-unqualified:crowd:play_toss": 1
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "c36284136bae4289341bdd0afa0ded7651c26c2520959b8f3d21cb12108c741a",
+      "renderFrames": "9",
+      "renderTriangles": 2926284,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 200,
+        "qualityActors": 100,
+        "visibleActors": 11,
+        "culledActors": 89,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 12,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 16,
+        "visibleActors": 0,
+        "culledActors": 16,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 0,
+        "instanceUploads": 2,
+        "cpuMatrixSnapshotBytes": 9216
+      },
+      "treeHlod": {
+        "status": "preparing",
+        "error": "",
+        "readyMask": 3,
+        "atlasCoverage": [],
+        "levels": [
+          0,
+          11,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3690330,
+        "atlasBytes": 0,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "farTreeHlod": {
+        "status": "preparing",
+        "error": "",
+        "readyMask": 3,
+        "atlasCoverage": [],
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3690330,
+        "atlasBytes": 0,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "sourceVegetationHlod": {
+        "cells": 1035,
+        "ready": 0,
+        "errors": [],
+        "levels": [
+          1004,
+          0,
+          0,
+          0
+        ]
+      },
+      "grassGroundField": {
+        "status": "preparing",
+        "error": "",
+        "patches": 0,
+        "texturesBytes": 0,
+        "materials": 0
+      },
+      "vegetationResources": {
+        "entries": 16,
+        "bytes": 106428,
+        "reservedBytes": 1650488,
+        "hits": 1027,
+        "builds": 16,
+        "evictions": 0,
+        "cancelled": 0,
+        "failed": 0
+      },
+      "worldPreparation": {
+        "pending": 12,
+        "completed": 64,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 828852,
+        "lastCpuMilliseconds": 0
+      },
+      "worldGpuFrame": {
+        "pending": false,
+        "submitted": 9,
+        "completed": 9,
+        "deferred": 2,
+        "failures": 0
+      },
+      "terrainStreaming": {
+        "status": "waiting-entry",
+        "sources": 191,
+        "tiles": 0,
+        "protectedTiles": 0,
+        "protectedAreas": 1842,
+        "publishedSources": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "workerBytes": 0,
+        "activeTriangles": 0,
+        "errors": [],
+        "bytes": 0,
+        "reservedBytes": 0,
+        "pages": 0,
+        "pending": 0,
+        "cancelled": 0,
+        "stale": 0,
+        "evictions": 0,
+        "rejected": 0
+      },
+      "worldWebglErrors": [],
+      "voxelGI": {
+        "status": "waiting-foundations",
+        "error": "",
+        "sourceBytes": 20294344,
+        "sourceProxies": 50739,
+        "sourceTerrain": 191,
+        "staticBuilds": 0,
+        "relights": 0,
+        "obsolete": 0,
+        "gpuBytes": 0,
+        "materials": 0,
+        "materialProgramsPending": 0,
+        "materialBudgetFallbacks": 0,
+        "pending": false,
+        "sourceMaterialFallbacks": 2,
+        "nativeAmbientFallback": false
+      },
+      "regionalHorizon": {
+        "status": "ready",
+        "error": "",
+        "triangles": 17152,
+        "bytes": 591924,
+        "drawCalls": 1,
+        "bounds": {
+          "min": [
+            1001.783935546875,
+            -0.6876552104949951,
+            -6474.30810546875
+          ],
+          "max": [
+            6301.78369140625,
+            1522.2327880859375,
+            5525.69189453125
+          ]
+        }
+      },
+      "camera": {
+        "position": [
+          22.327999999999996,
+          1.9500000000000002,
+          29.231
+        ],
+        "target": [
+          15.654999999999996,
+          1.9499999999999997,
+          31.682
+        ],
+        "yaw": 1.9228,
+        "pitch": 1.570796
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "quality": "low",
+  "environmentOnly": true,
+  "graphicsMessages": [
+    "[.WebGL-0x2eec00c8d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "captureError": "mouse.move: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-dev-shm-usage --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-3jhhWM --remote-debugging-pipe --no-startup-window\n<launched> pid=25813\n[pid=25813][err] [25813:25848:1108/165259.138687:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145055:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.145117:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145190:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145212:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145222:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.145229:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.484972:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.694056:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.694240:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.694281:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.694310:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.741999:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.742167:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.755018:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.755169:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25813:1108/165259.755303:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25813:1108/165259.755363:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.755407:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.756484:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25813:1108/165259.757814:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n[pid=25813][err] [25813:25813:1108/165259.757952:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.758304:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.792817:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.792985:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.842856:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25875:25875:1108/165316.585946:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00c8d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[pid=25813][err] [25813:25848:1108/165339.743342:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.743735:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744810:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744837:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744845:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744853:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744861:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744868:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744874:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744881:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744887:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744894:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744937:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744944:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25875:25875:1108/165355.701466:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[pid=25813][err] [25875:25875:1108/165401.640008:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[pid=25813][err] [25875:25875:1108/165429.643701:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\n[pid=25813][err] Warning: vkCreateInstance: Found no drivers!\n[pid=25813][err] Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER\n[pid=25813][err]     at CheckVkSuccessImpl (../../third_party/dawn/src/dawn/native/vulkan/VulkanError.cpp:106)\n[pid=25813][err] \n[pid=25813] <gracefully close start>",
+  "failure": "mouse.move: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-dev-shm-usage --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-3jhhWM --remote-debugging-pipe --no-startup-window\n<launched> pid=25813\n[pid=25813][err] [25813:25848:1108/165259.138687:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145055:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.145117:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145190:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145212:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.145222:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.145229:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.484972:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.694056:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.694240:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.694281:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.694310:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.741999:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.742167:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165259.755018:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25848:1108/165259.755169:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=25813][err] [25813:25813:1108/165259.755303:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25813:1108/165259.755363:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.755407:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.756484:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25813:1108/165259.757814:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n[pid=25813][err] [25813:25813:1108/165259.757952:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.758304:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.792817:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25813:25848:1108/165259.792985:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25813:1108/165259.842856:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=25813][err] [25875:25875:1108/165316.585946:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00c8d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[pid=25813][err] [25813:25848:1108/165339.743342:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.743735:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744810:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744837:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744845:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744853:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744861:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744868:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744874:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744881:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744887:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744894:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744937:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25813:25848:1108/165339.744944:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=25813][err] [25875:25875:1108/165355.701466:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[pid=25813][err] [25875:25875:1108/165401.640008:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[pid=25813][err] [25875:25875:1108/165429.643701:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x2eec00420e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\n[pid=25813][err] Warning: vkCreateInstance: Found no drivers!\n[pid=25813][err] Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER\n[pid=25813][err]     at CheckVkSuccessImpl (../../third_party/dawn/src/dawn/native/vulkan/VulkanError.cpp:106)\n[pid=25813][err] \n[pid=25813] <gracefully close start>",
+  "finishedAt": "2026-11-08T17:06:46.649Z"
+}

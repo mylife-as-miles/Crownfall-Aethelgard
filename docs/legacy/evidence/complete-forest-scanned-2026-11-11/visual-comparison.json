@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-11T19:43:18.124320+00:00",
+  "scope": "Independent environmental art comparison of exactly two accepted actual Crownfall Riverside stills; same rubric as prior 4.025 review. No new capture or code/asset work.",
+  "inputs": [
+    {
+      "label": "baseline",
+      "sourcePath": "/workspace/private-assets/crownfall/evidence-guarded-bank-water-2026-11-11-01/riverside-combined.png",
+      "sourceSha256": "ac7ab5403d34b08715f9e0e877882b2999473b7835aeca5a5527b660be0cdfc6",
+      "sourceBytes": 326392,
+      "sourceDimensions": [
+        480,
+        300
+      ],
+      "sourceCommit": "cefa1fca8cabcc50caec2c9a4de150c6903873ce",
+      "metadataPath": "/workspace/private-assets/crownfall/evidence-guarded-bank-water-2026-11-11-01/preview-verification.json",
+      "metadataSha256": "0504484e02c1313cd64623c542589b3abdcd808d7164c71d883362fa90cb7f8a",
+      "capturePassed": true,
+      "browserClosed": true,
+      "frame": 54,
+      "time": {
+        "hour": 9,
+        "minute": 0
+      },
+      "camera": {
+        "selectedView": "riverside",
+        "cameraFov": "64.000",
+        "cameraYaw": "1.361591",
+        "cameraPitch": "1.434110",
+        "cameraDistance": "122.491827",
+        "cameraPosition": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+        "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+        "foliageQuality": "low"
+      },
+      "temporaryPreview": "/workspace/private-assets/crownfall/art-review-riverside-complete-forest-scanned-2026-11-11-01/TEMP-baseline-q70.jpg",
+      "previewSha256": "c342a1b12e4e82aeb62f201716290e5907b83a5e98254cc55efa66d5e0f54778",
+      "previewDimensions": [
+        480,
+        300
+      ],
+      "conversion": "JPEG quality 70; RGB; max 600 px; no upscale, crop, retouch or enhancement",
+      "temporaryPreviewViewedOnceAndDeleted": true
+    },
+    {
+      "label": "current",
+      "sourcePath": "/workspace/private-assets/crownfall/evidence-complete-forest-scanned-shrubs-2026-11-11-02/riverside-combined.png",
+      "sourceSha256": "5f9228392cb6bcd23b126a555a09aafce1c06f5b0dce52dd05349968104d8ccc",
+      "sourceBytes": 339661,
+      "sourceDimensions": [
+        480,
+        300
+      ],
+      "sourceCommit": "60fa6dab657bb8e77a39d9ddb93c30cd6ca80f2e",
+      "metadataPath": "/workspace/private-assets/crownfall/evidence-complete-forest-scanned-shrubs-2026-11-11-02/preview-verification.json",
+      "metadataSha256": "696d38f65e478f38ffa5b991f1a929fc40dc76a0372a8f2388741f78c2728de4",
+      "capturePassed": true,
+      "browserClosed": true,
+      "frame": 57,
+      "time": {
+        "hour": 9,
+        "minute": 0
+      },
+      "camera": {
+        "selectedView": "riverside",
+        "cameraFov": "64.000",
+        "cameraYaw": "1.361591",
+        "cameraPitch": "1.434110",
+        "cameraDistance": "122.491827",
+        "cameraPosition": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+        "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+        "foliageQuality": "low"
+      },
+      "temporaryPreview": "/workspace/private-assets/crownfall/art-review-riverside-complete-forest-scanned-2026-11-11-01/TEMP-current-q70.jpg",
+      "previewSha256": "1b73954ca99cba08d75eb3547abb9ae6c79bba44591dc9b04b41ccc732c42517",
+      "previewDimensions": [
+        480,
+        300
+      ],
+      "conversion": "JPEG quality 70; RGB; max 600 px; no upscale, crop, retouch or enhancement",
+      "temporaryPreviewViewedOnceAndDeleted": true
+    }
+  ],
+  "viewingMethod": "Each original was converted once to RGB JPEG quality 70 at 480×300, max 600 px with no upscale/crop/retouch/enhancement. Each temporary preview was viewed once and deleted; both original PNG hashes remain exact.",
+  "sharedCaptureConditions": {
+    "cameraFovDegrees": 64,
+    "cameraPoseMatchIndependentlyChecked": true,
+    "view": "riverside",
+    "preset": "Low",
+    "renderDimensions": [
+      480,
+      300
+    ],
+    "worldTime": "09:00",
+    "reduceMotion": true,
+    "rendering": "Software rendering as supplied; no device or performance conclusion"
+  },
+  "rubric": [
+    {
+      "criterion": "foliage silhouette",
+      "weight": 0.3,
+      "baselineScore": 4.0,
+      "currentScore": 6.0,
+      "visibleReason": "The close left foreground now reads as much finer, fuller leaf/branch mass rather than the former screen-filling angular foliage planes. Some large light-green crown surfaces left of the channel and hanging dark leaf/card silhouettes still read flat or oversized."
+    },
+    {
+      "criterion": "bank / ground",
+      "weight": 0.25,
+      "baselineScore": 3.5,
+      "currentScore": 3.5,
+      "visibleReason": "Large bare tan/brown bank slopes remain uniform and weakly dressed. More of them is exposed by the changed foliage; no clear bank-material or groundcover-quality improvement is established from these previews."
+    },
+    {
+      "criterion": "water integration",
+      "weight": 0.2,
+      "baselineScore": 4.0,
+      "currentScore": 5.0,
+      "visibleReason": "The existing channel is much more legible and gives the composition a clear route into the distance. Its strong, fairly evenly spaced surface bands and pronounced soil boundary still limit a natural water/shore read."
+    },
+    {
+      "criterion": "depth / atmosphere",
+      "weight": 0.15,
+      "baselineScore": 5.0,
+      "currentScore": 5.0,
+      "visibleReason": "The river opening helps the view read into the wooded distance. Sky and horizon character remain broadly unchanged, including a repeated distant row of small cloud puffs; no distinct atmospheric improvement is awarded."
+    },
+    {
+      "criterion": "coherence",
+      "weight": 0.1,
+      "baselineScore": 4.0,
+      "currentScore": 5.5,
+      "visibleReason": "Finer close trees now relate better to the detailed woodland behind them, and the visible river corridor unifies the composition. The remaining coarse crowns and broad bare banks still interrupt a consistently realistic material/shape scale."
+    }
+  ],
+  "weightedScore": {
+    "baseline": 4.025,
+    "current": 4.975,
+    "currentRoundedOneDecimal": 5.0,
+    "formula": "sum(categoryScore * weight)",
+    "aaa9ClaimSupported": false,
+    "interpretation": "About 5.0/10 for this limited view, compared with 4.0/10 previously. A clear visible foreground/readability improvement; still below the realistic Elderbloom target. Subjective rubric arithmetic, not an objective measurement or full-game score."
+  },
+  "dominantVisibleImprovements": [
+    "Close left foliage has a finer leaf scale and fuller volume, replacing much of the previous dominant angular screen of leaves.",
+    "Much more of the existing river corridor is visible; its channel and recession between wooded banks are easier to read.",
+    "The fine close woodland connects more plausibly with the distant tree mass."
+  ],
+  "visibleTradeoffs": [
+    "The clearer corridor exposes more of the broad bare bank, making ground dressing a more conspicuous weakness. This is not evidence that terrain or plants were removed.",
+    "Some broad flat light-green crown patches and isolated dark hanging foliage silhouettes remain prominent against the now open channel."
+  ],
+  "remainingTop3": [
+    {
+      "rank": 1,
+      "action": "Correct the remaining broad crown silhouettes",
+      "purpose": "Bring the conspicuous light-green near/middle crowns and hanging leaf-card shapes to the finer leaf/branch scale now achieved by parts of the left foreground. Retain authored placement and source dimensions."
+    },
+    {
+      "rank": 2,
+      "action": "Give exposed banks convincing surface and undergrowth variation",
+      "purpose": "Use guard-qualified patches of low vegetation, gravel/rock detail, soil variation and a narrow wet margin so the wide uniform brown slopes belong to the surrounding lush woodland. Judge visible coverage and transitions rather than instance totals."
+    },
+    {
+      "rank": 3,
+      "action": "Reduce regular water-surface bands and strengthen shore contact",
+      "purpose": "The exposed channel makes evenly spaced surface patterning easier to see. Vary its visual ripple scale and depth/roughness response, and soften the abrupt water/soil transition. Flow direction or motion was not evaluated from this still."
+    }
+  ],
+  "secondaryUnchangedIssue": "A row of similar distant cloud puffs remains visible; the sky needs more naturally layered variation for a higher atmospheric score.",
+  "runtimeContextNotUsedAsArtPoints": {
+    "reportedByParent": {
+      "exactCanvasFrame": 57,
+      "mainDrawCalls": 440,
+      "mainTriangles": 6966816,
+      "detailCellsSettled": 3,
+      "Forest01Detailed": 1,
+      "PP3Detailed": 2,
+      "scannedNear": 4,
+      "qualifiedTrees": 128,
+      "qualifiedShrubs": 250,
+      "preparationCompleted": 2527,
+      "preparationFailures": 0,
+      "windSlotsReady": 1037,
+      "originalSavedWorldByteIdentical": true
+    },
+    "meaning": "These are supplied runtime/readiness facts. Pixel judgment did not infer appearance from counts, attribute a particular visible plant to a specific ID, or convert counts into a quality score."
+  },
+  "confidence": "Good for coarse silhouette, river readability and exposed-bank composition; limited for microtexture, exact normal/roughness response and fine shoreline detail at 480×300 JPEG quality 70.",
+  "limitations": [
+    "Only this authored exterior Riverside view was judged, against the supplied realistic Elderbloom look. No village-size, map-wide geography, complete settlement or NPC-life score.",
+    "Low resolution and JPEG quality 70 soften fine foliage and material detail; the large remaining crown shapes and broad bare bank are still visibly legible.",
+    "No wind, river flow, cloud motion, day/night/weather transition, streaming, cache correctness, temporal stability or camera-turn behaviour can be certified by this still comparison.",
+    "No physical Quest/T1000, GPU memory, frame time or FPS acceptance. Draw/triangle metrics are context, not measurements made by this critique.",
+    "No new image/capture, browser/server, world/profile/save/config/source/asset mutation, build, push, merge or spawn was performed."
+  ]
+}

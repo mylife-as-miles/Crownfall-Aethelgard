@@ -1,0 +1,134 @@
+{
+  "sourceCommit": "410a5f1ebaca8301201c043d46e351bf247deb63",
+  "scope": "Combined source/build/regression checks for village life, source-fidelity trees, riverbank grass and spatial cloud lighting. No actual-scene art or hardware acceptance follows from these checks.",
+  "startedAt": "2026-11-11T15:58:36.169Z",
+  "node": "v24.22.1",
+  "checks": [
+    {
+      "name": "typechecks",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 39452,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/typechecks.log",
+      "summary": []
+    },
+    {
+      "name": "desktop-build",
+      "args": [
+        "run",
+        "build:desktop"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 32673,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/desktop-build.log",
+      "summary": []
+    },
+    {
+      "name": "native-build",
+      "args": [
+        "run",
+        "build:quest"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 61008,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/native-build.log",
+      "summary": []
+    },
+    {
+      "name": "sync",
+      "args": [
+        "run",
+        "check:sync"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 3946,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/sync.log",
+      "summary": []
+    },
+    {
+      "name": "characters",
+      "args": [
+        "run",
+        "test:characters"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 140529,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/characters.log",
+      "summary": [
+        "ℹ tests 346",
+        "ℹ pass 340",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 6",
+        "ℹ duration_ms 139720.84221"
+      ]
+    },
+    {
+      "name": "desktop-legacy",
+      "args": [
+        "run",
+        "test:legacy:desktop"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 219674,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/desktop-legacy.log",
+      "summary": [
+        "ℹ tests 323",
+        "ℹ pass 321",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 2",
+        "ℹ duration_ms 219085.250694"
+      ]
+    },
+    {
+      "name": "shared-legacy",
+      "args": [
+        "run",
+        "test:legacy"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 228289,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/shared-legacy.log",
+      "summary": [
+        "ℹ tests 1075",
+        "ℹ pass 1074",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 1",
+        "ℹ duration_ms 227709.558108"
+      ]
+    },
+    {
+      "name": "native-suite",
+      "args": [
+        "run",
+        "test:quest"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 169682,
+      "log": "/workspace/scratch/combined-village-pass-2026-11-11/native-suite.log",
+      "summary": [
+        "ℹ tests 1133",
+        "ℹ pass 1133",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 168477.484841"
+      ]
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-11-11T16:06:58.558Z"
+}

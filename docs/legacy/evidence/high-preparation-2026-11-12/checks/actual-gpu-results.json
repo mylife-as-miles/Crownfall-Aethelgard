@@ -1,0 +1,434 @@
+{
+  "sourceCommit": "266d99d024c016e4e5fd8e7ef8eda4590af15f17",
+  "source": {
+    "path": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/environment-and-required-directional-gpu.log",
+    "bytes": 139620,
+    "sha256": "1ed44da220ff598089a7f9e513d7dc4f9a488eb20ca06813071239642ab70760"
+  },
+  "results": [
+    {
+      "sourcePin": "266d99d024c016e4e5fd8e7ef8eda4590af15f17",
+      "sourceSha256": "a3b038bc919876c3237b75c59f8709f9e5dacc74ff3dc78d6a5d1fda13ea7a26",
+      "scope": "Actual Desktop r185 PBR compile/link and source-stage uniform transport only; no source geometry, world, pixels or Native SDK/device claim.",
+      "rows": [
+        {
+          "name": "bank-affine-floor0-weather0",
+          "linked": true,
+          "stageKnots": 2,
+          "expectedStageKnots": 2,
+          "stageValuesMatchSource": true,
+          "uniformReadLengths": [
+            2,
+            2
+          ],
+          "samplers": 8
+        },
+        {
+          "name": "bank-affine-floor1-weather1",
+          "linked": true,
+          "stageKnots": 2,
+          "expectedStageKnots": 2,
+          "stageValuesMatchSource": true,
+          "uniformReadLengths": [
+            2,
+            2
+          ],
+          "samplers": 10
+        },
+        {
+          "name": "bank-changing-floor1-weather1",
+          "linked": true,
+          "stageKnots": 4,
+          "expectedStageKnots": 4,
+          "stageValuesMatchSource": true,
+          "uniformReadLengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "samplers": 10
+        },
+        {
+          "name": "bank-changing-floor1-weather1-weather-before-floor",
+          "linked": true,
+          "stageKnots": 4,
+          "expectedStageKnots": 4,
+          "stageValuesMatchSource": true,
+          "uniformReadLengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "samplers": 10
+        }
+      ],
+      "error": 0,
+      "maximumSamplers": 32,
+      "renderCalls": 0,
+      "worldActivated": false,
+      "screenshotTaken": false
+    },
+    {
+      "scope": "Actual installed Desktop/IWSDK r185 chunk expansion and renderer loop-unrolling; real WebGL2 compile/link plus 1x1 numeric readback. No world, scene picture, hardware or visual acceptance.",
+      "programVersion": "queued-world-environment-v7",
+      "runtimes": [
+        {
+          "name": "desktop",
+          "rendererSha256": "a341febd40f5f16253c1fd624f6ae7d0ca34b7a5411fcee1699b87962081ec72"
+        },
+        {
+          "name": "native",
+          "rendererSha256": "de964fe2863a1efa82e8e97fc3a3226a00c13fa2e7f18668dab014d8994b711a"
+        }
+      ],
+      "rows": [
+        {
+          "name": "desktop-plain-0dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-plain-1dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-plain-2dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-plain-3dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-wind-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-bank-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-water-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-gi-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-bank-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-water-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-gi-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "desktop-plain-2dir-shadow0-first0-OLD",
+          "legacy": true,
+          "linked": false,
+          "log": "ERROR: 0:1766: 'cfDirectionalWorld' : redefinition\n\nFragment shader is not compiled.\n",
+          "bank": null
+        },
+        {
+          "name": "desktop-bank-2dir-shadow1-first0-recorded54",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": {
+            "knots": 54,
+            "packedVectors": 41,
+            "expectedPackedVectors": 41,
+            "floatCount": 164,
+            "signature": "741ff70d",
+            "expectedSignature": "741ff70d",
+            "packedMatches": true,
+            "stageCount": 2,
+            "stagesMatch": true,
+            "vectors": 76,
+            "activeUniformVectorsUpperBound": 166,
+            "maximumFragmentUniformVectors": 4096,
+            "samplers": 11,
+            "maximumSamplers": 32
+          }
+        },
+        {
+          "name": "native-plain-0dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-plain-1dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-plain-2dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-plain-3dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-wind-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-bank-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-water-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-gi-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-bank-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-water-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-gi-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": null
+        },
+        {
+          "name": "native-plain-2dir-shadow0-first0-OLD",
+          "legacy": true,
+          "linked": false,
+          "log": "ERROR: 0:1766: 'cfDirectionalWorld' : redefinition\n\nFragment shader is not compiled.\n",
+          "bank": null
+        },
+        {
+          "name": "native-bank-2dir-shadow1-first0-recorded54",
+          "legacy": false,
+          "linked": true,
+          "log": "",
+          "bank": {
+            "knots": 54,
+            "packedVectors": 41,
+            "expectedPackedVectors": 41,
+            "floatCount": 164,
+            "signature": "741ff70d",
+            "expectedSignature": "741ff70d",
+            "packedMatches": true,
+            "stageCount": 2,
+            "stagesMatch": true,
+            "vectors": 76,
+            "activeUniformVectorsUpperBound": 166,
+            "maximumFragmentUniformVectors": 4096,
+            "samplers": 11,
+            "maximumSamplers": 32
+          }
+        }
+      ],
+      "samples": [
+        {
+          "name": "desktop-0dir-numeric",
+          "lights": 0,
+          "clear": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "desktop-1dir-numeric",
+          "lights": 1,
+          "clear": [
+            1.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "desktop-2dir-numeric",
+          "lights": 2,
+          "clear": [
+            1.125,
+            0.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            2.375,
+            1
+          ]
+        },
+        {
+          "name": "desktop-3dir-numeric",
+          "lights": 3,
+          "clear": [
+            1.125,
+            3.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            3.25,
+            2.375,
+            1
+          ]
+        },
+        {
+          "name": "native-0dir-numeric",
+          "lights": 0,
+          "clear": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "native-1dir-numeric",
+          "lights": 1,
+          "clear": [
+            1.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "native-2dir-numeric",
+          "lights": 2,
+          "clear": [
+            1.125,
+            0.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            2.375,
+            1
+          ]
+        },
+        {
+          "name": "native-3dir-numeric",
+          "lights": 3,
+          "clear": [
+            1.125,
+            3.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            3.25,
+            2.375,
+            1
+          ]
+        }
+      ],
+      "error": 0
+    }
+  ],
+  "scope": "Exact JSON result lines, full-program shader links and numeric/uniform transport; no world image/device or FPS claim."
+}

@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "52cd224fb7c7d4b35ae548554fe8ee3a333494ae",
+  "passed": false,
+  "failure": "Error: all requested detail, preserved primary trees plus source-qualified L1 extra, actual natural bank plants, packed floor and materials timed out",
+  "errors": [],
+  "startedAt": "2026-11-12T02:09:31.230Z",
+  "finishedAt": "2026-11-12T02:31:48.063Z",
+  "cleanupPreservation": {
+    "savedVillageByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "blankStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0
+  },
+  "browserClosed": true,
+  "originalPrivateReport": {
+    "path": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12/failed-final-material-wake-preview-verification.json",
+    "bytes": 148661,
+    "sha256": "6b875bd38e7f039f0b4e36321e437c13e464117353b4c81f2483f81b286019b8"
+  },
+  "rawObserverAndStoredStringsExcluded": true,
+  "model": {
+    "modelFile": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+    "modelProfile": "desktop",
+    "pondProbeModelSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "pondProbeLightingVersion": "ealdholt-coastal-v5-balanced-cloud-horizon-r1",
+    "selectedView": "riverside"
+  },
+  "readinessAtTimeout": {
+    "regionalStatus": "ready",
+    "detailRequestedCells": 3,
+    "detailReadyCells": 3,
+    "completeSourceTrees": 4,
+    "windReadySlots": 66,
+    "windActiveSlots": 91,
+    "ownedColourMaterials": 93,
+    "surfaceWeather": "compiling",
+    "materialProgramsPending": 0
+  }
+}

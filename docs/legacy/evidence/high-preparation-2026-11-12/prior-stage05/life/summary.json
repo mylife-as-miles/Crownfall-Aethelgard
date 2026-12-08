@@ -1,0 +1,733 @@
+{
+  "sourceBase": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "sourceSha256": "1ee59c536ce16db3f187996ca5fe1176452115a8ee875ff10ade1a94c3137c78",
+  "classificationDelta": [
+    {
+      "residentId": "ealdholt-smithy-child",
+      "before": {
+        "startMinute": 330,
+        "endMinute": 360,
+        "activity": "Wakes and dresses.",
+        "placeId": "smithy-house",
+        "companionIds": [],
+        "activityKey": "work",
+        "indoor": true,
+        "profiles": {
+          "desktop": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          },
+          "quest": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          }
+        }
+      },
+      "after": {
+        "startMinute": 330,
+        "endMinute": 360,
+        "activity": "Wakes and dresses.",
+        "placeId": "smithy-house",
+        "companionIds": [],
+        "activityKey": "home",
+        "indoor": true,
+        "profiles": {
+          "desktop": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          },
+          "quest": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          }
+        }
+      }
+    },
+    {
+      "residentId": "ealdholt-smithy-elder",
+      "before": {
+        "startMinute": 330,
+        "endMinute": 360,
+        "activity": "Warms by the hearth.",
+        "placeId": "smithy-house",
+        "companionIds": [],
+        "activityKey": "work",
+        "indoor": true,
+        "profiles": {
+          "desktop": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          },
+          "quest": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          }
+        }
+      },
+      "after": {
+        "startMinute": 330,
+        "endMinute": 360,
+        "activity": "Warms by the hearth.",
+        "placeId": "smithy-house",
+        "companionIds": [],
+        "activityKey": "rest",
+        "indoor": true,
+        "profiles": {
+          "desktop": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          },
+          "quest": {
+            "homeAnchor": "candidate-v1-door-49-positive-1005",
+            "targetAnchor": "candidate-v1-door-49-positive-1005",
+            "fromHomeRoute": 0
+          }
+        }
+      }
+    }
+  ],
+  "allOtherAuthoredSlotsUnchanged": true,
+  "sourceInputs": [
+    {
+      "profile": "desktop",
+      "file": "/workspace/private-assets/crownfall/fresh-lane-patrol-v4-paired-2026-11-11/desktop-guard-lane-patrol-v1.json",
+      "sha256": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+      "bytes": 2162271
+    },
+    {
+      "profile": "quest",
+      "file": "/workspace/private-assets/crownfall/fresh-lane-patrol-v4-paired-2026-11-11/quest-guard-lane-patrol-v1.json",
+      "sha256": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+      "bytes": 1698366
+    }
+  ],
+  "stillHeldWorkplaceCount": 15,
+  "stillHeldResidentCount": 45,
+  "stillHeldWorkplaces": {
+    "smithy-forge": [
+      "ealdholt-village-smith",
+      "ealdholt-smithy-child"
+    ],
+    "proposed-road-beyond": [
+      "ealdholt-house-messenger"
+    ],
+    "proposed-fields": [
+      "ealdholt-village-reeve",
+      "ealdholt-reeve-elder-son",
+      "ealdholt-field-worker",
+      "ealdholt-east-farmer",
+      "ealdholt-east-farmhand",
+      "ealdholt-west-farmer",
+      "ealdholt-west-farmer-partner",
+      "ealdholt-west-ox-driver"
+    ],
+    "village-pond": [
+      "ealdholt-reeve-daughter"
+    ],
+    "proposed-church": [
+      "ealdholt-parish-priest",
+      "ealdholt-church-keeper",
+      "ealdholt-church-ward",
+      "ealdholt-parish-clerk"
+    ],
+    "proposed-herb-garden": [
+      "ealdholt-healer",
+      "ealdholt-healer-apprentice"
+    ],
+    "churchyard": [
+      "ealdholt-master-mason",
+      "ealdholt-mason-apprentice"
+    ],
+    "proposed-bakehouse": [
+      "ealdholt-baker"
+    ],
+    "proposed-guard-yard": [
+      "ealdholt-guard-captain",
+      "ealdholt-guard-serjeant"
+    ],
+    "proposed-watch-post": [
+      "ealdholt-gate-ward",
+      "ealdholt-gate-ward-son",
+      "ealdholt-spearman-husband",
+      "ealdholt-archer",
+      "ealdholt-reeve-guard-son",
+      "ealdholt-garrison-spearman",
+      "ealdholt-widower-spearman",
+      "ealdholt-lookout",
+      "ealdholt-miller-son",
+      "ealdholt-guard-recruit",
+      "ealdholt-cooper-son",
+      "ealdholt-shepherd-brother",
+      "ealdholt-orchard-son"
+    ],
+    "proposed-mill": [
+      "ealdholt-miller",
+      "ealdholt-miller-apprentice"
+    ],
+    "riverside-bank": [
+      "ealdholt-fuller",
+      "ealdholt-laundress"
+    ],
+    "proposed-tannery": [
+      "ealdholt-tanner"
+    ],
+    "proposed-pasture": [
+      "ealdholt-shepherd",
+      "ealdholt-shepherd-son"
+    ],
+    "woodland-edge": [
+      "ealdholt-swineherd",
+      "ealdholt-woodcutter"
+    ]
+  },
+  "before": {
+    "sourceBase": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+    "time": [
+      329,
+      359
+    ],
+    "rows": [
+      {
+        "residentId": "ealdholt-smithy-spinner",
+        "homePlaceId": "smithy-house",
+        "workPlaceId": "smithy-house",
+        "intent": {
+          "residentId": "ealdholt-smithy-spinner",
+          "activityKey": "work",
+          "targetPlaceId": "smithy-house",
+          "activity": "Sets wool to soak before breakfast.",
+          "priority": 40,
+          "issuedAbsoluteMinute": 330,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "routine"
+        },
+        "simulatedPlaceId": "smithy-house",
+        "status": "active",
+        "needs": {
+          "hunger": 230,
+          "fatigue": 245,
+          "social": 230
+        },
+        "counters": {
+          "dutyMinutes": 15,
+          "completedDuties": 0,
+          "mealCount": 0,
+          "sleepMinutes": 0,
+          "careMinutes": 0,
+          "visits": 0,
+          "protectMinutes": 0,
+          "shelterMinutes": 0
+        },
+        "intentProgressMinutes": 15,
+        "lastMealKey": null,
+        "lastVisitDay": null,
+        "lastCareDay": null,
+        "suspendedIntent": null,
+        "suspendedProgressMinutes": 0,
+        "relationships": [
+          {
+            "residentId": "ealdholt-house-messenger",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-master-weaver",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-child",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-elder",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-village-smith",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          }
+        ],
+        "safety": {
+          "schemaVersion": 1,
+          "residentId": "ealdholt-smithy-spinner",
+          "lastAbsoluteMinute": 359,
+          "mode": "routine",
+          "knownSignals": [],
+          "recentSignalIds": [],
+          "activeSignalId": null,
+          "interruptedIntent": null,
+          "currentIntent": null,
+          "nextRepathAbsoluteMinute": 359
+        }
+      },
+      {
+        "residentId": "ealdholt-smithy-child",
+        "homePlaceId": "smithy-house",
+        "workPlaceId": "smithy-forge",
+        "intent": {
+          "residentId": "ealdholt-smithy-child",
+          "activityKey": "work",
+          "targetPlaceId": "smithy-house",
+          "activity": "Wakes and dresses.",
+          "priority": 40,
+          "issuedAbsoluteMinute": 330,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "routine"
+        },
+        "simulatedPlaceId": "smithy-house",
+        "status": "queued",
+        "needs": {
+          "hunger": 230,
+          "fatigue": 230,
+          "social": 230
+        },
+        "counters": {
+          "dutyMinutes": 0,
+          "completedDuties": 0,
+          "mealCount": 0,
+          "sleepMinutes": 0,
+          "careMinutes": 0,
+          "visits": 0,
+          "protectMinutes": 0,
+          "shelterMinutes": 0
+        },
+        "intentProgressMinutes": 0,
+        "lastMealKey": null,
+        "lastVisitDay": null,
+        "lastCareDay": null,
+        "suspendedIntent": null,
+        "suspendedProgressMinutes": 0,
+        "relationships": [
+          {
+            "residentId": "ealdholt-church-ward",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-east-daughter",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-house-messenger",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-elder",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-spinner",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-village-smith",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          }
+        ],
+        "safety": {
+          "schemaVersion": 1,
+          "residentId": "ealdholt-smithy-child",
+          "lastAbsoluteMinute": 359,
+          "mode": "routine",
+          "knownSignals": [],
+          "recentSignalIds": [],
+          "activeSignalId": null,
+          "interruptedIntent": null,
+          "currentIntent": null,
+          "nextRepathAbsoluteMinute": 359
+        }
+      },
+      {
+        "residentId": "ealdholt-smithy-elder",
+        "homePlaceId": "smithy-house",
+        "workPlaceId": "smithy-house",
+        "intent": {
+          "residentId": "ealdholt-smithy-elder",
+          "activityKey": "work",
+          "targetPlaceId": "smithy-house",
+          "activity": "Warms by the hearth.",
+          "priority": 40,
+          "issuedAbsoluteMinute": 330,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "routine"
+        },
+        "simulatedPlaceId": "smithy-house",
+        "status": "queued",
+        "needs": {
+          "hunger": 230,
+          "fatigue": 245,
+          "social": 230
+        },
+        "counters": {
+          "dutyMinutes": 15,
+          "completedDuties": 0,
+          "mealCount": 0,
+          "sleepMinutes": 0,
+          "careMinutes": 0,
+          "visits": 0,
+          "protectMinutes": 0,
+          "shelterMinutes": 0
+        },
+        "intentProgressMinutes": 15,
+        "lastMealKey": null,
+        "lastVisitDay": null,
+        "lastCareDay": null,
+        "suspendedIntent": null,
+        "suspendedProgressMinutes": 0,
+        "relationships": [
+          {
+            "residentId": "ealdholt-hall-elder",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-child",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-spinner",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-village-smith",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          }
+        ],
+        "safety": {
+          "schemaVersion": 1,
+          "residentId": "ealdholt-smithy-elder",
+          "lastAbsoluteMinute": 359,
+          "mode": "routine",
+          "knownSignals": [],
+          "recentSignalIds": [],
+          "activeSignalId": null,
+          "interruptedIntent": null,
+          "currentIntent": null,
+          "nextRepathAbsoluteMinute": 359
+        }
+      }
+    ],
+    "leases": [
+      {
+        "resourceId": "work:smithy-house",
+        "residentId": "ealdholt-smithy-spinner",
+        "placeId": "smithy-house",
+        "activityKey": "work",
+        "sinceMinute": 345,
+        "scope": "simulation-only"
+      }
+    ],
+    "claim": "pure actual-roster simulation; no browser/save/nav/source/model mutation"
+  },
+  "after": {
+    "sourceBase": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+    "time": [
+      329,
+      359
+    ],
+    "rows": [
+      {
+        "residentId": "ealdholt-smithy-spinner",
+        "homePlaceId": "smithy-house",
+        "workPlaceId": "smithy-house",
+        "intent": {
+          "residentId": "ealdholt-smithy-spinner",
+          "activityKey": "work",
+          "targetPlaceId": "smithy-house",
+          "activity": "Sets wool to soak before breakfast.",
+          "priority": 40,
+          "issuedAbsoluteMinute": 330,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "routine"
+        },
+        "simulatedPlaceId": "smithy-house",
+        "status": "active",
+        "needs": {
+          "hunger": 230,
+          "fatigue": 260,
+          "social": 230
+        },
+        "counters": {
+          "dutyMinutes": 30,
+          "completedDuties": 1,
+          "mealCount": 0,
+          "sleepMinutes": 0,
+          "careMinutes": 0,
+          "visits": 0,
+          "protectMinutes": 0,
+          "shelterMinutes": 0
+        },
+        "intentProgressMinutes": 30,
+        "lastMealKey": null,
+        "lastVisitDay": null,
+        "lastCareDay": null,
+        "suspendedIntent": null,
+        "suspendedProgressMinutes": 0,
+        "relationships": [
+          {
+            "residentId": "ealdholt-house-messenger",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-master-weaver",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-child",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-elder",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-village-smith",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          }
+        ],
+        "safety": {
+          "schemaVersion": 1,
+          "residentId": "ealdholt-smithy-spinner",
+          "lastAbsoluteMinute": 359,
+          "mode": "routine",
+          "knownSignals": [],
+          "recentSignalIds": [],
+          "activeSignalId": null,
+          "interruptedIntent": null,
+          "currentIntent": null,
+          "nextRepathAbsoluteMinute": 359
+        }
+      },
+      {
+        "residentId": "ealdholt-smithy-child",
+        "homePlaceId": "smithy-house",
+        "workPlaceId": "smithy-forge",
+        "intent": {
+          "residentId": "ealdholt-smithy-child",
+          "activityKey": "home",
+          "targetPlaceId": "smithy-house",
+          "activity": "Wakes and dresses.",
+          "priority": 40,
+          "issuedAbsoluteMinute": 330,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "routine"
+        },
+        "simulatedPlaceId": "smithy-house",
+        "status": "active",
+        "needs": {
+          "hunger": 230,
+          "fatigue": 170,
+          "social": 230
+        },
+        "counters": {
+          "dutyMinutes": 0,
+          "completedDuties": 0,
+          "mealCount": 0,
+          "sleepMinutes": 0,
+          "careMinutes": 0,
+          "visits": 0,
+          "protectMinutes": 0,
+          "shelterMinutes": 0
+        },
+        "intentProgressMinutes": 30,
+        "lastMealKey": null,
+        "lastVisitDay": null,
+        "lastCareDay": null,
+        "suspendedIntent": null,
+        "suspendedProgressMinutes": 0,
+        "relationships": [
+          {
+            "residentId": "ealdholt-church-ward",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-east-daughter",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-house-messenger",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-elder",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-spinner",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-village-smith",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          }
+        ],
+        "safety": {
+          "schemaVersion": 1,
+          "residentId": "ealdholt-smithy-child",
+          "lastAbsoluteMinute": 359,
+          "mode": "routine",
+          "knownSignals": [],
+          "recentSignalIds": [],
+          "activeSignalId": null,
+          "interruptedIntent": null,
+          "currentIntent": null,
+          "nextRepathAbsoluteMinute": 359
+        }
+      },
+      {
+        "residentId": "ealdholt-smithy-elder",
+        "homePlaceId": "smithy-house",
+        "workPlaceId": "smithy-house",
+        "intent": {
+          "residentId": "ealdholt-smithy-elder",
+          "activityKey": "rest",
+          "targetPlaceId": "smithy-house",
+          "activity": "Warms by the hearth.",
+          "priority": 40,
+          "issuedAbsoluteMinute": 330,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "routine"
+        },
+        "simulatedPlaceId": "smithy-house",
+        "status": "active",
+        "needs": {
+          "hunger": 230,
+          "fatigue": 170,
+          "social": 230
+        },
+        "counters": {
+          "dutyMinutes": 0,
+          "completedDuties": 0,
+          "mealCount": 0,
+          "sleepMinutes": 0,
+          "careMinutes": 0,
+          "visits": 0,
+          "protectMinutes": 0,
+          "shelterMinutes": 0
+        },
+        "intentProgressMinutes": 30,
+        "lastMealKey": null,
+        "lastVisitDay": null,
+        "lastCareDay": null,
+        "suspendedIntent": null,
+        "suspendedProgressMinutes": 0,
+        "relationships": [
+          {
+            "residentId": "ealdholt-hall-elder",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-child",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-smithy-spinner",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-village-smith",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          }
+        ],
+        "safety": {
+          "schemaVersion": 1,
+          "residentId": "ealdholt-smithy-elder",
+          "lastAbsoluteMinute": 359,
+          "mode": "routine",
+          "knownSignals": [],
+          "recentSignalIds": [],
+          "activeSignalId": null,
+          "interruptedIntent": null,
+          "currentIntent": null,
+          "nextRepathAbsoluteMinute": 359
+        }
+      }
+    ],
+    "leases": [
+      {
+        "resourceId": "work:smithy-house",
+        "residentId": "ealdholt-smithy-spinner",
+        "placeId": "smithy-house",
+        "activityKey": "work",
+        "sinceMinute": 330,
+        "scope": "simulation-only"
+      }
+    ],
+    "claim": "pure actual-roster simulation; no browser/save/nav/source/model mutation"
+  },
+  "limits": [
+    "Simulated routines only; no source occupancy, work-pose, animation, rendered body or physical route credit.",
+    "No raw GLB parsing, source extraction, profile/save/configuration or rooted application changes.",
+    "Optional route420 remains disabled and unchanged."
+  ]
+}

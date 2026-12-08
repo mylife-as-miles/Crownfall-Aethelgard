@@ -1,0 +1,11 @@
+# Original Play engine: immersive entry
+
+The desktop Play match now offers **Enter VR** when the browser reports `immersive-vr` support. It enters a headset session using the existing `SceneEngine`, `GameController`, authored armies, arena, animations, combat director and VFX. The controller rays choose squares on the real board. When WebXR DOM Overlay is supported, the existing React match HUD is presented over the immersive view. Leaving VR resumes the same desktop match.
+
+Quest's Play setup now opens a same-origin copy of this desktop Play page with the chosen match settings, leaving the IWSDK menu's immersive session. The browser page displays the full original match and HUD before VR entry. Its immersive path has a deliberately direct stereo render path: desktop compositing and camera cuts cannot be assumed correct in stereo. The DOM Overlay and controller/hand interaction need physical Quest verification. Do not call the immersive view visual or feature parity yet.
+
+In the Meta Quest WebXR emulator, the original Eclipse match reached the ready state and entered an immersive session. Its mirror frame showed the authored battlefield and living Aethelgard/Solforiz armies. A second run entered VR, exited and returned to the same ready match without a page error. The emulator did not expose DOM Overlay state, so the original HUD was absent from the immersive frame. Controller selection, promotion and the HUD still need a physical Quest check.
+
+For a local test on a headset, serve the desktop app over an HTTPS origin that the Quest browser trusts, start an Eclipse or Violet Night Play match, wait until the match is ready, then select **Enter VR**. If the button is absent, the browser did not report immersive support. `localhost` on the development computer is not the headset's localhost. Use the exact served build with the private Play art installed if the authored arena is expected.
+
+The remaining immersive work is a stereo-safe grading path, a tested HUD fallback where DOM Overlay is unavailable, controller/hand play, and physical Quest performance checks. The Quest menu's Start button uses this original browser runtime; the old Quest procedural match still exists in source but is not that button's destination.

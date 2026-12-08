@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "runtimeSourceCommit": "673c315358e6b95cee1d52bcd88f523361d0864f",
+  "scope": "Actual Crownfall Riverside image, independent review, positive and negative source/runtime evidence; no raw saved-world records",
+  "files": [
+    {
+      "file": "3f83cea-actual-browser-loader-intake.log",
+      "bytes": 166,
+      "sha256": "6aeed9eaaf1dd53086570a10aaa9df382d69efabd84224ba34ca05ea0263460f"
+    },
+    {
+      "file": "3f83cea-desktop-build.log",
+      "bytes": 28957,
+      "sha256": "870e0c7c6dadec9bb57fa665234a3de6abd335411c0595dd637664f0300ca20d"
+    },
+    {
+      "file": "3f83cea-native-build.log",
+      "bytes": 18207,
+      "sha256": "3bc4c6afb704f7db2ba7d29f0a15e4ffe1b6b8694fccb4f35641d62587b5dd5e"
+    },
+    {
+      "file": "3f83cea-natural-source-regressions.log",
+      "bytes": 7970,
+      "sha256": "7b61ee09c33a663d2a8ed28458871fa012b08470a9b915b59845be27233b531c"
+    },
+    {
+      "file": "3f83cea-plant-assets-and-alpha.log",
+      "bytes": 411,
+      "sha256": "40d163d384d8171a5bffddc4695adc655514f9767587544d5f0a0f223f0ed026"
+    },
+    {
+      "file": "3f83cea-sync.log",
+      "bytes": 1690,
+      "sha256": "a4df99f9b2a7bd2d8129339d7dd2a799a7927b95f6b98ebfac32acf7de8d4bd8"
+    },
+    {
+      "file": "3f83cea-typechecks.log",
+      "bytes": 87,
+      "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+    },
+    {
+      "file": "3f83cea-verification.json",
+      "bytes": 4089,
+      "sha256": "0b5c02eebdede8de90a0811bdab2e52b4944c52b2b2d3efc6aa09c70f244e3d9"
+    },
+    {
+      "file": "673c315-actual-browser-loader-intake.log",
+      "bytes": 166,
+      "sha256": "c08e81e2b3cca4661c67d5f7ae1dc4609cba9c3dcb55aa0976734780d6e0f864"
+    },
+    {
+      "file": "673c315-canvas-readback.log",
+      "bytes": 1172,
+      "sha256": "27f7f17f627b5521d23687011137b225d2919bec810880ee9306d543fafc2733"
+    },
+    {
+      "file": "673c315-desktop-build.log",
+      "bytes": 28957,
+      "sha256": "1ed268d82c37d0c8a565b6952a59f97f934e5f82d15761e5ce5b6192667aa3b5"
+    },
+    {
+      "file": "673c315-draw-attribution.log",
+      "bytes": 1696,
+      "sha256": "f3de41f955830160b7b4c7129767b07375f5551dca0631fff6bad7bdf31448fe"
+    },
+    {
+      "file": "673c315-environment-regressions.log",
+      "bytes": 92940,
+      "sha256": "49bf035990e51ed067cd2b617ae25c968b822603f3672e9135fd76e6e3a39743"
+    },
+    {
+      "file": "673c315-living-resident-regressions.log",
+      "bytes": 64637,
+      "sha256": "891025a0003b15c29cd854e64f57901007b8667d036f29f0f60c93442372b302"
+    },
+    {
+      "file": "673c315-native-build.log",
+      "bytes": 18207,
+      "sha256": "18dca5ae9f1365da794ffaaf748b4db5d30e39704e718a782c7c56fed544fb65"
+    },
+    {
+      "file": "673c315-riparian-asset-integrity.log",
+      "bytes": 411,
+      "sha256": "56bb8ef66b29f3f3b2492fd313529121c3c06b84f9f819ef9a78b37d3df63119"
+    },
+    {
+      "file": "673c315-sync.log",
+      "bytes": 1690,
+      "sha256": "f06d276e42e84f48973854ff32aaf43116cb5f87305d308236c412f6ba61878c"
+    },
+    {
+      "file": "673c315-typechecks.log",
+      "bytes": 87,
+      "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+    },
+    {
+      "file": "673c315-verification.json",
+      "bytes": 20450,
+      "sha256": "3fc8c79dd435776c6118a7cf6a5390b30c8d9326ba63406c2ed6a0697509cbf2"
+    },
+    {
+      "file": "673c315-water-gpu-compile-and-scalars.log",
+      "bytes": 3659,
+      "sha256": "041d2a85b203bc5d39993483d12ad01989d62b3e0253ad69ffc63e8ff5729187"
+    },
+    {
+      "file": "README.md",
+      "bytes": 5927,
+      "sha256": "b84ef57f526e037cdc9a5fdc937e1188adc2d852e69cc4801484ed05ecc9710b"
+    },
+    {
+      "file": "actual-loader-fixed.json",
+      "bytes": 32456,
+      "sha256": "5d471aaa3cd8a5c61b15a307b7a904dd4567e4ef0b548cc5ee84cab5bf76581a"
+    },
+    {
+      "file": "actual-loader-pre-fix.json",
+      "bytes": 9386,
+      "sha256": "8f6586bf307ca818190a77ca7aea84b8d370c3be1b3c2531b7a2f14b2235c21f"
+    },
+    {
+      "file": "efa4f3f-canvas-readback.log",
+      "bytes": 1173,
+      "sha256": "87ad04ddd31aebaf345410a6254442b910714ae18e6937dd7612d1a6cd970835"
+    },
+    {
+      "file": "efa4f3f-desktop-build.log",
+      "bytes": 28998,
+      "sha256": "24c7b68f55fdc0865fd3e86de3354933a8c042b5a9ef19f63faae84558635f42"
+    },
+    {
+      "file": "efa4f3f-draw-attribution.log",
+      "bytes": 1696,
+      "sha256": "bd5ef2eb1803cb33e42dcca895aceabc5becb995e409472735ec2f8c48c708de"
+    },
+    {
+      "file": "efa4f3f-environment-regressions.log",
+      "bytes": 79082,
+      "sha256": "ecad180adf30e73d97fc62c720171a57e4fdb805e10269b495361eec01599bed"
+    },
+    {
+      "file": "efa4f3f-living-resident-regressions.log",
+      "bytes": 64638,
+      "sha256": "520f9431a0bd0dae4495cf5df4aad9952dd06d810f08c8f33b5e15d9d042a5fb"
+    },
+    {
+      "file": "efa4f3f-native-build.log",
+      "bytes": 18207,
+      "sha256": "ec57884491d5be1fa5e31fdd4152a27c5600f9e5567decf54f84e2ebf954ff6f"
+    },
+    {
+      "file": "efa4f3f-riparian-asset-integrity.log",
+      "bytes": 411,
+      "sha256": "17826ff8be82c638a05d9eb48d03d013a34ecfa9ed98612f2641a6bea09d9a18"
+    },
+    {
+      "file": "efa4f3f-sync.log",
+      "bytes": 1690,
+      "sha256": "c71a1ee3a6b6f6393f353e99aad2fc16b8dfd2f5c20cc497c570cd849e761c6b"
+    },
+    {
+      "file": "efa4f3f-typechecks.log",
+      "bytes": 87,
+      "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+    },
+    {
+      "file": "efa4f3f-verification.json",
+      "bytes": 18967,
+      "sha256": "af913645b634a62cf5ea9f327b91f708b34b4e30e5a6ff79edd745e66a28ca9b"
+    },
+    {
+      "file": "efa4f3f-water-gpu-compile-and-scalars.log",
+      "bytes": 3660,
+      "sha256": "84176b7f0aa8479c28e5fd76df0ac36720653b01eb0efc1dbafdd63ce10b27a0"
+    },
+    {
+      "file": "failed-actual-intake-capture.json",
+      "bytes": 126398,
+      "sha256": "bba64aa29c362b586e42ca74da4429ddd272ec364f4c66d10ed455c6416997ed"
+    },
+    {
+      "file": "initial-checks-failed.json",
+      "bytes": 11142,
+      "sha256": "e213784e87dbe1afc4bddf5aff2e8759660c361bb878bb685b47a0095aed3d78"
+    },
+    {
+      "file": "loader-fix-independent-review.json",
+      "bytes": 5875,
+      "sha256": "382fe40cf13a17813f306990b88fced66c50d289d9618ad99dcbdc3b99cdfdb1"
+    },
+    {
+      "file": "native-cache-task-probe-analysis.json",
+      "bytes": 2674,
+      "sha256": "33389e30e954325afcd1012b25cbb64bf2970bd7780dc9c75537006645ae23c9"
+    },
+    {
+      "file": "patrol-entry-replay-summary.json",
+      "bytes": 4117,
+      "sha256": "396b99772991362f329e0710fe3dd5c6ce1736ba846844fe82abf464295bc774"
+    },
+    {
+      "file": "plants-actual-gpu-readiness-raw.json",
+      "bytes": 67733,
+      "sha256": "efc946c6f17e2b39333a91e86f9e7c451cdf8c77e5e6f323ec1b79046d0a4f46"
+    },
+    {
+      "file": "plants-actual-gpu-readiness.json",
+      "bytes": 6234,
+      "sha256": "92ab55457cb9711d7291d414fcbecedefe985cc4533a5a5c10909905fbcc8445"
+    },
+    {
+      "file": "plants-independent-review.json",
+      "bytes": 18582,
+      "sha256": "24c5da4263cb4b602867a75520388f3a6a1a199903585637c2dacf759139e319"
+    },
+    {
+      "file": "plants-source-accessors.json",
+      "bytes": 2945,
+      "sha256": "57a757143690e903c7d8a7de864cb0bf7558b2a0cf32f6992f50aba7f59f1e4e"
+    },
+    {
+      "file": "preview-verification.json",
+      "bytes": 424952,
+      "sha256": "b150272e6fe34c4f68040503694319b7dff3be4aca795ebdd41b00164a509a29"
+    },
+    {
+      "file": "quiescent-capture-owner-stop-reason.json",
+      "bytes": 1035,
+      "sha256": "a86d447b131532d427bfffebf721144b52aa862d3171b26035342869b184b621"
+    },
+    {
+      "file": "quiescent-capture-stopped.json",
+      "bytes": 126709,
+      "sha256": "776b1e459f589ae4291e16335b3a0ea2d97649cb474685872cf47e467f4dd6e6"
+    },
+    {
+      "file": "riverside-combined.png",
+      "bytes": 341048,
+      "sha256": "c7ed7f73911db93b8c1971c25b7c03d3bef958809120e594763a84c7c4892769"
+    },
+    {
+      "file": "save-after-failed-intake.json",
+      "bytes": 843,
+      "sha256": "6c54bc5fbd50abd1f5b2af1736627ff69cd064564ed26e043c37a7222a3a3d54"
+    },
+    {
+      "file": "save-after-quiescent-capture.json",
+      "bytes": 874,
+      "sha256": "c39270436d7ded94a7e7c7b56a9a52da5d1ba4fba05f0734bbf93521b0a79a03"
+    },
+    {
+      "file": "served-source-preflight.json",
+      "bytes": 4158,
+      "sha256": "df3309a58fbb066f40362376905db4225039ce28f7202240c98e9180afd70788"
+    },
+    {
+      "file": "tree-independent-manifest.json",
+      "bytes": 1641,
+      "sha256": "060edbde40e1afaf90e1ad2bf190ffc96443d68b82faa7899004b29e650a67b2"
+    },
+    {
+      "file": "tree-independent-review.json",
+      "bytes": 13031,
+      "sha256": "4155c999b8f428a1ddbbfba56b5d57decd0b77c9d95b2e92df9b2a5a5b2ecc72"
+    },
+    {
+      "file": "tree-lifetime-final-verification-0bb.json",
+      "bytes": 3041,
+      "sha256": "5a6ef06527b4ba7310751b6d91bf4f0c57702489c5b1631c558cc2d0b626decb"
+    },
+    {
+      "file": "tree-lifetime-initial-71-findings.json",
+      "bytes": 5365,
+      "sha256": "411858ddf8160384bf6e6f070c8505764bfc00ae09b3675730c8e75e2149c8be"
+    },
+    {
+      "file": "tree-lifetime-source-pure-review-0bb.json",
+      "bytes": 9963,
+      "sha256": "f008d99a7519c02fe0b032af120d4395d991ad9f85ae4698b90922ede9ffa0fd"
+    },
+    {
+      "file": "tree-lifetime-wake-76-review.json",
+      "bytes": 4442,
+      "sha256": "228f74981f790d00794b555c46a8fec963fbbbe3354c750b60759436f9b50402"
+    },
+    {
+      "file": "visual-comparison.json",
+      "bytes": 4997,
+      "sha256": "e6ff8552145bc5691e8f65753794e4ba4fb9446eed1bfe72bca068873567054e"
+    },
+    {
+      "file": "water-independent-review.json",
+      "bytes": 9018,
+      "sha256": "2490cf06c7fbb53c2de76fc8c5bae8bd659c2c2ad6865b46f5c52eb91b0aa046"
+    },
+    {
+      "file": "water-source-diagnosis.json",
+      "bytes": 2235,
+      "sha256": "f288ce68e9abfbcdc3308183aaee19c288c51763afe9eb2d852246b7c22aeab4"
+    }
+  ]
+}

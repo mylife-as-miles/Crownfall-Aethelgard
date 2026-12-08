@@ -1,0 +1,1827 @@
+{
+ "battle": {
+  "kind": "loop",
+  "take": 1,
+  "seed": 1636,
+  "song_id": "gEdY1XVcnP1jSSXGiwKR",
+  "generated_at": 1794461258,
+  "glue_song_id": "5Gagm8izJvqM0aLZPR25",
+  "history": [
+   {
+    "take": 1,
+    "song_id": "gEdY1XVcnP1jSSXGiwKR",
+    "seed": 1636
+   }
+  ],
+  "file": "score_battle.mp3",
+  "dur": 50.0,
+  "loop": true,
+  "pad": 0.5,
+  "lufs": -20.4,
+  "tp": -10.4,
+  "lra": 2.3,
+  "bytes": 1020960,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.5,
+   "scores": {
+    "3/4 at 72": 1.723,
+    "4/4 at 96": 1.544,
+    "4/4 at 72": 1.09
+   },
+   "downbeat_votes": [
+    [
+     1.41,
+     1.41
+    ],
+    [
+     -0.83,
+     -0.76
+    ],
+    [
+     -0.58,
+     -0.65
+    ]
+   ]
+  },
+  "key": [
+   "D minor",
+   0.86,
+   "D major"
+  ],
+  "make": {
+   "body_s": 60.024,
+   "from_bar": 0,
+   "bars": 20,
+   "starts_at_body": 2.675,
+   "ends_at_body": 52.675,
+   "loop_s": 50.0,
+   "bar_s": 2.5,
+   "meter": 3,
+   "end_match": 0.2,
+   "end_by": "bars",
+   "wrap_rho": -0.05,
+   "body_grid": {
+    "grid": "3/4 at 72",
+    "downbeat_s": 0.175,
+    "downbeat_votes": [
+     [
+      1.38,
+      1.4
+     ],
+     [
+      -0.96,
+      -0.87
+     ],
+     [
+      -0.42,
+      -0.53
+     ]
+    ]
+   }
+  },
+  "seam": {
+   "click_ratio": 1.02,
+   "wrap_step_vs_p999": 0.09,
+   "level_step_db": -0.58,
+   "beat_jump_ms": -413,
+   "typical_step_db": 1.25,
+   "peak_dbfs_at_wrap": -14.1
+  },
+  "holes": {
+   "longest_s": 0.0,
+   "at_s": 0.0,
+   "floor_db": -40,
+   "quiet_100ms_s": 0.0
+  },
+  "moods": {
+   "mood": "triumphant and heroic music",
+   "voice": "a choir",
+   "rows": {
+    "triumphant and heroic music": {
+     "p": 0.81,
+     "z": 3.82
+    },
+    "epic trailer music": {
+     "p": 0.15,
+     "z": 2.97
+    },
+    "energetic and driving music": {
+     "p": 0.03,
+     "z": 2.85
+    },
+    "dark and tense music": {
+     "p": 0.01,
+     "z": 2.27
+    },
+    "suspenseful build-up music": {
+     "p": 0.0,
+     "z": 1.97
+    },
+    "uplifting and hopeful music": {
+     "p": 0.0,
+     "z": 1.81
+    },
+    "mysterious music": {
+     "p": 0.0,
+     "z": 1.58
+    },
+    "sad and melancholic music": {
+     "p": 0.0,
+     "z": 1.39
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.16
+    },
+    "a choir": {
+     "p": 0.52,
+     "z": 2.17
+    },
+    "music with a female singer": {
+     "p": 0.41,
+     "z": 2.02
+    },
+    "instrumental music without vocals": {
+     "p": 0.07,
+     "z": 0.67
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.7,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.5,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 20.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -10.7,
+    "near": [
+     "triumphant and heroic music",
+     "energetic and driving music",
+     "uplifting orchestral film score"
+    ]
+   },
+   {
+    "at": 30.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -10.4,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "cinematic orchestral music"
+    ]
+   },
+   {
+    "at": 40.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -10.7,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "cinematic orchestral music"
+    ]
+   },
+   {
+    "at": 50.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -11.0,
+    "near": [
+     "triumphant and heroic music",
+     "aggressive music",
+     "uplifting orchestral film score"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ },
+ "defeat": {
+  "history": [
+   {
+    "take": 1,
+    "song_id": "LLbkanSNnpKXXKraoD0j",
+    "seed": 1617
+   },
+   {
+    "take": 2,
+    "song_id": "zZkuo8qj1hWVOdUpOUDP",
+    "seed": 1618
+   }
+  ],
+  "kind": "sting",
+  "take": 2,
+  "seed": 1618,
+  "song_id": "zZkuo8qj1hWVOdUpOUDP",
+  "generated_at": 1794462725,
+  "file": "score_defeat.mp3",
+  "dur": 17.0015,
+  "loop": false,
+  "pad": 0.0,
+  "lufs": -19.4,
+  "tp": -9.1,
+  "lra": 15.2,
+  "bytes": 341280,
+  "meter": 4,
+  "grid": {
+   "grid": "4/4 at 96",
+   "meter": 4,
+   "bpm": 96.0,
+   "bar_s": 2.5,
+   "downbeat_s": 1.675,
+   "scores": {
+    "3/4 at 72": 0.594,
+    "4/4 at 96": 0.654,
+    "4/4 at 72": 0.399
+   },
+   "downbeat_votes": [
+    [
+     -0.23,
+     0.81
+    ],
+    [
+     -1.0,
+     -0.34
+    ],
+    [
+     1.66,
+     1.01
+    ],
+    [
+     -0.44,
+     -1.48
+    ]
+   ]
+  },
+  "key": [
+   "D major",
+   0.74,
+   "D minor"
+  ],
+  "make": {},
+  "moods": {
+   "mood": "sad and melancholic music",
+   "voice": "music with a female singer",
+   "rows": {
+    "sad and melancholic music": {
+     "p": 0.54,
+     "z": 2.47
+    },
+    "dark and tense music": {
+     "p": 0.18,
+     "z": 2.26
+    },
+    "calm and relaxing music": {
+     "p": 0.03,
+     "z": 2.1
+    },
+    "mysterious music": {
+     "p": 0.16,
+     "z": 2.05
+    },
+    "epic trailer music": {
+     "p": 0.07,
+     "z": 1.91
+    },
+    "energetic and driving music": {
+     "p": 0.01,
+     "z": 1.58
+    },
+    "triumphant and heroic music": {
+     "p": 0.0,
+     "z": 1.42
+    },
+    "suspenseful build-up music": {
+     "p": 0.01,
+     "z": 1.32
+    },
+    "uplifting and hopeful music": {
+     "p": 0.0,
+     "z": 0.99
+    },
+    "music with a female singer": {
+     "p": 0.99,
+     "z": 2.97
+    },
+    "a choir": {
+     "p": 0.0,
+     "z": 1.72
+    },
+    "instrumental music without vocals": {
+     "p": 0.01,
+     "z": 0.95
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -9.1,
+    "near": [
+     "dreamy and ethereal music",
+     "sad and melancholic music",
+     "singing vocals"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "dark and tense music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -9.1,
+    "near": [
+     "aggressive music",
+     "a cinematic hit with a long tail",
+     "dreamy and ethereal music"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ },
+ "draw": {
+  "kind": "sting",
+  "take": 1,
+  "seed": 1430,
+  "song_id": "laNKkXQFReCIqXmpHTal",
+  "generated_at": 1794461321,
+  "history": [
+   {
+    "take": 1,
+    "song_id": "laNKkXQFReCIqXmpHTal",
+    "seed": 1430
+   }
+  ],
+  "file": "score_draw.mp3",
+  "dur": 12.6769,
+  "loop": false,
+  "pad": 0.0,
+  "lufs": -21.4,
+  "tp": -6.5,
+  "lra": 6.0,
+  "bytes": 254880,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.863,
+   "scores": {
+    "3/4 at 72": 0.93,
+    "4/4 at 96": 0.672,
+    "4/4 at 72": 0.522
+   },
+   "downbeat_votes": [
+    [
+     1.02,
+     -0.92
+    ],
+    [
+     0.34,
+     1.39
+    ],
+    [
+     -1.36,
+     -0.47
+    ]
+   ]
+  },
+  "key": [
+   "D major",
+   0.8,
+   "D minor"
+  ],
+  "make": {},
+  "moods": {
+   "mood": "sad and melancholic music",
+   "voice": "instrumental music without vocals",
+   "rows": {
+    "sad and melancholic music": {
+     "p": 0.73,
+     "z": 3.07
+    },
+    "mysterious music": {
+     "p": 0.17,
+     "z": 2.58
+    },
+    "dark and tense music": {
+     "p": 0.07,
+     "z": 2.56
+    },
+    "uplifting and hopeful music": {
+     "p": 0.01,
+     "z": 1.94
+    },
+    "triumphant and heroic music": {
+     "p": 0.0,
+     "z": 1.93
+    },
+    "epic trailer music": {
+     "p": 0.0,
+     "z": 1.77
+    },
+    "suspenseful build-up music": {
+     "p": 0.0,
+     "z": 1.64
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.18
+    },
+    "energetic and driving music": {
+     "p": 0.0,
+     "z": 0.83
+    },
+    "instrumental music without vocals": {
+     "p": 1.0,
+     "z": 1.92
+    },
+    "music with a female singer": {
+     "p": 0.0,
+     "z": 1.45
+    },
+    "a choir": {
+     "p": 0.0,
+     "z": 0.83
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "sad and melancholic music",
+    "voice": "instrumental music without vocals",
+    "peak_dbfs": -6.5,
+    "near": [
+     "sad and melancholic music",
+     "pizzicato strings",
+     "dreamy and ethereal music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "uplifting and hopeful music",
+    "voice": "instrumental music without vocals",
+    "peak_dbfs": -11.6,
+    "near": [
+     "pizzicato strings",
+     "a sustained glass harp tone",
+     "a snare hit"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ },
+ "laststand": {
+  "history": [
+   {
+    "take": 1,
+    "song_id": "IwcpF9GEuDd5hfWlWAky",
+    "seed": 1974
+   },
+   {
+    "take": 2,
+    "song_id": "oYvL77lyFTaI7e8VVoDU",
+    "seed": 1975
+   }
+  ],
+  "kind": "loop",
+  "take": 2,
+  "seed": 1975,
+  "song_id": "oYvL77lyFTaI7e8VVoDU",
+  "generated_at": 1794462442,
+  "glue_song_id": "yEKty1r9UjryZ4l90NCt",
+  "file": "score_laststand.mp3",
+  "dur": 52.5,
+  "loop": true,
+  "pad": 0.5,
+  "lufs": -20.4,
+  "tp": -9.8,
+  "lra": 2.0,
+  "bytes": 1071360,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.5,
+   "scores": {
+    "3/4 at 72": 2.009,
+    "4/4 at 96": 1.52,
+    "4/4 at 72": 1.897
+   },
+   "downbeat_votes": [
+    [
+     1.41,
+     1.19
+    ],
+    [
+     -0.58,
+     0.06
+    ],
+    [
+     -0.83,
+     -1.26
+    ]
+   ]
+  },
+  "key": [
+   "D minor",
+   0.87,
+   "Bb major"
+  ],
+  "make": {
+   "body_s": 70.032,
+   "from_bar": -1,
+   "bars": 21,
+   "starts_at_body": 0.06,
+   "ends_at_body": 52.56,
+   "loop_s": 52.5,
+   "bar_s": 2.5,
+   "meter": 3,
+   "end_match": 0.22,
+   "end_by": "bars",
+   "wrap_rho": -0.07,
+   "body_grid": {
+    "grid": "3/4 at 72",
+    "downbeat_s": 0.06,
+    "downbeat_votes": [
+     [
+      1.2,
+      0.84
+     ],
+     [
+      0.05,
+      0.57
+     ],
+     [
+      -1.25,
+      -1.41
+     ]
+    ]
+   }
+  },
+  "seam": {
+   "click_ratio": 0.67,
+   "wrap_step_vs_p999": 0.24,
+   "level_step_db": 0.16,
+   "beat_jump_ms": 0,
+   "typical_step_db": 1.6,
+   "peak_dbfs_at_wrap": -12.9
+  },
+  "holes": {
+   "longest_s": 0.0,
+   "at_s": 0.0,
+   "floor_db": -40,
+   "quiet_100ms_s": 0.0
+  },
+  "moods": {
+   "mood": "triumphant and heroic music",
+   "voice": "music with a female singer",
+   "rows": {
+    "triumphant and heroic music": {
+     "p": 0.76,
+     "z": 3.88
+    },
+    "epic trailer music": {
+     "p": 0.2,
+     "z": 3.02
+    },
+    "energetic and driving music": {
+     "p": 0.03,
+     "z": 2.8
+    },
+    "uplifting and hopeful music": {
+     "p": 0.01,
+     "z": 1.96
+    },
+    "dark and tense music": {
+     "p": 0.0,
+     "z": 1.87
+    },
+    "suspenseful build-up music": {
+     "p": 0.0,
+     "z": 1.64
+    },
+    "mysterious music": {
+     "p": 0.0,
+     "z": 1.41
+    },
+    "sad and melancholic music": {
+     "p": 0.0,
+     "z": 1.4
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.06
+    },
+    "music with a female singer": {
+     "p": 0.65,
+     "z": 2.36
+    },
+    "a choir": {
+     "p": 0.34,
+     "z": 2.27
+    },
+    "instrumental music without vocals": {
+     "p": 0.01,
+     "z": 0.1
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -11.0,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.0,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 20.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -10.4,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "cinematic orchestral music"
+    ]
+   },
+   {
+    "at": 30.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.3,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "orchestral percussion"
+    ]
+   },
+   {
+    "at": 40.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -9.8,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "cinematic orchestral music"
+    ]
+   },
+   {
+    "at": 50.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.6,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "cinematic orchestral music"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "fra",
+   "p": 0.971,
+   "text": "Tombe, couronne, tombe dans le silence des morts. Tombe, couronne, tombe. Nous étions vivants, alors. Tombe, couronne, tombe dans le silence des morts. Tombe, couronne, tombe. Nous étions vivants, alors. "
+  }
+ },
+ "peril": {
+  "history": [
+   {
+    "take": 1,
+    "song_id": "H2dtwVAqsYnJ8pQaormZ",
+    "seed": 1540
+   },
+   {
+    "take": 2,
+    "song_id": "chfO8sdeajl8IgTF7SA9",
+    "seed": 1541
+   },
+   {
+    "take": 3,
+    "song_id": "VXek9ohtRqZ8Ag4R5fmQ",
+    "seed": 1542
+   },
+   {
+    "take": 4,
+    "song_id": "27WST0jJphUK6MQ2Fq9e",
+    "seed": 1543
+   },
+   {
+    "take": 5,
+    "song_id": "0jgfPtEXrJijQ9exw0FM",
+    "seed": 1544
+   }
+  ],
+  "kind": "loop",
+  "take": 5,
+  "seed": 1544,
+  "song_id": "0jgfPtEXrJijQ9exw0FM",
+  "generated_at": 1794463439,
+  "glue_song_id": "lJ7cU112KNsC0Fiev3W9",
+  "file": "score_peril.mp3",
+  "dur": 15.0,
+  "loop": true,
+  "pad": 0.5,
+  "lufs": -21.4,
+  "tp": -8.0,
+  "lra": 0.5,
+  "bytes": 321120,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.505,
+   "scores": {
+    "3/4 at 72": 2.328,
+    "4/4 at 96": 1.816,
+    "4/4 at 72": 2.233
+   },
+   "downbeat_votes": [
+    [
+     0.02,
+     1.29
+    ],
+    [
+     1.21,
+     -1.15
+    ],
+    [
+     -1.24,
+     -0.14
+    ]
+   ]
+  },
+  "key": [
+   "D minor",
+   0.45,
+   "D major"
+  ],
+  "make": {
+   "body_s": 20.04,
+   "from_bar": 0,
+   "bars": 6,
+   "starts_at_body": 2.54,
+   "ends_at_body": 17.54,
+   "loop_s": 15.0,
+   "bar_s": 2.5,
+   "meter": 3,
+   "end_match": 0.95,
+   "end_by": "onsets",
+   "wrap_rho": -0.1,
+   "body_grid": {
+    "grid": "3/4 at 72",
+    "downbeat_s": 0.04,
+    "downbeat_votes": [
+     [
+      0.33,
+      1.21
+     ],
+     [
+      1.02,
+      -1.24
+     ],
+     [
+      -1.36,
+      0.03
+     ]
+    ]
+   }
+  },
+  "seam": {
+   "click_ratio": 0.37,
+   "wrap_step_vs_p999": 0.06,
+   "level_step_db": -0.29,
+   "beat_jump_ms": -4,
+   "typical_step_db": 0.64,
+   "peak_dbfs_at_wrap": -14.8
+  },
+  "holes": {
+   "longest_s": 0.0,
+   "at_s": 0.0,
+   "floor_db": -40,
+   "quiet_100ms_s": 0.0
+  },
+  "moods": {
+   "mood": "epic trailer music",
+   "voice": "instrumental music without vocals",
+   "rows": {
+    "triumphant and heroic music": {
+     "p": 0.28,
+     "z": 3.46
+    },
+    "epic trailer music": {
+     "p": 0.53,
+     "z": 3.19
+    },
+    "dark and tense music": {
+     "p": 0.11,
+     "z": 2.91
+    },
+    "energetic and driving music": {
+     "p": 0.03,
+     "z": 2.75
+    },
+    "suspenseful build-up music": {
+     "p": 0.04,
+     "z": 2.51
+    },
+    "mysterious music": {
+     "p": 0.01,
+     "z": 1.92
+    },
+    "uplifting and hopeful music": {
+     "p": 0.01,
+     "z": 1.91
+    },
+    "sad and melancholic music": {
+     "p": 0.0,
+     "z": 1.8
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.76
+    },
+    "music with a female singer": {
+     "p": 0.2,
+     "z": 1.95
+    },
+    "instrumental music without vocals": {
+     "p": 0.79,
+     "z": 1.38
+    },
+    "a choir": {
+     "p": 0.01,
+     "z": 1.11
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -8.0,
+    "near": [
+     "triumphant and heroic music",
+     "epic trailer music",
+     "cinematic orchestral music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -8.2,
+    "near": [
+     "triumphant and heroic music",
+     "inspirational corporate background music",
+     "cinematic orchestral music"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ },
+ "rest": {
+  "history": [
+   {
+    "take": 1,
+    "song_id": "C2iuTLlAS0ybzuDVbzAT",
+    "seed": 1446
+   },
+   {
+    "take": 2,
+    "song_id": "YH4quWsJjKn3Ye0Nn1Se",
+    "seed": 1447
+   },
+   {
+    "take": 3,
+    "song_id": "MQudE9xbA7Hbu0JsrTPr",
+    "seed": 1448
+   }
+  ],
+  "kind": "loop",
+  "take": 3,
+  "seed": 1448,
+  "song_id": "MQudE9xbA7Hbu0JsrTPr",
+  "generated_at": 1794476224,
+  "file": "score_rest.mp3",
+  "dur": 39.998,
+  "loop": true,
+  "pad": 0.5,
+  "lufs": -24.4,
+  "tp": -9.1,
+  "lra": 4.5,
+  "bytes": 821280,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.5,
+   "scores": {
+    "3/4 at 72": 1.801,
+    "4/4 at 96": 1.477,
+    "4/4 at 72": 1.68
+   },
+   "downbeat_votes": [
+    [
+     1.41,
+     1.33
+    ],
+    [
+     -0.76,
+     -1.08
+    ],
+    [
+     -0.65,
+     -0.25
+    ]
+   ]
+  },
+  "key": [
+   "D major",
+   0.78,
+   "D minor"
+  ],
+  "make": {
+   "body_s": 70.032,
+   "from_bar": 4,
+   "bars": 16,
+   "starts_at_body": 11.832,
+   "ends_at_body": 51.83,
+   "loop_s": 39.998,
+   "bar_s": 2.49987,
+   "meter": 3,
+   "end_match": 0.8,
+   "end_by": "onsets",
+   "wrap_rho": 0.08,
+   "body_grid": {
+    "grid": "3/4 at 72",
+    "downbeat_s": 1.832,
+    "downbeat_votes": [
+     [
+      -0.59,
+      -0.98
+     ],
+     [
+      -0.82,
+      -0.39
+     ],
+     [
+      1.41,
+      1.37
+     ]
+    ]
+   }
+  },
+  "seam": {
+   "click_ratio": 0.14,
+   "wrap_step_vs_p999": 0.06,
+   "level_step_db": 3.38,
+   "beat_jump_ms": 0,
+   "typical_step_db": 4.77,
+   "peak_dbfs_at_wrap": -12.3
+  },
+  "holes": {
+   "longest_s": 0.0,
+   "at_s": 0.0,
+   "floor_db": -40,
+   "quiet_100ms_s": 0.0
+  },
+  "moods": {
+   "mood": "sad and melancholic music",
+   "voice": "instrumental music without vocals",
+   "rows": {
+    "sad and melancholic music": {
+     "p": 0.74,
+     "z": 3.45
+    },
+    "mysterious music": {
+     "p": 0.1,
+     "z": 2.7
+    },
+    "dark and tense music": {
+     "p": 0.04,
+     "z": 2.68
+    },
+    "uplifting and hopeful music": {
+     "p": 0.08,
+     "z": 2.59
+    },
+    "calm and relaxing music": {
+     "p": 0.01,
+     "z": 2.58
+    },
+    "triumphant and heroic music": {
+     "p": 0.0,
+     "z": 2.19
+    },
+    "epic trailer music": {
+     "p": 0.01,
+     "z": 2.15
+    },
+    "energetic and driving music": {
+     "p": 0.0,
+     "z": 1.77
+    },
+    "suspenseful build-up music": {
+     "p": 0.0,
+     "z": 1.54
+    },
+    "music with a female singer": {
+     "p": 0.23,
+     "z": 2.1
+    },
+    "instrumental music without vocals": {
+     "p": 0.77,
+     "z": 1.4
+    },
+    "a choir": {
+     "p": 0.01,
+     "z": 1.03
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -11.0,
+    "near": [
+     "sad and melancholic music",
+     "romantic music",
+     "dreamy and ethereal music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -12.4,
+    "near": [
+     "dreamy and ethereal music",
+     "sad and melancholic music",
+     "romantic music"
+    ]
+   },
+   {
+    "at": 20.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.3,
+    "near": [
+     "sad and melancholic music",
+     "dreamy and ethereal music",
+     "uplifting orchestral film score"
+    ]
+   },
+   {
+    "at": 30.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -9.1,
+    "near": [
+     "sad and melancholic music",
+     "romantic music",
+     "inspirational corporate background music"
+    ]
+   },
+   {
+    "at": 40.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -11.8,
+    "near": [
+     "a plucked synth arpeggio",
+     "inspirational corporate background music",
+     "pizzicato strings"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ },
+ "rising": {
+  "history": [
+   {
+    "take": 1,
+    "song_id": "nzIhOks0KAyf6Rbx4mII",
+    "seed": 1652
+   },
+   {
+    "take": 2,
+    "song_id": "tBetQTFgAzZI2xfYoygJ",
+    "seed": 1653
+   },
+   {
+    "take": 3,
+    "song_id": "1NxWAQZ0UBuhIGAwqUjq",
+    "seed": 1654
+   }
+  ],
+  "kind": "loop",
+  "take": 3,
+  "seed": 1654,
+  "song_id": "1NxWAQZ0UBuhIGAwqUjq",
+  "generated_at": 1794462693,
+  "glue_song_id": "9zp1bw4qlVsZhkn9oo6L",
+  "file": "score_rising.mp3",
+  "dur": 40.0017,
+  "loop": true,
+  "pad": 0.5,
+  "lufs": -22.4,
+  "tp": -5.8,
+  "lra": 2.1,
+  "bytes": 821280,
+  "meter": 4,
+  "grid": {
+   "grid": "4/4 at 72",
+   "meter": 4,
+   "bpm": 72.0,
+   "bar_s": 3.3333,
+   "downbeat_s": 0.505,
+   "scores": {
+    "3/4 at 72": 2.32,
+    "4/4 at 96": 2.077,
+    "4/4 at 72": 2.369
+   },
+   "downbeat_votes": [
+    [
+     0.82,
+     1.49
+    ],
+    [
+     -1.67,
+     -0.74
+    ],
+    [
+     0.11,
+     -1.06
+    ],
+    [
+     0.73,
+     0.31
+    ]
+   ]
+  },
+  "key": [
+   "D minor",
+   0.74,
+   "D major"
+  ],
+  "make": {
+   "body_s": 60.024,
+   "from_bar": 0,
+   "bars": 12,
+   "starts_at_body": 3.388,
+   "ends_at_body": 43.39,
+   "loop_s": 40.0017,
+   "bar_s": 3.33348,
+   "meter": 4,
+   "end_match": 0.59,
+   "end_by": "onsets",
+   "wrap_rho": -0.3,
+   "body_grid": {
+    "grid": "4/4 at 72",
+    "downbeat_s": 0.055,
+    "downbeat_votes": [
+     [
+      1.55,
+      1.35
+     ],
+     [
+      -1.19,
+      -0.64
+     ],
+     [
+      -0.43,
+      -1.22
+     ],
+     [
+      0.07,
+      0.51
+     ]
+    ]
+   }
+  },
+  "seam": {
+   "click_ratio": 1.83,
+   "wrap_step_vs_p999": 0.61,
+   "level_step_db": 1.23,
+   "beat_jump_ms": 4,
+   "typical_step_db": 2.52,
+   "peak_dbfs_at_wrap": -8.0
+  },
+  "holes": {
+   "longest_s": 0.0,
+   "at_s": 0.0,
+   "floor_db": -40,
+   "quiet_100ms_s": 0.0
+  },
+  "moods": {
+   "mood": "epic trailer music",
+   "voice": "instrumental music without vocals",
+   "rows": {
+    "dark and tense music": {
+     "p": 0.41,
+     "z": 3.14
+    },
+    "epic trailer music": {
+     "p": 0.45,
+     "z": 3.05
+    },
+    "triumphant and heroic music": {
+     "p": 0.08,
+     "z": 3.05
+    },
+    "energetic and driving music": {
+     "p": 0.03,
+     "z": 2.67
+    },
+    "suspenseful build-up music": {
+     "p": 0.01,
+     "z": 2.16
+    },
+    "sad and melancholic music": {
+     "p": 0.01,
+     "z": 2.12
+    },
+    "mysterious music": {
+     "p": 0.01,
+     "z": 2.06
+    },
+    "uplifting and hopeful music": {
+     "p": 0.01,
+     "z": 1.91
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.34
+    },
+    "instrumental music without vocals": {
+     "p": 0.98,
+     "z": 1.73
+    },
+    "music with a female singer": {
+     "p": 0.01,
+     "z": 1.58
+    },
+    "a choir": {
+     "p": 0.0,
+     "z": 0.95
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "dark and tense music",
+    "voice": "instrumental music without vocals",
+    "peak_dbfs": -5.8,
+    "near": [
+     "dark and tense music",
+     "cinematic orchestral music",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "dark and tense music",
+    "voice": "instrumental music without vocals",
+    "peak_dbfs": -6.3,
+    "near": [
+     "cinematic orchestral music",
+     "uplifting orchestral film score",
+     "triumphant and heroic music"
+    ]
+   },
+   {
+    "at": 20.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -6.2,
+    "near": [
+     "cinematic orchestral music",
+     "uplifting orchestral film score",
+     "strings ensemble"
+    ]
+   },
+   {
+    "at": 30.0,
+    "mood": "epic trailer music",
+    "voice": "instrumental music without vocals",
+    "peak_dbfs": -5.8,
+    "near": [
+     "cinematic orchestral music",
+     "uplifting orchestral film score",
+     "strings ensemble"
+    ]
+   },
+   {
+    "at": 40.0,
+    "mood": "epic trailer music",
+    "voice": "instrumental music without vocals",
+    "peak_dbfs": -5.8,
+    "near": [
+     "a bass guitar",
+     "strings ensemble",
+     "energetic and driving music"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ },
+ "theme": {
+  "kind": "theme",
+  "take": 1,
+  "seed": 33,
+  "song_id": "pzSXsNyoA3OcyTehhiMN",
+  "generated_at": 1794461152,
+  "history": [
+   {
+    "take": 1,
+    "song_id": "pzSXsNyoA3OcyTehhiMN",
+    "seed": 33
+   }
+  ],
+  "file": "score_theme.mp3",
+  "dur": 148.4652,
+  "loop": false,
+  "pad": 0.0,
+  "lufs": -21.4,
+  "tp": -9.2,
+  "lra": 16.0,
+  "bytes": 2970720,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.045,
+   "scores": {
+    "3/4 at 72": 0.703,
+    "4/4 at 96": 0.49,
+    "4/4 at 72": 0.671
+   },
+   "downbeat_votes": [
+    [
+     1.41,
+     -0.4
+    ],
+    [
+     -0.59,
+     -0.98
+    ],
+    [
+     -0.82,
+     1.37
+    ]
+   ]
+  },
+  "key": [
+   "D minor",
+   0.79,
+   "A minor"
+  ],
+  "make": {},
+  "moods": {
+   "mood": "sad and melancholic music",
+   "voice": "music with a female singer",
+   "rows": {
+    "sad and melancholic music": {
+     "p": 0.63,
+     "z": 3.14
+    },
+    "triumphant and heroic music": {
+     "p": 0.13,
+     "z": 3.09
+    },
+    "epic trailer music": {
+     "p": 0.14,
+     "z": 2.61
+    },
+    "dark and tense music": {
+     "p": 0.02,
+     "z": 2.13
+    },
+    "mysterious music": {
+     "p": 0.04,
+     "z": 2.09
+    },
+    "energetic and driving music": {
+     "p": 0.01,
+     "z": 1.98
+    },
+    "uplifting and hopeful music": {
+     "p": 0.02,
+     "z": 1.91
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.72
+    },
+    "suspenseful build-up music": {
+     "p": 0.0,
+     "z": 1.28
+    },
+    "music with a female singer": {
+     "p": 0.94,
+     "z": 3.37
+    },
+    "a choir": {
+     "p": 0.05,
+     "z": 2.58
+    },
+    "instrumental music without vocals": {
+     "p": 0.01,
+     "z": 0.71
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -24.1,
+    "near": [
+     "sad and melancholic music",
+     "pizzicato strings",
+     "dreamy and ethereal music"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -14.8,
+    "near": [
+     "sad and melancholic music",
+     "romantic music",
+     "singing vocals"
+    ]
+   },
+   {
+    "at": 20.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -14.8,
+    "near": [
+     "sad and melancholic music",
+     "romantic music",
+     "singing vocals"
+    ]
+   },
+   {
+    "at": 30.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -18.0,
+    "near": [
+     "sad and melancholic music",
+     "singing vocals",
+     "romantic music"
+    ]
+   },
+   {
+    "at": 40.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -15.1,
+    "near": [
+     "sad and melancholic music",
+     "romantic music",
+     "singing vocals"
+    ]
+   },
+   {
+    "at": 50.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.6,
+    "near": [
+     "singing vocals",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 60.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.6,
+    "near": [
+     "techno music",
+     "synthwave music",
+     "singing vocals"
+    ]
+   },
+   {
+    "at": 70.0,
+    "mood": "epic trailer music",
+    "voice": "a choir",
+    "peak_dbfs": -9.8,
+    "near": [
+     "triumphant and heroic music",
+     "epic trailer music",
+     "singing vocals"
+    ]
+   },
+   {
+    "at": 80.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -10.6,
+    "near": [
+     "triumphant and heroic music",
+     "a choir",
+     "aggressive music"
+    ]
+   },
+   {
+    "at": 90.0,
+    "mood": "triumphant and heroic music",
+    "voice": "a choir",
+    "peak_dbfs": -10.0,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 100.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -9.2,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 110.0,
+    "mood": "epic trailer music",
+    "voice": "a choir",
+    "peak_dbfs": -10.0,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "epic trailer music"
+    ]
+   },
+   {
+    "at": 120.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.0,
+    "near": [
+     "triumphant and heroic music",
+     "epic trailer music",
+     "a choir"
+    ]
+   },
+   {
+    "at": 130.0,
+    "mood": "sad and melancholic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -18.7,
+    "near": [
+     "singing vocals",
+     "sad and melancholic music",
+     "romantic music"
+    ]
+   },
+   {
+    "at": 140.0,
+    "mood": "sad and melancholic music",
+    "voice": "a choir",
+    "peak_dbfs": -24.2,
+    "near": [
+     "singing vocals",
+     "sad and melancholic music",
+     "a choir"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "fra",
+   "p": 0.972,
+   "text": "Sur l'échiquier de pierre et de cendre, nous dormons debout, les yeux ouverts. Une main que nulle ne voit nous mène et chaque pas nous coûte un hiver. J'avais un nom, une maison, une rue, une chanson au bord des lèvres. Le sortilège a tout repris, il ne me reste que la fièvre. Tombe, couronne, tombe. Dans le silence des morts. Qui nous rêve, qui nous joue, qui nous pleure encore ? Tombe, couronne, tombe. Nous étions vivants alors. Réveillez-vous, vous qui marchez. La main se lève, la lame descend. Oh. Oh. Tombe, couronne, tombe. Dans le silence des morts. Tombe, couronne, tombe. Nous étions vivants alors. Et quand la dernière pièce tombera, la main s'ouvrira sur le néant. Dormez, mes frères, dormez, mes sœurs. Le jeu recommence, recommence."
+  }
+ },
+ "victory": {
+  "kind": "sting",
+  "take": 1,
+  "seed": 1784,
+  "song_id": "PnBrBUYtbFI7Ck3tm0St",
+  "generated_at": 1794461307,
+  "history": [
+   {
+    "take": 1,
+    "song_id": "PnBrBUYtbFI7Ck3tm0St",
+    "seed": 1784
+   }
+  ],
+  "file": "score_victory.mp3",
+  "dur": 17.4402,
+  "loop": false,
+  "pad": 0.0,
+  "lufs": -19.4,
+  "tp": -9.8,
+  "lra": 8.0,
+  "bytes": 349920,
+  "meter": 3,
+  "grid": {
+   "grid": "3/4 at 72",
+   "meter": 3,
+   "bpm": 72.0,
+   "bar_s": 2.5,
+   "downbeat_s": 0.06,
+   "scores": {
+    "3/4 at 72": 0.881,
+    "4/4 at 96": 0.6,
+    "4/4 at 72": 0.848
+   },
+   "downbeat_votes": [
+    [
+     1.41,
+     0.35
+    ],
+    [
+     -0.65,
+     -1.36
+    ],
+    [
+     -0.77,
+     1.01
+    ]
+   ]
+  },
+  "key": [
+   "D minor",
+   0.89,
+   "D major"
+  ],
+  "make": {},
+  "moods": {
+   "mood": "triumphant and heroic music",
+   "voice": "music with a female singer",
+   "rows": {
+    "triumphant and heroic music": {
+     "p": 0.5,
+     "z": 3.73
+    },
+    "epic trailer music": {
+     "p": 0.46,
+     "z": 3.19
+    },
+    "energetic and driving music": {
+     "p": 0.02,
+     "z": 2.56
+    },
+    "uplifting and hopeful music": {
+     "p": 0.01,
+     "z": 1.88
+    },
+    "suspenseful build-up music": {
+     "p": 0.0,
+     "z": 1.6
+    },
+    "sad and melancholic music": {
+     "p": 0.0,
+     "z": 1.49
+    },
+    "dark and tense music": {
+     "p": 0.0,
+     "z": 1.26
+    },
+    "calm and relaxing music": {
+     "p": 0.0,
+     "z": 1.17
+    },
+    "mysterious music": {
+     "p": 0.0,
+     "z": 1.16
+    },
+    "music with a female singer": {
+     "p": 0.96,
+     "z": 2.92
+    },
+    "a choir": {
+     "p": 0.04,
+     "z": 2.01
+    },
+    "instrumental music without vocals": {
+     "p": 0.0,
+     "z": -0.47
+    }
+   }
+  },
+  "walk": [
+   {
+    "at": 0.0,
+    "mood": "epic trailer music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -9.8,
+    "near": [
+     "triumphant and heroic music",
+     "epic trailer music",
+     "uplifting orchestral film score"
+    ]
+   },
+   {
+    "at": 10.0,
+    "mood": "triumphant and heroic music",
+    "voice": "music with a female singer",
+    "peak_dbfs": -10.1,
+    "near": [
+     "triumphant and heroic music",
+     "uplifting orchestral film score",
+     "orchestral percussion"
+    ]
+   }
+  ],
+  "scribe": {
+   "language": "eng",
+   "p": 0.125,
+   "text": ""
+  }
+ }
+}

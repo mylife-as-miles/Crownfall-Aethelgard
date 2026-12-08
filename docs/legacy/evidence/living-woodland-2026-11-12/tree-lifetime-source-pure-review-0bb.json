@@ -1,0 +1,137 @@
+{
+  "reviewer": "forest_visual_critic",
+  "timestampUtc": "2026-11-12T00:21:54.210375+00:00",
+  "status": "Source/pure-code clearance only: related-producer P2 resolved; no remaining source blocker. Exact final types, broader suites and combined builds remain pending the explicit parent capture hold.",
+  "pins": {
+    "extraL1Base": "e0df4f00385fc1fc47ddfbccb4d86720d438ce0f",
+    "ownerHelperLocalCherry": "7977dda51db9e4572bab83bf0c10bfd2ea72629e",
+    "nearOwnerWiring": "71e87738af4f3d86fa037caebc99f20be4c90d4c",
+    "readerCorrection": "0bb58e89075ad86aeb994038245fd5bb294b8514"
+  },
+  "headVerified": "0bb58e89075ad86aeb994038245fd5bb294b8514",
+  "worktreeClean": true,
+  "resolvedFinding": {
+    "priority": "P2",
+    "before": "71 returned role credit and cleaned private views while queued Weather previews still referenced them. A later actual-adapter CPU compile saw missing position/normal/index. VoxelGI had the analogous clone path.",
+    "after": "A type-free WeakMap binds private L0/L1/L2 views and cards before publication. Weather and VoxelGI admit through that active owner before material/mesh cloning and enqueue. The full queue/publish/catch/finally completion joins owner readiness. Late or bounded-denied factories perform no cloning/enqueue. Untagged raw source geometry retains existing global caller ownership."
+  },
+  "checkedOrder": [
+    "stop/detach and Cell.dispose synchronously",
+    "drain complete Cell producer, all acquired/late-ready raw leases and related external readers",
+    "fresh owner-specific GPU fence, with unrelated global work excluded",
+    "resolve owner.fenced so Cell private views/cards/instances can finish cleanup",
+    "await Cell.whenRetired and dispose hidden source wrappers",
+    "release held raw references",
+    "release separately tracked 32 KiB reservation and triangle/role credit last"
+  ],
+  "checkedInvariants": [
+    "Raw near scopes use the shared pool directly; family/global capture facades remain separate, and local dispose never disposes the world pool.",
+    "Separate fenced and whenRetired promises avoid self-dependency; readiness acquired during draining remains tracked, while new external factories are active-only.",
+    "Only newly created private draw views/cards are tagged. Original raw source and shared derived buffers are not rebound. Private tags remain weakly until GC and reject reassignment/late admission.",
+    "Ready explicitly unsubmitted derivatives can release early; another live owner still protects shared paid references.",
+    "Role caps, canonical same-actor keys, 32 KiB memory reservation, original source IDs/geometry/UVs/PBR/captures/static cache identities remain unchanged.",
+    "Ordinary family/view teardown retains the strong queue-idle barrier. Current production capture does not exercise this future optimization."
+  ],
+  "independentVerification": {
+    "smallPureActualAdapterSubset": {
+      "files": [
+        "shared/legacy/aethelgard/environment/world-geometry-readers.test.ts",
+        "main game/src/legacy/aethelgard/realistic-regional-woodland.test.ts"
+      ],
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2795.566959,
+      "exitCode": 0,
+      "log": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/small-related-tests.log",
+      "coverage": "Both actual Weather and VoxelGI adapters, completion/cancellation/compile failure/context loss, late no-clone/no-enqueue, unrelated queued/running work, shared refs, bounded admission and synchronous retirement."
+    },
+    "correctedOriginalWeatherRepro": {
+      "script": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/corrected-weather-producer-repro.mts",
+      "report": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/related-weather-producer-repro.json",
+      "reportSha256": "6342a935303fcac988a1e0b97849b35d889f416cab5954af086f893a20297420",
+      "exitCode": 0,
+      "result": {
+        "pin": "0bb58e89075ad86aeb994038245fd5bb294b8514",
+        "scope": "Actual near-tree owner wiring + actual weather adapter, CPU mocks only; no browser/GPU/image/game-state change.",
+        "queuedBeforeRetire": 2,
+        "relatedJobsStillPending": 2,
+        "creditBeforeCompile": 1,
+        "creditAfterCompile": 0,
+        "compiled": [
+          {
+            "positionPresent": true,
+            "normalPresent": true,
+            "indexPresent": true,
+            "geometryUuid": "a7377d55-c04f-4240-9f8d-8b9a4fa092f2"
+          },
+          {
+            "positionPresent": true,
+            "normalPresent": true,
+            "indexPresent": true,
+            "geometryUuid": "654d74d0-b6ab-4b0a-ac81-3c6c5cf1e1c8"
+          }
+        ],
+        "originalSourceAttributesPreserved": true,
+        "prematureRelatedCompileLifetime": false
+      },
+      "scope": "Copy of original reviewer fixture with only pin/output/healthy assertions updated. Actual near-tree/Weather code over neutral CPU mocks; no browser/GPU/image/save state."
+    },
+    "preservedRedEvidence": {
+      "report": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/related-weather-producer-repro.json",
+      "sha256": "96180e92a36d7159bf8ffe95429c447861ba72944650d13f62ea021fe3d1a03b",
+      "unchanged": true
+    },
+    "prior71IndependentTypes": {
+      "desktopLog": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/desktop-types-71.log",
+      "nativeLog": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/native-types-71.log",
+      "bothExitCode": 0,
+      "incremental": false,
+      "scope": "Previous 71 pin only, not exact-final 0bb test-code checking."
+    },
+    "heldFinalChecks": [
+      "Exact-final Desktop and Native noEmit/incremental=false checks",
+      "Broader lifecycle/material-adapter regressions",
+      "Root combined builds/sync and actual scene validation"
+    ]
+  },
+  "adapterParity": {
+    "newReaderHookChangesIdentical": {
+      "world-environment.ts": true,
+      "voxel-gi.ts": true
+    },
+    "note": "Pre-existing platform differences remain: Desktop observer weather override and Desktop GI cache/Low fallback differ from Native. Full-file parity is not claimed; the new guarded reader admission changes are identical."
+  },
+  "files": {
+    "docs/legacy/environment/WORLD_RENDERING_INTEGRATION.md": "48c2a5e9012d0fb77c15d66e1aae4a2ee47813975728b22df3ae26fcef7708a5",
+    "main game/src/legacy/aethelgard/owned-vegetation-resources.test.ts": "420dec51ddec0880483858a4e6600442afa6b265b4b306fc1d5da2d46ab88ece",
+    "main game/src/legacy/aethelgard/owned-vegetation-resources.ts": "822ab43152f791262b8486e0992cd1225b03e4d6f576706e0ea8f71bf0444674",
+    "main game/src/legacy/aethelgard/realistic-regional-trees.ts": "b4ba08cb12977935cee13951a1d3b208a55f17ed512472c697ca84d3dc9fdac1",
+    "main game/src/legacy/aethelgard/realistic-regional-woodland.test.ts": "75c4b6f21f141232488a62c3b865d7e5fb1c2467b12bca13beac558f1ee8ace6",
+    "main game/src/legacy/aethelgard/realistic-regional-woodland.ts": "1c79684ecd90d0919eb0e2b874ff0905fb5d2d5e8c3648843c46edd075daccdf",
+    "main game/src/legacy/aethelgard/vegetation-cell-hlod.ts": "80546062ed70674fbdb484b119ac4ecb2303152ee130f1f2cb9b89611d29bfb4",
+    "main game/src/legacy/aethelgard/voxel-gi.ts": "e718fea84a40e2294b30a41a177f0ef324d9edfa342c97dc6aa4580747eeffcd",
+    "main game/src/legacy/aethelgard/world-environment.ts": "c19554d601da1a2a7af6c8a27be3272188e1108161b4c31e64786139da08baf8",
+    "main game/src/legacy/aethelgard/world-resource-retirement.test.ts": "1fa87eb822800d9c045c41770146f698b984784c2f8576805521cb757f5ced75",
+    "main game/src/legacy/aethelgard/world-resource-retirement.ts": "f0e1e95ad540899b26a5a836305dcb17f2079a75572af038fbfc3dcf516cef31",
+    "main-game-vr/src/legacy/aethelgard/owned-vegetation-resources.ts": "822ab43152f791262b8486e0992cd1225b03e4d6f576706e0ea8f71bf0444674",
+    "main-game-vr/src/legacy/aethelgard/realistic-regional-trees.ts": "4f9cc8dec5272897524d9afdd12f9bb2c4bc9bf132580fbfab2889cfc3de4085",
+    "main-game-vr/src/legacy/aethelgard/realistic-regional-woodland.ts": "b6057d052e46a6a85e661624d4c2c1e38b1e11f5f88dbd50ac99fdeddbf3232b",
+    "main-game-vr/src/legacy/aethelgard/vegetation-cell-hlod.ts": "e8453e13cfbc26a6c3ef3ad64c2475104343efc764a13f97d8bde38a07ffe63a",
+    "main-game-vr/src/legacy/aethelgard/voxel-gi.ts": "f0b9a520c6702feade4fb93104c0a18d97981bd96bd850bd68306b9d50eac9c3",
+    "main-game-vr/src/legacy/aethelgard/world-environment.ts": "7f845c80eab937f375b963e5917610926d34f82ea79d772806e892f095134cea",
+    "main-game-vr/src/legacy/aethelgard/world-resource-retirement.test.ts": "ed0a42d83b563eb25e188cc056b1d8f652be10e663f5cbb2a2e65f412d7df2a8",
+    "main-game-vr/src/legacy/aethelgard/world-resource-retirement.ts": "244c9c668278dbf835f82acffc2b41062cdbfad4e6c050b0d29cbabbd4bd990c",
+    "shared/legacy/aethelgard/environment/world-geometry-readers.test.ts": "7e19ff2e51b0cc0503fb446063f9dd088ca58f9a03273151f672c9177534cd97",
+    "shared/legacy/aethelgard/environment/world-geometry-readers.ts": "7e306655f90bc86c8fdf91c8a4d19739d3f8d5017efeedb51eb18568f8c8cd30",
+    "shared/legacy/aethelgard/environment/world-owner-retirement.test.ts": "5987e996c150ff967900f557e02da7e6270f5a2a8598a14a2e6c9a352f3d18e3",
+    "shared/legacy/aethelgard/environment/world-owner-retirement.ts": "c035d3e820ac8e5e2537cd65b63e4cd0d32574fdea2766f9617efaff7b87633e"
+  },
+  "limits": [
+    "No new image/pixel/score. The existing 4.975 visual baseline is unchanged.",
+    "No measured GPU memory/frame time/FPS or physical Quest claim. CPU GL/compile callbacks are mocked.",
+    "This isolated branch is e0 plus helper/wiring/reader changes; root\u2019s newer natural plants/water/material corrections require combined validation.",
+    "No source/asset/config/save/profile/browser edits, commits, pushes, merges, uploads or new agents by reviewer; private records only."
+  ]
+}

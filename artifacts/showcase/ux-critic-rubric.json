@@ -1,0 +1,53 @@
+{
+  "critic": "Independent Showcase UI/UX/art review",
+  "target": 9,
+  "scale": 10,
+  "weights": {
+    "artDirectionAndHierarchy": 0.3,
+    "taskFlowAndFeedback": 0.3,
+    "readabilityAndInteraction": 0.25,
+    "honestyAccessibilityAndRecovery": 0.15
+  },
+  "acceptance": {
+    "overallAtLeast": 9,
+    "eachDimensionAtLeast": 8.5,
+    "criticalBlockers": 0,
+    "evidenceRequired": [
+      "Actual desktop and landscape captures with measured text/control bounds",
+      "Actual active-XR capture and named hand-input state evidence",
+      "Functional play/pause/seek/step/speed/save/open/delete and recovery results",
+      "Verified keyboard/controller focus, Back and context retention",
+      "Reduced-motion, pause and Exit behavior"
+    ]
+  },
+  "visualReviewBudget": "One existing contact sheet no wider than 600 pixels per round; no full-resolution images or render sweeps.",
+  "baseline": {
+    "revision": "d5e8bd1ade1da1e8b3976b835a64718515211bc5",
+    "assessment": "Source-only baseline audit; no implementation score assigned.",
+    "score": null,
+    "definiteBlockers": [
+      "AI Battles and Match Replays are unavailable-information pages rather than working experiences.",
+      "The old detail focus map covers only Explore Arenas and Back, so it cannot navigate a functional player or library.",
+      "The old 800 by 298 design slot and 7-10 pixel landscape text minima must not be inherited blindly by a dense live player."
+    ],
+    "preserve": [
+      "Approved amber/brass/teal Crownfall palette and typography",
+      "Unchanged Home, Play, Settings and sorcerer behavior outside Showcase",
+      "Existing supplied artwork and truthful local-only feature labels"
+    ]
+  },
+  "notAssessedByCompactOrEmulatedEvidence": [
+    "Physical Quest comfort, reach, tracking and stereo presentation",
+    "Physical hardware frame pacing, GPU performance and cold start",
+    "Fine text legibility that cannot be resolved at contact-sheet scale"
+  ],
+  "finalScore": 9.005,
+  "finalReviewPending": false,
+  "desktopFinalScore": 9.005,
+  "desktopTargetMet": true,
+  "pending": "Physical Quest comfort,tracking,stereo,hardware performance and unresolved optical fine text remain unassessed.",
+  "nativeFinalSoftwareScore": 9.005,
+  "nativeTargetMet": true,
+  "overallTargetMet": true,
+  "overallScope": "Verified desktop and active-IWER native software UX/art; physical headset acceptance excluded."
+}

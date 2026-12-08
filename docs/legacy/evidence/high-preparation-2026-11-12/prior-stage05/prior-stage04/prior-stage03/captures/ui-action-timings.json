@@ -1,0 +1,273 @@
+{
+  "03": {
+    "originalPrivateReport": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-03/high-preset-verification.json",
+      "bytes": 168742,
+      "sha256": "4e38c6e78f762442cbd6d0717e10f2c9ff0c117c3f000c9845c81485deb60f40"
+    },
+    "scope": "Recorded action-completion timestamps. Gaps include intervening application/render work; no isolated input-latency, RAF-cause or FPS benchmark.",
+    "actions": [
+      {
+        "at": "2026-11-12T03:40:55.700Z",
+        "input": "normal pointer click",
+        "selector": ".main-nav [role=\"tab\"][aria-label=\"Settings\"]",
+        "sequence": 1,
+        "secondsSinceCaptureStart": 16.078,
+        "secondsSincePreviousTimedAction": null
+      },
+      {
+        "at": "2026-11-12T03:40:55.867Z",
+        "input": "normal pointer click",
+        "selector": ".settings-grid button[aria-label=\"Video\"]",
+        "sequence": 2,
+        "secondsSinceCaptureStart": 16.245,
+        "secondsSincePreviousTimedAction": 0.167
+      },
+      {
+        "at": "2026-11-12T03:40:56.965Z",
+        "input": "normal pointer click",
+        "selector": ".settings-detail--video button[aria-label=\"Increase Overall Quality\"]",
+        "sequence": 3,
+        "secondsSinceCaptureStart": 17.343,
+        "secondsSincePreviousTimedAction": 1.098
+      },
+      {
+        "at": "2026-11-12T03:40:58.243Z",
+        "input": "normal pointer click",
+        "selector": ".settings-detail--video button[aria-label=\"Increase Overall Quality\"]",
+        "sequence": 4,
+        "secondsSinceCaptureStart": 18.621,
+        "secondsSincePreviousTimedAction": 1.278
+      },
+      {
+        "at": "2026-11-12T03:40:58.370Z",
+        "input": "normal pointer click",
+        "selector": ".settings-detail--video button[aria-label=\"Back\"]",
+        "sequence": 5,
+        "secondsSinceCaptureStart": 18.748,
+        "secondsSincePreviousTimedAction": 0.127
+      },
+      {
+        "at": "2026-11-12T03:40:58.440Z",
+        "input": "normal pointer click",
+        "selector": ".main-nav [role=\"tab\"][aria-label=\"Home\"]",
+        "sequence": 6,
+        "secondsSinceCaptureStart": 18.818,
+        "secondsSincePreviousTimedAction": 0.07
+      },
+      {
+        "input": "normal pointer click",
+        "label": "My Legacy",
+        "sequence": 7,
+        "timing": "Timestamp not recorded; not inferred."
+      },
+      {
+        "at": "2026-11-12T03:45:32.335Z",
+        "input": "normal pointer click",
+        "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-intro-visit]",
+        "sequence": 8,
+        "secondsSinceCaptureStart": 292.713,
+        "secondsSincePreviousTimedAction": 273.895
+      },
+      {
+        "at": "2026-11-12T03:48:15.925Z",
+        "input": "normal pointer click",
+        "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"views\"]",
+        "sequence": 9,
+        "secondsSinceCaptureStart": 456.303,
+        "secondsSincePreviousTimedAction": 163.59
+      }
+    ],
+    "retainedProgressMetadata": {
+      "source": {
+        "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-03/progress.json",
+        "bytes": 138198,
+        "sha256": "35210b0a7678182442ccce5a547fcba9ddae2c7ea4bf980f424caafcca16b905"
+      },
+      "at": "2026-11-12T03:42:42.941Z",
+      "renderFrames": "3",
+      "selectedView": "overview"
+    },
+    "observedGapsSeconds": {
+      "introVisitToViews": 163.59,
+      "viewsToRiverside": null,
+      "retainedModelReadyProgressToIntroVisit": 169.394
+    }
+  },
+  "04": {
+    "originalPrivateReport": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-04/high-preset-verification.json",
+      "bytes": 174008,
+      "sha256": "adfc97bc8128df2d4787888424e1edd41b158a43932b9e369b4523e49932e9b2"
+    },
+    "scope": "Recorded action-completion timestamps. Gaps include intervening application/render work; no isolated input-latency, RAF-cause or FPS benchmark.",
+    "actions": [
+      {
+        "at": "2026-11-12T03:54:37.919Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".main-nav [role=\"tab\"][aria-label=\"Settings\"]",
+        "kind": "button",
+        "sequence": 1,
+        "secondsSinceCaptureStart": 13.876,
+        "secondsSincePreviousTimedAction": null
+      },
+      {
+        "at": "2026-11-12T03:54:37.996Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-grid button[aria-label=\"Video\"]",
+        "kind": "button",
+        "sequence": 2,
+        "secondsSinceCaptureStart": 13.953,
+        "secondsSincePreviousTimedAction": 0.077
+      },
+      {
+        "at": "2026-11-12T03:54:38.090Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-detail--video button[aria-label=\"Increase Overall Quality\"]",
+        "kind": "button",
+        "sequence": 3,
+        "secondsSinceCaptureStart": 14.047,
+        "secondsSincePreviousTimedAction": 0.094
+      },
+      {
+        "at": "2026-11-12T03:54:39.003Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-detail--video button[aria-label=\"Increase Overall Quality\"]",
+        "kind": "button",
+        "sequence": 4,
+        "secondsSinceCaptureStart": 14.96,
+        "secondsSincePreviousTimedAction": 0.913
+      },
+      {
+        "at": "2026-11-12T03:54:39.978Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-detail--video button[aria-label=\"Back\"]",
+        "kind": "button",
+        "sequence": 5,
+        "secondsSinceCaptureStart": 15.935,
+        "secondsSincePreviousTimedAction": 0.975
+      },
+      {
+        "at": "2026-11-12T03:54:40.030Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".main-nav [role=\"tab\"][aria-label=\"Home\"]",
+        "kind": "button",
+        "sequence": 6,
+        "secondsSinceCaptureStart": 15.987,
+        "secondsSincePreviousTimedAction": 0.052
+      },
+      {
+        "at": "2026-11-12T03:54:40.071Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": "button",
+        "label": "My Legacy",
+        "kind": "button",
+        "contains": false,
+        "sequence": 7,
+        "secondsSinceCaptureStart": 16.028,
+        "secondsSincePreviousTimedAction": 0.041
+      },
+      {
+        "at": "2026-11-12T03:56:37.248Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-intro-visit]",
+        "kind": "button",
+        "sequence": 8,
+        "secondsSinceCaptureStart": 133.205,
+        "secondsSincePreviousTimedAction": 117.177
+      },
+      {
+        "at": "2026-11-12T03:56:37.389Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"views\"]",
+        "kind": "button",
+        "sequence": 9,
+        "secondsSinceCaptureStart": 133.346,
+        "secondsSincePreviousTimedAction": 0.141
+      },
+      {
+        "at": "2026-11-12T03:57:01.485Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-view=\"riverside\"]",
+        "kind": "button",
+        "sequence": 10,
+        "secondsSinceCaptureStart": 157.442,
+        "secondsSincePreviousTimedAction": 24.096
+      },
+      {
+        "at": "2026-11-12T03:58:04.932Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-home]",
+        "kind": "button",
+        "sequence": 11,
+        "secondsSinceCaptureStart": 220.889,
+        "secondsSincePreviousTimedAction": 63.447
+      },
+      {
+        "at": "2026-11-12T03:58:06.292Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".main-nav [role=\"tab\"][aria-label=\"Settings\"]",
+        "kind": "button",
+        "sequence": 12,
+        "secondsSinceCaptureStart": 222.249,
+        "secondsSincePreviousTimedAction": 1.36
+      },
+      {
+        "at": "2026-11-12T03:58:06.347Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-grid button[aria-label=\"Video\"]",
+        "kind": "button",
+        "sequence": 13,
+        "secondsSinceCaptureStart": 222.304,
+        "secondsSincePreviousTimedAction": 0.055
+      },
+      {
+        "at": "2026-11-12T03:58:06.658Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-detail--video button[aria-label=\"Decrease Overall Quality\"]",
+        "kind": "button",
+        "sequence": 14,
+        "secondsSinceCaptureStart": 222.615,
+        "secondsSincePreviousTimedAction": 0.311
+      },
+      {
+        "at": "2026-11-12T03:58:07.649Z",
+        "input": "checked visible enabled native DOM button.click via CDP",
+        "selector": ".settings-detail--video button[aria-label=\"Decrease Overall Quality\"]",
+        "kind": "button",
+        "sequence": 15,
+        "secondsSinceCaptureStart": 223.606,
+        "secondsSincePreviousTimedAction": 0.991
+      },
+      {
+        "at": "2026-11-12T03:58:08.337Z",
+        "input": "checked visible native range for keyboard input",
+        "selector": ".settings-detail--video input#resolution-scale",
+        "kind": "range",
+        "sequence": 16,
+        "secondsSinceCaptureStart": 224.294,
+        "secondsSincePreviousTimedAction": 0.688
+      },
+      {
+        "input": "normal native range focus and keyboard Home; no pointer stability wait",
+        "key": "Home",
+        "sequence": 17,
+        "timing": "Timestamp not recorded; not inferred."
+      }
+    ],
+    "retainedProgressMetadata": {
+      "source": {
+        "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-04/progress.json",
+        "bytes": 138224,
+        "sha256": "ca23bbf69e292e500fa512888afcf46c5014223fc01b60c69ef71b54fd979d62"
+      },
+      "at": "2026-11-12T03:57:23.273Z",
+      "renderFrames": "6",
+      "selectedView": "riverside"
+    },
+    "observedGapsSeconds": {
+      "introVisitToViews": 0.141,
+      "viewsToRiverside": 24.096
+    }
+  }
+}

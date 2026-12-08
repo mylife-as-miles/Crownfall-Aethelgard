@@ -1,0 +1,144 @@
+{
+  "kind": "actual-crownfall-evidence-v1",
+  "imageSourceCommit": "f2b8dc1f3efdd809d75269d5805f2747a87ddba6",
+  "testedRuntimeCommit": "39365f42c26fee5d06ed4fd372770ebdd775243a",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 9245,
+      "sha256": "2b95de3a0946cb3dc2d7ec7911e01193120599c5c1aef52260f37cb31cb7419d"
+    },
+    {
+      "name": "actual-scene-verification.json",
+      "bytes": 401807,
+      "sha256": "aa8a2c03d4df0f80fd45d73cad23b452e007819ba058f2e67cb552416377677d"
+    },
+    {
+      "name": "canvas-readback.log",
+      "bytes": 1174,
+      "sha256": "129c98e08e0580106409db41364401618b0d02b907b47361a0ee2e39a8a61ceb"
+    },
+    {
+      "name": "desktop-build.log",
+      "bytes": 28998,
+      "sha256": "0c51270d0fdeccfffcb1b4a39350e2aca7e5874bf91e1587a4b040c3b6a8582b"
+    },
+    {
+      "name": "draw-attribution.log",
+      "bytes": 1698,
+      "sha256": "e91b09adac7a551ddade8cbcbdbc6fefa2be81757aac0474545fadbd94ff5f86"
+    },
+    {
+      "name": "environment-regressions.log",
+      "bytes": 64736,
+      "sha256": "a14e7156847b422042ebe6b4e4551bb1314df166748c43df7b8ab1c45bc8d5fb"
+    },
+    {
+      "name": "foliage-browser-intake-notes.txt",
+      "bytes": 2389,
+      "sha256": "e9bae4a7da73fed704a554096332a1d189e5ee47f794663a1037dcea79fe79ab"
+    },
+    {
+      "name": "foliage-browser-intake.json",
+      "bytes": 496925,
+      "sha256": "289f08149870b1a87afe4aaf1830889c59fe1b1b51a0d03bb284c2f6bf97ee9c"
+    },
+    {
+      "name": "forest-retirement-lifecycle.json",
+      "bytes": 8243,
+      "sha256": "ea5ad1b86be9002fa100fcfc98c237b52e2131d770c811c897cbd5a7fd9a214a"
+    },
+    {
+      "name": "forest01-lod-options.json",
+      "bytes": 9259,
+      "sha256": "da7fa118967afb46346ae25e861450dd2d4015cececa8ea1ecba6c846aac982c"
+    },
+    {
+      "name": "frame-demand-independent-review.log",
+      "bytes": 2635,
+      "sha256": "cc857538ce9ab61f83cdfbdc9d58193c2a53cc956c473b981253b0d2d73b31c1"
+    },
+    {
+      "name": "living-resident-regressions.log",
+      "bytes": 62927,
+      "sha256": "e8c553abe26e4b279a459d3a5a404b9efa4f8447c1bacd4047c7f2f5f9404fc7"
+    },
+    {
+      "name": "native-build.log",
+      "bytes": 18207,
+      "sha256": "2c3d8d91941bf109dbe17bfb99cc5a5782ede7de00f7b95e4c80779a22878978"
+    },
+    {
+      "name": "patrol-continuation-caught-up-held.json",
+      "bytes": 35551,
+      "sha256": "755a2018429ba48c322b9ca7bbd7170df0a962b9fbdd0385471148eb4066d94b"
+    },
+    {
+      "name": "patrol-continuation-failed.json",
+      "bytes": 28876,
+      "sha256": "132c5ab1ca34956958fdf0e48efd4b23c74c3b7d79d869209445f6740facaeb2"
+    },
+    {
+      "name": "presence-running-continuation-held.json",
+      "bytes": 81499,
+      "sha256": "a10794f0f578467e33754493f701179e97b42f872b624dac7221c7c0a555f466"
+    },
+    {
+      "name": "projected-rock-independent-review.log",
+      "bytes": 3453,
+      "sha256": "ba7bf6efe95199262fd51f0b26c274851de4fb4d9db74c68430b035f86f30fd2"
+    },
+    {
+      "name": "projected-rock-source-lods.json",
+      "bytes": 8608,
+      "sha256": "48ffb35baf3f9f45d8daaef1d72ac607c59bee255d88f67e13e592695d23b0c9"
+    },
+    {
+      "name": "resident-completeness-notes.txt",
+      "bytes": 6991,
+      "sha256": "5856d5750169a493bb3d822fab79abd4aade8f799101b8837326b2078cad2a75"
+    },
+    {
+      "name": "resident-completeness.csv",
+      "bytes": 20149,
+      "sha256": "ecec87cec7ad3f2ca262cc55e949653da9fa32d746a2eaa3efb430b9c4deeb1a"
+    },
+    {
+      "name": "resident-completeness.json",
+      "bytes": 1899300,
+      "sha256": "aeb1db178f45f503b554fc8250216816d4aacf10632ec5f70a05536c8a6d4850"
+    },
+    {
+      "name": "riverside.png",
+      "bytes": 338644,
+      "sha256": "abd65f0d0dfc66267a82abd2609c47f3f86416bd77f7df65cd6bf16c8391ca6e"
+    },
+    {
+      "name": "route-wait-runtime-verification.json",
+      "bytes": 6876,
+      "sha256": "80d4804df6c96c0d76a8e23f614fc01dbd99f0a0ef15fa4f0305d740adf4cf35"
+    },
+    {
+      "name": "runtime-verification.json",
+      "bytes": 16135,
+      "sha256": "b3a4b0c727ddea6ebb262cc3ed64f16e3da81416e492e367136d91cc33b50145"
+    },
+    {
+      "name": "sync.log",
+      "bytes": 1690,
+      "sha256": "5ae1448831cdc16b9303f064e1aa4aa051836c59839d9ade278a57729d1c655a"
+    },
+    {
+      "name": "typechecks.log",
+      "bytes": 87,
+      "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+    },
+    {
+      "name": "visual-comparison.json",
+      "bytes": 12121,
+      "sha256": "fa68c2ca48273e1bdfbe621744bb3d79a672e6a126851a4167bdb4fb3a55ebef"
+    }
+  ],
+  "preservedContinuationSourceCommit": "cd9ce5a9b91b691052b1c659dd0f4bb315847907",
+  "testedPresentationRuntimeCommit": "f3ff1c024853851b67b53dfbe4d761a8e6a71d73"
+}

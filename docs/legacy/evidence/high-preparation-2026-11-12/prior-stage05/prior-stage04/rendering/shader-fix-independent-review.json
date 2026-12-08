@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-12T04:14:54.355120+00:00",
+  "reviewer": "riverbank_dressing",
+  "reviewKind": "Independent read-only source and existing author-log review; no reviewer test or browser execution.",
+  "reviewedCommit": "bb3f86adc9dbccaa07f58a70abdd206fc4d6e84b",
+  "reviewedBaseCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "reviewedWorktree": "/workspace/Crownfall-high-directional-cloud-scope",
+  "rootCherryPickCommit": "0a4aac5c1477735813afe3377f72970f257d66fe",
+  "verdict": {
+    "cleared": true,
+    "actionableP1P2Blockers": [],
+    "sourceEqualityVerified": true
+  },
+  "frozenFiles": [
+    {
+      "path": "main game/src/legacy/aethelgard/environment-directional-cloud.gpu.test.ts",
+      "sha256": "b8f0fcc232ca0e33639e53b3e057b4caa9bb7ed83adfc5bd5eebf530e131b284",
+      "reviewedWorktreeMatchesFrozenCommit": true,
+      "rootCommitSourceMatchesReviewedBytes": true,
+      "rootWorkingTreeSourceMatchesReviewedBytes": true
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/world-environment.ts",
+      "sha256": "79c3178dc8ee084fb6959b8d0d92226f0a9426a34f9eda133bfe55161476168d",
+      "reviewedWorktreeMatchesFrozenCommit": true,
+      "rootCommitSourceMatchesReviewedBytes": true,
+      "rootWorkingTreeSourceMatchesReviewedBytes": true
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/world-environment.ts",
+      "sha256": "6011c5f65879a427c76459a6394038f99e3f4377067153ec5d50096006f46811",
+      "reviewedWorktreeMatchesFrozenCommit": true,
+      "rootCommitSourceMatchesReviewedBytes": true,
+      "rootWorkingTreeSourceMatchesReviewedBytes": true
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/environment-material-shader.ts",
+      "sha256": "fe764661136c7e1ce21733aacba9f3636da25cfb514763523bb7b8493be1fda0",
+      "reviewedWorktreeMatchesFrozenCommit": true,
+      "rootCommitSourceMatchesReviewedBytes": true,
+      "rootWorkingTreeSourceMatchesReviewedBytes": true
+    }
+  ],
+  "implementationFindings": [
+    {
+      "path": "shared/legacy/aethelgard/environment/environment-material-shader.ts",
+      "lines": "43\u201351",
+      "finding": "A new inner lexical block scopes cfDirectionalWorld separately inside each Three-expanded directional iteration. Per-light getDirectionalLightInfo, cloud gain, shadow multiplication and RE_Direct ordering remain intact."
+    },
+    {
+      "path": "shared/legacy/aethelgard/environment/environment-material-shader.ts",
+      "lines": "49\u201350",
+      "finding": "The existing normalized world-direction dot gate is unchanged. The current sun/opposite-moon setup preserves other light directions; this is direction matching, not a unique light-ID test."
+    },
+    {
+      "path": "main game/src/legacy/aethelgard/world-environment.ts",
+      "line": 76,
+      "finding": "Desktop customProgramCacheKey consumes the shared WORLD_ENVIRONMENT_SHADER_VERSION, queued-world-environment-v7."
+    },
+    {
+      "path": "main-game-vr/src/legacy/aethelgard/world-environment.ts",
+      "line": 74,
+      "finding": "Native customProgramCacheKey consumes the same shared live shader version. No Desktop runtime is transplanted into Native."
+    }
+  ],
+  "preservedByProductionDiff": {
+    "staticVoxelOccupancyIdentity": true,
+    "cloudDensityGeneratorAndMetadata": true,
+    "persistentBakeKeysAndSchema": true,
+    "terrainAndWaterGeometry": true,
+    "assetBytesAndPlacements": true,
+    "clockWeatherAndSimulationPolicy": true,
+    "resourceBudgets": true
+  },
+  "reviewedGpuEvidence": {
+    "logPath": "/tmp/crownfall-high-directional-cloud-gpu-complete.log",
+    "logSha256": "ccfc4dbfaa717bbda491b03d0b410ff39d7da36618e4b744ac49ad03e4248a5a",
+    "authorReportedTests": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "installedRendererSources": [
+      {
+        "name": "desktop",
+        "sourcePath": "main game/node_modules/three/src/renderers/webgl/WebGLProgram.js",
+        "sha256": "a341febd40f5f16253c1fd624f6ae7d0ca34b7a5411fcee1699b87962081ec72",
+        "installedSourceMatchesExecutedLog": true
+      },
+      {
+        "name": "native",
+        "sourcePath": "main-game-vr/node_modules/three/src/renderers/webgl/WebGLProgram.js",
+        "sha256": "de964fe2863a1efa82e8e97fc3a3226a00c13fa2e7f18668dab014d8994b711a",
+        "installedSourceMatchesExecutedLog": true
+      }
+    ],
+    "preprocessing": "The fixture extracts each installed renderer's actual unrollLoops and precision functions and recursively expands that same runtime's ShaderChunks. The renderer unroller runs after numeric-light replacement; no unexpanded pragma/UNROLLED_LOOP_INDEX survives the CPU assertions.",
+    "linkedNewStandardPbrPrograms": 22,
+    "coverage": [
+      "Desktop and installed Native runtime chunks",
+      "0, 1, 2 and 3 directional lights",
+      "shadows plus instanced alpha-tested wind",
+      "bank/floor/weather composition orders",
+      "water/weather composition orders",
+      "voxel-GI/weather composition orders"
+    ],
+    "oldControls": {
+      "count": 2,
+      "result": "Both actual WebGL2 fragment compiles fail with cfDirectionalWorld redefinition. Each control removes only the introduced inner lexical braces from the same shared runtime patch.",
+      "failures": [
+        {
+          "name": "desktop-plain-2dir-shadow0-first0-OLD",
+          "linked": false,
+          "log": "ERROR: 0:1766: 'cfDirectionalWorld' : redefinition\n\nFragment shader is not compiled.\n"
+        },
+        {
+          "name": "native-plain-2dir-shadow0-first0-OLD",
+          "linked": false,
+          "log": "ERROR: 0:1766: 'cfDirectionalWorld' : redefinition\n\nFragment shader is not compiled.\n"
+        }
+      ],
+      "actualOldProducerSha256": "c0ad61557fb509e2d6b907c6c33b4e98bd9957436e50770eca7ffbf60df395bf",
+      "exactControlLogPath": "/tmp/crownfall-high-directional-cloud-exact-control.log",
+      "exactControlLogSha256": "24759781bf7c7fc57aac4a34155699fc534b956f91fd3999601c8bb6c3f062d1",
+      "actualOldLandAndWaterFragmentTokenEquality": true,
+      "oldVertexBytesIdentical": true
+    },
+    "numericReadbacks": {
+      "count": 8,
+      "lightCountsPerRuntime": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shaderSource": "The selector patch and actual installed directional-light-info function are retained. Source point is fixed to the origin for this scalar fixture; view/source matrices are identity.",
+      "cloudGainObservedOnlyOnSunChannel": true,
+      "moonAndOffAxisChannelsUnchanged": true,
+      "fireControl": "The fire value is a fixed additive control term. It is not an actual point-light or emission measurement.",
+      "runtimeSelectorArithmeticRewritten": false
+    },
+    "glError": 0,
+    "authorLogConfirmsBrowserClosed": true
+  },
+  "scopeLimits": [
+    "Reviewer ran no tests, browser, renderer, image/pixel read, bake or app build. Existing source and author logs were read and hashed.",
+    "The scalar proof uses identity view/source matrices and a fixed source origin; it does not cover all camera transforms numerically.",
+    "The additive fire control is not an actual point-light test.",
+    "Installed Native shader chunks compiled in the Desktop browser fixture do not establish Native SDK avatar, hands, XR or physical Quest correctness.",
+    "These are shader compile/link and scalar-readback results, not an actual Crownfall world image, visual/art acceptance, FPS, GPU-duration or hardware-performance result.",
+    "The root-owned High05 capture was active during this report. It was not accessed, modified or claimed successful."
+  ],
+  "rootCentralValidation": {
+    "source": "Reported by parent, not independently executed by this reviewer.",
+    "bothAppTypesBuildsAndSync": "pass",
+    "environmentTests": {
+      "passed": 649,
+      "explicitOptionalSkips": 8
+    },
+    "mandatoryDirectionalCloudGpu": "Parent reports central pass after cherry-pick."
+  },
+  "rootAndReviewTreesCleanAtReadback": true
+}

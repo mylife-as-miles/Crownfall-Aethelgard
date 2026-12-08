@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only export of the pre-existing task-owned capture profile; no game loaded, no clock advanced and no Local Storage entry written, removed or replaced.",
+  "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-near-detail-final-20261111",
+  "filename": "saved-v4.json",
+  "bytes": 1134766,
+  "sha256": "1ab992ca5c3d45c0797d52478ac9316f46a2f04c305849bc8595562b2c47388f",
+  "schemaVersion": 2,
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site",
+  "absoluteMinute": 788.206,
+  "populationKeys": 1,
+  "unchanged": true,
+  "allStoredStringsUnchanged": true,
+  "gameOrAssetRequests": 0,
+  "afterFailedCapture": "efa4f3f/evidence-natural-bank-extra-tree-2026-11-11-01"
+}

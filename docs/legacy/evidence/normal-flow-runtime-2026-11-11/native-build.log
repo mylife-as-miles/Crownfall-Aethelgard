@@ -1,0 +1,159 @@
+
+> build:quest
+> npm --prefix main-game-vr run build
+
+
+> crownfall-quest@0.1.0 build
+> npm run typecheck && vite build
+
+
+> crownfall-quest@0.1.0 typecheck
+> tsc --noEmit
+
+Generated /workspace/Crownfall-resident-lives/main-game-vr/public/ui/menu.uikitml: 492 stable native elements, exact1280x720 desktop geometry.
+Generated Quest My Legacy panels: 567 + 22 stable native elements, 170 controls of at least 3.07 degrees (tray: 4.2 cm), text of at least 0.92 degrees.
+vite v7.3.7 building client environment for production...
+transforming...
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[plugin vite:dynamic-import-vars] ../shared/legacy/worlds/athenaion/vendor/modules/aqueducts.js: invalid import "./${name}.js". Variable imports cannot import their own directory, place imports in a separate directory or make the import filename more specific. For example: import(`./foo/${bar}.js`).
+✓ 2970 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/materials/stone.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/acropolis.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/water/rapids.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/water/rapids.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/terrain/material.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/terrain.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/acropolis.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/water.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/build.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/water.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/acropolis.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/waterfalls.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/waterfalls.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/build.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/materials/marble.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/acropolis/materials.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/arch/build.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/arch/index.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/materials/metal.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/materials/metal.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/acropolis/materials.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/arch/build.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/arch/index.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/aqueducts.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/arch/index.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/acropolis/buildings.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/acropolis/buildings.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/acropolis/buildings.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/temple.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/aqueducts.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/waterfalls.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/build.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/vegetation/instances.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/city.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/vegetation.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/vegetation/atlas.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/vegetation.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/vegetation/cypress.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/vegetation/library.js, /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/vegetation/trees.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/vegetation/library.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/city.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/vegetation.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/waterfalls.js is dynamically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/vendor/modules/water.js but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/worlds/athenaion/build.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/environment/blueprint/index.ts is dynamically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/buildClient.ts but also statically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/environment.ts, /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/harness.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/build/buildBannerhold.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/context.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/landscape/clutter.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/landscape/retaining.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/landscape/terrain.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/landscape/vegetation.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/landscape/water.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/settlement/fortifications.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/settlement/build.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/vr/miniature.ts, /workspace/Crownfall-resident-lives/shared/legacy/exploration/bannerhold.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/environment/build/state.ts is dynamically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/buildClient.ts but also statically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/environment.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/build/buildBannerhold.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/settlement/build.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/environment/vr/miniature.ts is dynamically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/buildClient.ts, /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/buildClient.ts but also statically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/materials.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/environment/heraldry/atlas.ts is dynamically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/buildClient.ts but also statically imported by /workspace/Crownfall-resident-lives/shared/legacy/environment/heraldry/adapter.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/figures/figure.ts, /workspace/Crownfall-resident-lives/shared/legacy/environment/kits/props/heraldry.ts, /workspace/Crownfall-resident-lives/shared/legacy/worlds/dressing.js, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/Crownfall-resident-lives/shared/legacy/environment/settlement/build.ts is dynamically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/buildClient.ts but also statically imported by /workspace/Crownfall-resident-lives/main-game-vr/src/legacy/environment/environment.ts, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                                    1.23 kB │ gzip:   0.59 kB
+dist/assets/cloud-density.worker-lLxgerRb.js                       3.10 kB
+dist/assets/regional-horizon.worker-DRB_AJ6s.js                    4.36 kB
+dist/assets/physics-worker-C0UdwKyG.js                             7.15 kB
+dist/assets/voxel-prepare.worker-BQ3P-otc.js                       7.86 kB
+dist/assets/regional-woodland.worker-C_9FBYir.js                  10.37 kB
+dist/assets/water-bake-worker-oyJvXPn3.js                         16.55 kB
+dist/assets/terrain-worker-CL8OQYC2.js                            20.21 kB
+dist/assets/worker-Co1cJrqH.js                                    34.28 kB
+dist/assets/worker-_Lh8Vt-i.js                                    41.91 kB
+dist/assets/regional-world.worker-bsb6eFoO.js                     43.32 kB
+dist/assets/replay-worker-AQZbOYp2.js                             49.37 kB
+dist/assets/terrain-prepare.worker-BwnfMG63.js                   119.88 kB
+dist/assets/vegetation-prepare.worker-kyjifByH.js                125.39 kB
+dist/assets/build.worker-Dq1yaUtA.js                             428.33 kB
+dist/assets/index-CIlkrFAR.css                                     1.50 kB │ gzip:   0.70 kB
+dist/assets/physics-worker-protocol-aWIUlu-J.js                    0.29 kB │ gzip:   0.22 kB
+dist/assets/entity-owner-CAagwAXO.js                               0.35 kB │ gzip:   0.22 kB
+dist/assets/biome-Can-6sw7.js                                      0.65 kB │ gzip:   0.45 kB
+dist/assets/replay-jobs-BBrlH5AH.js                                0.70 kB │ gzip:   0.43 kB
+dist/assets/_virtual_iwsdk-disabled-bundled-fonts-CyX98Mcx.js      0.78 kB │ gzip:   0.46 kB
+dist/assets/contract-DYmzQ238.js                                   1.00 kB │ gzip:   0.49 kB
+dist/assets/shapes-CSplKubO.js                                     1.94 kB │ gzip:   0.95 kB
+dist/assets/builder-BtFz3OVC.js                                    2.00 kB │ gzip:   0.99 kB
+dist/assets/adapter-CljOZMrf.js                                    4.26 kB │ gzip:   1.96 kB
+dist/assets/exploration-BA-jiqPt.js                                5.18 kB │ gzip:   2.50 kB
+dist/assets/water-ripples-6qkJK8pj.js                              6.08 kB │ gzip:   2.39 kB
+dist/assets/physics-runtime-BZnWJLdg.js                            6.33 kB │ gzip:   2.51 kB
+dist/assets/index-Brupejm_.js                                      6.82 kB │ gzip:   2.86 kB
+dist/assets/fixtures-CLpdgP2Z.js                                   9.77 kB │ gzip:   3.07 kB
+dist/assets/createStandInEnvironment-BjwrrZk9.js                  11.65 kB │ gzip:   4.35 kB
+dist/assets/shots-C8Glwu49.js                                     11.72 kB │ gzip:   4.55 kB
+dist/assets/terrain-field-BUD5wPgD.js                             13.69 kB │ gzip:   6.35 kB
+dist/assets/environment-contract-CsumwDXZ.js                      16.20 kB │ gzip:   6.05 kB
+dist/assets/harness-CePXJh7o.js                                   17.28 kB │ gzip:   6.02 kB
+dist/assets/index-CqxGMqYM.js                                     22.16 kB │ gzip:   6.59 kB
+dist/assets/build-D936WfRg.js                                     22.50 kB │ gzip:   9.65 kB
+dist/assets/raster-KznNd7vp.js                                    22.61 kB │ gzip:   8.84 kB
+dist/assets/scatter-BWQuuoa6.js                                   23.60 kB │ gzip:   9.53 kB
+dist/assets/vegetation-B5MdpBgB.js                                23.89 kB │ gzip:  10.46 kB
+dist/assets/choir-D3pvutW5.js                                     26.98 kB │ gzip:  11.59 kB
+dist/assets/sky-CxzFlKhE.js                                       29.66 kB │ gzip:  11.06 kB
+dist/assets/createLegacyEnvironment-zD4gzmJH.js                   31.71 kB │ gzip:  10.65 kB
+dist/assets/build-BkQBXLgR.js                                     32.37 kB │ gzip:  13.84 kB
+dist/assets/spatial-text-CiPlTOry.js                              34.66 kB │ gzip:  12.62 kB
+dist/assets/rocks-DwSqmYA2.js                                     36.53 kB │ gzip:  16.18 kB
+dist/assets/orrery-C01LQqlA.js                                    38.38 kB │ gzip:  15.64 kB
+dist/assets/observatory-BVd3A9FF.js                               38.78 kB │ gzip:  14.96 kB
+dist/assets/needles-DHSOZr--.js                                   39.84 kB │ gzip:  17.20 kB
+dist/assets/stair-DsXNUHHr.js                                     39.85 kB │ gzip:  16.75 kB
+dist/assets/loom-DSL-qEmz.js                                      40.63 kB │ gzip:  16.50 kB
+dist/assets/life-BIiKidWu.js                                      42.51 kB │ gzip:  16.39 kB
+dist/assets/span-DCQFPwLV.js                                      43.11 kB │ gzip:  17.77 kB
+dist/assets/monastery-Dn3I_Ljq.js                                 43.51 kB │ gzip:  17.71 kB
+dist/assets/terrain-D-RFH_V3.js                                   44.33 kB │ gzip:  17.47 kB
+dist/assets/temple-DaifSUK8.js                                    47.88 kB │ gzip:  19.67 kB
+dist/assets/ruins-D_o-FeHs.js                                     50.19 kB │ gzip:  19.63 kB
+dist/assets/isles-CjWXAQRY.js                                     54.04 kB │ gzip:  22.43 kB
+dist/assets/wardens-DL9EgyF2.js                                   55.17 kB │ gzip:  22.83 kB
+dist/assets/index-i-OGzHOq.js                                     57.94 kB │ gzip:  20.12 kB
+dist/assets/archive-runtime-EtczRh0n.js                           70.27 kB │ gzip:  25.57 kB
+dist/assets/water-RIV3IQwB.js                                     71.00 kB │ gzip:  28.47 kB
+dist/assets/showcase-experience-D73Th8Qk.js                       99.65 kB │ gzip:  34.24 kB
+dist/assets/legacy-experience-platSTX_.js                        108.38 kB │ gzip:  32.43 kB
+dist/assets/worker-D8yl70Ie.js                                   201.88 kB │ gzip:  64.69 kB
+dist/assets/index-ZYBdmeoP.js                                    243.25 kB │ gzip:  83.57 kB
+dist/assets/msdf-worker-BUaSHgMS.js                              455.99 kB │ gzip: 180.25 kB
+dist/assets/build-sOmMmbDz.js                                    692.62 kB │ gzip: 269.85 kB
+dist/assets/build-D6PvwC_M.js                                    721.84 kB │ gzip: 262.34 kB
+dist/assets/physicsShape-B_dWjT4-.js                             802.88 kB │ gzip: 212.30 kB
+dist/assets/environment-Bv63HRGF.js                              917.44 kB │ gzip: 316.24 kB
+dist/assets/preview-experience-DEHUR970.js                     1,287.87 kB │ gzip: 368.87 kB
+dist/assets/world-initializer-ChL6gi0v.js                      1,718.85 kB │ gzip: 486.80 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 27.52s

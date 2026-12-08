@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "runtimeEquivalentToDeliverySource": "fb437bcefb521541462b1fda1c9d113e6426a432",
+  "files": [
+    {
+      "name": "guard-watch-adult-male-compact-v1.glb",
+      "bytes": 98804,
+      "sha256": "3bcd07e9f86a1574e3ff139a37730f43fdbc91cff8f5e7e3a943ab612071cb0a",
+      "nativePublicByteIdentical": true,
+      "nativeBuiltByteIdentical": true,
+      "nativeBuiltHttpReadback": true
+    },
+    {
+      "name": "measurement.json",
+      "bytes": 9354,
+      "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7",
+      "nativePublicByteIdentical": true,
+      "nativeBuiltByteIdentical": true,
+      "nativeBuiltHttpReadback": true
+    },
+    {
+      "name": "provenance.json",
+      "bytes": 3934,
+      "sha256": "2fb2654feadd5ed0f8d9c3cedf0139e465bdc70e3151499cb8d8e69ac90fa331",
+      "nativePublicByteIdentical": true,
+      "nativeBuiltByteIdentical": true,
+      "nativeBuiltHttpReadback": true
+    },
+    {
+      "name": "SOURCES.md",
+      "bytes": 633,
+      "sha256": "c88215729985edf288e1e709b526bd68cb78e38fb94500237acd457bf992c584",
+      "nativePublicByteIdentical": true,
+      "nativeBuiltByteIdentical": true,
+      "nativeBuiltHttpReadback": true
+    }
+  ],
+  "checkedFolders": [
+    "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1",
+    "/workspace/Crownfall-resident-lives/main-game-vr/public/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1",
+    "/workspace/Crownfall-resident-lives/main-game-vr/dist/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1"
+  ],
+  "method": "Small local byte checks only. Original HTTP delivery report copied unchanged; no browser or HTTP rerun.",
+  "passed": true
+}

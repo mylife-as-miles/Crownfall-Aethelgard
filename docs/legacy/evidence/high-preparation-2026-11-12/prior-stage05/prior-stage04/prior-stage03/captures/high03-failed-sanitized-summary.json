@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "passed": false,
+  "startedAt": "2026-11-12T03:40:39.622Z",
+  "finishedAt": "2026-11-12T03:48:40.929Z",
+  "browserClosed": true,
+  "failure": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('.ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-view=\"riverside\"]')\n    - locator resolved to <button type=\"button\" data-nav=\"true\" aria-pressed=\"false\" data-ealdholt-view=\"riverside\" class=\"ealdholt-threeui-button\">\u2026</button>\n",
+  "cleanupFailure": "Error: No live UI for preference restoration.",
+  "version": "03",
+  "originalPrivateReport": {
+    "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-03/high-preset-verification.json",
+    "bytes": 168742,
+    "sha256": "4e38c6e78f762442cbd6d0717e10f2c9ff0c117c3f000c9845c81485deb60f40"
+  },
+  "rawObserverAndStoredStringsExcluded": true,
+  "pngAccepted": false,
+  "actualReadbackAccepted": false,
+  "lastRecordedDiagnostics": {
+    "modelReady": "true",
+    "renderFrames": "3",
+    "selectedView": "overview",
+    "foliageQuality": "high",
+    "shadowMapSize": "2048"
+  },
+  "errorCounts": {
+    "events": 49,
+    "exactUniqueMessages": 21,
+    "redefinitionMentions": {
+      "cfDirectionalWorld": 49
+    }
+  },
+  "scope": "Final failure metadata, not a successful quality/visual/hardware result.",
+  "preservationStatus": "Failed capture cleanup. Do not label its own cleanup preserved. A separate later normal-UI recovery is recorded."
+}

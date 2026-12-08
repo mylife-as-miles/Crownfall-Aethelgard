@@ -1,0 +1,85 @@
+{
+  "reviewer": "forest_visual_critic",
+  "timestampUtc": "2026-11-11T20:24:22.110628+00:00",
+  "worktree": "/workspace/Crownfall-regional-actor-hlod",
+  "base": "60fa6da",
+  "featureCommit": "5d53d3ef7dea775e8754315db0c4ebb99d4f09a6",
+  "followupCommit": "9a79d76476f0d7302e30a5c96d7f5cdc42060f74",
+  "headVerified": "9a79d76476f0d7302e30a5c96d7f5cdc42060f74",
+  "worktreeClean": true,
+  "status": "cleared within reviewed source/runtime scope; no remaining P1/P2",
+  "findingResolved": {
+    "problem": "5d53 unconditionally marked matrix and range attributes for upload on every update.",
+    "fix": "9a79 compares actual stored Float32 matrix bytes (Object.is, preserving signed zero) and Float32-rounded fade values, marking only changed attributes once per update. Count-only prefix removal can avoid upload.",
+    "regression": "Both actual adapter tests verify unchanged BufferAttribute.version and array identity for settled L0/L1 fractional blend with coverage 0.4; readiness, eyes, teleport, source/root frame, quality, coverage and ongoing fades still update."
+  },
+  "reviewChecks": [
+    "Only renderer-owned, static, non-shadow regional InstancedMesh wrappers can opt in; instanced payloads, morphs, instance colours and unsupported source ownership are rejected.",
+    "Original actor IDs and instance matrices are copied at construction; L0 local part frames, derived root-relative part frames and first-part card matrices retain stable original actor ordering.",
+    "All original source parts enter bounds. Actual regional prototype generator uses translation-only component frames and uniformly scaled/yawed actors; 1.08 atlas padding fits the 1.1 sphere plus 0.36 m source-space common-tree wind allowance.",
+    "Complementary fading uses gl_FragCoord, independent of compacted instance slots; nearest-ready resident LOD receives pixels when a derivative is absent.",
+    "Actual Native caller updates XR camera matrices before forest update. New cell admission and actor selection union the two authoritative eye frusta.",
+    "Pending/failed derivatives retain L0/nearest-ready draws; rotation/teleport updates run before coarse cell service throttling.",
+    "Restore/dispose restore original matrix bytes/counts/visibility/metadata; borrowed source geometry/materials are not disposed. Existing async preparation/retirement ownership remains in place.",
+    "Desktop and Native source and tests are identical after the required renderer import normalization.",
+    "Default authored/single-actor paths remain unchanged apart from inert per-actor bookkeeping; no placements, source PBR, collision, navigation, saves or static bake identities change."
+  ],
+  "validation": {
+    "desktopTypes": {
+      "command": "nice -n 19 node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "/workspace/Crownfall-regional-actor-hlod/main game",
+      "exitCode": 0
+    },
+    "nativeTypes": {
+      "command": "nice -n 19 node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "/workspace/Crownfall-regional-actor-hlod/main-game-vr",
+      "exitCode": 0
+    },
+    "focused": {
+      "files": [
+        "Desktop + Native vegetation-actor-batch.test.ts",
+        "Desktop + Native vegetation-cell-hlod.test.ts",
+        "Desktop + Native vegetation-branch-l2.test.ts"
+      ],
+      "tests": 45,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 5141.070055,
+      "exitCode": 0
+    }
+  },
+  "files": {
+    "main game/src/legacy/aethelgard/regional-forest.ts": "a1612e5d376dd7e57462fe3626b4fa60b8cd8663dcf5d2aa82bbde58a7a894e6",
+    "main game/src/legacy/aethelgard/vegetation-cell-hlod.ts": "bbd8526da4d12bff0bb557a194b48538ac6cedbda350c9cc069c1a02aa0f2007",
+    "main game/src/legacy/aethelgard/vegetation-actor-batch.test.ts": "51b0c01e3fa038fe81edf9f202f2614cce573c540f5cf9c0c86c1cd1cdc31c71",
+    "main-game-vr/src/legacy/aethelgard/regional-forest.ts": "f34057ae3d8758b677759b00ab558430c95405e4463e026cc602b5baa2211930",
+    "main-game-vr/src/legacy/aethelgard/vegetation-cell-hlod.ts": "e337c2f308759e67dd5d1b8db7bd3181a84a8fd7fa7f011160a7ce5b445fb8dc",
+    "main-game-vr/src/legacy/aethelgard/vegetation-actor-batch.test.ts": "fb2f170e8d48a2ad9edff7a23aea857bedd53807ba9fe255a45dc08090403545"
+  },
+  "logs": {
+    "desktop-types.log": {
+      "path": "/workspace/scratch/regional-actor-hlod-review-2026-11-11/desktop-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-types.log": {
+      "path": "/workspace/scratch/regional-actor-hlod-review-2026-11-11/native-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cell-batch-branch-tests.log": {
+      "path": "/workspace/scratch/regional-actor-hlod-review-2026-11-11/cell-batch-branch-tests.log",
+      "bytes": 8568,
+      "sha256": "53b5133c0e1dbd32501323ae082c10e341b06e8594bc96ddfb52063c6c541a3b"
+    }
+  },
+  "limitations": [
+    "CPU tests of actual adapters and BufferAttribute versions establish selection/upload requests, not measured GPU frame-time or bandwidth savings.",
+    "No browser, new pixels, production build, actual scene render comparison or physical Quest/hardware test was performed in this review.",
+    "The conservative bound conclusion applies to the actual regional translation/uniform-scale/yaw source family; arbitrary future anisotropic/sheared prototype frames require their own qualification.",
+    "Regional aggregate visibleActors retains coarse cell ownership/admission semantics; actual renderer submissions and detailed per-cell selection must be reconciled for a scene/performance claim.",
+    "No visual score or 9/10 acceptance follows from this source-only review."
+  ],
+  "mutations": "No repository, source, asset, configuration, save, browser, world or renderer mutations. Only private review records/logs written."
+}

@@ -1,0 +1,165 @@
+{
+  "full05": {
+    "sourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+    "passed": false,
+    "failureRetained": "Error: Required check failed: living-resident-regressions",
+    "checks": [
+      {
+        "name": "typechecks",
+        "exitCode": 0,
+        "elapsedMilliseconds": 40113,
+        "summary": []
+      },
+      {
+        "name": "desktop-build",
+        "exitCode": 0,
+        "elapsedMilliseconds": 40574,
+        "summary": []
+      },
+      {
+        "name": "native-build",
+        "exitCode": 0,
+        "elapsedMilliseconds": 61002,
+        "summary": []
+      },
+      {
+        "name": "sync",
+        "exitCode": 0,
+        "elapsedMilliseconds": 2770,
+        "summary": []
+      },
+      {
+        "name": "environment-regressions",
+        "exitCode": 0,
+        "elapsedMilliseconds": 99724,
+        "summary": [
+          "\u2139 tests 655",
+          "\u2139 pass 647",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 8",
+          "\u2139 duration_ms 99384.905602"
+        ]
+      },
+      {
+        "name": "water-gpu-compile-and-scalars",
+        "exitCode": 0,
+        "elapsedMilliseconds": 4544,
+        "summary": [
+          "\u2139 tests 3",
+          "\u2139 pass 3",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 0",
+          "\u2139 duration_ms 4363.562521"
+        ]
+      },
+      {
+        "name": "bank-full-pbr-gpu",
+        "exitCode": 0,
+        "elapsedMilliseconds": 2172,
+        "summary": [
+          "\u2139 tests 1",
+          "\u2139 pass 1",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 0",
+          "\u2139 duration_ms 2010.092047"
+        ]
+      },
+      {
+        "name": "riparian-asset-integrity",
+        "exitCode": 0,
+        "elapsedMilliseconds": 312,
+        "summary": [
+          "\u2139 tests 3",
+          "\u2139 pass 3",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 0",
+          "\u2139 duration_ms 255.748895"
+        ]
+      },
+      {
+        "name": "actual-browser-loader-intake",
+        "exitCode": 0,
+        "elapsedMilliseconds": 2451,
+        "summary": []
+      },
+      {
+        "name": "living-resident-regressions",
+        "exitCode": 1,
+        "elapsedMilliseconds": 81093,
+        "summary": [
+          "\u2139 tests 499",
+          "\u2139 pass 496",
+          "\u2139 fail 2",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 1",
+          "\u2139 duration_ms 80943.658179"
+        ]
+      }
+    ]
+  },
+  "finalContinuation": {
+    "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+    "runtimeEquivalentTo": "fb437bcefb521541462b1fda1c9d113e6426a432",
+    "testOnlyDelta": "shared/legacy/aethelgard/characters/village-patrol-v4.test.ts",
+    "passed": true,
+    "checks": [
+      {
+        "name": "living-resident-regressions",
+        "exitCode": 0,
+        "elapsedMilliseconds": 84811,
+        "summary": [
+          "\u2139 tests 499",
+          "\u2139 pass 498",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 1",
+          "\u2139 duration_ms 84546.336453"
+        ]
+      },
+      {
+        "name": "guard-addon-assets",
+        "exitCode": 0,
+        "elapsedMilliseconds": 4172,
+        "summary": [
+          "\u2139 tests 3",
+          "\u2139 pass 3",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 0",
+          "\u2139 duration_ms 4012.794433"
+        ]
+      },
+      {
+        "name": "draw-attribution",
+        "exitCode": 0,
+        "elapsedMilliseconds": 480,
+        "summary": [
+          "\u2139 tests 13",
+          "\u2139 pass 13",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 0",
+          "\u2139 duration_ms 334.52509"
+        ]
+      },
+      {
+        "name": "canvas-readback",
+        "exitCode": 0,
+        "elapsedMilliseconds": 158,
+        "summary": [
+          "\u2139 tests 13",
+          "\u2139 pass 13",
+          "\u2139 fail 0",
+          "\u2139 cancelled 0",
+          "\u2139 skipped 0",
+          "\u2139 duration_ms 101.959521"
+        ]
+      }
+    ]
+  },
+  "note": "Counts overlap; do not add suites. Original full05 failure and both platform assertion traces are retained. Final changes only the contract test, with production byte-equivalent."
+}

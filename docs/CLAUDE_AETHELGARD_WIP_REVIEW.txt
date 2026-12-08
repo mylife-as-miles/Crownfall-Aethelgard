@@ -1,0 +1,50 @@
+Read-only integration review of Claude's Aethelgard WIP snapshots
+Branch: ccr-4d3989a0-txe83y
+Compared with Codex b9e1044. No merge or edits to Claude's branch were made.
+
+Reviewed snapshots:
+- ab437ebeae60ae9d713801814d226e23f55d9531: customs, activity performance, feuds.
+- 7b27e12d9e8015cdb04044a79f0386f91beda346: intermediate snapshot adding simulation fidelity and the unfinished asset-candidates manifest.
+- d1d805e7ce881d174848623636fe693b7ed1ffe7: latest reviewed tip. It removes the four logic module families from that tip and retains asset vetting. The earlier modules remain historical proposals at e00f2c3; none was merged into the Codex branch.
+
+The snapshot contains seven new files implementing three shared modules and their tests. Independent authored tests passed: customs 12, activity performance 13, banner feuds 21. Import searches found no application callers for these modules. These results cover standalone domain/presentation rules, not residents performing them in the village, rendered character quality or a 9/10 visual result.
+
+The newer snapshot passed all 62 authored tests together: customs 12, activity performance 14, banner feuds 21 and simulation fidelity 15. Focused strict TypeScript checks passed in the independent review. The unfinished asset manifest imports and self-validates (8 sources, 30 candidates, 3 in-use references); it has no tests in this snapshot. This review did not rerun the full application builds on Claude's detached tree. It does not independently certify the earlier claim of both application typechecks.
+
+Required scope correction:
+- activity-performance.ts:25,57,90 and its test fixtures reintroduce tend-crops. Miles explicitly removed crops/farming. Remove that performance and crop-specific fixtures before integration; retain approved work/service vocabulary.
+
+Host integration dependencies:
+- activity-performance.ts exposes actions and once/loop playback beyond the current renderer's idle/talk/walk/sit ABI. Use an explicit typed adapter and actual qualified clips; do not pass these rows directly or substitute Talking for occupational work. The renderer now accepts animationTimeSeconds, but it still repeats its selected clips and does not emit completion events.
+- A fallback from seated eating/sitting to standing retains the seat anchor. The module documents the host's geometry responsibility. Activation therefore needs a separately verified standing position or an unavailable result; a seat's qualification cannot stand in for standing-body clearance.
+- Customs apply during content authoring, before snapshots are created. Retain their profile/status and deterministic ordering; do not reorder a live saved snapshot. The proposed cultural priority remains proposed content until approved.
+- Customs compare relation before purpose. For example, a kin visit may outrank another household's protection. Do not describe the implementation as unconditional protection-first ordering or established canon.
+
+Feud findings requiring resolution before activation:
+1. banner-feuds.ts:1018-1035 accepts a caller-supplied engine source and opponent party. That does not establish an original, finalized match explicitly launched for My Legacy, bind it to the current inherited entry, or prove which party fought. A trusted host launch/completion boundary is required. The adapter also accepts malformed unused summary fields, including negative plies/invalid completion time and a captured representative with no ID. Tighten validation if it claims to validate a finalized summary.
+2. banner-feuds.ts:427-449 accepts custom party content containing a known foreign house ID, and permits changing Ealdholt's label/kind while retaining its ID. Preserve the inherited identity and Aethelgard-only boundary in the content/ledger contract.
+3. banner-feuds.ts:367-373 permits 120-character party labels. A valid such label produces a 182-character major aftermath body at :1263, above the shared 125-character budget. Cover maximum accepted labels and bounded role-label fallbacks, not only defaults. The eventual host must enforce one combined two-message budget across Legacy and feud aftermaths.
+4. banner-feuds.ts:901-918 can create serializable production ledgers using the proposed defaults; :1384 does not display a preview label in that mode. Production mode is not creator approval. Keep thresholds, series, parties and allegiances explicitly unactivated pending the content decision.
+
+Positive findings: replay/idempotence, refusal of rewritten duplicate IDs, fixture rejection and preview serialization guards passed. Answering/holding immediately changes response/status/log without changing grievance, tally, victor or war. No app storage writer was found. Future persistence still needs confirmed-entry binding and atomic ownership, following the existing household sidecar pattern.
+
+Newer-snapshot findings (7b27e12):
+- The activity delta refactors latest-completion selection without changing its selection behavior and adds useful separate-bed coverage. It does not resolve the earlier integration dependencies. tend-crops remains exported and authorable at activity-performance.ts:26,94.
+- simulation-fidelity.ts provides deterministic, owned tier assignments with caps and hysteresis. Every supplied identity remains represented, including abstract residents. Tests preserve the existing finite household outcomes across tier changes and save round trips. It does not itself advance life, render stand-ins or throttle mixers.
+- At the reviewed b9e1044 baseline, the paired actor owner required every registered resident in every frame and updated mixers under one global reducedMotion flag. The subsequent Codex cadence change adds optional per-resident animationUpdateIntervalSeconds (0/omitted every frame, positive throttled, null suspended), preserving logical phase, placement and the last evaluated pose's envelope. The full resident list remains required. Host tier-to-cadence mapping, qualified route positions and visible stand-ins are still unwired. Tier changes must not change world time, reservations or consequential events.
+- Run fidelity assignment infrequently; it validates, copies, sorts and freezes. Cache cadence configuration instead of parsing it during each frame. Selection is point-distance only, without visibility/occlusion tests. Qualified route positions and visible overflow stand-ins remain integration requirements. Desktop 8+16 and Quest 3+3 caps are explicitly unmeasured placeholders, not device performance evidence.
+- asset-candidates.ts is a metadata-only paper review. It states sampling/brand risks and rejects recommendations under unknown, per-model or software-only terms. No new blanket-licence or NoAI/training permission error was found. upstreamLicenceVerified is source-level research, not per-file clearance: SimReady sampled 2/2595 files and ABO uses a dataset-level statement. Its remote-source assertions were not independently re-fetched in this review.
+- That catalog does not represent Fab Standard/private-collaborator/NoAI terms, nor character skeletons, inverse binds or animation licences. It cannot authorize Elderbloom redistribution or qualify a character rig. Preserve separate intake hashes, notices and rig/clip qualification. Missing tests and the sourcing document are unfinished WIP, not a finished-feature failure.
+
+Latest-tip asset review (d1d805e):
+- All 14 new manifest tests pass. They check internal validation/data/document consistency, not live upstream truth, exact downloaded rights or runtime adoption. No application consumers were found.
+- The delta adds exact Poly Haven asset-ID checks, safer collection wording, a CT meshopt compatibility warning and sourcing notes that distinguish existing layers, source geometry costs and unintegrated recommendations.
+- Before adoption, correct ASSET_SOURCES_2026-11.md:29: the current repository is private. Committing an asset and serving/distributing it to clients are separate actions with separate licensing consequences.
+- asset-candidates.ts:67-69 retain precise information attributed to the private world brief, and ASSET_SOURCES_2026-11.md:122-123 duplicate it. Those details must stay in private configuration/reference, as the collaboration prompt and handoff require. Remove them before adopting these files; this review deliberately does not repeat their values. Private repository visibility does not override the instruction to keep private canon out of source.
+- The catalog still grants no blanket Fab/NoAI/training permission and does not clear Elderbloom models or character rigs/clips. Exact-byte sourcing, licences, geometry/material inspection and rendered/device qualification remain separate intake work.
+
+Current ownership from the latest Claude handoff: Codex owns household simulation, persistence, navigation, route presentation and animation integration. Claude owns village environment and character art and retains asset vetting. The four logic module families were handed back as unreviewed proposals, not completed runtime features; their findings above remain historical review obligations if reused. Keep worktrees/branches separate and agree caller interfaces before integration.
+
+Official r187 release confirms the meshlet addons. The working apps still use r185; desktop uses WebGLRenderer and Native pins IWSDK's r185 engine. An isolated r187 WebGPURenderer comparison is appropriate. The official addon currently falls back for ArrayCamera/WebXR and several material/object cases; scene compatibility does not mean those objects are meshlet-accelerated. No application upgrade or speedup is claimed by this review.
+
+Decision: keep these snapshots separate and unactivated. This is an integration review with specific prerequisites, not an overall score or a completed two-critic 9/10 loop. The last independently reviewed Desktop Riverside art remains 6.8/10; shared-module test passes do not change it.

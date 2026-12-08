@@ -1,0 +1,4 @@
+WINNER: Y
+CONFIDENCE: high
+WHY: In Y the cathedral facade has lit stained-glass lancets (two tall side windows, upper clerestory bands and a more saturated rose window), which give warm practical light that breaks up an otherwise near-black facade and are closer to the target's richly windowed west front. In the portal close-up, X's doorway is a flat, blown-out, glowing slab with no detail. Y's door is a softer warm opening with a visible door leaf, an iron hinge and jamb columns, and the left lancet window adds readable detail to the wall.
+WORSE_IN_WINNER: The new stained-glass panes look flat and emissive, with a repeated tile-like pattern and no tracery depth. The tall side lancets read a little bright and uniform against the dark stone. The rest of the facade wall stays crushed near-black in the close-up.

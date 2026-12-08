@@ -1,0 +1,26 @@
+/* Input glyphs (Glyph.tsx): dark bronze bodies, a fine gold edge, ivory legends, sized to the text they sit in. The
+   colours are tokens, so a card on a light ground (or the Quest plate's canvas, which reads the same values) can turn them. */
+.lg {
+  --lg-body: #1b140b;
+  --lg-body-top: #2c2113;
+  --lg-edge: #e0a948;
+  --lg-edge-soft: #bf791a99;
+  --lg-ink: #fbf1dc;
+  --lg-art: #f1e2bf;
+  display: inline-flex; align-items: center; gap: .28em; vertical-align: -.32em; margin: 0 .12em; line-height: 1; white-space: nowrap;
+}
+.lg-svg { display: block; height: 1.32em; overflow: visible; filter: drop-shadow(0 1px 1.5px #000c); }
+.lg-key-base { fill: #0d0905; stroke: var(--lg-edge-soft); stroke-width: 1; }
+.lg-key-top { fill: var(--lg-body-top); stroke: var(--lg-edge); stroke-width: 1.1; }
+.lg-key-shine { stroke: #ffe8b84d; stroke-width: 1; stroke-linecap: round; fill: none; }
+.lg-legend { fill: var(--lg-ink); font-family: var(--menu-font-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.lg-face { font-size: 13.5px; font-weight: 700; }
+.lg-small { font-size: 6.5px; font-weight: 700; }
+.lg-disc { fill: var(--lg-body); stroke: var(--lg-edge); stroke-width: 1.2; }
+.lg-ring-in { fill: none; stroke: var(--lg-edge-soft); stroke-width: .6; }
+.lg-line { fill: none; stroke: var(--lg-art); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.lg-fill { fill: var(--lg-edge); }
+.lg-hand { fill: none; stroke: var(--lg-art); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.lg-words { font-weight: 600; color: var(--lg-edge); }
+/* Keywords: lit in gold, not shouted in capitals (the Crownfall type reads better in sentence case). */
+.lg-kw { font-style: normal; font-weight: 600; color: #f2c879; text-shadow: 0 0 10px #e0a94833, 0 1px 2px #000; }

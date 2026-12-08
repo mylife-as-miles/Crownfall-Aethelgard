@@ -1,0 +1,106 @@
+{
+  "pin": "76b6ac89a1100f906b0e72689f1956b66ef74ef5",
+  "base": "3f83cea",
+  "scope": "independent read-only source and CPU automatic-demand review",
+  "finding": "No remaining source P1/P2 found. Recommend integration with central combined checks and a new actual scene capture.",
+  "codeReviewed": [
+    "Capture primaryStable before current coverage update; optional wanted calculation unchanged except shared cached result.",
+    "Return one transition only on a newly stable primary edge with a visible eligible unadmitted density candidate and existing primary/retirement/resource gates.",
+    "Normal regional-forest transition survives its detail-service throttle and reaches village vegetationTransition requestAnimationFrame path.",
+    "No new timer or polling, source/role/byte/capture/cache/save/world/camera changes.",
+    "Both platform sources identical after existing renderer import normalization; Native still has no optional density cohort."
+  ],
+  "independentChecks": {
+    "desktopTypecheck": "pass tsc --noEmit --incremental false",
+    "nativeTypecheck": "pass tsc --noEmit --incremental false",
+    "focused": {
+      "pass": 29,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 5201.197937,
+      "files": [
+        "main game/src/legacy/aethelgard/forest01-density-cell.test.ts",
+        "main game/src/legacy/aethelgard/forest01-density-resource.test.ts",
+        "main game/src/legacy/aethelgard/realistic-regional-woodland.test.ts",
+        "main-game-vr/src/legacy/aethelgard/realistic-regional-woodland.test.ts",
+        "shared/legacy/aethelgard/environment/forest01-density-budget.test.ts",
+        "shared/legacy/aethelgard/environment/forest01-density-lod.test.ts",
+        "shared/legacy/aethelgard/environment/realistic-tree-budget.test.ts"
+      ]
+    },
+    "automaticDemand": [
+      {
+        "mode": "available",
+        "frames": 6,
+        "settlementFollowups": 1,
+        "densityActorIds": [
+          3
+        ],
+        "byteAttempts": 1
+      },
+      {
+        "mode": "busy-pool",
+        "frames": 4,
+        "settlementFollowups": 0,
+        "densityActorIds": [],
+        "byteAttempts": 0
+      },
+      {
+        "mode": "refused-bytes",
+        "frames": 5,
+        "settlementFollowups": 1,
+        "densityActorIds": [],
+        "byteAttempts": 1
+      },
+      {
+        "mode": "no-extra-candidate",
+        "frames": 4,
+        "settlementFollowups": 0,
+        "densityActorIds": [],
+        "byteAttempts": 0
+      }
+    ],
+    "allModesQuiesce": true,
+    "realLaterBusyResourceChangeRetries": true,
+    "placementsUnchanged": true,
+    "worktreeClean": true
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/wake-76-desktop-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/wake-76-native-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/wake-76-focused.log",
+      "bytes": 5273,
+      "sha256": "e06a936a74c099a545096b68420291fd74349e08a871fb03593ecc76503a470e"
+    },
+    {
+      "path": "/workspace/Crownfall-forest01-density-idle-wake/main game/src/legacy/aethelgard/realistic-regional-trees.ts",
+      "bytes": 20941,
+      "sha256": "7e6d89a5904a8f83730e0d27a48bf786803d64a7ddcca7b0ce9c111260460b7e"
+    },
+    {
+      "path": "/workspace/Crownfall-forest01-density-idle-wake/main-game-vr/src/legacy/aethelgard/realistic-regional-trees.ts",
+      "bytes": 20947,
+      "sha256": "29d22839490ac1930c8191f5ee79621438ae925e2b37e96b97a45403eb16241d"
+    },
+    {
+      "path": "/workspace/Crownfall-forest01-density-idle-wake/main game/src/legacy/aethelgard/realistic-regional-woodland.test.ts",
+      "bytes": 26151,
+      "sha256": "f84375157d7d4169eebf6a5b2ca602486b8b1703d90b44d4f09750fd1c8f9a16"
+    }
+  ],
+  "limits": [
+    "No browser, new pixels, hardware or visual acceptance.",
+    "No actual-tree draw/readiness claim until parent combined actual scene verification.",
+    "No builds/sync repeated for this separate source-only pin; parent owns full-assets combined checks.",
+    "71+0bb owner retirement is a separately reviewed integration and not a dependency of this wake pin."
+  ]
+}

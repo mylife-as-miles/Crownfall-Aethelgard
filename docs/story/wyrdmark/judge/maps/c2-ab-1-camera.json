@@ -1,0 +1,9 @@
+{
+ "id": "c2-ab-1-camera",
+ "camera": "int_hero",
+ "X": "after",
+ "Y": "before",
+ "before": "/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/wm-cathedral/shots/ab1/int_hero_before.jpg",
+ "after": "/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/wm-cathedral/shots/ab1/int_hero_after.jpg",
+ "made": "2026-11-17T02:07:05.950Z"
+}

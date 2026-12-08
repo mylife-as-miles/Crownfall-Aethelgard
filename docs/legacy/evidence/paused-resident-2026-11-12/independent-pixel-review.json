@@ -1,0 +1,73 @@
+{
+  "createdAt": "2026-11-12T01:31:22.633621+00:00",
+  "scope": "Independent literal pixel body-presence inspection of one actual paused game image; no art/forest rubric score.",
+  "sourceCommit": "5fff39a7aa42e16cb7e6d55b4784541fe75321ae",
+  "image": {
+    "path": "/workspace/private-assets/crownfall/capture-paired-paused-presence-20261112-01/attempt-1-PAUSED-waiting-frame-a.png",
+    "bytes": 361416,
+    "sha256": "18665a69d2e0007b00bc592f8be12e905b9d3268799894052a329371ba00846e",
+    "dimensions": [
+      480,
+      300
+    ]
+  },
+  "verification": {
+    "authoritativeFinalPath": "/workspace/private-assets/crownfall/capture-paired-paused-presence-20261112-01/verification.json",
+    "sha256": "dffe0c24a9cfae246a54fad03e1723eaf267bb061c6569586a3064e94e585230",
+    "passed": true,
+    "browserClosed": true,
+    "selectedId": "ealdholt-house-steward",
+    "pausedPresence": {
+      "kind": "actual-paused-source-qualified-route-wait",
+      "label": "PAUSED WAITING RESIDENT",
+      "observerSpeed": 0,
+      "movementClaim": false,
+      "normalSpeedClaim": false,
+      "residentId": "ealdholt-house-steward",
+      "sourcePoint": [
+        45.115270885146536,
+        1.0874034993557586,
+        13.86617801414403
+      ],
+      "anchorIds": [
+        "candidate-v1-well-1-720-11"
+      ],
+      "pausedRequestedMilliseconds": 30324345,
+      "firstCanvasFrame": 80,
+      "secondCanvasFrame": 82,
+      "firstRendererFrame": 284,
+      "secondRendererFrame": 288
+    },
+    "normalSpeedRestored": true,
+    "allStoredStringsUnchanged": true,
+    "postCleanupGameOrAssetRequests": 0,
+    "staleProgressIgnored": true
+  },
+  "pixelFindings": {
+    "clearBodyPresence": true,
+    "description": "Two separately readable human figures are visibly present behind the foreground stone wall and plants: one near centre-left in blue/dark clothing with a visible head and torso, and one at right with a helmet and large round shield. These are recognizable bodies in the game image, not merely roster/registry counts.",
+    "occlusion": "The low stone wall, flowers and dense foreground plants hide much of their lower bodies; feet and reliable ground contact are not reviewable.",
+    "identityLimit": "The selected steward identity is established by the final runtime verification, not recognizable name/role from appearance alone. This thumbnail does not unambiguously label which visible figure is the selected resident."
+  },
+  "conclusion": "Confirms visible resident-body presence in this paused actual scene. Does not establish all100 visible residents, movement, completed jobs, patrol or a full daily life.",
+  "viewMethod": {
+    "imagesInspected": 1,
+    "temporaryFormat": "JPEG",
+    "quality": 70,
+    "maximumSide": 600,
+    "actualPreviewDimensions": [
+      480,
+      300
+    ],
+    "upscaled": false,
+    "viewedOnce": true,
+    "temporaryPreviewDeleted": true,
+    "originalPngRetainedUnchanged": true
+  },
+  "limits": [
+    "Observer speed0 and a certified source-owned waiting point; not a normal1x movement or animation-cycle proof.",
+    "No inference about overall population presence or roles/families/routines from this single still.",
+    "No forestry or AAA score rescored from a different camera.",
+    "No physical Quest, hardware/FPS, source/world/save/profile edits, new browser or build/test work."
+  ]
+}

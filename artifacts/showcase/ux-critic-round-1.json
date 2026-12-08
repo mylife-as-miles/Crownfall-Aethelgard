@@ -1,0 +1,50 @@
+{
+  "reviewer": "Independent Showcase UI/UX/art critic",
+  "round": 1,
+  "status": "provisional - correction pass requested",
+  "visualEvidence": "main game/artifacts/showcase-functional/high/critic-contact.jpg (one 600px sheet; 4 desktop states; 100% renderScale)",
+  "functionalEvidence": "main game/artifacts/showcase-functional/verification.json: passed=true; 9 check groups, 9 desktop/landscape layouts; zero JS errors",
+  "scores": {
+    "artDirectionAndHierarchy": 7.5,
+    "taskFlowAndFeedback": 9.1,
+    "readabilityAndInteraction": 8.0,
+    "honestyAccessibilityAndRecovery": 9.2
+  },
+  "weightedDesktopScore": 8.385,
+  "targetMet": false,
+  "positiveEvidence": [
+    "Consistent brass/amber/teal palette and clear stage/sidebar/transport grouping.",
+    "Actual legal exhibition play/pause/step/seek/speed/save; local replay import/export/open/delete and safe Cancel default verified in browser report.",
+    "Storage conflict/invalid import/context-loss recovery preserve useful state, per browser report.",
+    "All three detail flows fit 1280x720, 1920x1080 and 844x390 without stage/sidebar overlap or offscreen controls, per measured report."
+  ],
+  "corrections": [
+    {
+      "priority": 1,
+      "issue": "Stage reads as a clean procedural prototype: large blank surround and detached simple arches.",
+      "action": "Tighten board framing; ground architecture with coherent plinth/floor, receding layers and controlled contact lighting. Preserve piece separation and restrained accents."
+    },
+    {
+      "priority": 1,
+      "issue": "Replay scrubber source gives actual range input 2px height, 6x9px thumb.",
+      "action": "Retain thin visible track but provide at least24px usable hit area without transport overlap; aim32px for landscape touch."
+    },
+    {
+      "priority": 2,
+      "issue": "Landscape source uses8px archive metadata,9px feedback and tiny footer action padding. No-overflow evidence does not establish legibility or target usability.",
+      "action": "Measure computed font sizes and target bounds; retain11-12px primary text and>=24px actionable targets using concise/progressive secondarytools as needed."
+    }
+  ],
+  "nativeSourceFindings": {
+    "mainTargetHeight": 50,
+    "positive": "Active route/subview/modal/paused guards, safe Cancel selection, hidden control inertness and entered+visible clock are explicit.",
+    "score": null,
+    "pending": "Actual active-XR sheet and125/150%text bounds."
+  },
+  "unassessed": [
+    "Physical Quest comfort/reach/tracking/stereo",
+    "Physical hardware FPS/coldstart/GPU",
+    "Fine text legibility unresolved at contact-sheet scale"
+  ],
+  "nextEvidence": "One fresh <=600px sheet after focused art/input pass; concise computed text/target minima and regression results. Native runtime evidence separately."
+}

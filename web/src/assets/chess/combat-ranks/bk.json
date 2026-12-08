@@ -1,0 +1,163 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "bk",
+  "bytes": 92952,
+  "sha256": "f5a314be6e2c1345201bc8794f34c2194549ddea3cc065497cc08f5376078653",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Solforiz King, the Scorched Sovereign",
+  "kingdom": "sun",
+  "kind": "k",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "/models/solforiz/k-rigged.glb",
+      "sha256": "2e50b8ecea60fc5f5f2d5062088356e28a18f87148f6201905e1dc7055f9dade",
+      "bytes": 1340580
+    },
+    {
+      "role": "attack",
+      "url": "/models/solforiz/k-attack.glb",
+      "sha256": "8d7d31992085ce126de32a1c0696c431a2b2d1195388ae21edfa9d38aa1a3da8",
+      "bytes": 61964
+    },
+    {
+      "role": "death",
+      "url": "/models/solforiz/k-death.glb",
+      "sha256": "f8dac7063ce99e4b42ebbeb9fafbbfed6c5f7b3ea79af96258d1fec9b913e482",
+      "bytes": 50316
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "bk",
+      "tags": [
+        "attack",
+        "blade",
+        "overhead"
+      ],
+      "fps": 30,
+      "duration": 1.6666666666666667,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 14,
+          "time": 0.4666666666666667
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 19,
+          "time": 0.6333333333333333
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 20,
+          "time": 0.6666666666666666
+        },
+        {
+          "name": "contact",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "impact",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 36,
+          "time": 1.2
+        },
+        {
+          "name": "end",
+          "frame": 50,
+          "time": 1.6666666666666667
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/solforiz/k-attack.glb",
+        "seconds": [
+          0.0,
+          1.65
+        ],
+        "task": "01a1c64b-9bcc-7520-8d0d-0a54f3538889",
+        "action": "Sword Judgment",
+        "actionId": 102
+      },
+      "contact": {
+        "driver": "RightHand",
+        "frame": 29,
+        "reachMetres": 0.6288
+      }
+    },
+    {
+      "id": "death.forward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "bk",
+      "tags": [
+        "death",
+        "forward"
+      ],
+      "fps": 30,
+      "duration": 2.966666666666667,
+      "markers": [
+        {
+          "name": "hit",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "land",
+          "frame": 63,
+          "time": 2.1
+        },
+        {
+          "name": "end",
+          "frame": 89,
+          "time": 2.966666666666667
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/solforiz/k-death.glb",
+        "seconds": [
+          0.0,
+          2.9583
+        ],
+        "task": "01a1c64b-9bcc-7520-8d0d-0a54f3538889",
+        "action": "Dead",
+        "actionId": 8
+      }
+    }
+  ]
+}

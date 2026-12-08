@@ -1,0 +1,15 @@
+{
+  "format": "crownfall-showcase-replay",
+  "version": 1,
+  "entry": {
+    "id": "replay-78b87103-716b-48d8-a67d-36a777b30435",
+    "title": "Exhibition 393",
+    "source": "computer",
+    "createdAt": "2026-11-02T02:31:37.926Z",
+    "pgn": "[Event \"Crownfall computer exhibition\"]\n[Site \"Local\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Computer White\"]\n[Black \"Computer Black\"]\n[Result \"1-0\"]\n\n1. Nc3 Nf6 2. Nf3 Nc6 3. e3 d6 4. Bc4 Bf5 5. O-O Nd7 6. Qe2 Bxc2 7. Bd5 f5\n8. Bxc6 bxc6 9. Nd4 g5 10. Qh5# 1-0",
+    "seed": 2585335393,
+    "result": "1-0",
+    "plies": 19,
+    "arena": 0
+  }
+}

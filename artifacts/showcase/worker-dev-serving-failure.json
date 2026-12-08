@@ -1,0 +1,10 @@
+{
+  "scope": "Initial real Chromium Worker validation before dev-server correction",
+  "failedRequest": "http://localhost:5173/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+  "httpStatus": 403,
+  "serverReason": "Outside Vite serving allow list; only /workspace/Crownfall/main game was allowed",
+  "observedBehavior": "Archive hydration failed visibly and preserved original bytes. No synchronous browser fallback ran.",
+  "correctionOwner": "showcase_desktop",
+  "correction": "Narrow fs.allow for app, ../shared and ../node_modules; Vite restarted",
+  "correctedWorkerHttpStatus": 200
+}

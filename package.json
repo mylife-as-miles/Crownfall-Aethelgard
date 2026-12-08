@@ -1,0 +1,45 @@
+{
+  "name": "crownfall-experiences",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "assets:village:install": "node scripts/install-private-village.mjs",
+    "assets:village:configure": "node scripts/configure-private-village.mjs",
+    "assets:village:serve": "node scripts/serve-private-village.mjs",
+    "dev:desktop": "npm --prefix \"main game\" run dev",
+    "dev:quest": "npm --prefix main-game-vr run dev",
+    "build:desktop": "npm --prefix \"main game\" run build",
+    "build:quest": "npm --prefix main-game-vr run build",
+    "build": "npm run build:desktop && npm run build:quest",
+    "test:quest": "npm --prefix main-game-vr run test",
+    "test:settings": "main-game-vr/node_modules/.bin/tsx --test shared/menu/*.test.ts \"main game/src/settings-types.test.ts\" \"main game/src/now-playing-state.test.ts\" \"main game/src/effects/soul-stream-dashes.test.ts\"",
+    "test:showcase": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test shared/showcase/*.test.ts main-game-vr/src/showcase/*.test.ts",
+    "test:legacy": "main-game-vr/node_modules/.bin/tsx --test shared/legacy/tests/*.test.ts shared/legacy/aethelgard/*.test.ts shared/legacy/aethelgard/environment/*.test.ts shared/legacy/aethelgard/characters/*.test.ts",
+    "test:legacy:desktop": "main-game-vr/node_modules/.bin/tsx --test \"main game/src/legacy/\"*.test.ts \"main game/src/legacy/aethelgard/\"*.test.ts \"main game/src/legacy/aethelgard/characters/\"*.test.ts",
+    "test:legacy:engine": "cd web && npx vitest run src/legacy",
+    "check:sync": "npm --prefix main-game-vr run check:sync",
+    "check:legacy:lazy": "node scripts/check-legacy-lazy.mjs",
+    "setup": "node scripts/setup-menus.mjs",
+    "luts:arena": "main-game-vr/node_modules/.bin/tsx scripts/build-arena-luts.ts",
+    "chronicles:encyclopedia": "main-game-vr/node_modules/.bin/tsx scripts/build-chronicles-encyclopedia.ts",
+    "test:play": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test shared/play/*.test.ts \"main game/src/play/\"*.test.ts shared/play/tutorial/*.test.ts web/src/scene/xr/tutorial/*.test.ts web/src/scene/xr/mixed-reality/*.test.ts web/src/scene/xr/hands/*.test.ts",
+    "test:online": "main-game-vr/node_modules/.bin/tsx --test shared/play/online/*.test.ts \"main game/src/play/online/\"*.test.ts main-game-vr/src/play/online-availability.test.ts",
+    "test:lessons": "main-game-vr/node_modules/.bin/tsx --test shared/lessons/*.test.ts \"main game/src/lessons/\"*.test.ts main-game-vr/src/lessons/*.test.ts",
+    "test:audio": "main-game-vr/node_modules/.bin/tsx --test shared/menu/audio.test.ts shared/menu/soundtrack-player.test.ts shared/menu/soundtrack.test.ts \"main game/src/now-playing-state.test.ts\" main-game-vr/src/now-playing.test.ts",
+    "test:characters": "main-game-vr/node_modules/.bin/tsx --test shared/legacy/aethelgard/characters/*.test.ts \"main game/src/legacy/aethelgard/characters/\"*.test.ts main-game-vr/src/legacy/aethelgard/characters/*.test.ts scripts/characters/*-assets.test.ts scripts/characters/population-integrity.test.ts",
+    "test:chronicles": "main-game-vr/node_modules/.bin/tsx --test shared/chronicles/*.test.ts shared/chronicles/archive/*.test.ts shared/chronicles/archive/kernel/*.test.ts",
+    "test:scripts": "main-game-vr/node_modules/.bin/tsx --test scripts/*.test.mjs scripts/*.test.ts \"main game/scripts/\"*.test.mjs",
+    "test:all": "npm run test:play && npm run test:online && npm run test:lessons && npm run test:settings && npm run test:audio && npm run test:showcase && npm run test:quest && npm run test:legacy && npm run test:legacy:desktop && npm run test:characters && npm run test:chronicles && npm run test:scripts",
+    "typecheck": "cd \"main game\" && npx tsc -b && cd ../main-game-vr && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "devDependencies": {
+    "meshoptimizer": "1.1.1",
+    "sharp": "0.35.4"
+  }
+}

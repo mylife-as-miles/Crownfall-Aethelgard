@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "note": "Every media file under main game/public/video. The Quest copies are mirrored by syncMenuAssets during the Quest build and are not committed; check:sync verifies both copies against these values.",
+  "files": [
+    {
+      "id": "crownfall-end-credits",
+      "path": "crownfall-end-credits.mp4",
+      "src": "video/crownfall-end-credits.mp4",
+      "kind": "film",
+      "title": "Crownfall: Aethelgard end credits",
+      "bytes": 7606715,
+      "sha256": "4e27cc61f5b61613eb6a85be023d1867a7ce6fca80f7b8ede9233497529d9b56",
+      "durationSeconds": 182.252993,
+      "durationSource": "ffprobe format.duration",
+      "width": 1920,
+      "height": 1080,
+      "framesPerSecond": 24,
+      "video": "H.264 High profile, level 5.0 (avc1.640032)",
+      "audio": "AAC-LC, 44.1 kHz stereo (mp4a.40.2)",
+      "container": "MP4 with faststart (moov before mdat)",
+      "source": {
+        "repository": "https://github.com/mylife-as-miles/cines-engine",
+        "branch": "crownfall-credits",
+        "path": "films/crownfall-credits",
+        "commit": "60b737a04303ee1e17f9ffc91f0cba3ddabccadd",
+        "engine": "cines-engine (the creator's code-drawn film engine)"
+      },
+      "content": "Project EON studio mark, the Crownfall: Aethelgard title and the credit cards, drawn in code.",
+      "credits": {
+        "film": "Osita Miles",
+        "music": "Sanguis et Terra by Osita Miles (the Crownfall soundtrack track at audio/soundtrack/sanguis-et-terra.mp3)"
+      },
+      "transformation": "Web encode supplied by the creator's pipeline; committed unchanged.",
+      "licence": "Creator-owned film and music for Crownfall. Not covered by the repository's MIT licence; no third-party footage, music or fonts beyond those listed in the source repository."
+    },
+    {
+      "id": "crownfall-opening",
+      "path": "crownfall-opening.mp4",
+      "src": "video/crownfall-opening.mp4",
+      "kind": "film",
+      "title": "Crownfall: Aethelgard opening",
+      "bytes": 27606154,
+      "sha256": "6615895dda443928b810dc08d28ca144d13bfac734b3838e0211b1a887e49c91",
+      "durationSeconds": 241.408,
+      "durationSource": "ffprobe format.duration",
+      "width": 1280,
+      "height": 720,
+      "framesPerSecond": 24,
+      "video": "H.264 High profile, level 3.1 (avc1.64001f)",
+      "audio": "AAC-LC, 48 kHz stereo (mp4a.40.2)",
+      "container": "MP4 with faststart (moov before mdat)",
+      "source": {
+        "repository": "https://github.com/mylife-as-miles/cines-engine",
+        "branch": "crownfall-intro",
+        "path": "films/crownfall-intro",
+        "commit": "e0b131f468443781d6d2579281580f8fe3e3dd37",
+        "engine": "cines-engine (the creator's code-drawn film engine)"
+      },
+      "credits": {
+        "film": "Osita Miles",
+        "narration": "The creator's text, read by ElevenLabs' voice George (eleven_v4), recorded on the creator's account",
+        "music": "Cyning Slieht and La Felure Demure by Osita Miles (the Crownfall soundtrack tracks at audio/soundtrack/cyning-slieht.mp3 and la-felure-demure.mp3)"
+      },
+      "licence": "Creator-owned film, text and music for Crownfall. Not covered by the repository's MIT licence; typefaces are SIL OFL 1.1 as listed in the source repository.",
+      "content": "The opening film, narrated, with subtitles in the picture: the Project EON studio mark, the chronicle of the Seven That Remained (seven scenes), Year 33 and the Crownfall: Aethelgard title, drawn in code.",
+      "transformation": "The cut the creator chose (rendered from cines-engine commit e0b131f, 4:01, ElevenLabs narration, code-made sound effects): its 1080p picture with the 26-56 s stretch re-rendered from the same commit, scaled to 1280x720 and encoded with x264 (preset slow, CRF 28, tune film); its soundtrack copied unchanged from the creator-approved delivery file (AAC 48 kHz)."
+    },
+    {
+      "id": "crownfall-opening-titles",
+      "path": "crownfall-opening-titles.mp4",
+      "src": "video/crownfall-opening-titles.mp4",
+      "kind": "film",
+      "title": "Crownfall: Aethelgard title sequence",
+      "bytes": 1291470,
+      "sha256": "4e663041a60343a7e5325f3d02bc280312239dd0749dd599731f0cbb0c6a9db8",
+      "durationSeconds": 28.333333,
+      "durationSource": "ffprobe format.duration",
+      "width": 1280,
+      "height": 720,
+      "framesPerSecond": 24,
+      "video": "H.264 High profile, level 3.1 (avc1.64001f)",
+      "audio": "AAC-LC, 48 kHz stereo (mp4a.40.2)",
+      "container": "MP4 with faststart (moov before mdat)",
+      "source": {
+        "repository": "https://github.com/mylife-as-miles/cines-engine",
+        "branch": "crownfall-intro",
+        "path": "films/crownfall-intro",
+        "commit": "e0b131f468443781d6d2579281580f8fe3e3dd37",
+        "engine": "cines-engine (the creator's code-drawn film engine)"
+      },
+      "credits": {
+        "film": "Osita Miles",
+        "narration": "The creator's text, read by ElevenLabs' voice George (eleven_v4), recorded on the creator's account",
+        "music": "Cyning Slieht and La Felure Demure by Osita Miles (the Crownfall soundtrack tracks at audio/soundtrack/cyning-slieht.mp3 and la-felure-demure.mp3)"
+      },
+      "licence": "Creator-owned film, text and music for Crownfall. Not covered by the repository's MIT licence; typefaces are SIL OFL 1.1 as listed in the source repository.",
+      "content": "The title sequence played on later starts: the Project EON studio mark, Year 33 and the Crownfall: Aethelgard title.",
+      "transformation": "Cut from the same sources as crownfall-opening.mp4: 0-7.9 s (the studio mark, faded to black over its last 0.8 s, sound faded over 1 s) joined to 221.0 s-end (black, then Year 33 and the title, sound faded in over 0.5 s); 1280x720, x264 preset slow CRF 28 tune film, AAC-LC 160 kb/s."
+    },
+    {
+      "id": "crownfall-prologue",
+      "path": "crownfall-prologue.mp4",
+      "src": "video/crownfall-prologue.mp4",
+      "kind": "film",
+      "title": "Crownfall: Aethelgard prologue, The Name They Buried",
+      "bytes": 31593586,
+      "sha256": "4eea5e4849a9ac47d9ad4886ced021abf3ac94f768def88233d33a224217f6cd",
+      "durationSeconds": 356,
+      "durationSource": "ffprobe format.duration",
+      "width": 1280,
+      "height": 720,
+      "framesPerSecond": 24,
+      "video": "H.264 High profile, level 3.1 (avc1.64001f)",
+      "audio": "AAC-LC, 48 kHz stereo (mp4a.40.2)",
+      "container": "MP4 with faststart (moov before mdat)",
+      "source": {
+        "repository": "https://github.com/mylife-as-miles/cines-engine",
+        "branch": "crownfall-prologue",
+        "path": "films/crownfall-prologue",
+        "commit": "27c75f77b3b7efe483fdf21ac3bc8a0176ce81ec",
+        "engine": "cines-engine (the creator's code-drawn film engine)"
+      },
+      "content": "The Story mode prologue, with English subtitles in the picture: the coup of the twelfth year and the curse the Seven never knew they made, Sive's escape with the infant heir, Cael raised as a ward of Ealdholt, the ford and the Muster won through the King's Gambit, his death on the gridiron, and the Wyrdmark; it ends on CHAPTER ONE, THE PAWN WHO WOULD NOT DIE. Drawn in code; in-world lines in Old Aethel and High Drakonic from the creator's Ash & Aether Linguistic Atlas.",
+      "credits": {
+        "film": "Osita Miles",
+        "story": "The creator's story, The Name They Buried",
+        "voices": "ElevenLabs voices on the creator's account: George (narrator), Harry (Cael), Lily (the voice in the dark), Adam, Daniel, Charlie, Bill, Brian and Callum (in-world lines)",
+        "music": "Le Roi Muet, Slay the Iron Slave, Krom Shahid and La Felure Demure by Osita Miles (the Crownfall soundtrack tracks under audio/soundtrack/)",
+        "sound": "Eleven designed sounds made with Stable Audio 3.0 Small SFX (Stability AI Community License), checked with earshot"
+      },
+      "transformation": "The 1080p render of the film (tools/export.js with subtitles) scaled to 1280x720 and encoded with x264 (preset slow, CRF 28, tune film); its soundtrack (audio/prologue-mix.m4a, AAC 48 kHz) copied unchanged.",
+      "licence": "Creator-owned film, story, voices and music for Crownfall. Not covered by the repository's MIT licence; typefaces are SIL OFL 1.1 as listed in the source repository."
+    },
+    {
+      "id": "crownfall-ealdholt-opening",
+      "path": "crownfall-ealdholt-opening.mp4",
+      "src": "video/crownfall-ealdholt-opening.mp4",
+      "kind": "film",
+      "title": "House Ealdholt opening (My Legacy)",
+      "bytes": 13820923,
+      "sha256": "cabfcb4780ee7a27675122c9350d257d351e3c7b257da8c18a0d62dfa698fa9e",
+      "durationSeconds": 30,
+      "durationSource": "ffprobe format.duration",
+      "width": 1280,
+      "height": 720,
+      "framesPerSecond": 30,
+      "video": "H.264 High profile, level 3.1 (avc1.64001f)",
+      "audio": "AAC-LC, 48 kHz stereo, 160 kbit/s (mp4a.40.2): the film's soundtrack, one music cue and fourteen sound effects, no voice; -16.3 LUFS integrated, peak -2.3 dBFS",
+      "container": "MP4 with faststart (moov before mdat)",
+      "source": {
+        "repository": "https://github.com/mylife-as-miles/cines-engine",
+        "branch": "crownfall-ealdholt-opening",
+        "path": "films/crownfall-ealdholt-opening",
+        "commit": "e5e3297",
+        "engine": "Crownfall's own village renderer (main game, development build), driven frame by frame by tools/shoot.mjs; title drawn in Canvas 2D"
+      },
+      "content": "The My Legacy opening, played once before a player's first visit to the village of House Ealdholt: before dawn the village lies dark in its trees under the mountains while the sky turns from night to day; then, in full morning, the view races low through its lanes and over the pond, leaps over the treetops and dives between the long houses, climbs through the trees, swoops round the church towers and draws back until the whole village lies in its woods; it ends on the HOUSE EALDHOLT title in gold. No narration.",
+      "credits": {
+        "picture": "Shot inside the game's own village renderer: the licensed Elderbloom village model (Fab Standard License) in the game's woodland, terrain, water and sky; the model itself is not redistributed",
+        "camera": "The low run (from the fenced lane on) and the climb through the trees follow the camera moves of FIRST BLOOM by Leonxlnx (https://github.com/Leonxlnx/first-bloom); the opening, the rest of the run, the spiral round the church, the ending and the title are this film's own",
+        "title": "HOUSE EALDHOLT in the manner of the game's CROWNFALL / AETHELGARD title; Ealdholt's arms (a sprig on russet) from the Crownfall film kit; Cinzel (SIL Open Font License)",
+        "soundtrack": "Music and sound effects made for this film with Stable Audio 3.0 Small (the Music and SFX models, Stability AI Community License), run locally through Soundbox and audio.cpp; each sound checked with earshot, the cue chosen from four takes. The music leads and the sounds sit few and quiet under it; no voice. Mixed by tools/mix.py to -16 LUFS integrated, true peak under -1 dBTP"
+      },
+      "transformation": "Web encode of the film's master (1280 x 720, x264 slow, CRF 26 capped at 4.2 Mbit/s, tune film), made by tools/finish.mjs in the film's folder; committed unchanged. The picture is shot in the game at 1280 x 720, one exposure a frame, through a hook that exists only in its development build (main game/src/legacy/aethelgard/village-view.ts, ?ealdholtFilm=1), and is not graded. Its soundtrack (audio/ealdholt-opening-mix.m4a in the film's folder) was laid in afterwards with ffmpeg: the picture stream is copied unchanged (-c:v copy, the H.264 bitstream byte for byte that of the earlier silent encode) and the sound is encoded as AAC-LC at 160 kbit/s, 48 kHz, cut to the picture's 30.0 s.",
+      "licence": "Not covered by the repository's MIT licence. Picture: the game's own renderer and world, with the Elderbloom village model under the Fab Standard License; the model is not redistributed. Camera: two moves adapted from FIRST BLOOM by Leonxlnx, whose repository states no licence for its code (reuse to be confirmed with its author); nothing else of FIRST BLOOM is used. Soundtrack: generated for this film with Stable Audio 3.0 Small, whose weights are under the Stability AI Community License (free for commercial use below USD $1M annual revenue; above that an Enterprise licence is needed)."
+    }
+  ]
+}

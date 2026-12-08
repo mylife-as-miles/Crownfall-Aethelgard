@@ -1,0 +1,232 @@
+✔ Reduce Motion follows a real qualified location in one update and preserves observer offset/distance/orientation (1.411369ms)
+✔ ordinary Follow depends on elapsed time instead of submitted frame count (0.418066ms)
+✔ unknown, pending and held source selections leave the camera unchanged even when a numeric point is known (0.280406ms)
+✔ the selected resident trace identifies a matching real camera submission in the completed canvas frame (2.457129ms)
+✔ known placement, a loaded body, a different resident or an earlier frame cannot claim a current submitted figure (0.281889ms)
+✔ loading never repeatedly repaints the environment; prepared actors paint once (1.02638ms)
+✔ routine milestones and disappearing residents invalidate an otherwise unchanged actor set (0.484364ms)
+✔ first residents can prepare between completed world submissions without an unbounded loading gate (1.861839ms)
+✔ a ready body releases the world immediately and a new confirmed entry gets its own bounded opportunity (0.2334ms)
+✔ role loops and transitions from the library, with precomputed envelopes checked rather than re-measured (47.398533ms)
+✔ one clips-only library binds by node name to residents with their own heads; unused clips are ignored (19.736962ms)
+✔ presence modes ride on the per-actor cadence: animated 0, low-rate an interval, posed null, hidden not updated (11.486425ms)
+✔ morph padding grows the envelope only where the morphing vertices are (12.366661ms)
+✔ work entry and exit are one-shots that clamp on their last frame (5.393077ms)
+✔ a precomputed envelope is checked at a few times instead of re-measured, and a short one is refused (3.563872ms)
+✔ relative face morph targets are accepted and pad the qualified envelope (12.17184ms)
+✔ overlapping morph targets pad the envelope by their summed deltas (1.789272ms)
+✔ one-shot transitions play once, hold their last frame and resume from an explicit earlier time (12.378794ms)
+✔ a crossfade weights the outgoing motion down over fadeSeconds inside conservative bounds (3.347113ms)
+✔ a fade into a one-shot ends on its last frame; a change mid-fade fades from the motion fading in (3.336159ms)
+✔ reduced motion cuts a requested or running crossfade (2.85889ms)
+✔ invalid fades reject the frame and missing transitions fall back to idle (1.952294ms)
+✔ trusted envelopes are used as given: no set-up sampling, the same bounds, the same playback (48.659542ms)
+✔ a qualified work clip plays as the work motion; without one, work falls back to idle (41.185194ms)
+✔ residents remap independent bones/skeletons while sharing immutable geometry, materials, clips and intra-actor rig (23.981216ms)
+✔ inner root tracks cannot overwrite outer explicit placement; complete animated bounds include every actor/support (8.359432ms)
+✔ updates reuse envelopes without vertex bounds scans or borrowed geometry bounds mutation (6.94176ms)
+✔ missing walking/sitting remains explicit unsupported neutral fallback, never talking as work (10.104838ms)
+✔ pause preserves pose/placement; reduced motion freezes mixer and resume consumes no elapsed-clock catch-up (6.982359ms)
+✔ owned bone textures and mixer caches release once; source and foreign materials/skeleton survive (1.839368ms)
+✔ invalid/partial/duplicate frame states fail before any placement or pose mutation (2.094488ms)
+✔ unregistered, material, ambiguous and UUID track targets cannot mutate borrowed data (1.232125ms)
+✔ missing external bones, nonfinite vertices and invalid skin weights reject cleanly without source disposal (3.03015ms)
+✔ callbacks remain intact and analytic interpolation padding contains actual intermediate deformed support (2.866133ms)
+✔ empty placements create no anonymous residents and malformed clips/transforms stay unsupported (1.826939ms)
+✔ explicit clip phase follows caller distance timing independently of frame delta or placement phase (2.261038ms)
+✔ unsupported motions ignore their phase and invalid later-actor phase rejects the whole frame (2.453885ms)
+✔ animated common-parent transforms use renderer skin bind inverses in cached bounds (1.912766ms)
+✔ mixed resident cadences skip mixer work while preserving identities, transforms and pose agreement (4.801203ms)
+✔ suspension retains the latest explicit phase and omission resumes delta time from it (1.93511ms)
+✔ explicit phases received at positive cadence override pending delta exactly once (1.430353ms)
+✔ deferred motion changes retain the actually rendered envelope until evaluation (1.415064ms)
+✔ a motion changed away and back during suspension restarts its logical phase (2.023722ms)
+✔ pause and reduced motion discard their delta and phase without losing earlier cadence time (1.070105ms)
+✔ invalid later-actor cadence rejects before latent time or other actors mutate (3.37321ms)
+✔ long suspension and interval promotion preserve looping phase without a mixer catch-up burst (2.822105ms)
+✔ interval remainder avoids repeated evaluations at floating boundaries or zero-delta frames (2.050673ms)
+✔ only a cloned skinned-body submission records a drawn frame; selection and pose updates do not (2.576437ms)
+✔ one explicit neutral actor retains placement and full idle envelope; reduced motion freezes its pose (13.670807ms)
+✔ owned clone rig releases before borrowed template resources, exactly once (2.784767ms)
+✔ proof-envelope or idle-clip mismatch rejects and releases its privately owned template (11.112007ms)
+✔ source root must remain unit and complete actor envelope must lie inside original world bounds (2.129678ms)
+✔ observer pause freezes actual presenter clocks and fast time scales the existing animation frame (25.039276ms)
+✔ hidden presentation polls saved lives without inventing an arrival or loading actors, and disposal cancels polling (6.781671ms)
+✔ legacy endpoint admission remains available only for schedule projections (6.582754ms)
+✔ life diagnostics expose each real household, job and simulated event without granting physical work evidence (0.879882ms)
+✔ read-only presentation labels a coherent queue as waiting while retaining the canonical work intention (3.664355ms)
+✔ read-only patrol diagnostics keep physical phase separate from the canonical goal and simulated duty counters (3.491699ms)
+✔ a standing endpoint authorizes household work only at its validated station and orientation (0.990187ms)
+✔ a life interruption invalidates reduced-motion presentation even inside the same schedule slot (2.736607ms)
+✔ life summary caching follows immutable time and resident-fact changes and clears on teardown (4.627369ms)
+✔ diagnostic serialization caches large resident records while clock and changed intent stay current (12.682077ms)
+✔ a changed life lease invalidates reduced-motion presentation without changing the activity or schedule slot (3.082908ms)
+✔ pre-cull availability covers all100 identities while a known thatcher point stays held and life/navigation facts stay read-only (4.82072ms)
+✔ a genuinely motion-qualified row remains qualified before camera selection without claiming a loaded or drawn figure (7.774445ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ role loops and transitions from the library, with precomputed envelopes checked rather than re-measured (42.848046ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ one clips-only library binds by node name to residents with their own heads; unused clips are ignored (16.768702ms)
+✔ presence modes ride on the per-actor cadence: animated 0, low-rate an interval, posed null, hidden not updated (6.88203ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ morph padding grows the envelope only where the morphing vertices are (9.996278ms)
+✔ work entry and exit are one-shots that clamp on their last frame (4.883265ms)
+✔ a precomputed envelope is checked at a few times instead of re-measured, and a short one is refused (3.012895ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ relative face morph targets are accepted and pad the qualified envelope (13.199456ms)
+✔ overlapping morph targets pad the envelope by their summed deltas (1.858822ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ one-shot transitions play once, hold their last frame and resume from an explicit earlier time (16.946706ms)
+✔ a crossfade weights the outgoing motion down over fadeSeconds inside conservative bounds (4.636925ms)
+✔ a fade into a one-shot ends on its last frame; a change mid-fade fades from the motion fading in (2.770052ms)
+✔ reduced motion cuts a requested or running crossfade (2.135944ms)
+✔ invalid fades reject the frame and missing transitions fall back to idle (2.823876ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ trusted envelopes are used as given: no set-up sampling, the same bounds, the same playback (47.670611ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ a qualified work clip plays as the work motion; without one, work falls back to idle (19.262805ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ residents remap independent bones/skeletons while sharing immutable geometry, materials, clips and intra-actor rig (18.392812ms)
+✔ inner root tracks cannot overwrite outer explicit placement; complete animated bounds include every actor/support (3.750499ms)
+✔ updates reuse envelopes without vertex bounds scans or borrowed geometry bounds mutation (4.730986ms)
+✔ missing walking/sitting remains explicit unsupported neutral fallback, never talking as work (4.336653ms)
+✔ pause preserves pose/placement; reduced motion freezes mixer and resume consumes no elapsed-clock catch-up (3.111166ms)
+✔ owned bone textures and mixer caches release once; source and foreign materials/skeleton survive (2.442857ms)
+✔ invalid/partial/duplicate frame states fail before any placement or pose mutation (3.076611ms)
+✔ unregistered, material, ambiguous and UUID track targets cannot mutate borrowed data (1.140241ms)
+✔ missing external bones, nonfinite vertices and invalid skin weights reject cleanly without source disposal (2.21146ms)
+✔ callbacks remain intact and analytic interpolation padding contains actual intermediate deformed support (2.944979ms)
+✔ empty placements create no anonymous residents and malformed clips/transforms stay unsupported (1.739529ms)
+✔ explicit clip phase follows caller distance timing independently of frame delta or placement phase (2.107344ms)
+✔ unsupported motions ignore their phase and invalid later-actor phase rejects the whole frame (2.103875ms)
+✔ animated common-parent transforms use renderer skin bind inverses in cached bounds (1.550479ms)
+✔ mixed resident cadences skip mixer work while preserving identities, transforms and pose agreement (4.937606ms)
+✔ suspension retains the latest explicit phase and omission resumes delta time from it (1.773283ms)
+✔ explicit phases received at positive cadence override pending delta exactly once (1.757353ms)
+✔ deferred motion changes retain the actually rendered envelope until evaluation (2.096112ms)
+✔ a motion changed away and back during suspension restarts its logical phase (1.773877ms)
+✔ pause and reduced motion discard their delta and phase without losing earlier cadence time (1.422091ms)
+✔ invalid later-actor cadence rejects before latent time or other actors mutate (4.506264ms)
+✔ long suspension and interval promotion preserve looping phase without a mixer catch-up burst (2.188305ms)
+✔ interval remainder avoids repeated evaluations at floating boundaries or zero-delta frames (2.002471ms)
+✔ only a cloned skinned-body submission records a drawn frame; selection and pose updates do not (2.405827ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Native miniature culls with the real head camera after source scale, centre, pivot and zoom exactly once (4.266555ms)
+✔ Native eye frusta union and complete prop bounds are used without mutating the supplied envelope (1.734693ms)
+✔ XR eye world matrices preserve the player origin instead of being rebuilt from local eye TRS (0.918055ms)
+✔ hidden presentation polls saved lives without inventing an arrival or loading actors, and disposal cancels polling (11.678914ms)
+✔ legacy endpoint admission remains available only for schedule projections (5.179261ms)
+✔ life diagnostics expose each real household, job and simulated event without granting physical work evidence (0.722889ms)
+✔ read-only presentation labels a coherent queue as waiting while retaining the canonical work intention (3.057516ms)
+✔ read-only patrol diagnostics keep physical phase separate from the canonical goal and simulated duty counters (2.652387ms)
+✔ a standing endpoint authorizes household work only at its validated station and orientation (0.479727ms)
+✔ life summary caching follows immutable time and resident-fact changes and clears on teardown (2.197753ms)
+✔ pre-cull availability covers all100 identities while a known thatcher point stays held and life/navigation facts stay read-only (3.769038ms)
+✔ a genuinely motion-qualified row remains qualified before camera selection without claiming a loaded or drawn figure (4.53526ms)
+ℹ tests 116
+ℹ suites 0
+ℹ pass 116
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16163.899322

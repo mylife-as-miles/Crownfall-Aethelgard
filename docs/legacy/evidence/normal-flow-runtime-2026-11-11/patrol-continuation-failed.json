@@ -1,0 +1,875 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-11T20:45:20.845Z",
+  "sourceCommit": "f2b8dc1f3efdd809d75269d5805f2747a87ddba6",
+  "url": "http://127.0.0.1:4192/?ealdholt-house=1&ealdholtWorldTrace=1",
+  "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+  "browserLaunched": true,
+  "browserClosed": true,
+  "preferencesMode": "preserved-visible-Low50",
+  "quality": "low",
+  "renderScale": 50,
+  "reducedMotion": "OS reduce",
+  "sourcePins": {
+    "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "desktopSite": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "questSite": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+    "manifest": "0f2f6a6d8227011cf8af6167d916fdf7cdcdd44113faf65d78d360cc050446ee",
+    "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+    "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+    "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+  },
+  "uiActions": [
+    {
+      "label": "Settings tab",
+      "selector": "[role=\"tab\"][aria-label=\"Settings\"]",
+      "at": "2026-11-11T20:45:35.547Z"
+    },
+    {
+      "label": "Video settings",
+      "selector": ".settings-grid button[aria-label=\"Video\"]",
+      "at": "2026-11-11T20:45:35.588Z"
+    },
+    {
+      "label": "Back from Video settings",
+      "selector": ".settings-footer-button[aria-label=\"Back\"]",
+      "at": "2026-11-11T20:45:35.667Z"
+    },
+    {
+      "label": "Home tab",
+      "selector": "[role=\"tab\"][aria-label=\"Home\"]",
+      "at": "2026-11-11T20:45:35.703Z"
+    },
+    {
+      "label": "My Legacy",
+      "selector": ".home-tile[data-home-slot=\"feature\"][aria-label=\"My Legacy\"]",
+      "at": "2026-11-11T20:45:35.727Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T20:49:00.194Z"
+    },
+    {
+      "label": "Views",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"views\"]",
+      "at": "2026-11-11T20:49:49.558Z"
+    },
+    {
+      "label": "Well before acceleration",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-view=\"well\"]",
+      "at": "2026-11-11T20:49:49.656Z"
+    }
+  ],
+  "stages": [
+    {
+      "label": "launch-exact-preserved-task-profile",
+      "at": "2026-11-11T20:45:22.338Z"
+    },
+    {
+      "label": "read-only-preserved-profile-identity",
+      "at": "2026-11-11T20:45:23.333Z"
+    },
+    {
+      "label": "ordinary-menu",
+      "at": "2026-11-11T20:45:23.634Z"
+    },
+    {
+      "label": "verify-existing-visible-video-preferences",
+      "at": "2026-11-11T20:45:35.496Z"
+    },
+    {
+      "label": "normal-inherited-entry",
+      "at": "2026-11-11T20:45:35.727Z"
+    },
+    {
+      "label": "reach13-to16-through-preserved-clock",
+      "at": "2026-11-11T20:50:14.269Z"
+    },
+    {
+      "label": "preserved-offset-deferred-catchup",
+      "at": "2026-11-11T20:50:14.272Z"
+    }
+  ],
+  "attempts": [],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0xb8c010c7800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0xb8c010c4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0xb8c010c4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0xb8c010c4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "limits": "Actual Desktop software-rendered canvas submission and source movement only. Reduce Motion can hold animation cadence; no walking-cycle, unobscured-pixel,100-drawn-body or Quest hardware claim.",
+  "servedSourceBefore": {
+    "commit": "f2b8dc1f3efdd809d75269d5805f2747a87ddba6",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "4505711c5744a7ac327a7bdc03b7f4198c4a8182b0fcb10e209a948d48303463",
+        "transformedBytesSha256": "0f16fc9325804b3201464399cbdad113084e76bb9e02b53693000f7b12a273b2",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "b1b83bc623b6f971dca28040d68ecbc1fed9d448cce8d4870314538ce87a1595",
+        "transformedBytesSha256": "43de078805092886dbd9ea0c6a601b9e073356964bb95374ba7c2355d5e98c83",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "canvasHelper": {
+    "path": "/workspace/Crownfall-resident-lives/main game/scripts/actual-world-canvas-readback.mjs",
+    "sha256": "a46ddac90912e36f3f8ade14f7b1783fea8261f564ab545f3d734979e7276a0e"
+  },
+  "ownerMarkerSha256": "a2018bb3ceb64217998a8787aa5927755a6f7b2fce21c7b6c425fdaca7efc37c",
+  "stage": "preserved-offset-deferred-catchup",
+  "resumePreflight": {
+    "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "populationKeySha256": "b621e4d97089641e6e749788feb29033db480284c87d465a1958b6e1c326b1fb",
+    "populationBytes": 1080849,
+    "populationSha256": "ba1ce164ef645a2002fe040a920116a63c999c3064f495bc5bda3b25e4f2ceed",
+    "observerSha256": "b28ca150234c8d0ae64f3dec501a0dba4ba982584f85d3e4390fc1adde4d5207",
+    "offsetMilliseconds": 4647519,
+    "speed": 1,
+    "generation": 314,
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 590.3652500000001,
+        "journeyCount": 100
+      }
+    ],
+    "allStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0,
+    "blankRequests": [
+      {
+        "url": "http://127.0.0.1:4192/__crownfall_readonly_resume_preflight",
+        "navigation": true
+      }
+    ]
+  },
+  "lastState": {
+    "step": "village",
+    "busy": "false",
+    "modelReady": "true",
+    "modelProfile": "desktop",
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "populationStatus": "ready",
+    "populationError": "",
+    "registered": 100,
+    "renderFrames": 66,
+    "selectedView": "well",
+    "followId": "",
+    "reducedMotion": true,
+    "speed": "1",
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 4,
+      "minute": 55,
+      "day": 1,
+      "weather": "clear",
+      "rain": 0,
+      "wetness": 0.023889938887573944,
+      "daylight": 0,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudLayout": "density-occurrence-rg8-v3",
+      "cloudBytes": 196608,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 0,
+      "cloudOffset": [
+        0,
+        0
+      ],
+      "windStrength": 0,
+      "windDirection": [
+        0.8577133388427078,
+        0.5141282217222609
+      ],
+      "windProgramsReady": 106,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 106,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 83,
+      "activeWindReadyMaterialSlots": 83,
+      "materials": 226,
+      "materialProgramsPending": 0,
+      "surfaceWeather": "wind-only-lighting-fallback",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 23997933,
+        "entries": 63,
+        "warning": ""
+      }
+    },
+    "observation": {
+      "mode": "forward-projection",
+      "requestedMilliseconds": 9409304,
+      "completedMilliseconds": 4790375,
+      "pendingMilliseconds": 4618929,
+      "millisecondsPerWorldMinute": 4000
+    },
+    "pump": {
+      "tasks": 58,
+      "slices": 102,
+      "notifications": 63,
+      "cancellations": 0,
+      "taskPending": true,
+      "maximumSliceMilliseconds": 86.5,
+      "error": ""
+    },
+    "trace": {
+      "version": "selected-resident-submission-v1",
+      "residentId": null,
+      "body": null,
+      "reason": null,
+      "sourcePosition": null,
+      "bodyReady": false,
+      "rendererFrame": 384,
+      "canvasFrame": 66,
+      "availabilityFrame": null,
+      "submittedResidentId": null,
+      "submittedFrame": null,
+      "submissionCamera": null
+    },
+    "gpu": {
+      "pending": true,
+      "submitted": 66,
+      "completed": 65,
+      "deferred": 14,
+      "failures": 0,
+      "preparationPolls": 14
+    },
+    "webgl": [],
+    "candidates": [
+      {
+        "id": "ealdholt-spearman-husband",
+        "presentation": {
+          "activity": "Asleep at home.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1053.4957028540327,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-garrison-spearman",
+        "presentation": {
+          "activity": "Asleep at home.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 934.4050915825956,
+          "sourcePlacePresentable": false
+        }
+      }
+    ],
+    "watch": [],
+    "preparation": "ready"
+  },
+  "preferencesVerifiedWithoutChanging": true,
+  "normalEntryStep": "village",
+  "resumedExistingInheritedWorld": true,
+  "sourceIdentity": {
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "modelProfile": "desktop"
+  },
+  "normalSpeedRestored": true,
+  "catchup": {
+    "before": {
+      "requested": 8799586,
+      "completed": 4118375,
+      "pending": 4681211,
+      "pace": 4000,
+      "absoluteMinute": 1569.59375
+    },
+    "samples": [
+      {
+        "at": 1794430236988,
+        "elapsedMilliseconds": 11847,
+        "requested": 8811270,
+        "completed": 4126375,
+        "pending": 4684895,
+        "pace": 4000,
+        "absoluteMinute": 1571.59375,
+        "measuredCompletedPerRealMillisecond": 0.6752764412931543,
+        "pump": {
+          "tasks": 11,
+          "slices": 19,
+          "notifications": 10,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 14.800000004470348,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430260032,
+        "elapsedMilliseconds": 34891,
+        "requested": 8834152,
+        "completed": 4150375,
+        "pending": 4683777,
+        "pace": 4000,
+        "absoluteMinute": 1577.59375,
+        "measuredCompletedPerRealMillisecond": 0.9171419563784357,
+        "pump": {
+          "tasks": 12,
+          "slices": 22,
+          "notifications": 12,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430283022,
+        "elapsedMilliseconds": 57881,
+        "requested": 8857430,
+        "completed": 4190375,
+        "pending": 4667055,
+        "pace": 4000,
+        "absoluteMinute": 1587.59375,
+        "measuredCompletedPerRealMillisecond": 1.2439315146593874,
+        "pump": {
+          "tasks": 15,
+          "slices": 27,
+          "notifications": 15,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430305111,
+        "elapsedMilliseconds": 79970,
+        "requested": 8879543,
+        "completed": 4214375,
+        "pending": 4665168,
+        "pace": 4000,
+        "absoluteMinute": 1593.59375,
+        "measuredCompletedPerRealMillisecond": 1.200450168813305,
+        "pump": {
+          "tasks": 17,
+          "slices": 30,
+          "notifications": 17,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430327684,
+        "elapsedMilliseconds": 102543,
+        "requested": 8902137,
+        "completed": 4238375,
+        "pending": 4663762,
+        "pace": 4000,
+        "absoluteMinute": 1599.59375,
+        "measuredCompletedPerRealMillisecond": 1.170240777039876,
+        "pump": {
+          "tasks": 19,
+          "slices": 33,
+          "notifications": 19,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430350259,
+        "elapsedMilliseconds": 125118,
+        "requested": 8924657,
+        "completed": 4254375,
+        "pending": 4670282,
+        "pace": 4000,
+        "absoluteMinute": 1603.59375,
+        "measuredCompletedPerRealMillisecond": 1.0869738966415703,
+        "pump": {
+          "tasks": 20,
+          "slices": 35,
+          "notifications": 21,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430372590,
+        "elapsedMilliseconds": 147449,
+        "requested": 8947038,
+        "completed": 4278375,
+        "pending": 4668663,
+        "pace": 4000,
+        "absoluteMinute": 1609.59375,
+        "measuredCompletedPerRealMillisecond": 1.0851209570766842,
+        "pump": {
+          "tasks": 22,
+          "slices": 38,
+          "notifications": 23,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430395300,
+        "elapsedMilliseconds": 170159,
+        "requested": 8969715,
+        "completed": 4310375,
+        "pending": 4659340,
+        "pace": 4000,
+        "absoluteMinute": 1617.59375,
+        "measuredCompletedPerRealMillisecond": 1.128356419584036,
+        "pump": {
+          "tasks": 24,
+          "slices": 42,
+          "notifications": 25,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430418289,
+        "elapsedMilliseconds": 193148,
+        "requested": 8992700,
+        "completed": 4342375,
+        "pending": 4650325,
+        "pace": 4000,
+        "absoluteMinute": 1625.59375,
+        "measuredCompletedPerRealMillisecond": 1.1597324331600638,
+        "pump": {
+          "tasks": 26,
+          "slices": 46,
+          "notifications": 27,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430442182,
+        "elapsedMilliseconds": 217041,
+        "requested": 9016615,
+        "completed": 4366375,
+        "pending": 4650240,
+        "pace": 4000,
+        "absoluteMinute": 1631.59375,
+        "measuredCompletedPerRealMillisecond": 1.142641252113656,
+        "pump": {
+          "tasks": 28,
+          "slices": 49,
+          "notifications": 29,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430466273,
+        "elapsedMilliseconds": 241132,
+        "requested": 9028254,
+        "completed": 4382375,
+        "pending": 4645879,
+        "pace": 4000,
+        "absoluteMinute": 1635.59375,
+        "measuredCompletedPerRealMillisecond": 1.0948360234228556,
+        "pump": {
+          "tasks": 29,
+          "slices": 51,
+          "notifications": 30,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430489126,
+        "elapsedMilliseconds": 263985,
+        "requested": 9063534,
+        "completed": 4414375,
+        "pending": 4649159,
+        "pace": 4000,
+        "absoluteMinute": 1643.59375,
+        "measuredCompletedPerRealMillisecond": 1.1212758300661023,
+        "pump": {
+          "tasks": 31,
+          "slices": 55,
+          "notifications": 33,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430511794,
+        "elapsedMilliseconds": 286653,
+        "requested": 9086245,
+        "completed": 4446375,
+        "pending": 4639870,
+        "pace": 4000,
+        "absoluteMinute": 1651.59375,
+        "measuredCompletedPerRealMillisecond": 1.1442405975168584,
+        "pump": {
+          "tasks": 34,
+          "slices": 59,
+          "notifications": 35,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430536358,
+        "elapsedMilliseconds": 311217,
+        "requested": 9110657,
+        "completed": 4462375,
+        "pending": 4648282,
+        "pace": 4000,
+        "absoluteMinute": 1655.59375,
+        "measuredCompletedPerRealMillisecond": 1.1053380760048455,
+        "pump": {
+          "tasks": 35,
+          "slices": 61,
+          "notifications": 37,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430559597,
+        "elapsedMilliseconds": 334456,
+        "requested": 9134015,
+        "completed": 4502375,
+        "pending": 4631640,
+        "pace": 4000,
+        "absoluteMinute": 1665.59375,
+        "measuredCompletedPerRealMillisecond": 1.148133087760423,
+        "pump": {
+          "tasks": 38,
+          "slices": 66,
+          "notifications": 39,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430586161,
+        "elapsedMilliseconds": 361020,
+        "requested": 9160584,
+        "completed": 4526375,
+        "pending": 4634209,
+        "pace": 4000,
+        "absoluteMinute": 1671.59375,
+        "measuredCompletedPerRealMillisecond": 1.1301312946651154,
+        "pump": {
+          "tasks": 39,
+          "slices": 69,
+          "notifications": 41,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430608129,
+        "elapsedMilliseconds": 382988,
+        "requested": 9182548,
+        "completed": 4542375,
+        "pending": 4640173,
+        "pace": 4000,
+        "absoluteMinute": 1675.59375,
+        "measuredCompletedPerRealMillisecond": 1.1070842950692972,
+        "pump": {
+          "tasks": 40,
+          "slices": 71,
+          "notifications": 43,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430630639,
+        "elapsedMilliseconds": 405498,
+        "requested": 9205084,
+        "completed": 4574375,
+        "pending": 4630709,
+        "pace": 4000,
+        "absoluteMinute": 1683.59375,
+        "measuredCompletedPerRealMillisecond": 1.124543154343548,
+        "pump": {
+          "tasks": 43,
+          "slices": 75,
+          "notifications": 45,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430652470,
+        "elapsedMilliseconds": 427329,
+        "requested": 9226895,
+        "completed": 4606375,
+        "pending": 4620520,
+        "pace": 4000,
+        "absoluteMinute": 1691.59375,
+        "measuredCompletedPerRealMillisecond": 1.1419772587397532,
+        "pump": {
+          "tasks": 45,
+          "slices": 79,
+          "notifications": 47,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430675271,
+        "elapsedMilliseconds": 450130,
+        "requested": 9249693,
+        "completed": 4630375,
+        "pending": 4619318,
+        "pace": 4000,
+        "absoluteMinute": 1697.59375,
+        "measuredCompletedPerRealMillisecond": 1.1374491813476106,
+        "pump": {
+          "tasks": 46,
+          "slices": 82,
+          "notifications": 49,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430697119,
+        "elapsedMilliseconds": 471978,
+        "requested": 9271537,
+        "completed": 4654375,
+        "pending": 4617162,
+        "pace": 4000,
+        "absoluteMinute": 1703.59375,
+        "measuredCompletedPerRealMillisecond": 1.1356461529986568,
+        "pump": {
+          "tasks": 48,
+          "slices": 85,
+          "notifications": 51,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430720643,
+        "elapsedMilliseconds": 495502,
+        "requested": 9295020,
+        "completed": 4678375,
+        "pending": 4616645,
+        "pace": 4000,
+        "absoluteMinute": 1709.59375,
+        "measuredCompletedPerRealMillisecond": 1.1301669821716158,
+        "pump": {
+          "tasks": 50,
+          "slices": 88,
+          "notifications": 53,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430742794,
+        "elapsedMilliseconds": 517653,
+        "requested": 9317238,
+        "completed": 4702375,
+        "pending": 4614863,
+        "pace": 4000,
+        "absoluteMinute": 1715.59375,
+        "measuredCompletedPerRealMillisecond": 1.128168869880016,
+        "pump": {
+          "tasks": 52,
+          "slices": 91,
+          "notifications": 55,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430764762,
+        "elapsedMilliseconds": 539621,
+        "requested": 9339156,
+        "completed": 4718375,
+        "pending": 4620781,
+        "pace": 4000,
+        "absoluteMinute": 1719.59375,
+        "measuredCompletedPerRealMillisecond": 1.1118914942153846,
+        "pump": {
+          "tasks": 53,
+          "slices": 93,
+          "notifications": 57,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430786875,
+        "elapsedMilliseconds": 561734,
+        "requested": 9361319,
+        "completed": 4742375,
+        "pending": 4618944,
+        "pace": 4000,
+        "absoluteMinute": 1725.59375,
+        "measuredCompletedPerRealMillisecond": 1.1108460588107538,
+        "pump": {
+          "tasks": 55,
+          "slices": 96,
+          "notifications": 59,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430812475,
+        "elapsedMilliseconds": 587334,
+        "requested": 9386898,
+        "completed": 4766375,
+        "pending": 4620523,
+        "pace": 4000,
+        "absoluteMinute": 1731.59375,
+        "measuredCompletedPerRealMillisecond": 1.103290461645333,
+        "pump": {
+          "tasks": 57,
+          "slices": 99,
+          "notifications": 61,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794430834886,
+        "elapsedMilliseconds": 609745,
+        "requested": 9409304,
+        "completed": 4790375,
+        "pending": 4618929,
+        "pace": 4000,
+        "absoluteMinute": 1737.59375,
+        "measuredCompletedPerRealMillisecond": 1.1021000582210596,
+        "pump": {
+          "tasks": 58,
+          "slices": 102,
+          "notifications": 63,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 86.5,
+          "error": ""
+        }
+      }
+    ]
+  },
+  "failure": "Error: existing forecast backlog drained by reviewed CPU tasks exceeded its bounded wait.",
+  "stack": "Error: existing forecast backlog drained by reviewed CPU tasks exceeded its bounded wait.\n    at until (file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-01/capture-resume-paired-patrol-spearman-v2.mjs:181:11)\n    at async waitForCatchup (file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-01/capture-resume-paired-patrol-spearman-v2.mjs:260:5)\n    at async reachPatrolWindow (file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-01/capture-resume-paired-patrol-spearman-v2.mjs:272:5)\n    at async main (file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-01/capture-resume-paired-patrol-spearman-v2.mjs:366:57)\n    at async file:///workspace/private-assets/crownfall/patrol-continuation-capture-helper-2026-11-11-01/capture-resume-paired-patrol-spearman-v2.mjs:418:79",
+  "servedSourceAtClose": {
+    "commit": "f2b8dc1f3efdd809d75269d5805f2747a87ddba6",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "4505711c5744a7ac327a7bdc03b7f4198c4a8182b0fcb10e209a948d48303463",
+        "transformedBytesSha256": "0f16fc9325804b3201464399cbdad113084e76bb9e02b53693000f7b12a273b2",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "b1b83bc623b6f971dca28040d68ecbc1fed9d448cce8d4870314538ce87a1595",
+        "transformedBytesSha256": "43de078805092886dbd9ea0c6a601b9e073356964bb95374ba7c2355d5e98c83",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "finishedAt": "2026-11-11T21:00:36.248Z"
+}

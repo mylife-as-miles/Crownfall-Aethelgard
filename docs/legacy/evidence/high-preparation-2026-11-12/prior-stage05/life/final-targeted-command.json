@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "1ee59c536ce16db3f187996ca5fe1176452115a8ee875ff10ade1a94c3137c78",
+  "commands": [
+    {
+      "command": [
+        "nice",
+        "-n",
+        "19",
+        "node",
+        "main-game-vr/node_modules/tsx/dist/cli.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "shared/legacy/aethelgard/characters/village-household-routines.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "19",
+        "node",
+        "main-game-vr/node_modules/tsx/dist/cli.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=all100 retain|rain interrupts|weather blocking|authored family|shared simulated|explicit unavailable|strict restores",
+        "shared/legacy/aethelgard/characters/village-life.test.ts"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "elapsedSeconds": 1.767,
+  "logSha256": "01c0d4ae186bf15f6ec1c2db82307f59dd39fdc1789606ee884b8dd52fa526a6",
+  "testCount": 13,
+  "scope": "6new including both actual private source profiles;7 selected existing life cases. No full suite/typecheck/build/browser/model parse."
+}

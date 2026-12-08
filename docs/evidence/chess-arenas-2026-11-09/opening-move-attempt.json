@@ -1,0 +1,49 @@
+{
+  "passed": false,
+  "source": "471ab1f plus uncommitted village-only changes",
+  "screenshots": [
+    {
+      "setting": "scene-01",
+      "file": "eclipse.png",
+      "legalPlies": 1
+    }
+  ],
+  "errors": [],
+  "assets": [
+    {
+      "path": "/gameport/scene-01/arena.exr",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-01/arena.glb",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-01/environment.glb",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-01/environment.exr",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/arena.glb",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/arena.exr",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/environment.glb",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/environment.exr",
+      "status": 200
+    }
+  ],
+  "browserClosed": true,
+  "scope": "Real Desktop match renderer and original gameport-2026-11-03 assets; menu hero disabled via existing model=none flag. Software rendering; no FPS or physical Quest claim.",
+  "failure": "locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.match-experience[data-match-plies=\"1\"][data-match-busy=\"false\"]') to be visible\u001b[22m\n\n    at /workspace/private-assets/crownfall/capture-current-chess-arenas.mjs:21:90"
+}

@@ -1,0 +1,545 @@
+Ealdholt residents, integration patch 5 of 5: work entry/exit, face-only morph padding, offline envelopes
+=========================================================================================================
+
+Proposed by the Claude character workflow, round 2 motion fixer (7 November 2026). NOT APPLIED.
+Base: commit 502057e plus patches 1 to 4. Read characters-README.md first.
+
+On a clean checkout of 502057e, with PATCHES set to this folder, check and apply them in order
+(each applies on top of the ones before it):
+
+    for p in 01-actor-morph-support 02-actor-work-motion 03-test-globs 04-actor-transitions 05-actor-work-transitions-envelopes; do
+      git apply --check "$PATCHES/characters-$p.patch" && git apply "$PATCHES/characters-$p.patch" || break
+    done
+
+What it changes (Desktop and Quest twins identically):
+  * EaldholtResidentMotion gains two one-shots, 'workEnter' (from the idle, or the elder's seated
+    rest, into the work loop's first frame) and 'workExit' (from the work loop's first frame back),
+    with matching optional clips (art.actorMotions.extra.workEnter / workExit). They behave like
+    patch 4's one-shots: timeline from 0, clamped on the last frame, no events.
+  * Morph padding (round 2 critic finding 30): patch 1 padded the whole final envelope by the
+    largest summed morph delta of any vertex (up to 18.8 cm on the LOD0 heads), so the body's box
+    grew on every side, feet included. Now each vertex's pad is the sum of its 16 largest deltas
+    (the shared face contract drives at most 14 channels at once: two blinks, a brow raise, up to
+    eight expression channels and three overlapping visemes), the skinned meshes keep the subset of
+    vertices a morph can move, and every envelope sample pads only those, at their skinned
+    position. Unskinned meshes keep a static pad. Support radii (the travel bound between samples
+    and the crossfade reach box) include each vertex's pad.
+  * Offline envelopes (round 2 critic finding 19): createEaldholtResidentActors accepts
+    `envelopes` (per motion, the manifest's `envelopes[level][clip]` box in the model frame, measured
+    by the asset pipeline at every frame with its own between-frame margin and the same face pad).
+    A supplied envelope is checked at 9 evenly spaced times (the sampled bounds must lie inside it
+    within 1 mm, or setup throws) and then used as the clip's bounds; without one, the owner measures
+    every key and midpoint as before. Measured setup on the published files is in the README.
+  * adds resident-actors-envelopes.test.ts to each app (body not padded by face morphs; work
+    entry/exit clamp; envelopes checked, used, refused when short or malformed).
+
+Verified on 7 November 2026 against a clean export of commit 502057e: the loop above applies
+patches 1 to 5, and Codex's resident-actors tests plus the new tests pass in both apps (34/34 each,
+run with tsx); both twins typecheck (tsc --strict, ES2022, DOM). Not run inside the apps' own builds.
+
+diff --git a/main game/src/legacy/aethelgard/resident-actors-envelopes.test.ts b/main game/src/legacy/aethelgard/resident-actors-envelopes.test.ts
+new file mode 100644
+index 0000000..bf5bdf5
+--- /dev/null
++++ b/main game/src/legacy/aethelgard/resident-actors-envelopes.test.ts	
+@@ -0,0 +1,62 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, QuaternionKeyframeTrack, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, VectorKeyframeTrack } from 'three';
++import { createEaldholtResidentActors, type EaldholtResidentFrame, type EaldholtResidentMotion } from './resident-actors';
++
++// A body vertex low down and a face vertex high up that a relative morph target moves 0.2 m forward.
++function template() {
++  const scene = new Group(), root = new Bone(); root.name = 'root'; scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.2, 0, 0, .2, 0, 0, 0, 1.7, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute(new Array(12).fill(0), 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  g.morphAttributes.position = [new Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, .2], 3)];
++  g.morphTargetsRelative = true;
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Body';
++  mesh.morphTargetInfluences = [0]; mesh.morphTargetDictionary = { jawOpen: 0 };
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root]), new Matrix4());
++  const still = (name: string, d = 1) => new AnimationClip(name, d, [new VectorKeyframeTrack('root.position', [0, d], [0, 0, 0, 0, 0, 0])]);
++  const turn = (name: string) => new AnimationClip(name, 1, [new QuaternionKeyframeTrack('root.quaternion', [0, 1], [0, 0, 0, 1, Math.sin(.3), 0, 0, Math.cos(.3)])]);
++  const clips = { idle: still('idle'), work: still('work_hammer', 2), workEnter: turn('work_enter'), workExit: still('work_exit', .8) };
++  return { scene, animations: Object.values(clips), clips };
++}
++const frame = (motion: EaldholtResidentMotion, extra: Record<string, unknown> = {}): EaldholtResidentFrame =>
++  ({ clockSeconds: 0, paused: false, reducedMotion: false, residents: [{ residentId: 'a', motion, ...extra }] });
++
++test('morph padding grows the envelope only where the morphing vertices are', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors(t, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.clips.idle } });
++  const b = actors.actors[0].bounds;
++  assert.ok(b.max.z >= .2 - 1e-6, `the face vertex's 0.2 m morph is covered (max z ${b.max.z})`);
++  // the uniform pad of patch 1 also pushed the feet 0.2 m below the ground and 0.2 m out to each side
++  assert.ok(b.min.y > -.05 && b.max.x < .25 && b.min.x > -.25, `the body is not padded (min y ${b.min.y}, x ${b.min.x}..${b.max.x})`);
++  actors.dispose();
++});
++
++test('work entry and exit are one-shots that clamp on their last frame', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors(t, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: t.clips });
++  actors.update(0, frame('workEnter'));
++  actors.update(.6, frame('workEnter')); actors.update(.6, frame('workEnter'));
++  const root = actors.actors[0].model.getObjectByName('root')!;
++  assert.ok(Math.abs(root.quaternion.x - Math.sin(.3)) < 1e-6, 'held on the last frame, not wrapped to the first');
++  assert.equal(actors.actors[0].activeMotion, 'workEnter');
++  actors.update(.1, frame('work', { animationTimeSeconds: 0 })); assert.equal(actors.actors[0].activeMotion, 'work');
++  actors.update(.1, frame('workExit')); assert.equal(actors.actors[0].status, 'ready');
++  actors.dispose();
++});
++
++test('a precomputed envelope is checked at a few times instead of re-measured, and a short one is refused', () => {
++  const t = template();
++  const envelopes = { idle: { min: [-.3, -.01, -.25] as [number, number, number], max: [.3, 1.95, .3] as [number, number, number] } };
++  const actors = createEaldholtResidentActors(t, [{ residentId: 'a', position: [1, 0, 0], yawRadians: 0 }], { clips: { idle: t.clips.idle }, envelopes });
++  assert.equal(actors.metrics.envelopeSamples, 9);
++  assert.ok(Math.abs(actors.actors[0].bounds.min.x - .7) < 1e-9 && Math.abs(actors.actors[0].bounds.max.y - 1.95) < 1e-9, 'the given envelope is the bounds');
++  actors.dispose();
++  const short = { idle: { min: [-.3, -.01, -.25] as [number, number, number], max: [.3, 1.95, .1] as [number, number, number] } };
++  assert.throws(() => createEaldholtResidentActors(t, [], { clips: { idle: t.clips.idle }, envelopes: short }), /does not contain/);
++  const broken = { idle: { min: [0, 0, 0] as [number, number, number], max: [0, 1, 1] as [number, number, number] } };
++  assert.throws(() => createEaldholtResidentActors(t, [], { clips: { idle: t.clips.idle }, envelopes: broken }), /finite box/);
++});
+diff --git a/main game/src/legacy/aethelgard/resident-actors.ts b/main game/src/legacy/aethelgard/resident-actors.ts
+index 9098c3f..c79103c 100644
+--- a/main game/src/legacy/aethelgard/resident-actors.ts	
++++ b/main game/src/legacy/aethelgard/resident-actors.ts	
+@@ -3,9 +3,12 @@ import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, Lo
+   type AnimationAction, type AnimationClip, type Object3D } from 'three';
+ 
+ /** Loops: idle, talk, walk, sit, work. One-shot transitions play once and hold their last frame: start (idle into
+- * walk), stop (walk into idle), sitDown (idle into sit), standUp (sit into idle). The caller sequences them: it knows
+- * each clip's duration and selects the next motion when its own clock reaches it; the owner emits no events. */
+-export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work' | 'start' | 'stop' | 'sitDown' | 'standUp';
++ * walk), stop (walk into idle), sitDown (idle into sit), standUp (sit into idle), workEnter (idle or sit into work)
++ * and workExit (work back out). The caller sequences them: it knows each clip's duration and selects the next motion
++ * when its own clock reaches it; the owner emits no events. */
++export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work' | 'start' | 'stop' | 'sitDown' | 'standUp' | 'workEnter' | 'workExit';
++/** A motion's animated envelope measured offline (the asset pipeline's manifest), in the resident's model frame. */
++export interface EaldholtResidentEnvelope { readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number] }
+ export interface EaldholtResidentTemplate { readonly scene: Object3D; readonly animations: readonly AnimationClip[] }
+ export interface EaldholtResidentPlacement {
+   readonly residentId: string; readonly position: readonly [number, number, number]; readonly yawRadians: number;
+@@ -59,8 +62,13 @@ type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; sampl
+   /** Largest translation length and scale each node reaches in this clip (rest included). */
+   translation: number[]; scale: number[] };
+ type SelectedClip = Omit<QualifiedClip, 'bounds' | 'samples' | 'padding' | 'translation' | 'scale'>;
+-const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work', 'start', 'stop', 'sitDown', 'standUp'];
+-const oneShots: ReadonlySet<EaldholtResidentMotion> = new Set<EaldholtResidentMotion>(['start', 'stop', 'sitDown', 'standUp']);
++const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work', 'start', 'stop', 'sitDown', 'standUp', 'workEnter', 'workExit'];
++const oneShots: ReadonlySet<EaldholtResidentMotion> = new Set<EaldholtResidentMotion>(['start', 'stop', 'sitDown', 'standUp', 'workEnter', 'workExit']);
++/** Times at which a precomputed envelope is checked against the clip (evenly spaced, both ends included). */
++const ENVELOPE_CHECKS = 9;
++/** Most morph channels the shared face contract (evaluateFacePose) drives at once: two blinks, a brow raise, up to
++ * eight expression channels and up to three overlapping visemes, plus a margin. */
++const MAX_ACTIVE_MORPHS = 16;
+ const finite3 = (p: readonly number[]) => p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+ function finiteBounds(box: Box3): boolean { return !box.isEmpty() && finite3(box.min.toArray()) && finite3(box.max.toArray()); }
+ 
+@@ -128,26 +136,45 @@ function qualifyTracks(template: EaldholtResidentTemplate, clip: AnimationClip,
+ }
+ 
+ type Support = { end: number; radius: number };
+-function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number; morphPad: number } {
+-  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), point = new Vector3(); let vertices = 0, maxMorphPad = 0;
++/** Vertices that morph targets can move, with each one's largest possible displacement (the sum of its deltas). */
++type MorphSubset = { indices: Uint32Array; pad: Float32Array };
++function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number; morphPad: number;
++  morphSubsets: Map<Mesh, MorphSubset> } {
++  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), morphSubsets = new Map<Mesh, MorphSubset>(), point = new Vector3();
++  let vertices = 0, maxMorphPad = 0;
+   for (const mesh of clone.meshes) {
+     if ('isInstancedMesh' in mesh || 'isBatchedMesh' in mesh) throw Error('Resident template requires ordinary meshes.');
+     // Relative morph targets (face blendshapes) are allowed. Each vertex's support is padded by the sum of its
+-    // deltas over all targets, which bounds any combination of influences within 0..1 (several targets can move
+-    // the same vertex at once); static bounds and the final envelope take the largest such sum.
++    // largest deltas (MAX_ACTIVE_MORPHS of them), which bounds any mix of that many targets with influences within
++    // 0..1. Unskinned static bounds take the largest such sum; skinned meshes keep the moving vertices and their
++    // sums, and each envelope sample pads only those, where they are (patch 1's uniform pad of the sum over all 44
++    // targets grew the whole-body box on every side by up to 19 cm).
+     const morphs = mesh.geometry.morphAttributes.position ?? [];
+     if (morphs.length && (!mesh.geometry.morphTargetsRelative || (mesh.morphTargetInfluences?.length ?? 0) !== morphs.length)) throw Error('Resident morph targets must be relative and complete.');
+     const position = mesh.geometry.getAttribute('position');
+     const vertexPad = morphs.length && position ? new Float64Array(position.count) : null;
+     let morphPad = 0;
++    const lengths: Float64Array[] = [];
+     for (const target of morphs) {
+       if (target.itemSize !== 3 || !vertexPad || target.count !== vertexPad.length) throw Error('Resident morph targets need one XYZ delta per vertex.');
++      const l = new Float64Array(target.count);
+       for (let i = 0; i < target.count; i++) {
+         point.fromBufferAttribute(target, i); if (!finite3(point.toArray())) throw Error('Resident morph target contains a nonfinite delta.');
+-        vertexPad[i] += point.length();
++        l[i] = point.length();
+       }
++      lengths.push(l);
++    }
++    // the face contract drives at most MAX_ACTIVE_MORPHS channels at once: a vertex moves at most the sum of its
++    // largest deltas (with every target counted when there are fewer)
++    if (vertexPad) for (let i = 0; i < vertexPad.length; i++) {
++      const own = lengths.map(l => l[i]).sort((a, b) => b - a);
++      for (let k = 0; k < Math.min(MAX_ACTIVE_MORPHS, own.length); k++) vertexPad[i] += own[k];
++    }
++    if (vertexPad) {
++      const moving: number[] = [];
++      for (let i = 0; i < vertexPad.length; i++) { morphPad = Math.max(morphPad, vertexPad[i]); if (vertexPad[i] > 0) moving.push(i); }
++      morphSubsets.set(mesh, { indices: Uint32Array.from(moving), pad: Float32Array.from(moving.map(i => vertexPad[i])) });
+     }
+-    if (vertexPad) for (let i = 0; i < vertexPad.length; i++) morphPad = Math.max(morphPad, vertexPad[i]);
+     maxMorphPad = Math.max(maxMorphPad, morphPad);
+     if (!position || position.itemSize !== 3 || !position.count) throw Error('Resident meshes need finite XYZ geometry.');
+     vertices += position.count; const box = new Box3();
+@@ -172,14 +199,15 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+     } else { box.expandByScalar(morphPad); staticBounds.set(mesh, box); support.push({ end: clone.nodes.indexOf(mesh), radius: Math.hypot(Math.max(Math.abs(box.min.x), Math.abs(box.max.x)), Math.max(Math.abs(box.min.y), Math.abs(box.max.y)), Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) }); }
+   }
+   if (!vertices || !support.length || support.some(s => s.end < 0)) throw Error('Resident template has no complete geometry support.');
+-  return { support, staticBounds, vertices, morphPad: maxMorphPad };
++  return { support, staticBounds, vertices, morphPad: maxMorphPad, morphSubsets };
+ }
+ 
+ /** Sample every key and interval midpoint. An analytic TRS travel bound pads
+  * the union for unsampled times; it does not assume extrema fall on keys.
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+-  support: Support[], staticBounds: Map<Mesh, Box3>, morphPad = 0): QualifiedClip {
++  support: Support[], staticBounds: Map<Mesh, Box3>, morphSubsets: Map<Mesh, MorphSubset> = new Map(),
++  precomputed: Box3 | null = null): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+   for (const node of nodes) if (!node.matrixAutoUpdate || !finite3(node.position.toArray()) || !finite3(node.scale.toArray()) || Math.min(node.scale.x, node.scale.y, node.scale.z) <= 0 || Math.abs(node.quaternion.lengthSq() - 1) > 1e-4) throw Error('Resident envelope requires finite positive-scale TRS nodes.');
+@@ -193,7 +221,10 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+     }
+   }
+   const keys = [...keyTimes].sort((a, b) => a - b), times: number[] = [];
+-  for (let i = 0; i < keys.length; i++) { if (i) times.push((keys[i - 1] + keys[i]) * .5); times.push(keys[i]); }
++  // A precomputed envelope (measured offline at every frame with its own between-frame margin) is checked at a few
++  // evenly spaced times instead of being re-measured at every key and midpoint (multi-second setups on LOD0 files).
++  if (precomputed) for (let i = 0; i < ENVELOPE_CHECKS; i++) times.push(clip.duration * i / (ENVELOPE_CHECKS - 1));
++  else for (let i = 0; i < keys.length; i++) { if (i) times.push((keys[i - 1] + keys[i]) * .5); times.push(keys[i]); }
+   if (times.length > 8193) throw Error('Resident clip exceeds the bounded envelope sampling budget.');
+   const prefix = nodes.map(() => 1);
+   for (let i = 0; i < nodes.length; i++) if (parents[i] >= 0) prefix[i] = prefix[parents[i]] * scale[parents[i]];
+@@ -207,7 +238,7 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+   });
+   const mixer = new AnimationMixer(clone.model), action = mixer.clipAction(clip), bounds = new Box3(), box = new Box3();
+   const previous = new Float64Array(nodes.length * 10), current = new Float64Array(previous.length), angular = new Float64Array(nodes.length), linear = new Float64Array(nodes.length), scaling = new Float64Array(nodes.length);
+-  const a = new Quaternion(), b = new Quaternion(); let padding = 0;
++  const a = new Quaternion(), b = new Quaternion(), point = new Vector3(); let padding = 0;
+   action.setLoop(LoopRepeat, Infinity).play();
+   try {
+     for (let sample = 0; sample < times.length; sample++) {
+@@ -226,12 +257,22 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+       if (sample) for (const chain of chains) { let travel = 0; for (const c of chain) travel += c.rotation * angular[c.node] + c.translation * linear[c.node] + c.scale * scaling[c.node]; padding = Math.max(padding, travel); }
+       previous.set(current);
+       for (const mesh of clone.meshes) {
+-        if (mesh instanceof SkinnedMesh) { mesh.computeBoundingBox(); box.copy(mesh.boundingBox!); }
+-        else box.copy(staticBounds.get(mesh)!);
++        if (mesh instanceof SkinnedMesh) {
++          mesh.computeBoundingBox(); box.copy(mesh.boundingBox!);
++          // morphing vertices (the face) can move by their summed deltas: pad only those, where they are this sample
++          const subset = morphSubsets.get(mesh);
++          if (subset) for (let k = 0; k < subset.indices.length; k++) {
++            mesh.getVertexPosition(subset.indices[k], point); const r = subset.pad[k];
++            box.min.set(Math.min(box.min.x, point.x - r), Math.min(box.min.y, point.y - r), Math.min(box.min.z, point.z - r));
++            box.max.set(Math.max(box.max.x, point.x + r), Math.max(box.max.y, point.y + r), Math.max(box.max.z, point.z + r));
++          }
++        } else box.copy(staticBounds.get(mesh)!);
+         box.applyMatrix4(mesh.matrixWorld); if (!finiteBounds(box)) throw Error('Resident animated geometry has nonfinite bounds.'); bounds.union(box);
+       }
++      if (precomputed && !precomputed.containsBox(bounds.clone().expandByScalar(-1e-3))) throw Error('Resident precomputed envelope does not contain the clip.');
+     }
+-    bounds.expandByScalar(padding + morphPad + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
++    if (precomputed) return { ...qualified, bounds: precomputed.clone(), samples: times.length, padding: 0, translation, scale };
++    bounds.expandByScalar(padding + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
+     return { ...qualified, bounds, samples: times.length, padding, translation, scale };
+   } finally { mixer.stopAllAction(); mixer.uncacheRoot(clone.model); }
+ }
+@@ -248,6 +289,8 @@ export interface EaldholtResidentClips {
+   readonly work?: AnimationClip;
+   /** One-shot transitions, each authored to begin and end on the poses of the loops it joins. */
+   readonly start?: AnimationClip; readonly stop?: AnimationClip; readonly sitDown?: AnimationClip; readonly standUp?: AnimationClip;
++  /** One-shot work entry and exit: from the idle (or the seated rest) into the work loop's first frame and back. */
++  readonly workEnter?: AnimationClip; readonly workExit?: AnimationClip;
+ }
+ 
+ /** NPC-only renderer owner. Authored appearance, identity, places and activities
+@@ -255,7 +298,9 @@ export interface EaldholtResidentClips {
+  * Setup scans are shared across actors. Skinned meshes deliberately disable
+  * per-mesh culling; the owner exposes the full qualified animation envelope. */
+ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+-  placements: readonly EaldholtResidentPlacement[], options: { readonly clips: EaldholtResidentClips }): EaldholtResidentActors {
++  placements: readonly EaldholtResidentPlacement[], options: { readonly clips: EaldholtResidentClips;
++    /** Optional offline envelopes per motion (manifest `envelopes`): each is checked at a few times, not re-measured. */
++    readonly envelopes?: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>> }): EaldholtResidentActors {
+   const started = performance.now(), object = new Group(), bounds = new Box3(), rows: Actor[] = [], byId = new Map<string, Actor>();
+   object.name = 'Ealdholt resident actors';
+   const sourceNodes: Object3D[] = []; template.scene.traverse(node => sourceNodes.push(node));
+@@ -282,7 +327,10 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+     try {
+       const support = geometrySupport(probe); vertices = support.vertices;
+       for (const [motion, clip] of selected) {
+-        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphPad); qualified.set(motion, q);
++        const given = options.envelopes?.[motion];
++        if (given && !(finite3(given.min) && finite3(given.max) && given.min.every((v, i) => v < given.max[i]))) throw Error('Resident precomputed envelope must be a finite box.');
++        const box = given ? new Box3(new Vector3().fromArray(given.min), new Vector3().fromArray(given.max)) : null;
++        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphSubsets, box); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
+       // A crossfade blends two poses, which need not lie inside either clip's sampled envelope. The reach box bounds
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors-envelopes.test.ts b/main-game-vr/src/legacy/aethelgard/resident-actors-envelopes.test.ts
+new file mode 100644
+index 0000000..88ce70c
+--- /dev/null
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors-envelopes.test.ts
+@@ -0,0 +1,62 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, QuaternionKeyframeTrack, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, VectorKeyframeTrack } from '@iwsdk/core';
++import { createEaldholtResidentActors, type EaldholtResidentFrame, type EaldholtResidentMotion } from './resident-actors';
++
++// A body vertex low down and a face vertex high up that a relative morph target moves 0.2 m forward.
++function template() {
++  const scene = new Group(), root = new Bone(); root.name = 'root'; scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.2, 0, 0, .2, 0, 0, 0, 1.7, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute(new Array(12).fill(0), 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  g.morphAttributes.position = [new Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, .2], 3)];
++  g.morphTargetsRelative = true;
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Body';
++  mesh.morphTargetInfluences = [0]; mesh.morphTargetDictionary = { jawOpen: 0 };
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root]), new Matrix4());
++  const still = (name: string, d = 1) => new AnimationClip(name, d, [new VectorKeyframeTrack('root.position', [0, d], [0, 0, 0, 0, 0, 0])]);
++  const turn = (name: string) => new AnimationClip(name, 1, [new QuaternionKeyframeTrack('root.quaternion', [0, 1], [0, 0, 0, 1, Math.sin(.3), 0, 0, Math.cos(.3)])]);
++  const clips = { idle: still('idle'), work: still('work_hammer', 2), workEnter: turn('work_enter'), workExit: still('work_exit', .8) };
++  return { scene, animations: Object.values(clips), clips };
++}
++const frame = (motion: EaldholtResidentMotion, extra: Record<string, unknown> = {}): EaldholtResidentFrame =>
++  ({ clockSeconds: 0, paused: false, reducedMotion: false, residents: [{ residentId: 'a', motion, ...extra }] });
++
++test('morph padding grows the envelope only where the morphing vertices are', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors(t, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle: t.clips.idle } });
++  const b = actors.actors[0].bounds;
++  assert.ok(b.max.z >= .2 - 1e-6, `the face vertex's 0.2 m morph is covered (max z ${b.max.z})`);
++  // the uniform pad of patch 1 also pushed the feet 0.2 m below the ground and 0.2 m out to each side
++  assert.ok(b.min.y > -.05 && b.max.x < .25 && b.min.x > -.25, `the body is not padded (min y ${b.min.y}, x ${b.min.x}..${b.max.x})`);
++  actors.dispose();
++});
++
++test('work entry and exit are one-shots that clamp on their last frame', () => {
++  const t = template();
++  const actors = createEaldholtResidentActors(t, [{ residentId: 'a', position: [0, 0, 0], yawRadians: 0 }], { clips: t.clips });
++  actors.update(0, frame('workEnter'));
++  actors.update(.6, frame('workEnter')); actors.update(.6, frame('workEnter'));
++  const root = actors.actors[0].model.getObjectByName('root')!;
++  assert.ok(Math.abs(root.quaternion.x - Math.sin(.3)) < 1e-6, 'held on the last frame, not wrapped to the first');
++  assert.equal(actors.actors[0].activeMotion, 'workEnter');
++  actors.update(.1, frame('work', { animationTimeSeconds: 0 })); assert.equal(actors.actors[0].activeMotion, 'work');
++  actors.update(.1, frame('workExit')); assert.equal(actors.actors[0].status, 'ready');
++  actors.dispose();
++});
++
++test('a precomputed envelope is checked at a few times instead of re-measured, and a short one is refused', () => {
++  const t = template();
++  const envelopes = { idle: { min: [-.3, -.01, -.25] as [number, number, number], max: [.3, 1.95, .3] as [number, number, number] } };
++  const actors = createEaldholtResidentActors(t, [{ residentId: 'a', position: [1, 0, 0], yawRadians: 0 }], { clips: { idle: t.clips.idle }, envelopes });
++  assert.equal(actors.metrics.envelopeSamples, 9);
++  assert.ok(Math.abs(actors.actors[0].bounds.min.x - .7) < 1e-9 && Math.abs(actors.actors[0].bounds.max.y - 1.95) < 1e-9, 'the given envelope is the bounds');
++  actors.dispose();
++  const short = { idle: { min: [-.3, -.01, -.25] as [number, number, number], max: [.3, 1.95, .1] as [number, number, number] } };
++  assert.throws(() => createEaldholtResidentActors(t, [], { clips: { idle: t.clips.idle }, envelopes: short }), /does not contain/);
++  const broken = { idle: { min: [0, 0, 0] as [number, number, number], max: [0, 1, 1] as [number, number, number] } };
++  assert.throws(() => createEaldholtResidentActors(t, [], { clips: { idle: t.clips.idle }, envelopes: broken }), /finite box/);
++});
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors.ts b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+index 584126d..7705e17 100644
+--- a/main-game-vr/src/legacy/aethelgard/resident-actors.ts
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+@@ -3,9 +3,12 @@ import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, Lo
+   type AnimationAction, type AnimationClip, type Object3D } from '@iwsdk/core';
+ 
+ /** Loops: idle, talk, walk, sit, work. One-shot transitions play once and hold their last frame: start (idle into
+- * walk), stop (walk into idle), sitDown (idle into sit), standUp (sit into idle). The caller sequences them: it knows
+- * each clip's duration and selects the next motion when its own clock reaches it; the owner emits no events. */
+-export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work' | 'start' | 'stop' | 'sitDown' | 'standUp';
++ * walk), stop (walk into idle), sitDown (idle into sit), standUp (sit into idle), workEnter (idle or sit into work)
++ * and workExit (work back out). The caller sequences them: it knows each clip's duration and selects the next motion
++ * when its own clock reaches it; the owner emits no events. */
++export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work' | 'start' | 'stop' | 'sitDown' | 'standUp' | 'workEnter' | 'workExit';
++/** A motion's animated envelope measured offline (the asset pipeline's manifest), in the resident's model frame. */
++export interface EaldholtResidentEnvelope { readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number] }
+ export interface EaldholtResidentTemplate { readonly scene: Object3D; readonly animations: readonly AnimationClip[] }
+ export interface EaldholtResidentPlacement {
+   readonly residentId: string; readonly position: readonly [number, number, number]; readonly yawRadians: number;
+@@ -59,8 +62,13 @@ type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; sampl
+   /** Largest translation length and scale each node reaches in this clip (rest included). */
+   translation: number[]; scale: number[] };
+ type SelectedClip = Omit<QualifiedClip, 'bounds' | 'samples' | 'padding' | 'translation' | 'scale'>;
+-const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work', 'start', 'stop', 'sitDown', 'standUp'];
+-const oneShots: ReadonlySet<EaldholtResidentMotion> = new Set<EaldholtResidentMotion>(['start', 'stop', 'sitDown', 'standUp']);
++const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work', 'start', 'stop', 'sitDown', 'standUp', 'workEnter', 'workExit'];
++const oneShots: ReadonlySet<EaldholtResidentMotion> = new Set<EaldholtResidentMotion>(['start', 'stop', 'sitDown', 'standUp', 'workEnter', 'workExit']);
++/** Times at which a precomputed envelope is checked against the clip (evenly spaced, both ends included). */
++const ENVELOPE_CHECKS = 9;
++/** Most morph channels the shared face contract (evaluateFacePose) drives at once: two blinks, a brow raise, up to
++ * eight expression channels and up to three overlapping visemes, plus a margin. */
++const MAX_ACTIVE_MORPHS = 16;
+ const finite3 = (p: readonly number[]) => p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+ function finiteBounds(box: Box3): boolean { return !box.isEmpty() && finite3(box.min.toArray()) && finite3(box.max.toArray()); }
+ 
+@@ -128,26 +136,45 @@ function qualifyTracks(template: EaldholtResidentTemplate, clip: AnimationClip,
+ }
+ 
+ type Support = { end: number; radius: number };
+-function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number; morphPad: number } {
+-  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), point = new Vector3(); let vertices = 0, maxMorphPad = 0;
++/** Vertices that morph targets can move, with each one's largest possible displacement (the sum of its deltas). */
++type MorphSubset = { indices: Uint32Array; pad: Float32Array };
++function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<Mesh, Box3>; vertices: number; morphPad: number;
++  morphSubsets: Map<Mesh, MorphSubset> } {
++  const support: Support[] = [], staticBounds = new Map<Mesh, Box3>(), morphSubsets = new Map<Mesh, MorphSubset>(), point = new Vector3();
++  let vertices = 0, maxMorphPad = 0;
+   for (const mesh of clone.meshes) {
+     if ('isInstancedMesh' in mesh || 'isBatchedMesh' in mesh) throw Error('Resident template requires ordinary meshes.');
+     // Relative morph targets (face blendshapes) are allowed. Each vertex's support is padded by the sum of its
+-    // deltas over all targets, which bounds any combination of influences within 0..1 (several targets can move
+-    // the same vertex at once); static bounds and the final envelope take the largest such sum.
++    // largest deltas (MAX_ACTIVE_MORPHS of them), which bounds any mix of that many targets with influences within
++    // 0..1. Unskinned static bounds take the largest such sum; skinned meshes keep the moving vertices and their
++    // sums, and each envelope sample pads only those, where they are (patch 1's uniform pad of the sum over all 44
++    // targets grew the whole-body box on every side by up to 19 cm).
+     const morphs = mesh.geometry.morphAttributes.position ?? [];
+     if (morphs.length && (!mesh.geometry.morphTargetsRelative || (mesh.morphTargetInfluences?.length ?? 0) !== morphs.length)) throw Error('Resident morph targets must be relative and complete.');
+     const position = mesh.geometry.getAttribute('position');
+     const vertexPad = morphs.length && position ? new Float64Array(position.count) : null;
+     let morphPad = 0;
++    const lengths: Float64Array[] = [];
+     for (const target of morphs) {
+       if (target.itemSize !== 3 || !vertexPad || target.count !== vertexPad.length) throw Error('Resident morph targets need one XYZ delta per vertex.');
++      const l = new Float64Array(target.count);
+       for (let i = 0; i < target.count; i++) {
+         point.fromBufferAttribute(target, i); if (!finite3(point.toArray())) throw Error('Resident morph target contains a nonfinite delta.');
+-        vertexPad[i] += point.length();
++        l[i] = point.length();
+       }
++      lengths.push(l);
++    }
++    // the face contract drives at most MAX_ACTIVE_MORPHS channels at once: a vertex moves at most the sum of its
++    // largest deltas (with every target counted when there are fewer)
++    if (vertexPad) for (let i = 0; i < vertexPad.length; i++) {
++      const own = lengths.map(l => l[i]).sort((a, b) => b - a);
++      for (let k = 0; k < Math.min(MAX_ACTIVE_MORPHS, own.length); k++) vertexPad[i] += own[k];
++    }
++    if (vertexPad) {
++      const moving: number[] = [];
++      for (let i = 0; i < vertexPad.length; i++) { morphPad = Math.max(morphPad, vertexPad[i]); if (vertexPad[i] > 0) moving.push(i); }
++      morphSubsets.set(mesh, { indices: Uint32Array.from(moving), pad: Float32Array.from(moving.map(i => vertexPad[i])) });
+     }
+-    if (vertexPad) for (let i = 0; i < vertexPad.length; i++) morphPad = Math.max(morphPad, vertexPad[i]);
+     maxMorphPad = Math.max(maxMorphPad, morphPad);
+     if (!position || position.itemSize !== 3 || !position.count) throw Error('Resident meshes need finite XYZ geometry.');
+     vertices += position.count; const box = new Box3();
+@@ -172,14 +199,15 @@ function geometrySupport(clone: Clone): { support: Support[]; staticBounds: Map<
+     } else { box.expandByScalar(morphPad); staticBounds.set(mesh, box); support.push({ end: clone.nodes.indexOf(mesh), radius: Math.hypot(Math.max(Math.abs(box.min.x), Math.abs(box.max.x)), Math.max(Math.abs(box.min.y), Math.abs(box.max.y)), Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) }); }
+   }
+   if (!vertices || !support.length || support.some(s => s.end < 0)) throw Error('Resident template has no complete geometry support.');
+-  return { support, staticBounds, vertices, morphPad: maxMorphPad };
++  return { support, staticBounds, vertices, morphPad: maxMorphPad, morphSubsets };
+ }
+ 
+ /** Sample every key and interval midpoint. An analytic TRS travel bound pads
+  * the union for unsampled times; it does not assume extrema fall on keys.
+  * Geometry and bind data are read only, and all skin scans happen during setup. */
+ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+-  support: Support[], staticBounds: Map<Mesh, Box3>, morphPad = 0): QualifiedClip {
++  support: Support[], staticBounds: Map<Mesh, Box3>, morphSubsets: Map<Mesh, MorphSubset> = new Map(),
++  precomputed: Box3 | null = null): QualifiedClip {
+   const { clip, tracks } = qualified, nodes = clone.nodes, indices = new Map(nodes.map((n, i) => [n, i]));
+   const parents = nodes.map(n => indices.get(n.parent!) ?? -1), translation = nodes.map(n => n.position.length()), scale = nodes.map(n => Math.max(n.scale.x, n.scale.y, n.scale.z));
+   for (const node of nodes) if (!node.matrixAutoUpdate || !finite3(node.position.toArray()) || !finite3(node.scale.toArray()) || Math.min(node.scale.x, node.scale.y, node.scale.z) <= 0 || Math.abs(node.quaternion.lengthSq() - 1) > 1e-4) throw Error('Resident envelope requires finite positive-scale TRS nodes.');
+@@ -193,7 +221,10 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+     }
+   }
+   const keys = [...keyTimes].sort((a, b) => a - b), times: number[] = [];
+-  for (let i = 0; i < keys.length; i++) { if (i) times.push((keys[i - 1] + keys[i]) * .5); times.push(keys[i]); }
++  // A precomputed envelope (measured offline at every frame with its own between-frame margin) is checked at a few
++  // evenly spaced times instead of being re-measured at every key and midpoint (multi-second setups on LOD0 files).
++  if (precomputed) for (let i = 0; i < ENVELOPE_CHECKS; i++) times.push(clip.duration * i / (ENVELOPE_CHECKS - 1));
++  else for (let i = 0; i < keys.length; i++) { if (i) times.push((keys[i - 1] + keys[i]) * .5); times.push(keys[i]); }
+   if (times.length > 8193) throw Error('Resident clip exceeds the bounded envelope sampling budget.');
+   const prefix = nodes.map(() => 1);
+   for (let i = 0; i < nodes.length; i++) if (parents[i] >= 0) prefix[i] = prefix[parents[i]] * scale[parents[i]];
+@@ -207,7 +238,7 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+   });
+   const mixer = new AnimationMixer(clone.model), action = mixer.clipAction(clip), bounds = new Box3(), box = new Box3();
+   const previous = new Float64Array(nodes.length * 10), current = new Float64Array(previous.length), angular = new Float64Array(nodes.length), linear = new Float64Array(nodes.length), scaling = new Float64Array(nodes.length);
+-  const a = new Quaternion(), b = new Quaternion(); let padding = 0;
++  const a = new Quaternion(), b = new Quaternion(), point = new Vector3(); let padding = 0;
+   action.setLoop(LoopRepeat, Infinity).play();
+   try {
+     for (let sample = 0; sample < times.length; sample++) {
+@@ -226,12 +257,22 @@ function qualifyEnvelope(clone: Clone, qualified: SelectedClip,
+       if (sample) for (const chain of chains) { let travel = 0; for (const c of chain) travel += c.rotation * angular[c.node] + c.translation * linear[c.node] + c.scale * scaling[c.node]; padding = Math.max(padding, travel); }
+       previous.set(current);
+       for (const mesh of clone.meshes) {
+-        if (mesh instanceof SkinnedMesh) { mesh.computeBoundingBox(); box.copy(mesh.boundingBox!); }
+-        else box.copy(staticBounds.get(mesh)!);
++        if (mesh instanceof SkinnedMesh) {
++          mesh.computeBoundingBox(); box.copy(mesh.boundingBox!);
++          // morphing vertices (the face) can move by their summed deltas: pad only those, where they are this sample
++          const subset = morphSubsets.get(mesh);
++          if (subset) for (let k = 0; k < subset.indices.length; k++) {
++            mesh.getVertexPosition(subset.indices[k], point); const r = subset.pad[k];
++            box.min.set(Math.min(box.min.x, point.x - r), Math.min(box.min.y, point.y - r), Math.min(box.min.z, point.z - r));
++            box.max.set(Math.max(box.max.x, point.x + r), Math.max(box.max.y, point.y + r), Math.max(box.max.z, point.z + r));
++          }
++        } else box.copy(staticBounds.get(mesh)!);
+         box.applyMatrix4(mesh.matrixWorld); if (!finiteBounds(box)) throw Error('Resident animated geometry has nonfinite bounds.'); bounds.union(box);
+       }
++      if (precomputed && !precomputed.containsBox(bounds.clone().expandByScalar(-1e-3))) throw Error('Resident precomputed envelope does not contain the clip.');
+     }
+-    bounds.expandByScalar(padding + morphPad + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
++    if (precomputed) return { ...qualified, bounds: precomputed.clone(), samples: times.length, padding: 0, translation, scale };
++    bounds.expandByScalar(padding + 1e-5); if (!finiteBounds(bounds) || !Number.isFinite(padding)) throw Error('Resident animated envelope is invalid.');
+     return { ...qualified, bounds, samples: times.length, padding, translation, scale };
+   } finally { mixer.stopAllAction(); mixer.uncacheRoot(clone.model); }
+ }
+@@ -248,6 +289,8 @@ export interface EaldholtResidentClips {
+   readonly work?: AnimationClip;
+   /** One-shot transitions, each authored to begin and end on the poses of the loops it joins. */
+   readonly start?: AnimationClip; readonly stop?: AnimationClip; readonly sitDown?: AnimationClip; readonly standUp?: AnimationClip;
++  /** One-shot work entry and exit: from the idle (or the seated rest) into the work loop's first frame and back. */
++  readonly workEnter?: AnimationClip; readonly workExit?: AnimationClip;
+ }
+ 
+ /** NPC-only renderer owner. Authored appearance, identity, places and activities
+@@ -255,7 +298,9 @@ export interface EaldholtResidentClips {
+  * Setup scans are shared across actors. Skinned meshes deliberately disable
+  * per-mesh culling; the owner exposes the full qualified animation envelope. */
+ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+-  placements: readonly EaldholtResidentPlacement[], options: { readonly clips: EaldholtResidentClips }): EaldholtResidentActors {
++  placements: readonly EaldholtResidentPlacement[], options: { readonly clips: EaldholtResidentClips;
++    /** Optional offline envelopes per motion (manifest `envelopes`): each is checked at a few times, not re-measured. */
++    readonly envelopes?: Partial<Record<EaldholtResidentMotion, EaldholtResidentEnvelope>> }): EaldholtResidentActors {
+   const started = performance.now(), object = new Group(), bounds = new Box3(), rows: Actor[] = [], byId = new Map<string, Actor>();
+   object.name = 'Ealdholt resident actors';
+   const sourceNodes: Object3D[] = []; template.scene.traverse(node => sourceNodes.push(node));
+@@ -282,7 +327,10 @@ export function createEaldholtResidentActors(template: EaldholtResidentTemplate,
+     try {
+       const support = geometrySupport(probe); vertices = support.vertices;
+       for (const [motion, clip] of selected) {
+-        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphPad); qualified.set(motion, q);
++        const given = options.envelopes?.[motion];
++        if (given && !(finite3(given.min) && finite3(given.max) && given.min.every((v, i) => v < given.max[i]))) throw Error('Resident precomputed envelope must be a finite box.');
++        const box = given ? new Box3(new Vector3().fromArray(given.min), new Vector3().fromArray(given.max)) : null;
++        const q = qualifyEnvelope(probe, clip, support.support, support.staticBounds, support.morphSubsets, box); qualified.set(motion, q);
+         envelopeSamples += q.samples; envelopePadding = Math.max(envelopePadding, q.padding);
+       }
+       // A crossfade blends two poses, which need not lie inside either clip's sampled envelope. The reach box bounds

@@ -1,0 +1,45 @@
+✔ observer forward time advances lives and journey cursors together without changing canonical save bytes (2537.541843ms)
+✔ ordinary lived observation adopts fresh canonical facts and safety without turning the actual save read-only (109.791184ms)
+✔ large saved observer offsets have a bounded catchup cursor used by both NPCs and lighting (195.722166ms)
+✔ holding observed time holds the same lives while the canonical town keeps progressing (143.647536ms)
+✔ unavailable earlier history remains a labelled analytic schedule with no journal or arrival proof (381.528906ms)
+✔ the observer sky interrupts projected outdoor duties at the same minute without changing canonical weather/lives (180.092866ms)
+✔ only the authored raid bell reports danger to projected resident lives; sighting alone grants no omniscience (395.372928ms)
+✔ deferred owner drains existing two-minute slices with no render, canonical write or changed life decisions (727.854274ms)
+✔ inactivity pauses queued work, late cancelled callbacks cannot commit, and resuming keeps the existing branch (226.966306ms)
+✔ clear and disposal invalidate even callbacks whose scheduler fails to remove them (186.232678ms)
+✔ a queued callback reads the current owner and never publishes the old visit under a new world (447.282243ms)
+✔ a queued slice uses the live speed target, weather and safety callbacks instead of captured commands (461.135282ms)
+✔ reentrant clear from a live command callback cannot publish or schedule the abandoned result (192.015807ms)
+✔ an inline scheduler is rejected without a recursive catch-up loop or dangling task (181.988358ms)
+✔ default CPU task scheduling completes a read-only backlog without any renderer or frame callbacks (283.868405ms)
+✔ actual paired source drains to genuine patrols with no render; changing source holds the existing branch without a reset (4150.412946ms)
+✔ a queued resource can present an explicit exclusive exterior wait without counting work or changing saves (602.613124ms)
+✔ waiting presentation rejects unavailable life, source holds, changed person bindings and duplicate exterior owners (1185.962167ms)
+✔ all 100 identities, 25 households, kin/social links and explicit per-resident facts survive round-trip (412.185029ms)
+✔ the persistent epoch advances without presentation, wraps days and reuses frozen content (2010.678308ms)
+✔ large away time uses bounded life catch-up and preserves every deferred millisecond (271.183561ms)
+✔ continuous observation and bounded elapsed jump agree on time, lives and all resident activities (250.039883ms)
+✔ mapped movement follows bent measured polylines and stops at an endpoint without creating events (83.484064ms)
+✔ missing places, disconnected routes and impossible slot duration remain explicit instead of idle/teleport (165.333944ms)
+✔ fixed personal stands prevent shared-anchor stacking; conflicts are not hidden as idle (63.849552ms)
+✔ different measured anchor IDs cannot disguise overlapping stationary proxy footprints (77.909394ms)
+✔ coalesced same-place blocks remain continuous over midnight and source bindings reject unknown roster IDs (84.549803ms)
+✔ wrong world/revision/generation, rollback, malformed clock/facts and mirror mismatches refuse without mutation (487.443133ms)
+✔ save budgets, expected identity and hostile getters/hooks are checked without execution (324.408299ms)
+✔ v1 migration preserves every identity, epoch, fact and deferred millisecond without inventing prior lives (273.386447ms)
+✔ 100 off-screen lives recur, save and resume identically across bounded catch-up slices (1047.937283ms)
+✔ invalid life, journey and safety cursors cannot overwrite a coherent world (848.107212ms)
+✔ shared night lighting conditions change an outdoor duty into a durable shelter intent (118.305287ms)
+✔ attached source journeys retain physical progress across restore and platform switches (482.653882ms)
+✔ explicit safety evidence persists interruption, deduplicates and expires on the same world clock (271.692422ms)
+✔ incomplete legacy homes retain labelled schedule presentation without physical bootstrap (72.206962ms)
+﹣ installed actual v3 source preserves viable legacy projections while100 lives persist (0.14421ms) # Requires the private source-qualified v3 site artifact.
+ℹ tests 37
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 10086.533451

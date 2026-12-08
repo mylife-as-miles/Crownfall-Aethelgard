@@ -1,0 +1,26 @@
+{
+  "applicationSource": "6bedcf6d6adb391fd72ed75bf02e10e93041da1b",
+  "update": "Documentation, original screenshot and sanitized evidence only; no runtime or asset changes.",
+  "checks": {
+    "desktopBuild": {
+      "exitCode": 0,
+      "logBytes": 28201,
+      "logSha256": "53b9de2fcefa72360c0ce54e44d2166a8967d13f3ba0a9df1316e163a3681459"
+    },
+    "questBuild": {
+      "exitCode": 0,
+      "logBytes": 18207,
+      "logSha256": "f68130fa8b9fbe8c41e9282e335cd7d3db65aaae7de9882d35a431f775eb3107"
+    },
+    "sync": {
+      "exitCode": 0,
+      "logBytes": 1690,
+      "logSha256": "7070d8167d8ea9857559c62358e05749cce1141ddcd3ac937df2549d72d9476d"
+    }
+  },
+  "typechecks": "Both previously passed on unchanged game source; both app builds repeated for documentation publication.",
+  "broadTestsRepeated": false,
+  "reason": "No game or test changes; earlier precise results and retained failures remain in high-preparation evidence.",
+  "visualAcceptance": false,
+  "physicalHardwareClaim": false
+}

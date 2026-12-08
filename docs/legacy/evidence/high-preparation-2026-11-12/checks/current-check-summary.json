@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "9d464c1ba4a6c9a5ac51d681dda96f9a71d64630",
+  "productionSourceEquivalentTo": "266d99d024c016e4e5fd8e7ef8eda4590af15f17",
+  "testOnlyDelta": [
+    "shared/legacy/aethelgard/environment/woodland-ground.test.ts",
+    "shared/legacy/tests/river-surface.test.ts"
+  ],
+  "validated": true,
+  "bothTypes": true,
+  "bothBuilds": true,
+  "sync": true,
+  "environmentFirstRun": {
+    "tests": 744,
+    "passed": 735,
+    "failed": 2,
+    "optionalSkipped": 7,
+    "originalFailedReportRetained": true
+  },
+  "correctedModules": {
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Both formerly failing modules rerun unfiltered; overlap with broad run, do not sum."
+  },
+  "characterSuite": {
+    "tests": 408,
+    "passed": 402,
+    "failed": 0,
+    "optionalSkipped": 6,
+    "sourceCommit": "266d99d024c016e4e5fd8e7ef8eda4590af15f17",
+    "log": {
+      "path": "/workspace/scratch/living-resident-after-colour-bank-266d99d-2026-11-12.log",
+      "bytes": 49102,
+      "sha256": "9a12936cbebc841b509608196b963cb95a2547b4683fe0fb6a74131938e4e5f6"
+    }
+  },
+  "additionalSceneBridges": {
+    "tests": 116,
+    "passed": 116,
+    "failed": 0,
+    "skipped": 0
+  },
+  "highImageAccepted": false,
+  "lastAcceptedArtScore": 5.1125,
+  "limits": [
+    "Static High capture still pending.",
+    "No physical shoreline-geometry correction.",
+    "45 residents /15 canonical workplaces unmapped.",
+    "No complete warm-load cache, compact-guard motion, Native avatar/XR or hardware/FPS acceptance.",
+    "Wholly refused zero-ready colour cohort retains documented later-wake policy."
+  ],
+  "createdAt": "2026-11-12T07:05:26.894988+00:00"
+}

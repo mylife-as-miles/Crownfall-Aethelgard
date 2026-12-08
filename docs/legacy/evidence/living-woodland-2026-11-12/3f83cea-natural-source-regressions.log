@@ -1,0 +1,83 @@
+✔ Desktop fully occupied grass ledger admits actual bank sources first, then ordinary rows; readiness handoff has no duplicate IDs or holes (296.070869ms)
+✔ Native fully occupied grass ledger admits actual bank sources first, then ordinary rows; readiness handoff has no duplicate IDs or holes (87.300137ms)
+✔ Native groundcover uses the actual eye union without rewriting either eye transform (1.472512ms)
+✔ Desktop real source upload queue publishes atomically and keeps all submitted geometry/maps alive through the unresolved fence (83.71715ms)
+✔ Native real source upload queue publishes atomically and keeps all submitted geometry/maps alive through the unresolved fence (40.586333ms)
+✔ partial upload failure keeps fallback and retires submitted wrappers once; a rejected unsubmitted source does not wait on a GPU fence (141.006913ms)
+✔ immediate abort and late original models cannot create source wrappers or upload GPU work (38.626239ms)
+✔ unsupported renderer retains the original grass without fetching or allocating plant source resources (1.217006ms)
+✔ resolving silent shader errors and latent failed LINK_STATUS retain fallback until submitted resources retire (77.05021ms)
+✔ unrelated shader callbacks chain and restore, while every source program must still prove successful linking (37.797681ms)
+✔ Desktop actual source preparation pins canonical PBR/UV/alpha, owns GPU wrappers and preserves all original arrays/materials (66.167616ms)
+✔ Native actual source preparation pins canonical PBR/UV/alpha, owns GPU wrappers and preserves all original arrays/materials (39.92858ms)
+✔ Desktop canonical derivative-tangent handedness rejects unexpected attributes, accessor semantics and sign changes (233.302487ms)
+✔ Native canonical derivative-tangent handedness rejects unexpected attributes, accessor semantics and sign changes (146.30811ms)
+✔ canonical image/material/accessor pins cannot excuse changed diffuse, normal or ARM colour-space/sampler state (559.390649ms)
+✔ changed geometry, encoded PBR image, cutout mip and aborted owners fail closed before presentation (81.548757ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Desktop fully occupied grass ledger admits actual bank sources first, then ordinary rows; readiness handoff has no duplicate IDs or holes (307.505395ms)
+✔ Native fully occupied grass ledger admits actual bank sources first, then ordinary rows; readiness handoff has no duplicate IDs or holes (112.807668ms)
+✔ Native groundcover uses the actual eye union without rewriting either eye transform (1.487486ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Desktop real source upload queue publishes atomically and keeps all submitted geometry/maps alive through the unresolved fence (150.382012ms)
+✔ Native real source upload queue publishes atomically and keeps all submitted geometry/maps alive through the unresolved fence (39.241564ms)
+✔ partial upload failure keeps fallback and retires submitted wrappers once; a rejected unsubmitted source does not wait on a GPU fence (52.351506ms)
+✔ immediate abort and late original models cannot create source wrappers or upload GPU work (31.088667ms)
+✔ unsupported renderer retains the original grass without fetching or allocating plant source resources (1.022148ms)
+✔ resolving silent shader errors and latent failed LINK_STATUS retain fallback until submitted resources retire (57.783469ms)
+✔ unrelated shader callbacks chain and restore, while every source program must still prove successful linking (28.612424ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Desktop actual source preparation pins canonical PBR/UV/alpha, owns GPU wrappers and preserves all original arrays/materials (120.165477ms)
+✔ Native actual source preparation pins canonical PBR/UV/alpha, owns GPU wrappers and preserves all original arrays/materials (45.246714ms)
+✔ Desktop canonical derivative-tangent handedness rejects unexpected attributes, accessor semantics and sign changes (192.624508ms)
+✔ Native canonical derivative-tangent handedness rejects unexpected attributes, accessor semantics and sign changes (179.788122ms)
+✔ canonical image/material/accessor pins cannot excuse changed diffuse, normal or ARM colour-space/sampler state (316.222602ms)
+✔ changed geometry, encoded PBR image, cutout mip and aborted owners fail closed before presentation (76.47191ms)
+✔ Desktop source-specific deterministic visual cohort retains every original grass lane and natural proportions (3.284575ms)
+✔ Native source-specific deterministic visual cohort retains every original grass lane and natural proportions (0.744457ms)
+✔ new source accounting carves the existing caps before the base pool, including absent Native complete-source availability (0.224389ms)
+✔ actual support holes, overlapping planes, steep land, floating roots, excess burial and wet soil keep the original grass (0.834338ms)
+✔ the whole source wind footprint stays out of water, fixtures and authored settlement/path envelopes (0.647832ms)
+✔ qualified natural source wind bounds contain the current shared grass deformation without moving roots (2.566634ms)
+✔ optional plant identities do not alter static forest/terrain transport or occupancy cache keys (1.438272ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10189.987346

@@ -1,0 +1,56 @@
+FAIL native Showcase: 0 groups
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: {"code":"runtime_command_failed","message":"Entity 14 not found or has been destroyed. Use get_scene_hierarchy or ecs_find_entities to find active entities.","details":{"cause":"connection_lost","browser":{"lifecycle":{"state":"running","policy":"eager","sessionId":"3616f350-29f5-4c8c-a509-4ec82c84f787","browserEpoch":1,"revision":13,"stateEnteredAt":"2026-11-02T02:49:24.356Z","lastObservedAt":"2026-11-02T02:52:24.361Z","failures":0,"cleanupConfirmed":true,"attemptLimit":3,"historyTruncated":false,"retryEligible":false,"nextAction":"Use runtime_list_targets to inspect endpoint readiness.","history":[{"revision":1,"state":"launching","at":"2026-11-02T02:49:23.890Z","reason":"launch"},{"revision":2,"state":"launching","at":"2026-11-02T02:49:23.890Z","reason":"prepared"},{"revision":3,"state":"running","at":"2026-11-02T02:49:24.356Z","reason":"running"}],"attemptId":"b56b9a3b-a637-4aa8-b3d5-689bfc2fadbb"},"status":"disconnected","clients":[],"lastBridgeConnectedAt":"2026-11-02T02:51:36.621Z","lastCommandReadyAt":"2026-11-02T02:51:37.400Z","connected":false,"commandReady":false,"connectedClientCount":0,"lastTransitionAt":"2026-11-02T02:49:24.356Z","audioMuted":false,"lastError":{"cause":"connection_lost","message":"The managed browser bridge disconnected while Chromium kept running; a reloading page reconnects on its own. Use runtime_wait to observe it, and run `npx @iwsdk/cli browser reload` only if it does not reconnect. Chromium is not restarted.","at":"2026-11-02T02:52:24.361Z"}}}}
+    at run (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:39:60)
+    at cli (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:44:54)
+    at Object.state (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:56:23)
+    at state (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase.mjs:73:25)
+    at wait (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase.mjs:82:52)
+    at openBattle (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase.mjs:88:12)
+    at file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase.mjs:100:19 {
+  sdkError: {
+    code: 'runtime_command_failed',
+    message: 'Entity 14 not found or has been destroyed. Use get_scene_hierarchy or ecs_find_entities to find active entities.',
+    details: {
+      cause: 'connection_lost',
+      browser: {
+        lifecycle: {
+          state: 'running',
+          policy: 'eager',
+          sessionId: '3616f350-29f5-4c8c-a509-4ec82c84f787',
+          browserEpoch: 1,
+          revision: 13,
+          stateEnteredAt: '2026-11-02T02:49:24.356Z',
+          lastObservedAt: '2026-11-02T02:52:24.361Z',
+          failures: 0,
+          cleanupConfirmed: true,
+          attemptLimit: 3,
+          historyTruncated: false,
+          retryEligible: false,
+          nextAction: 'Use runtime_list_targets to inspect endpoint readiness.',
+          history: [ [Object], [Object], [Object] ],
+          attemptId: 'b56b9a3b-a637-4aa8-b3d5-689bfc2fadbb'
+        },
+        status: 'disconnected',
+        clients: [],
+        lastBridgeConnectedAt: '2026-11-02T02:51:36.621Z',
+        lastCommandReadyAt: '2026-11-02T02:51:37.400Z',
+        connected: false,
+        commandReady: false,
+        connectedClientCount: 0,
+        lastTransitionAt: '2026-11-02T02:49:24.356Z',
+        audioMuted: false,
+        lastError: {
+          cause: 'connection_lost',
+          message: 'The managed browser bridge disconnected while Chromium kept running; a reloading page reconnects on its own. Use runtime_wait to observe it, and run `npx @iwsdk/cli browser reload` only if it does not reconnect. Chromium is not restarted.',
+          at: '2026-11-02T02:52:24.361Z'
+        }
+      }
+    }
+  }
+}
+
+Node.js v24.19.0

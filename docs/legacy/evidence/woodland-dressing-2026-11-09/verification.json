@@ -1,0 +1,28 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-09T08:05:35.033Z",
+  "views": [],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "reducedActionabilityWaits": true,
+  "directCompositorCapture": true,
+  "quality": "low",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "renderScale": 50,
+  "environmentOnly": true,
+  "graphicsMessages": [
+    "[.WebGL-0x1b5c00e0f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x1b5c001ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x1b5c001ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
+    "[.WebGL-0x1b5c001ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "failure": "Capture exceeded its 1200000 ms limit.",
+  "captureError": "locator.boundingBox: Target page, context or browser has been closed",
+  "finishedAt": "2026-11-09T08:26:36.808Z"
+}

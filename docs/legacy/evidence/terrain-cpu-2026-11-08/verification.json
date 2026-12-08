@@ -1,0 +1,1188 @@
+{
+  "passed": true,
+  "limits": "CPU source geometry verification only; no runtime streaming, renderer or headset performance claim.",
+  "reports": [
+    {
+      "file": "elderbloom-village-quest-coastal-pond-foliage-candidate-v2-normal16.glb",
+      "sourceSha256": "71ed6b23e363e26369164aec387d68e6178850a861eadd8d9b5482f1e50f8e67",
+      "meshes": [
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 443,
+          "tiles": 9,
+          "derivedTriangles": 425
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 556,
+          "tiles": 8,
+          "derivedTriangles": 524
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 43184,
+          "tiles": 9,
+          "derivedTriangles": 3704
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 13855,
+          "tiles": 8,
+          "derivedTriangles": 2387
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 206,
+          "tiles": 8,
+          "derivedTriangles": 206
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 434,
+          "tiles": 8,
+          "derivedTriangles": 426
+        }
+      ],
+      "sourceTriangles": 58678,
+      "tiles": 50,
+      "derivedTriangles": 7672
+    },
+    {
+      "file": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "meshes": [
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 1,
+          "tiles": 1,
+          "derivedTriangles": 1
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 7935,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_0",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_1",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_10",
+          "sourceTriangles": 50,
+          "tiles": 1,
+          "derivedTriangles": 38
+        },
+        {
+          "name": "LandscapeComponent_10",
+          "sourceTriangles": 7,
+          "tiles": 1,
+          "derivedTriangles": 7
+        },
+        {
+          "name": "LandscapeComponent_10",
+          "sourceTriangles": 3171,
+          "tiles": 1,
+          "derivedTriangles": 597
+        },
+        {
+          "name": "LandscapeComponent_10",
+          "sourceTriangles": 4528,
+          "tiles": 1,
+          "derivedTriangles": 362
+        },
+        {
+          "name": "LandscapeComponent_10",
+          "sourceTriangles": 181,
+          "tiles": 1,
+          "derivedTriangles": 93
+        },
+        {
+          "name": "LandscapeComponent_10",
+          "sourceTriangles": 1,
+          "tiles": 1,
+          "derivedTriangles": 1
+        },
+        {
+          "name": "LandscapeComponent_11",
+          "sourceTriangles": 3402,
+          "tiles": 1,
+          "derivedTriangles": 424
+        },
+        {
+          "name": "LandscapeComponent_11",
+          "sourceTriangles": 4534,
+          "tiles": 1,
+          "derivedTriangles": 362
+        },
+        {
+          "name": "LandscapeComponent_11",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_12",
+          "sourceTriangles": 1,
+          "tiles": 1,
+          "derivedTriangles": 1
+        },
+        {
+          "name": "LandscapeComponent_12",
+          "sourceTriangles": 10,
+          "tiles": 1,
+          "derivedTriangles": 10
+        },
+        {
+          "name": "LandscapeComponent_12",
+          "sourceTriangles": 3382,
+          "tiles": 1,
+          "derivedTriangles": 370
+        },
+        {
+          "name": "LandscapeComponent_12",
+          "sourceTriangles": 4519,
+          "tiles": 1,
+          "derivedTriangles": 361
+        },
+        {
+          "name": "LandscapeComponent_12",
+          "sourceTriangles": 19,
+          "tiles": 1,
+          "derivedTriangles": 19
+        },
+        {
+          "name": "LandscapeComponent_12",
+          "sourceTriangles": 7,
+          "tiles": 1,
+          "derivedTriangles": 7
+        },
+        {
+          "name": "LandscapeComponent_13",
+          "sourceTriangles": 85,
+          "tiles": 1,
+          "derivedTriangles": 85
+        },
+        {
+          "name": "LandscapeComponent_13",
+          "sourceTriangles": 40,
+          "tiles": 1,
+          "derivedTriangles": 40
+        },
+        {
+          "name": "LandscapeComponent_13",
+          "sourceTriangles": 3152,
+          "tiles": 1,
+          "derivedTriangles": 768
+        },
+        {
+          "name": "LandscapeComponent_13",
+          "sourceTriangles": 4427,
+          "tiles": 1,
+          "derivedTriangles": 533
+        },
+        {
+          "name": "LandscapeComponent_13",
+          "sourceTriangles": 165,
+          "tiles": 1,
+          "derivedTriangles": 165
+        },
+        {
+          "name": "LandscapeComponent_13",
+          "sourceTriangles": 69,
+          "tiles": 1,
+          "derivedTriangles": 69
+        },
+        {
+          "name": "LandscapeComponent_14",
+          "sourceTriangles": 917,
+          "tiles": 1,
+          "derivedTriangles": 677
+        },
+        {
+          "name": "LandscapeComponent_14",
+          "sourceTriangles": 444,
+          "tiles": 1,
+          "derivedTriangles": 362
+        },
+        {
+          "name": "LandscapeComponent_14",
+          "sourceTriangles": 2150,
+          "tiles": 1,
+          "derivedTriangles": 1058
+        },
+        {
+          "name": "LandscapeComponent_14",
+          "sourceTriangles": 3803,
+          "tiles": 1,
+          "derivedTriangles": 767
+        },
+        {
+          "name": "LandscapeComponent_14",
+          "sourceTriangles": 334,
+          "tiles": 1,
+          "derivedTriangles": 320
+        },
+        {
+          "name": "LandscapeComponent_14",
+          "sourceTriangles": 290,
+          "tiles": 1,
+          "derivedTriangles": 280
+        },
+        {
+          "name": "LandscapeComponent_15",
+          "sourceTriangles": 817,
+          "tiles": 1,
+          "derivedTriangles": 653
+        },
+        {
+          "name": "LandscapeComponent_15",
+          "sourceTriangles": 6483,
+          "tiles": 1,
+          "derivedTriangles": 517
+        },
+        {
+          "name": "LandscapeComponent_15",
+          "sourceTriangles": 638,
+          "tiles": 1,
+          "derivedTriangles": 554
+        },
+        {
+          "name": "LandscapeComponent_16",
+          "sourceTriangles": 7,
+          "tiles": 1,
+          "derivedTriangles": 7
+        },
+        {
+          "name": "LandscapeComponent_16",
+          "sourceTriangles": 7929,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_16",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_17",
+          "sourceTriangles": 28,
+          "tiles": 1,
+          "derivedTriangles": 28
+        },
+        {
+          "name": "LandscapeComponent_17",
+          "sourceTriangles": 4003,
+          "tiles": 1,
+          "derivedTriangles": 323
+        },
+        {
+          "name": "LandscapeComponent_17",
+          "sourceTriangles": 3906,
+          "tiles": 1,
+          "derivedTriangles": 312
+        },
+        {
+          "name": "LandscapeComponent_17",
+          "sourceTriangles": 1,
+          "tiles": 1,
+          "derivedTriangles": 1
+        },
+        {
+          "name": "LandscapeComponent_18",
+          "sourceTriangles": 8,
+          "tiles": 1,
+          "derivedTriangles": 8
+        },
+        {
+          "name": "LandscapeComponent_18",
+          "sourceTriangles": 7907,
+          "tiles": 1,
+          "derivedTriangles": 631
+        },
+        {
+          "name": "LandscapeComponent_18",
+          "sourceTriangles": 23,
+          "tiles": 1,
+          "derivedTriangles": 21
+        },
+        {
+          "name": "LandscapeComponent_19",
+          "sourceTriangles": 4,
+          "tiles": 1,
+          "derivedTriangles": 4
+        },
+        {
+          "name": "LandscapeComponent_19",
+          "sourceTriangles": 7927,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_19",
+          "sourceTriangles": 7,
+          "tiles": 1,
+          "derivedTriangles": 7
+        },
+        {
+          "name": "LandscapeComponent_2",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_20",
+          "sourceTriangles": 14,
+          "tiles": 1,
+          "derivedTriangles": 14
+        },
+        {
+          "name": "LandscapeComponent_20",
+          "sourceTriangles": 7919,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_20",
+          "sourceTriangles": 5,
+          "tiles": 1,
+          "derivedTriangles": 5
+        },
+        {
+          "name": "LandscapeComponent_21",
+          "sourceTriangles": 26,
+          "tiles": 1,
+          "derivedTriangles": 26
+        },
+        {
+          "name": "LandscapeComponent_21",
+          "sourceTriangles": 7872,
+          "tiles": 1,
+          "derivedTriangles": 850
+        },
+        {
+          "name": "LandscapeComponent_21",
+          "sourceTriangles": 40,
+          "tiles": 1,
+          "derivedTriangles": 40
+        },
+        {
+          "name": "LandscapeComponent_22",
+          "sourceTriangles": 1228,
+          "tiles": 1,
+          "derivedTriangles": 938
+        },
+        {
+          "name": "LandscapeComponent_22",
+          "sourceTriangles": 6064,
+          "tiles": 1,
+          "derivedTriangles": 2062
+        },
+        {
+          "name": "LandscapeComponent_22",
+          "sourceTriangles": 646,
+          "tiles": 1,
+          "derivedTriangles": 626
+        },
+        {
+          "name": "LandscapeComponent_23",
+          "sourceTriangles": 814,
+          "tiles": 1,
+          "derivedTriangles": 636
+        },
+        {
+          "name": "LandscapeComponent_23",
+          "sourceTriangles": 6631,
+          "tiles": 1,
+          "derivedTriangles": 623
+        },
+        {
+          "name": "LandscapeComponent_23",
+          "sourceTriangles": 493,
+          "tiles": 1,
+          "derivedTriangles": 461
+        },
+        {
+          "name": "LandscapeComponent_24",
+          "sourceTriangles": 3,
+          "tiles": 1,
+          "derivedTriangles": 3
+        },
+        {
+          "name": "LandscapeComponent_24",
+          "sourceTriangles": 7935,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_25",
+          "sourceTriangles": 15,
+          "tiles": 1,
+          "derivedTriangles": 15
+        },
+        {
+          "name": "LandscapeComponent_25",
+          "sourceTriangles": 4017,
+          "tiles": 1,
+          "derivedTriangles": 321
+        },
+        {
+          "name": "LandscapeComponent_25",
+          "sourceTriangles": 3906,
+          "tiles": 1,
+          "derivedTriangles": 312
+        },
+        {
+          "name": "LandscapeComponent_26",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_27",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_28",
+          "sourceTriangles": 6,
+          "tiles": 1,
+          "derivedTriangles": 6
+        },
+        {
+          "name": "LandscapeComponent_28",
+          "sourceTriangles": 7928,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_28",
+          "sourceTriangles": 4,
+          "tiles": 1,
+          "derivedTriangles": 4
+        },
+        {
+          "name": "LandscapeComponent_29",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_3",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_30",
+          "sourceTriangles": 1106,
+          "tiles": 1,
+          "derivedTriangles": 868
+        },
+        {
+          "name": "LandscapeComponent_30",
+          "sourceTriangles": 6259,
+          "tiles": 1,
+          "derivedTriangles": 1117
+        },
+        {
+          "name": "LandscapeComponent_30",
+          "sourceTriangles": 573,
+          "tiles": 1,
+          "derivedTriangles": 541
+        },
+        {
+          "name": "LandscapeComponent_31",
+          "sourceTriangles": 1008,
+          "tiles": 1,
+          "derivedTriangles": 872
+        },
+        {
+          "name": "LandscapeComponent_31",
+          "sourceTriangles": 6052,
+          "tiles": 1,
+          "derivedTriangles": 538
+        },
+        {
+          "name": "LandscapeComponent_31",
+          "sourceTriangles": 878,
+          "tiles": 1,
+          "derivedTriangles": 766
+        },
+        {
+          "name": "LandscapeComponent_32",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_33",
+          "sourceTriangles": 128,
+          "tiles": 1,
+          "derivedTriangles": 126
+        },
+        {
+          "name": "LandscapeComponent_33",
+          "sourceTriangles": 13,
+          "tiles": 1,
+          "derivedTriangles": 13
+        },
+        {
+          "name": "LandscapeComponent_33",
+          "sourceTriangles": 3796,
+          "tiles": 1,
+          "derivedTriangles": 866
+        },
+        {
+          "name": "LandscapeComponent_33",
+          "sourceTriangles": 3875,
+          "tiles": 1,
+          "derivedTriangles": 309
+        },
+        {
+          "name": "LandscapeComponent_33",
+          "sourceTriangles": 108,
+          "tiles": 1,
+          "derivedTriangles": 108
+        },
+        {
+          "name": "LandscapeComponent_33",
+          "sourceTriangles": 18,
+          "tiles": 1,
+          "derivedTriangles": 18
+        },
+        {
+          "name": "LandscapeComponent_34",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_35",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_36",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_37",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_38",
+          "sourceTriangles": 685,
+          "tiles": 1,
+          "derivedTriangles": 577
+        },
+        {
+          "name": "LandscapeComponent_38",
+          "sourceTriangles": 6890,
+          "tiles": 1,
+          "derivedTriangles": 1204
+        },
+        {
+          "name": "LandscapeComponent_38",
+          "sourceTriangles": 363,
+          "tiles": 1,
+          "derivedTriangles": 341
+        },
+        {
+          "name": "LandscapeComponent_39",
+          "sourceTriangles": 554,
+          "tiles": 1,
+          "derivedTriangles": 470
+        },
+        {
+          "name": "LandscapeComponent_39",
+          "sourceTriangles": 6932,
+          "tiles": 1,
+          "derivedTriangles": 654
+        },
+        {
+          "name": "LandscapeComponent_39",
+          "sourceTriangles": 452,
+          "tiles": 1,
+          "derivedTriangles": 370
+        },
+        {
+          "name": "LandscapeComponent_4",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_40",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_40",
+          "sourceTriangles": 7936,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_41",
+          "sourceTriangles": 97,
+          "tiles": 1,
+          "derivedTriangles": 97
+        },
+        {
+          "name": "LandscapeComponent_41",
+          "sourceTriangles": 30,
+          "tiles": 1,
+          "derivedTriangles": 30
+        },
+        {
+          "name": "LandscapeComponent_41",
+          "sourceTriangles": 3877,
+          "tiles": 1,
+          "derivedTriangles": 841
+        },
+        {
+          "name": "LandscapeComponent_41",
+          "sourceTriangles": 3862,
+          "tiles": 1,
+          "derivedTriangles": 346
+        },
+        {
+          "name": "LandscapeComponent_41",
+          "sourceTriangles": 58,
+          "tiles": 1,
+          "derivedTriangles": 58
+        },
+        {
+          "name": "LandscapeComponent_41",
+          "sourceTriangles": 14,
+          "tiles": 1,
+          "derivedTriangles": 14
+        },
+        {
+          "name": "LandscapeComponent_42",
+          "sourceTriangles": 7934,
+          "tiles": 1,
+          "derivedTriangles": 644
+        },
+        {
+          "name": "LandscapeComponent_42",
+          "sourceTriangles": 4,
+          "tiles": 1,
+          "derivedTriangles": 4
+        },
+        {
+          "name": "LandscapeComponent_43",
+          "sourceTriangles": 6,
+          "tiles": 1,
+          "derivedTriangles": 6
+        },
+        {
+          "name": "LandscapeComponent_43",
+          "sourceTriangles": 7932,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_44",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_44",
+          "sourceTriangles": 7934,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_44",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_45",
+          "sourceTriangles": 7937,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_45",
+          "sourceTriangles": 1,
+          "tiles": 1,
+          "derivedTriangles": 1
+        },
+        {
+          "name": "LandscapeComponent_46",
+          "sourceTriangles": 501,
+          "tiles": 1,
+          "derivedTriangles": 431
+        },
+        {
+          "name": "LandscapeComponent_46",
+          "sourceTriangles": 7154,
+          "tiles": 1,
+          "derivedTriangles": 918
+        },
+        {
+          "name": "LandscapeComponent_46",
+          "sourceTriangles": 283,
+          "tiles": 1,
+          "derivedTriangles": 277
+        },
+        {
+          "name": "LandscapeComponent_47",
+          "sourceTriangles": 515,
+          "tiles": 1,
+          "derivedTriangles": 367
+        },
+        {
+          "name": "LandscapeComponent_47",
+          "sourceTriangles": 7099,
+          "tiles": 1,
+          "derivedTriangles": 609
+        },
+        {
+          "name": "LandscapeComponent_47",
+          "sourceTriangles": 324,
+          "tiles": 1,
+          "derivedTriangles": 282
+        },
+        {
+          "name": "LandscapeComponent_48",
+          "sourceTriangles": 9,
+          "tiles": 1,
+          "derivedTriangles": 9
+        },
+        {
+          "name": "LandscapeComponent_48",
+          "sourceTriangles": 7923,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_48",
+          "sourceTriangles": 6,
+          "tiles": 1,
+          "derivedTriangles": 6
+        },
+        {
+          "name": "LandscapeComponent_49",
+          "sourceTriangles": 165,
+          "tiles": 1,
+          "derivedTriangles": 155
+        },
+        {
+          "name": "LandscapeComponent_49",
+          "sourceTriangles": 95,
+          "tiles": 1,
+          "derivedTriangles": 91
+        },
+        {
+          "name": "LandscapeComponent_49",
+          "sourceTriangles": 2668,
+          "tiles": 1,
+          "derivedTriangles": 882
+        },
+        {
+          "name": "LandscapeComponent_49",
+          "sourceTriangles": 4797,
+          "tiles": 1,
+          "derivedTriangles": 697
+        },
+        {
+          "name": "LandscapeComponent_49",
+          "sourceTriangles": 110,
+          "tiles": 1,
+          "derivedTriangles": 106
+        },
+        {
+          "name": "LandscapeComponent_49",
+          "sourceTriangles": 103,
+          "tiles": 1,
+          "derivedTriangles": 103
+        },
+        {
+          "name": "LandscapeComponent_5",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_5",
+          "sourceTriangles": 7908,
+          "tiles": 1,
+          "derivedTriangles": 632
+        },
+        {
+          "name": "LandscapeComponent_5",
+          "sourceTriangles": 28,
+          "tiles": 1,
+          "derivedTriangles": 28
+        },
+        {
+          "name": "LandscapeComponent_50",
+          "sourceTriangles": 11,
+          "tiles": 1,
+          "derivedTriangles": 11
+        },
+        {
+          "name": "LandscapeComponent_50",
+          "sourceTriangles": 5,
+          "tiles": 1,
+          "derivedTriangles": 5
+        },
+        {
+          "name": "LandscapeComponent_50",
+          "sourceTriangles": 5708,
+          "tiles": 1,
+          "derivedTriangles": 782
+        },
+        {
+          "name": "LandscapeComponent_50",
+          "sourceTriangles": 2125,
+          "tiles": 1,
+          "derivedTriangles": 249
+        },
+        {
+          "name": "LandscapeComponent_50",
+          "sourceTriangles": 77,
+          "tiles": 1,
+          "derivedTriangles": 77
+        },
+        {
+          "name": "LandscapeComponent_50",
+          "sourceTriangles": 12,
+          "tiles": 1,
+          "derivedTriangles": 12
+        },
+        {
+          "name": "LandscapeComponent_51",
+          "sourceTriangles": 58,
+          "tiles": 1,
+          "derivedTriangles": 58
+        },
+        {
+          "name": "LandscapeComponent_51",
+          "sourceTriangles": 19,
+          "tiles": 1,
+          "derivedTriangles": 19
+        },
+        {
+          "name": "LandscapeComponent_51",
+          "sourceTriangles": 5604,
+          "tiles": 1,
+          "derivedTriangles": 784
+        },
+        {
+          "name": "LandscapeComponent_51",
+          "sourceTriangles": 2115,
+          "tiles": 1,
+          "derivedTriangles": 227
+        },
+        {
+          "name": "LandscapeComponent_51",
+          "sourceTriangles": 134,
+          "tiles": 1,
+          "derivedTriangles": 134
+        },
+        {
+          "name": "LandscapeComponent_51",
+          "sourceTriangles": 8,
+          "tiles": 1,
+          "derivedTriangles": 8
+        },
+        {
+          "name": "LandscapeComponent_52",
+          "sourceTriangles": 19,
+          "tiles": 1,
+          "derivedTriangles": 19
+        },
+        {
+          "name": "LandscapeComponent_52",
+          "sourceTriangles": 5700,
+          "tiles": 1,
+          "derivedTriangles": 726
+        },
+        {
+          "name": "LandscapeComponent_52",
+          "sourceTriangles": 2142,
+          "tiles": 1,
+          "derivedTriangles": 176
+        },
+        {
+          "name": "LandscapeComponent_52",
+          "sourceTriangles": 77,
+          "tiles": 1,
+          "derivedTriangles": 73
+        },
+        {
+          "name": "LandscapeComponent_53",
+          "sourceTriangles": 84,
+          "tiles": 1,
+          "derivedTriangles": 84
+        },
+        {
+          "name": "LandscapeComponent_53",
+          "sourceTriangles": 5466,
+          "tiles": 1,
+          "derivedTriangles": 1072
+        },
+        {
+          "name": "LandscapeComponent_53",
+          "sourceTriangles": 2140,
+          "tiles": 1,
+          "derivedTriangles": 194
+        },
+        {
+          "name": "LandscapeComponent_53",
+          "sourceTriangles": 246,
+          "tiles": 1,
+          "derivedTriangles": 230
+        },
+        {
+          "name": "LandscapeComponent_53",
+          "sourceTriangles": 2,
+          "tiles": 1,
+          "derivedTriangles": 2
+        },
+        {
+          "name": "LandscapeComponent_54",
+          "sourceTriangles": 691,
+          "tiles": 1,
+          "derivedTriangles": 459
+        },
+        {
+          "name": "LandscapeComponent_54",
+          "sourceTriangles": 42,
+          "tiles": 1,
+          "derivedTriangles": 42
+        },
+        {
+          "name": "LandscapeComponent_54",
+          "sourceTriangles": 4911,
+          "tiles": 1,
+          "derivedTriangles": 807
+        },
+        {
+          "name": "LandscapeComponent_54",
+          "sourceTriangles": 2080,
+          "tiles": 1,
+          "derivedTriangles": 294
+        },
+        {
+          "name": "LandscapeComponent_54",
+          "sourceTriangles": 194,
+          "tiles": 1,
+          "derivedTriangles": 194
+        },
+        {
+          "name": "LandscapeComponent_54",
+          "sourceTriangles": 20,
+          "tiles": 1,
+          "derivedTriangles": 20
+        },
+        {
+          "name": "LandscapeComponent_55",
+          "sourceTriangles": 897,
+          "tiles": 1,
+          "derivedTriangles": 625
+        },
+        {
+          "name": "LandscapeComponent_55",
+          "sourceTriangles": 6578,
+          "tiles": 1,
+          "derivedTriangles": 526
+        },
+        {
+          "name": "LandscapeComponent_55",
+          "sourceTriangles": 463,
+          "tiles": 1,
+          "derivedTriangles": 433
+        },
+        {
+          "name": "LandscapeComponent_56",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_57",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_58",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_59",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_6",
+          "sourceTriangles": 3,
+          "tiles": 1,
+          "derivedTriangles": 3
+        },
+        {
+          "name": "LandscapeComponent_6",
+          "sourceTriangles": 7931,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_6",
+          "sourceTriangles": 4,
+          "tiles": 1,
+          "derivedTriangles": 4
+        },
+        {
+          "name": "LandscapeComponent_60",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_61",
+          "sourceTriangles": 3,
+          "tiles": 1,
+          "derivedTriangles": 3
+        },
+        {
+          "name": "LandscapeComponent_61",
+          "sourceTriangles": 7927,
+          "tiles": 1,
+          "derivedTriangles": 633
+        },
+        {
+          "name": "LandscapeComponent_61",
+          "sourceTriangles": 8,
+          "tiles": 1,
+          "derivedTriangles": 8
+        },
+        {
+          "name": "LandscapeComponent_62",
+          "sourceTriangles": 9,
+          "tiles": 1,
+          "derivedTriangles": 9
+        },
+        {
+          "name": "LandscapeComponent_62",
+          "sourceTriangles": 7899,
+          "tiles": 1,
+          "derivedTriangles": 631
+        },
+        {
+          "name": "LandscapeComponent_62",
+          "sourceTriangles": 30,
+          "tiles": 1,
+          "derivedTriangles": 30
+        },
+        {
+          "name": "LandscapeComponent_63",
+          "sourceTriangles": 4,
+          "tiles": 1,
+          "derivedTriangles": 4
+        },
+        {
+          "name": "LandscapeComponent_63",
+          "sourceTriangles": 7920,
+          "tiles": 1,
+          "derivedTriangles": 632
+        },
+        {
+          "name": "LandscapeComponent_63",
+          "sourceTriangles": 14,
+          "tiles": 1,
+          "derivedTriangles": 14
+        },
+        {
+          "name": "LandscapeComponent_7",
+          "sourceTriangles": 29,
+          "tiles": 1,
+          "derivedTriangles": 29
+        },
+        {
+          "name": "LandscapeComponent_7",
+          "sourceTriangles": 7892,
+          "tiles": 1,
+          "derivedTriangles": 630
+        },
+        {
+          "name": "LandscapeComponent_7",
+          "sourceTriangles": 17,
+          "tiles": 1,
+          "derivedTriangles": 17
+        },
+        {
+          "name": "LandscapeComponent_8",
+          "sourceTriangles": 7938,
+          "tiles": 1,
+          "derivedTriangles": 634
+        },
+        {
+          "name": "LandscapeComponent_9",
+          "sourceTriangles": 32,
+          "tiles": 1,
+          "derivedTriangles": 32
+        },
+        {
+          "name": "LandscapeComponent_9",
+          "sourceTriangles": 16,
+          "tiles": 1,
+          "derivedTriangles": 16
+        },
+        {
+          "name": "LandscapeComponent_9",
+          "sourceTriangles": 1581,
+          "tiles": 1,
+          "derivedTriangles": 535
+        },
+        {
+          "name": "LandscapeComponent_9",
+          "sourceTriangles": 6165,
+          "tiles": 1,
+          "derivedTriangles": 493
+        },
+        {
+          "name": "LandscapeComponent_9",
+          "sourceTriangles": 115,
+          "tiles": 1,
+          "derivedTriangles": 109
+        },
+        {
+          "name": "LandscapeComponent_9",
+          "sourceTriangles": 29,
+          "tiles": 1,
+          "derivedTriangles": 21
+        }
+      ],
+      "sourceTriangles": 508032,
+      "tiles": 188,
+      "derivedTriangles": 66398
+    }
+  ]
+}

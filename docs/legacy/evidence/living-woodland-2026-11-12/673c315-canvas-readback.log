@@ -1,0 +1,18 @@
+✔ fallback waits for a new actual frame and does not request a render or change view/time (3.985418ms)
+✔ a changed view refuses the readback and releases its observer (1.71907ms)
+✔ resident metadata stays bound to the captured frame while later village activity continues (0.31736ms)
+✔ malformed or inconsistent image evidence cannot be reported as a canvas capture (8.455407ms)
+✔ selected body and submission costs are captured atomically without equating renderer and canvas frame counters (0.516006ms)
+✔ a selected-resident trace from another canvas pass rejects capture rather than claiming visible-body evidence (0.337318ms)
+✔ browser readback exceptions do not write an image or claim a successful compositor (0.350422ms)
+✔ a busy frame may delay command dispatch before the bounded next-frame response (10.562315ms)
+✔ pixels are read immediately once, then frozen until that exact GPU frame completes cleanly (0.607557ms)
+✔ pending empty diagnostics or clean results for another frame never certify captured pixels (1.652801ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.741551

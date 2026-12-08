@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "result": {
+    "lru": {
+      "available": true,
+      "hits": 2,
+      "misses": 3,
+      "writes": 3,
+      "invalid": 1,
+      "evicted": 1,
+      "bytes": 10,
+      "entries": 2,
+      "warning": ""
+    },
+    "workerCold": {
+      "cacheHit": false,
+      "available": true,
+      "hits": 0,
+      "misses": 1,
+      "writes": 1,
+      "invalid": 0,
+      "evicted": 0,
+      "bytes": 645,
+      "entries": 1,
+      "warning": ""
+    },
+    "workerWarm": {
+      "cacheHit": true,
+      "available": true,
+      "hits": 1,
+      "misses": 0,
+      "writes": 0,
+      "invalid": 0,
+      "evicted": 0,
+      "bytes": 645,
+      "entries": 1,
+      "warning": ""
+    },
+    "sourceInvalidation": true,
+    "generatorInvalidation": true,
+    "exactChannels": true,
+    "developmentClear": true
+  },
+  "errors": [],
+  "scope": "Actual browser IndexedDB and production worker; not full-scene, GPU-performance or Quest acceptance."
+}

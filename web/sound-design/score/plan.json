@@ -1,0 +1,1391 @@
+{
+ "_doc": "The match score: what each cue is asked of ElevenLabs music_v2_5 (web/sound-design/score/README.md). tools/score.py reads this file. Styles are in English and name no artist or work; the lyrics are original French. Every loop shares one bar length (2.5 s: 3/4 at 72 BPM or 4/4 at 96 BPM) and the home key of D minor, so a crossfade on a bar lands in step and in tune.",
+ "model": "music_v2_5",
+ "format": "mp3_48000_192",
+ "bar_seconds": 2.5,
+ "drafts": {
+  "d1_theme_open": {
+   "about": "The Theme's first thirty seconds: is the French solo voice intimate and clear, does it keep 3/4 at 72 BPM in D minor?",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Intro]",
+      "duration_ms": 7500,
+      "positive_styles": [
+       "French art song",
+       "Belle Époque melancholy",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor",
+       "solo felt piano",
+       "harp arpeggios",
+       "music box fragility",
+       "intimate and bittersweet",
+       "dark fantasy film score",
+       "great production quality"
+      ],
+      "negative_styles": [
+       "drums",
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "male vocals",
+       "autotune"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Verse 1]\nSur l'échiquier de pierre et de cendre,\nnous dormons debout, les yeux ouverts.",
+      "duration_ms": 15000,
+      "positive_styles": [
+       "solo female soprano singing in French",
+       "intimate breathy close-mic'd voice",
+       "felt piano and harp accompaniment",
+       "soft cello line",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "electronic",
+       "male vocals",
+       "choir",
+       "belting"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Chorus]\nTombe, couronne, tombe,\ndans le silence des morts.",
+      "duration_ms": 7500,
+      "positive_styles": [
+       "soaring female voice in French",
+       "strings swell",
+       "wordless choir enters softly",
+       "harp glissando",
+       "bittersweet",
+       "3/4 waltz time"
+      ],
+      "negative_styles": [
+       "drums",
+       "electronic",
+       "male vocals"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   }
+  },
+  "d2_battle": {
+   "about": "A Battle loop sketch: does 4/4 at 96 BPM with sixteenth-note ostinati read as driving battle music, orchestral and choral, with no drum kit?",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Battle]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "epic orchestral battle music",
+       "dark fantasy film score",
+       "96 BPM",
+       "4/4",
+       "D minor",
+       "relentless sixteenth-note string ostinato",
+       "pounding taiko and timpani",
+       "low brass stabs",
+       "mixed choir chanting on 'ah'",
+       "starts at full intensity",
+       "great production quality"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "electric guitar",
+       "hip-hop",
+       "slow intro",
+       "fade in",
+       "lyrics"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   }
+  }
+ },
+ "lyrics": {
+  "title": "Tombe, couronne",
+  "fr": {
+   "verse1": [
+    "Sur l'échiquier de pierre et de cendre,",
+    "nous dormons debout, les yeux ouverts.",
+    "Une main que nul ne voit nous mène,",
+    "et chaque pas nous coûte un hiver."
+   ],
+   "verse2": [
+    "J'avais un nom, une maison, une rue,",
+    "une chanson au bord des lèvres.",
+    "Le sortilège a tout repris,",
+    "il ne me reste que la fièvre."
+   ],
+   "chorus": [
+    "Tombe, couronne, tombe,",
+    "dans le silence des morts.",
+    "Qui nous rêve, qui nous joue,",
+    "qui nous pleure encore ?",
+    "Tombe, couronne, tombe,",
+    "nous étions vivants alors."
+   ],
+   "bridge": [
+    "Réveillez-vous, vous qui marchez !",
+    "La main se lève, la lame descend.",
+    "(Ah, ah, ah...)"
+   ],
+   "final": [
+    "Tombe, couronne, tombe,",
+    "dans le silence des morts.",
+    "Tombe, couronne, tombe,",
+    "nous étions vivants alors."
+   ],
+   "outro": [
+    "Et quand la dernière pièce tombera,",
+    "la main s'ouvrira sur le néant.",
+    "Dormez, mes frères, dormez, mes sœurs,",
+    "le jeu recommence... recommence."
+   ],
+   "last_a": [
+    "Tombe, couronne, tombe,",
+    "dans le silence des morts."
+   ],
+   "last_b": [
+    "(Ah... ah...)"
+   ],
+   "last_c": [
+    "Tombe, couronne, tombe,",
+    "nous étions vivants alors."
+   ]
+  },
+  "en": {
+   "verse1": [
+    "On the board of stone and ash,",
+    "we sleep standing, our eyes open.",
+    "A hand that no one sees leads us,",
+    "and every step costs us a winter."
+   ],
+   "verse2": [
+    "I had a name, a house, a street,",
+    "a song on the edge of my lips.",
+    "The spell has taken it all back;",
+    "all I have left is the fever."
+   ],
+   "chorus": [
+    "Fall, crown, fall,",
+    "into the silence of the dead.",
+    "Who dreams us, who plays us,",
+    "who still weeps for us?",
+    "Fall, crown, fall,",
+    "we were alive back then."
+   ],
+   "bridge": [
+    "Wake up, you who march!",
+    "The hand rises, the blade comes down.",
+    "(Ah, ah, ah...)"
+   ],
+   "final": [
+    "Fall, crown, fall,",
+    "into the silence of the dead.",
+    "Fall, crown, fall,",
+    "we were alive back then."
+   ],
+   "outro": [
+    "And when the last piece falls,",
+    "the hand will open onto nothing.",
+    "Sleep, my brothers, sleep, my sisters,",
+    "the game begins again... again."
+   ],
+   "last_a": [
+    "Fall, crown, fall,",
+    "into the silence of the dead."
+   ],
+   "last_b": [
+    "(Ah... ah...)"
+   ],
+   "last_c": [
+    "Fall, crown, fall,",
+    "we were alive back then."
+   ]
+  }
+ },
+ "cues": {
+  "theme": {
+   "kind": "theme",
+   "meter": 3,
+   "bpm": 72,
+   "lufs": -21,
+   "about": "The leitmotif, sung: 'Tombe, couronne' (French, original). Plays as a match begins.",
+   "timestamps": true,
+   "seed": 33,
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Intro]",
+      "duration_ms": 10000,
+      "positive_styles": [
+       "French art song",
+       "Belle Époque melancholy",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor",
+       "solo felt piano",
+       "harp arpeggios",
+       "music box fragility",
+       "intimate and bittersweet",
+       "dark fantasy film score",
+       "great production quality"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "male vocals"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Verse 1]\nSur l'échiquier de pierre et de cendre,\nnous dormons debout, les yeux ouverts.\nUne main que nul ne voit nous mène,\net chaque pas nous coûte un hiver.",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "solo female soprano singing in French",
+       "intimate breathy close-mic'd voice",
+       "felt piano and harp accompaniment",
+       "soft cello line",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "electronic",
+       "male vocals",
+       "choir",
+       "belting"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Verse 2]\nJ'avais un nom, une maison, une rue,\nune chanson au bord des lèvres.\nLe sortilège a tout repris,\nil ne me reste que la fièvre.",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "the same soprano, a little fuller",
+       "string quartet joins",
+       "cello countermelody",
+       "slow swell",
+       "bittersweet",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "electronic",
+       "male vocals"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Chorus]\nTombe, couronne, tombe,\ndans le silence des morts.\nQui nous rêve, qui nous joue,\nqui nous pleure encore ?\nTombe, couronne, tombe,\nnous étions vivants alors.",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "soaring female soprano in French",
+       "wordless mixed choir joins",
+       "full strings",
+       "harp glissandi",
+       "emotional and bittersweet",
+       "still in 3/4 waltz time"
+      ],
+      "negative_styles": [
+       "drums",
+       "electronic",
+       "male lead vocals"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Bridge]\nRéveillez-vous, vous qui marchez !\nLa main se lève, la lame descend.\n(Ah, ah, ah...)",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "epic dark battle waltz",
+       "full symphony orchestra",
+       "mixed choir",
+       "brass",
+       "timpani and taiko",
+       "driving orchestral percussion",
+       "the soprano soars over the choir",
+       "3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "male lead vocals"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Final Chorus]\nTombe, couronne, tombe,\ndans le silence des morts.\nTombe, couronne, tombe,\nnous étions vivants alors.",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "epic and bittersweet",
+       "soprano and full choir",
+       "full orchestra",
+       "brass and timpani",
+       "3/4 waltz time"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "male lead vocals"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Outro]\nEt quand la dernière pièce tombera,\nla main s'ouvrira sur le néant.\nDormez, mes frères, dormez, mes sœurs,\nle jeu recommence... recommence.",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "the orchestra falls away",
+       "solo female soprano with felt piano and harp",
+       "intimate, fading",
+       "valse lente",
+       "a last held note fading into silence"
+      ],
+      "negative_styles": [
+       "drums",
+       "choir",
+       "brass",
+       "electronic",
+       "male vocals"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   }
+  },
+  "rest": {
+   "kind": "loop",
+   "meter": 3,
+   "bpm": 72,
+   "lufs": -24,
+   "about": "Calm: the opening and quiet stretches of a game.",
+   "intensity": [
+    0,
+    0.4
+   ],
+   "cut": {
+    "from_bar": 4,
+    "bars": 16,
+    "why": "Take 3, bars 4 to 19 (40 s, four 4-bar phrases): its bar 20 opens as bar 4 does (chroma 0.97 on the first beat, 0.99 over the bar), well before the body fades out at bar 24. It never falls under -40 dB, even for 0.1 s."
+   },
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Valse]",
+      "duration_ms": 35000,
+      "positive_styles": [
+       "calm opening of a match",
+       "felt piano and harp over soft sustained strings",
+       "the strings hold every chord, no gaps between phrases",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor",
+       "soft cello",
+       "intimate and steady",
+       "Belle Époque melancholy",
+       "dark fantasy film score",
+       "great production quality",
+       "starts immediately, no intro"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "loud",
+       "pauses",
+       "silence",
+       "sparse",
+       "staccato",
+       "crescendo",
+       "climax"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 0,
+       "end_ms": 10000,
+       "strength": "medium"
+      }
+     },
+     {
+      "text": "[Valse B]",
+      "duration_ms": 35000,
+      "positive_styles": [
+       "the same calm waltz continues",
+       "solo cello carries the melody over held strings",
+       "harp arpeggios and piano",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor",
+       "keeps going, no ending"
+      ],
+      "negative_styles": [
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "loud",
+       "pauses",
+       "silence",
+       "crescendo",
+       "ending",
+       "fade out"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "plan_t1": {
+    "why": "Take 1 (60 s), not kept: each 4-bar phrase ends on a decaying note and about two seconds under -40 dB (-42 to -59 dB), which the loops' silence check counts as a hole; a 20-bar loop cut from it read 2.0 s.",
+    "chunks": [
+     {
+      "text": "[Valse]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "calm opening of a match",
+       "solo felt piano and harp",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor",
+       "soft cello",
+       "sparse and intimate",
+       "Belle Époque melancholy",
+       "dark fantasy film score",
+       "great production quality",
+       "starts immediately, no intro"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "loud"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 0,
+       "end_ms": 10000,
+       "strength": "medium"
+      }
+     },
+     {
+      "text": "[Valse B]\n(Ah...)",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "solo cello carries the melody",
+       "harp arpeggios and piano",
+       "a distant wordless soprano, very soft",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "loud"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Valse C]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "strings warm and swell gently",
+       "piano and harp",
+       "turning back toward the opening phrase",
+       "keeps going, no ending",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "ending",
+       "fade out"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "plan_t2": {
+    "why": "Take 2 (75 s), tried and not kept: asked for an accompaniment that never stops, it opened sparse (a 5 s stretch under -40 dB in its first bars) and swelled to -19.6 LUFS short-term, as loud as Battle.",
+    "chunks": [
+     {
+      "text": "[Valse]",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "calm opening of a match",
+       "felt piano and harp",
+       "flowing harp arpeggios in every bar",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor",
+       "soft cello",
+       "intimate",
+       "legato, the accompaniment never stops",
+       "Belle Époque melancholy",
+       "dark fantasy film score",
+       "great production quality",
+       "starts immediately, no intro"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "loud",
+       "pauses",
+       "silence",
+       "sparse"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 0,
+       "end_ms": 10000,
+       "strength": "medium"
+      }
+     },
+     {
+      "text": "[Valse B]\n(Ah...)",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "solo cello carries the melody",
+       "harp arpeggios and piano keep flowing",
+       "a distant wordless soprano, very soft",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "loud",
+       "pauses",
+       "silence"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Valse C]",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "strings warm and swell gently",
+       "piano and harp keep flowing",
+       "turning back toward the opening phrase",
+       "keeps going, no ending",
+       "valse lente in 3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drums",
+       "percussion",
+       "lyrics",
+       "words",
+       "choir",
+       "ending",
+       "fade out",
+       "pauses",
+       "silence"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "glue": {
+    "ms": 5000,
+    "context_ms": 5000,
+    "positive_styles": [
+     "seamless continuation",
+     "solo felt piano and harp",
+     "valse lente in 3/4",
+     "72 BPM",
+     "D minor",
+     "soft cello",
+     "no ending"
+    ]
+   }
+  },
+  "rising": {
+   "kind": "loop",
+   "meter": 3,
+   "bpm": 72,
+   "lufs": -22,
+   "about": "Tension: threats on the board, a fight brewing.",
+   "intensity": [
+    0.3,
+    0.6
+   ],
+   "cut": {
+    "from_bar": 0,
+    "bars": 12,
+    "why": "Bars 0 to 11 (40 s, three 4-bar phrases): the body dips from bar 14, and its bar 12 matches bar 0 (0.92 on the first beat, 0.94 over the bar)."
+   },
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Tension]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "dark suspenseful tension",
+       "3/4",
+       "72 BPM",
+       "D minor",
+       "pizzicato strings and harp ostinato on every beat",
+       "a low piano pulse on D",
+       "distant timpani rolls",
+       "string tremolo",
+       "restrained and uneasy",
+       "steady level",
+       "dark fantasy film score",
+       "great production quality",
+       "starts immediately, no intro"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "vocals",
+       "singing",
+       "choir",
+       "humming",
+       "soprano",
+       "lyrics",
+       "triumphant",
+       "heroic",
+       "uplifting",
+       "brass fanfare",
+       "epic",
+       "crescendo to a climax",
+       "fade in",
+       "silence"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Tension B]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "a solo cello plays a fragment of a melody",
+       "the tension grows a little",
+       "ticking orchestral percussion",
+       "uneasy",
+       "3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "vocals",
+       "singing",
+       "choir",
+       "humming",
+       "soprano",
+       "lyrics",
+       "triumphant",
+       "heroic",
+       "uplifting",
+       "brass fanfare",
+       "epic",
+       "climax"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Tension C]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "the tension holds and never resolves",
+       "back to the pizzicato ostinato",
+       "keeps going, no ending",
+       "3/4",
+       "72 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "vocals",
+       "singing",
+       "choir",
+       "humming",
+       "soprano",
+       "lyrics",
+       "triumphant",
+       "heroic",
+       "uplifting",
+       "brass fanfare",
+       "epic",
+       "climax",
+       "ending",
+       "fade out",
+       "silence"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "glue": {
+    "ms": 5000,
+    "context_ms": 5000,
+    "positive_styles": [
+     "seamless continuation",
+     "pizzicato string ostinato",
+     "low piano pulse",
+     "3/4",
+     "72 BPM",
+     "D minor",
+     "steady level",
+     "no ending"
+    ]
+   }
+  },
+  "battle": {
+   "kind": "loop",
+   "meter": 4,
+   "bpm": 96,
+   "lufs": -20,
+   "about": "The fighting middle game: captures, duels, summons.",
+   "intensity": [
+    0.6,
+    1
+   ],
+   "cut": {
+    "from_bar": 0,
+    "bars": 20,
+    "why": "Bars 0 to 19 (50 s): the body fades from bar 20's end, and its bar 20 matches bar 0 (0.96, 0.98)."
+   },
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Battle]\n(Ah! Ah!)",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "epic orchestral battle music",
+       "relentless sixteenth-note string ostinato",
+       "pounding taiko and timpani",
+       "low brass stabs",
+       "mixed choir chanting on 'ah'",
+       "4/4",
+       "96 BPM",
+       "D minor",
+       "dark fantasy film score",
+       "starts at full intensity",
+       "great production quality"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "slow intro",
+       "fade in",
+       "lyrics"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 80000,
+       "end_ms": 105000,
+       "strength": "medium"
+      }
+     },
+     {
+      "text": "[Battle B]\n(Ah...)",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "horns and trombones sound the melody",
+       "the choir answers",
+       "snare and taiko drive",
+       "a soprano soars above",
+       "4/4",
+       "96 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "lyrics"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Battle C]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "full orchestra climax",
+       "choir and brass",
+       "timpani rolls",
+       "then the string ostinato returns",
+       "keeps going, no ending",
+       "4/4",
+       "96 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "lyrics",
+       "ending",
+       "fade out"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "glue": {
+    "ms": 5000,
+    "context_ms": 5000,
+    "positive_styles": [
+     "seamless continuation",
+     "sixteenth-note string ostinato",
+     "taiko and timpani",
+     "low brass",
+     "4/4",
+     "96 BPM",
+     "D minor",
+     "no ending"
+    ]
+   }
+  },
+  "peril": {
+   "kind": "loop",
+   "meter": 3,
+   "bpm": 72,
+   "lufs": -21,
+   "about": "Check, or the King in danger.",
+   "intensity": [
+    0.7,
+    1
+   ],
+   "cut": {
+    "from_bar": 0,
+    "bars": 6,
+    "why": "Bars 0 to 5 (15 s): the body has 7 bars after its opening, and its bar 6 matches bar 0 (0.92, 0.95). The glue's new chunk dipped to -63 dB for over a second."
+   },
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Peril]",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "dark and tense",
+       "menacing suspense",
+       "a king in danger",
+       "3/4",
+       "72 BPM",
+       "D minor",
+       "restrained and low in register",
+       "a relentless ostinato that never stops",
+       "a ticking clock on every beat",
+       "low strings pulsing in eighth notes on D",
+       "dissonant high violin tremolo",
+       "a timpani heartbeat on every bar",
+       "constant intensity from start to end",
+       "dark fantasy film score",
+       "great production quality",
+       "starts immediately"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "vocals",
+       "singing",
+       "choir",
+       "humming",
+       "soprano",
+       "lyrics",
+       "triumphant",
+       "heroic",
+       "uplifting",
+       "brass fanfare",
+       "sad",
+       "melancholic",
+       "romantic",
+       "lullaby",
+       "epic",
+       "big drums",
+       "brass melody",
+       "harp",
+       "piano",
+       "silence",
+       "quiet break",
+       "breakdown",
+       "fade in",
+       "fade out",
+       "ending"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "glue": {
+    "ms": 5000,
+    "context_ms": 5000,
+    "positive_styles": [
+     "seamless continuation",
+     "relentless ostinato",
+     "a ticking clock",
+     "low strings pulsing",
+     "3/4",
+     "72 BPM",
+     "D minor",
+     "menacing",
+     "constant intensity",
+     "no ending"
+    ]
+   }
+  },
+  "laststand": {
+   "kind": "loop",
+   "meter": 3,
+   "bpm": 72,
+   "lufs": -20,
+   "about": "The endgame: few pieces left, the climax.",
+   "intensity": [
+    0.6,
+    1
+   ],
+   "cut": {
+    "from_bar": -1,
+    "bars": 21,
+    "why": "Bars -1 to 19 (52.5 s): the refrain twice and the interlude after it; the wrap falls where the third round would begin, with no voice at either side of it (the singer enters 0.94 s after bar -1; bar 20 is the orchestra alone), so no word is ever cut. A 24-bar loop would have cut 'alors' into 'couronne'."
+   },
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Last Stand]\nTombe, couronne, tombe,\ndans le silence des morts.",
+      "duration_ms": 20000,
+      "positive_styles": [
+       "epic dark grand waltz",
+       "3/4",
+       "72 BPM",
+       "D minor",
+       "full symphony orchestra",
+       "mixed choir",
+       "solo female soprano singing in French over the choir",
+       "brass",
+       "timpani and taiko",
+       "the climax of a dark fantasy film score",
+       "starts at full intensity",
+       "great production quality"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "male lead vocals",
+       "slow intro",
+       "fade in"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 105000,
+       "end_ms": 125000,
+       "strength": "high"
+      }
+     },
+     {
+      "text": "[Last Stand B]\n(Ah... ah...)",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "the choir chants",
+       "the soprano's wordless line soars",
+       "brass and strings",
+       "driving percussion",
+       "3/4",
+       "72 BPM"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "male lead vocals"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Last Stand C]\nTombe, couronne, tombe,\nnous étions vivants alors.",
+      "duration_ms": 25000,
+      "positive_styles": [
+       "full orchestra and choir at the peak",
+       "timpani rolls",
+       "soprano in French",
+       "keeps going, no ending",
+       "3/4",
+       "72 BPM"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "male lead vocals",
+       "ending",
+       "fade out"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   },
+   "glue": {
+    "ms": 5000,
+    "context_ms": 5000,
+    "positive_styles": [
+     "seamless continuation",
+     "epic dark grand waltz",
+     "full orchestra and choir",
+     "3/4",
+     "72 BPM",
+     "D minor",
+     "no ending"
+    ]
+   }
+  },
+  "victory": {
+   "kind": "sting",
+   "lufs": -19,
+   "about": "A won game.",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Victory]\n(Ah...)",
+      "duration_ms": 12000,
+      "positive_styles": [
+       "a short closing cue",
+       "bittersweet victory",
+       "D major",
+       "brass chorale and mixed choir rise to a radiant D major chord",
+       "soprano vocalise above",
+       "harp glissando",
+       "dark fantasy film score",
+       "great production quality",
+       "starts at once"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "lyrics",
+       "slow intro"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 105000,
+       "end_ms": 125000,
+       "strength": "medium"
+      }
+     },
+     {
+      "text": "[Victory Fade]",
+      "duration_ms": 6000,
+      "positive_styles": [
+       "one long held D major chord fading out",
+       "choir and strings",
+       "ending"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "lyrics"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   }
+  },
+  "defeat": {
+   "kind": "sting",
+   "lufs": -19,
+   "about": "A lost game.",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Defeat]\n(Ah...)",
+      "duration_ms": 12000,
+      "positive_styles": [
+       "a short closing cue",
+       "defeat",
+       "a lament",
+       "D minor",
+       "a solo female voice sings a soft wordless lament",
+       "felt piano",
+       "low strings descend to a hollow D minor chord",
+       "intimate and sad",
+       "dark fantasy film score",
+       "great production quality",
+       "starts at once"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "lyrics",
+       "words",
+       "epic",
+       "choir",
+       "brass",
+       "timpani",
+       "cinematic hit",
+       "triumphant",
+       "slow intro"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 125000,
+       "end_ms": 145000,
+       "strength": "high"
+      }
+     },
+     {
+      "text": "[Defeat Fade]",
+      "duration_ms": 6000,
+      "positive_styles": [
+       "the last low D fading to silence",
+       "felt piano alone",
+       "ending"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "lyrics",
+       "choir",
+       "brass"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   }
+  },
+  "draw": {
+   "kind": "sting",
+   "lufs": -21,
+   "about": "A drawn game.",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Draw]",
+      "duration_ms": 10000,
+      "positive_styles": [
+       "a short unresolved closing cue",
+       "harp and strings",
+       "suspended chords that never resolve",
+       "open fifths on A",
+       "cold and uneasy",
+       "dark fantasy film score",
+       "great production quality",
+       "starts at once"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "vocals",
+       "lyrics",
+       "triumphant",
+       "slow intro"
+      ],
+      "context_adherence": "high",
+      "conditioning": {
+       "cue": "theme",
+       "start_ms": 0,
+       "end_ms": 10000,
+       "strength": "low"
+      }
+     },
+     {
+      "text": "[Draw Fade]",
+      "duration_ms": 5000,
+      "positive_styles": [
+       "the open fifth fading, unresolved",
+       "ending"
+      ],
+      "negative_styles": [
+       "drum kit",
+       "electronic",
+       "synth",
+       "pop",
+       "rock",
+       "hip-hop",
+       "electric guitar",
+       "autotune",
+       "drums",
+       "vocals"
+      ],
+      "context_adherence": "high"
+     }
+    ]
+   }
+  }
+ }
+}

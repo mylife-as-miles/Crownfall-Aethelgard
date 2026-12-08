@@ -1,0 +1,166 @@
+{
+  "sourceCommit": "9d464c1ba4a6c9a5ac51d681dda96f9a71d64630",
+  "runtimeEquivalentTo": "266d99d024c016e4e5fd8e7ef8eda4590af15f17",
+  "startedAt": "2026-11-12T07:02:42.919Z",
+  "passed": true,
+  "scope": "Test-only two-file correction after preserved failed broad run. Types are rerun; both builds/sync and mandatory genuine GPU programs are inherited by exact production-code identity. Run both formerly failing modules unfiltered and additional scene resident-adapter bridges omitted from npm test:characters. No new source geometry/assets/world or browser capture.",
+  "testOnlyDelta": [
+    "shared/legacy/aethelgard/environment/woodland-ground.test.ts",
+    "shared/legacy/tests/river-surface.test.ts"
+  ],
+  "priorBroadRun": {
+    "file": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/verification.json",
+    "passed": false,
+    "environment": {
+      "total": 744,
+      "passed": 735,
+      "failed": 2,
+      "optionalSkipped": 7
+    },
+    "failedAssertions": "Old packed-uniform shape plus proven pre-existing v4 numeric width contract; neither failure is relabelled passed."
+  },
+  "inheritedPassedChecks": [
+    {
+      "name": "typechecks",
+      "program": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "log": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/typechecks.log",
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 49121,
+      "summary": []
+    },
+    {
+      "name": "desktop-build",
+      "program": "npm",
+      "args": [
+        "run",
+        "build:desktop"
+      ],
+      "log": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/desktop-build.log",
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 32729,
+      "summary": []
+    },
+    {
+      "name": "native-build",
+      "program": "npm",
+      "args": [
+        "run",
+        "build:quest"
+      ],
+      "log": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/native-build.log",
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 54300,
+      "summary": []
+    },
+    {
+      "name": "sync",
+      "program": "npm",
+      "args": [
+        "run",
+        "check:sync"
+      ],
+      "log": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/sync.log",
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 3274,
+      "summary": []
+    }
+  ],
+  "characterSuite": {
+    "sourceCommit": "266d99d024c016e4e5fd8e7ef8eda4590af15f17",
+    "log": "/workspace/scratch/living-resident-after-colour-bank-266d99d-2026-11-12.log",
+    "sha256": "9a12936cbebc841b509608196b963cb95a2547b4683fe0fb6a74131938e4e5f6",
+    "tests": 408,
+    "passed": 402,
+    "failed": 0,
+    "optionalSkipped": 6
+  },
+  "checks": [
+    {
+      "name": "typechecks",
+      "args": [
+        "--run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": "/workspace/scratch/high-colour-bank-life-continuation-2026-11-12-01/typechecks.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsedMilliseconds": 44557,
+      "summary": []
+    },
+    {
+      "name": "corrected-bank-modules",
+      "args": [
+        "main-game-vr/node_modules/tsx/dist/cli.mjs",
+        "--test",
+        "--test-concurrency=2",
+        "shared/legacy/aethelgard/environment/woodland-ground.test.ts",
+        "shared/legacy/tests/river-surface.test.ts"
+      ],
+      "exitCode": 0,
+      "log": "/workspace/scratch/high-colour-bank-life-continuation-2026-11-12-01/corrected-bank-modules.log",
+      "sha256": "d8b925846f08ccc952536605c777cc0df17b8c3eb5f9317dcac9f87cd93633df",
+      "elapsedMilliseconds": 2337,
+      "summary": [
+        "ℹ tests 26",
+        "ℹ pass 26",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 2159.55515"
+      ]
+    },
+    {
+      "name": "resident-scene-bridges",
+      "args": [
+        "main-game-vr/node_modules/tsx/dist/cli.mjs",
+        "--test",
+        "--test-concurrency=2",
+        "main game/src/legacy/aethelgard/observer/resident-follow-camera.test.ts",
+        "main game/src/legacy/aethelgard/observer/resident-follow-trace.test.ts",
+        "main game/src/legacy/aethelgard/population-paint.test.ts",
+        "main game/src/legacy/aethelgard/population-preparation.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-crowd-roles.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-crowd.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-envelopes.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-morph.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-transitions.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors-work.test.ts",
+        "main game/src/legacy/aethelgard/resident-actors.test.ts",
+        "main game/src/legacy/aethelgard/resident-preview.test.ts",
+        "main game/src/legacy/aethelgard/village-population-view.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-crowd-roles.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-crowd.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-envelopes.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-morph.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-transitions.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-trusted-envelopes.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors-work.test.ts",
+        "main-game-vr/src/legacy/aethelgard/resident-actors.test.ts",
+        "main-game-vr/src/legacy/aethelgard/village-population-view.test.ts"
+      ],
+      "exitCode": 0,
+      "log": "/workspace/scratch/high-colour-bank-life-continuation-2026-11-12-01/resident-scene-bridges.log",
+      "sha256": "5fa369f01f669c02747284502150b0cc3fca2e2c4ca16c2ca78c7168538da595",
+      "elapsedMilliseconds": 16320,
+      "summary": [
+        "ℹ tests 116",
+        "ℹ pass 116",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 16163.899322"
+      ]
+    }
+  ],
+  "additionalResidentFiles": 23,
+  "finishedAt": "2026-11-12T07:03:46.236Z"
+}

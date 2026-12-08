@@ -1,0 +1,136 @@
+{
+  "source": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "scope": "Read-only final High06 actual report/log and exact owner/queue/upload/retirement source. No browser/tests/source/profile access or edits.",
+  "inputs": {
+    "report": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-06/high-preset-verification.json",
+      "sha256": "e67d7814183b6e306b9f92248ef6ca94aa992d274d4890c0f349c606b3ba209b",
+      "bytes": 170528
+    },
+    "log": {
+      "path": "/workspace/scratch/capture-high-riverside-2026-11-12-06.log",
+      "sha256": "8850a4e2e6da84e17b2967c99643f76294ed4edcdc4e954e5f91fd42902a81b8",
+      "bytes": 30582
+    }
+  },
+  "measured": {
+    "progressRows": 38,
+    "firstQueue": {
+      "pending": 14,
+      "completed": 1229,
+      "cancelled": 0,
+      "failed": 0,
+      "bytesSubmitted": 80336824,
+      "lastCpuMilliseconds": 1.0999999940395355
+    },
+    "lastQueue": {
+      "pending": 15,
+      "completed": 1312,
+      "cancelled": 0,
+      "failed": 0,
+      "bytesSubmitted": 80471368,
+      "lastCpuMilliseconds": 59.5
+    },
+    "completedDelta": 83,
+    "bytesSubmittedDelta": 134544,
+    "lastFrame": "42",
+    "lastGpu": {
+      "pending": false,
+      "submitted": 42,
+      "completed": 42,
+      "deferred": 3,
+      "failures": 0,
+      "preparationPolls": 3
+    },
+    "finalMaterialCounters": {
+      "ownedColourMaterials": 234,
+      "ownedShadowMaterials": 60,
+      "windProgramsReady": 105,
+      "windShadowProgramsReady": 30,
+      "activeWindMaterialSlots": 298,
+      "activeWindReadyMaterialSlots": 298,
+      "materialProgramsPending": 2,
+      "shadowMaterialProgramsPending": 0,
+      "materialGraphPending": true,
+      "notifications": {
+        "visual": 145,
+        "preparation": 262,
+        "ready": 1
+      }
+    },
+    "completedColourFromCounters": 232,
+    "colourPlusShadowEqualsPreparationNotices": true,
+    "detailReadyRequested": [
+      0,
+      8
+    ],
+    "liveDetailCells": 2,
+    "nearPreparing": 2,
+    "rawTreePool": {
+      "entries": 8,
+      "bytes": 1398112,
+      "reservedBytes": 326792,
+      "hits": 1,
+      "builds": 8,
+      "failed": 0
+    },
+    "oldTreeOwners": {
+      "retiring": 3,
+      "pp3": {
+        "active": 0,
+        "draining": 2,
+        "fencing": 0,
+        "releasing": 0,
+        "retired": 0,
+        "held": 0,
+        "pendingReady": 2,
+        "acquired": 2
+      },
+      "forest01": {
+        "active": 0,
+        "draining": 1,
+        "fencing": 0,
+        "releasing": 0,
+        "retired": 0,
+        "held": 0,
+        "pendingReady": 1,
+        "acquired": 1
+      },
+      "budget": {
+        "maximumSourceTriangles": 112766,
+        "maximumTransitionTriangles": 225532,
+        "chargedSourceTriangles": 78177,
+        "leases": 3,
+        "retiring": 3,
+        "forest01": 1,
+        "pp3": 2,
+        "forest01Density": 0
+      },
+      "fence": {
+        "pending": 0,
+        "completed": 0,
+        "retries": 0,
+        "waitingForQueue": 0,
+        "waitingForGPU": 0,
+        "ownerScoped": 0
+      }
+    }
+  },
+  "conclusion": "No deadlock is established: queue completions and clean world frames continue. But this is a concrete source-supported performance feedback flaw: each small successful colour-publication scan dirties and submits the whole High world, repeatedly delaying the serial preparation queue. The unchanged75-minute host bound is not a demonstrated liveness solution.",
+  "unfulfilledObligations": [
+    "Two admitted colour programs remain; fully ready active298/298 covers currently assigned wind slots, not all current/future dormant or non-wind weather variants.",
+    "The384-colour cap leaves150 further possible admissions. This is capacity, not measured remaining work; count of not-yet-admitted variants is not exposed.",
+    "Three previous-view tree owners retain their credits while two distinct raw shared resource records are pending (326792bytesreserved); pendingReady counts3holders, not3recreatedtrees. Fresh GPU retirement has not begun.",
+    "Only two requested near cells exist in preparation; six further requested cells are unadmitted. Each live family still owes L1 geometry/material/compile, canopy/L2 and full/L3 work as applicable; resources may share so exact job count is not derivable from the report.",
+    "Two scanned near shrubs are preparing. New LOD publications can introduce additional legitimate colour variants.",
+    "The fifteen queued jobs are a replenished pipeline and do not mean fifteen jobs until acceptance."
+  ],
+  "conditionalTimingLimit": "At the reported tail45\u201360seconds/job, IF150 further colour compile admissions are necessary, they alone would require112.5\u2013150minutes before other work. This is an explicit conditional calculation, not an ETA or claim all150exist.",
+  "sourceSeam": [
+    "world-environment.adapt keeps at most2material programs admitted, emits preparation on successful completion; scanMaterials nevertheless installs every ready visible colour immediately and notifiesvisual.",
+    "village-view heavy predicate consumes that dirtiness and submits the full unchanged High scene. The queue waits on the existing GPU-completion gate before subsequent operations; no quality or feature is being dropped.",
+    "Queue fairness services oldest every8operations; raw-buffer uploads allocate each attribute and send at most64KiB/page as separate operations. Fine-grained obligations can progress extremely slowly behind expensive redraws.",
+    "Owner drain correctly waits full producers and all raw leases before a fresh fence; skipping the retirement barrier is not an acceptable optimization."
+  ],
+  "boundedNextTarget": "Independently review a source-owned ready-colour cohort (bounded-count or admitted-colour drain publication) retaining existing PBR bindings; never wait for unadmitted/budget-held/terminally failed entire graph. Recompute candidates/actual wind readiness at publication and preserve source geometry readers, shadow invalidation, live input/clock/quality draws and original cache identities. Writer assigned separately; no patch from this reviewer."
+}

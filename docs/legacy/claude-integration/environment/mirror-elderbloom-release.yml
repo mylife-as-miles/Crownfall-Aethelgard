@@ -1,0 +1,88 @@
+# One-off, creator-approved mirror of the private Elderbloom release into a
+# private Git LFS branch of this same repository, so cloud coding sessions that
+# can fetch git (but cannot download release attachments) can use the files.
+#
+# - Runs only when this file changes on Claude's working branch.
+# - Downloads with the repository's own token and verifies SHA256SUMS before
+#   anything is pushed.
+# - Pushes an orphan branch holding only the release files and a README; it
+#   is never meant to be merged. The Elderbloom derivatives keep their Fab
+#   Standard License (NoAI) terms: keep this repository and branch private and
+#   delete the branch before the repository is ever made public.
+# - Idempotent: if the branch already exists it is left untouched.
+name: Mirror Elderbloom release to a private LFS branch
+
+on:
+  push:
+    branches: [ccr-4d3989a0-txe83y]
+    paths: [.github/workflows/mirror-elderbloom-release.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-elderbloom-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: elderbloom-village-2026-11-06
+  MIRROR_BRANCH: private-assets/elderbloom-village-2026-11-06
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Skip when the mirror branch already exists
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${MIRROR_BRANCH}" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Mirror branch ${MIRROR_BRANCH} already exists; nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download the release and verify checksums
+        if: steps.existing.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "mirror/${RELEASE_TAG}"
+          gh release download "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" --dir "mirror/${RELEASE_TAG}"
+          cd "mirror/${RELEASE_TAG}"
+          ls -la
+          sha256sum -c SHA256SUMS
+          du -sh .
+
+      - name: Push the files to an orphan Git LFS branch
+        if: steps.existing.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd mirror
+          git init -q -b "${MIRROR_BRANCH}"
+          git lfs install --local
+          git lfs track "*.glb" "*.hdr" "*.tar.gz"
+          cat > README.md <<'README'
+          # Private Elderbloom release mirror
+
+          Byte-for-byte copy of the private GitHub release `elderbloom-village-2026-11-06`,
+          verified with its SHA256SUMS before upload, so that cloud coding sessions can
+          fetch it with git. Never merge this branch. The Elderbloom derivatives keep
+          their original Fab Standard License and NoAI restrictions and are for
+          authorised project collaborators only; Poly Haven content remains CC0.
+          Delete this branch before the repository is ever made public.
+          README
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitattributes README.md "${RELEASE_TAG}"
+          git commit -q -m "Mirror private release ${RELEASE_TAG} (SHA256SUMS verified)"
+          git lfs ls-files
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin "HEAD:refs/heads/${MIRROR_BRANCH}"

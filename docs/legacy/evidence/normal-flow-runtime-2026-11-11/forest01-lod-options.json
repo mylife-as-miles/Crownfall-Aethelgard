@@ -1,0 +1,163 @@
+{
+  "scope": "Read-only next-step source/budget analysis at f2b8dc1; no implementation, renderer, image, new world, simplifier run or heavy audit. Latest f2b scene image is not yet available.",
+  "source": {
+    "sha256PreviouslyVerified": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "family": "SM_BlackAlder_Forest_01",
+    "mesh": 99,
+    "partTriangles": [
+      3941,
+      3999,
+      50471
+    ],
+    "fullTriangles": 58411,
+    "normalization": 0.7035983930061571,
+    "heightMetres": 14.70606204867363,
+    "qualification": "Existing exact terrain-walking guard and current guarded cohort must remain authoritative; no source/actor expansion.",
+    "selectedGuardedCohort": 101
+  },
+  "currentAdmission": {
+    "fullTriangleCap": 79064,
+    "transitionTriangleCap": 158128,
+    "pp3Triangles": 9883,
+    "forest01FullCost": 58411,
+    "hardLimits": [
+      "mixed plan:{pp3:2,forest01:1}",
+      "ledger rejects forest01 when stats.forest01>=1",
+      "cost always58411 regardless selected LOD"
+    ],
+    "mixedCost": 78177,
+    "unusedSourceTriangleCharge": 887,
+    "completePoolBytes": 16777216,
+    "nativeScope": "No Desktop Forest01 source is admitted on Native. Current Native sources/budgets remain unchanged."
+  },
+  "existingLodEvidence": {
+    "woodSourceTriangles": [
+      3941,
+      3999
+    ],
+    "woodL1Triangles": [
+      1346,
+      1398
+    ],
+    "woodL2Triangles": [
+      445,
+      478
+    ],
+    "woodL2ErrorEstimates": [
+      0.006132693495601416,
+      0.005617691203951836
+    ],
+    "woodReport": "/tmp/crownfall-l2-source-desktop-reviewed.json",
+    "limits": "Meshoptimizer relative error estimates from the original family, not a close-view silhouette guarantee. Original source-actor scaling in that report must not be reused for new normalized cohort pixel bounds.",
+    "foliageL1Policy": {
+      "ratio": 0.6,
+      "error": 0.008,
+      "flags": [
+        "LockBorder"
+      ]
+    },
+    "woodL1Policy": {
+      "ratio": 0.35,
+      "error": 0.015
+    },
+    "nominalFoliageTargetTriangles": 30282,
+    "nominalCompleteL1TargetTriangles": 33026,
+    "actualCompleteL1Triangles": "not measured in this task; .6 target is not a measured result"
+  },
+  "boundedTopologyRead": {
+    "primitive": 2,
+    "material": 37,
+    "bytesRead": 1527768,
+    "seconds": 1.2872103019981296,
+    "method": "Read-only mmap of source GLB JSON plus only this foliage primitive positions/indices. Counted index islands/edge uses; optionally welded exact position tuples. No images, geometry alteration, full scene or mesh simplification.",
+    "raw": {
+      "vertices": 76843,
+      "triangles": 50471,
+      "islands": 13034,
+      "boundaryVertices": 76160,
+      "boundaryFraction": 0.9911117473289695,
+      "largestIslandTriangles": 46
+    },
+    "exactPositionWelded": {
+      "vertices": 50723,
+      "islands": 6298,
+      "boundaryVertices": 40181,
+      "boundaryFraction": 0.7921652899079313,
+      "largestIslandTriangles": 48
+    },
+    "interpretation": "Most vertices lie on small source-patch boundaries; LockBorder/attribute preservation constrains reduction. These counts cannot predict exact Meshoptimizer output or alpha silhouette error."
+  },
+  "choices": [
+    {
+      "name": "Source-preserving complete L1 admission",
+      "recommendation": "First bounded next measurement once root releases capture: run the current production packed simplifier on only the three Forest01 source parts, recording actual L1 triangle/byte/error/root/UV results, then assess whether L1-only geometry slots can help. No full-world audit is needed.",
+      "coverage": "Retains real branches, decoration and 3D leaf patches, rather than a whole-tree billboard. Original source PBR/capture source and all actor matrices stay intact.",
+      "arithmetic": {
+        "ifActualL1AtMost34590": "Two L1 actors plus one9883 PP3 can fit79064. At the unproven nominal33026 cost the sum is75935.",
+        "keepingOneFullForest01": "Only20653 source-triangle charge remains even without any PP3, so a33026 L1 cannot coexist with the full hero inside the current cap."
+      },
+      "requiredArchitecture": "Representation-specific measured admission, including pending/live/retiring charge. An L1-only slot must never silently fall back to unaffordable L0; hold its valid atlas until L1 is fully ready. Preserve the same complementary handoff and GPU-fenced retirement. If full hero promotion needs headroom, retire another slot first.",
+      "guards": "Keep normalization/source transforms/wood root locks/UV/PBR fixed, and recheck reduced wood triangles under the exact terrain-relative walking guard or a demonstrably conservative bound; unchanged vertices alone do not prove that newly simplified edges are safe. Existing source captures can retain exact identities.",
+      "stopCondition": "If actual L1 remains near50000 triangles, ordinary ratio tuning has not solved the admission problem. Do not claim multiple close3D trees or weaken leaf border/error guards."
+    },
+    {
+      "name": "Existing reduced wood plus16-view canopy hybrid",
+      "knownCostTriangles": 925,
+      "costComponents": [
+        445,
+        478,
+        2
+      ],
+      "coverage": "Reuses both actual reduced nonfoliage parts and the current source-matched16-view canopy capture. Correct rooted3D wood improves a whole-tree billboard at middle distance, with no new source PBR or atlas format.",
+      "arithmetic": {
+        "currentFullPlusTwoPp3": "925 does not fit the existing887 unused charge; a hard-coded extra slot would exceed the cap.",
+        "alternativePlan": "One58411 full Forest01 + one9883 PP3 + eleven925 hybrids =78469, below79064. This is a visible allocation tradeoff, not free quality."
+      },
+      "limitations": "One crown plane is still flat and64px canopy captures are not fine close geometry. This is not the primary remedy for an8-15m flat crown. Use a measured screen-space minimum distance if chosen; evaluate protected contacts and actual draw cost. Native remains unchanged.",
+      "memory": "Share existing L1/L2/canopy derivatives in the existing16MiB complete-source pool; charge new instance/fade/material wrappers and pending retirement. Do not add an independent manager/pool.",
+      "recommendation": "Not selected for a close-crown fix: source-backed middle-distance alternative only; it still represents the crown with one plane."
+    }
+  ],
+  "explicitNonSolutions": [
+    "Raising forest01 detailLimit alone while retaining fixed58411 charge",
+    "Treating ratio.6 as40% measured savings",
+    "Claiming normal-map RGB restoration changes the silhouette",
+    "Using a single L2 canopy plane as a close3D-crown fix",
+    "Dropping decorative/wood parts or thinning arbitrary leaf triangles without source-contact/multiview proof",
+    "Replacing actors/assets/geography or increasing Desktop/VR budgets"
+  ],
+  "remainingProof": [
+    "Root owns current f2b actual image and independent art scoring; no new score is inferred.",
+    "A small actual-source L1 measurement is needed before any representation implementation.",
+    "Any implementation needs shared measured admission/fallback/fence tests, same-source cache identities, protected contact proof and actual camera comparison."
+  ],
+  "bestNextOption": "Wait for the root-owned latest actual image. Only if it still identifies nearby Forest01 whole-tree impostors as the remaining silhouette problem, measure the existing production L1 of this one source family before implementing a source-preserving L1-only admission tier. No new implementation, cap increase or visual claim is justified from the old image alone.",
+  "memoryLedgerFacts": {
+    "desktop": {
+      "totalDerivedCapBytes": 100663296,
+      "baseWithActualCompleteScanAndNormalsBytes": 71303168,
+      "completeSourcePoolBytes": 16777216,
+      "scannedPoolBytes": 8388608,
+      "normalCpuPlusGpuCarveBytes": 4194304
+    },
+    "nativeWithoutCompleteSource": {
+      "totalDerivedCapBytes": 33554432,
+      "baseBytes": 28311552,
+      "completeSourcePoolBytes": 0,
+      "scannedPoolBytes": 4194304,
+      "normalCpuPlusGpuCarveBytes": 1048576
+    },
+    "lastAcceptedCompletePool": {
+      "bytes": 9227884,
+      "reserved": 0,
+      "scope": "Earlier accepted60fa image telemetry, not a new f2b runtime measurement."
+    },
+    "sourcePbr": "Borrowed GLB textures/geometry are separate original-asset residency, not free memory and not new per-actor copies. More source-LOD actors should share existing derivatives, while their owned wrappers, pending preparation and retirement remain charged. No new independent pool.",
+    "existingAtlasBytes": {
+      "64px8ViewColourPlusNormalMipChain": 349528,
+      "64px16ViewColourPlusNormalMipChain": 699048,
+      "representation": "Exact existing prepared texture-channel byte formula; CPU persistence and live GPU accounting are separate. Reusing captures does not require another atlas per tree."
+    }
+  },
+  "nativeReducedSourceNotSelected": "The reported12,946-triangle NativeHero family is a separate existing source, but its Desktop geometry/PBR/frame/contact correspondence and bounded intake are unqualified. No cross-profile asset use or second whole-GLB load is proposed."
+}

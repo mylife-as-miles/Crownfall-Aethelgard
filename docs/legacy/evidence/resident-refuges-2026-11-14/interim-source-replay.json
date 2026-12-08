@@ -1,0 +1,223 @@
+{
+  "scope": "Fresh deterministic CPU fixture. PublicLure/startRaid and publicresolver select the actualsource burn; normalframeAt/150m localalarm/exact affectedhomes/fullfinitefire physics and NPC receipts run without outcome, position or receipt override. This is not the owned liveworld/capture.",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "siteIdentity": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+  "worldKey": "actual-source-causal-burning-fixture-v1-1792",
+  "raid": {
+    "id": "raid-540-0",
+    "seed": 802774829,
+    "band": "the Ashfen Cutthroats",
+    "size": 10,
+    "target": {
+      "siteIndex": 6,
+      "bearing": "west",
+      "label": "the west farmstead",
+      "buildingBinding": {
+        "catalogueId": "raid-building-parts-v1:desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "profile": "desktop",
+        "buildingId": "door:S_Medieval_Modular_Door_ueojadodw_lod3_Var1_cell_0_1:0fe8cd01073b97792689529103488ccd:b4165c85e54f3bd9c1996353308e3a95:0",
+        "siteIndex": 6
+      }
+    },
+    "watch": true
+  },
+  "ignitionMinute": 620,
+  "firstWaterMinute": null,
+  "returnedAtMinute": null,
+  "maxEvacuating": 15,
+  "status": "Interim replay before retained-wait/station-binding and coordinated traffic followups; not final acceptance.",
+  "reportSha256": "fa0f27bc1f4f2ebcbb0d3d815dd5f67679d77c316fd33241449e3c154fb96bf3",
+  "importedModuleSha256": [
+    "1fc30b9be4d6cfd2321170047394870de23cf726cf22f3b2b322ace9dccd83c6  shared/legacy/aethelgard/characters/village-population-runtime.ts",
+    "736a7e9e6efc514832ff6d79ea84ffedc81adf05e2736a22af3f59e79d260ce4  shared/legacy/aethelgard/characters/resident-routine-actions.ts",
+    "0ab2bd8fb897b84ddcac529775c322bf23ea6e9c4002b9448d74a3f52933d79c  shared/legacy/aethelgard/characters/resident-action-queue.ts",
+    "63896a36270c9576776a22bd0dc9a4f95f26ba7f2398d7277901283a6da0521d  shared/legacy/aethelgard/characters/village-emergency-refuges.ts"
+  ],
+  "samples": [
+    {
+      "minute": 620,
+      "targetPhase": "burning",
+      "targetFuel": 1200,
+      "targetDamage": 0,
+      "collapsedAt": null,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": null,
+        "reason": "destination-unmapped",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 0,
+        "certifiedArrivals": 0,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 625,
+      "targetPhase": "burning",
+      "targetFuel": 1023,
+      "targetDamage": 143,
+      "collapsedAt": null,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-water",
+        "reason": "corridor-reserved",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 1,
+        "certifiedArrivals": 0,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 635,
+      "targetPhase": "burning",
+      "targetFuel": 591,
+      "targetDamage": 538,
+      "collapsedAt": null,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-water",
+        "reason": "corridor-reserved",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 2,
+        "certifiedArrivals": 1,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 639,
+      "targetPhase": "burning",
+      "targetFuel": 411,
+      "targetDamage": 706,
+      "collapsedAt": 639,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-water",
+        "reason": "corridor-reserved",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 2,
+        "certifiedArrivals": 1,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 649,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-water",
+        "reason": "emergency-contact-unqualified",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 2,
+        "certifiedArrivals": 2,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 670,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 2,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": null,
+        "reason": "destination-unmapped",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 2,
+        "certifiedArrivals": 2,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 700,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": null,
+        "reason": "destination-unmapped",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 2,
+        "certifiedArrivals": 2,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 720,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 0,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": null,
+        "reason": "destination-unmapped",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "evacuationProof": {
+        "departed": 2,
+        "certifiedArrivals": 2,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    }
+  ]
+}

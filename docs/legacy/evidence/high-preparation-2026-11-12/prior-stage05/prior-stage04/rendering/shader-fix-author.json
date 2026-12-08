@@ -1,0 +1,399 @@
+{
+  "commit": "bb3f86adc9dbccaa07f58a70abdd206fc4d6e84b",
+  "base": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "sourceFrozen": true,
+  "files": [
+    {
+      "path": "/workspace/Crownfall-high-directional-cloud-scope/shared/legacy/aethelgard/environment/environment-material-shader.ts",
+      "bytes": 5300,
+      "sha256": "fe764661136c7e1ce21733aacba9f3636da25cfb514763523bb7b8493be1fda0"
+    },
+    {
+      "path": "/workspace/Crownfall-high-directional-cloud-scope/main game/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 30557,
+      "sha256": "79c3178dc8ee084fb6959b8d0d92226f0a9426a34f9eda133bfe55161476168d"
+    },
+    {
+      "path": "/workspace/Crownfall-high-directional-cloud-scope/main-game-vr/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 30211,
+      "sha256": "6011c5f65879a427c76459a6394038f99e3f4377067153ec5d50096006f46811"
+    },
+    {
+      "path": "/workspace/Crownfall-high-directional-cloud-scope/main game/src/legacy/aethelgard/environment-directional-cloud.gpu.test.ts",
+      "bytes": 13841,
+      "sha256": "b8f0fcc232ca0e33639e53b3e057b4caa9bb7ed83adfc5bd5eebf530e131b284"
+    }
+  ],
+  "actualFailure": {
+    "report": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-04/high-preset-verification.json",
+      "bytes": 174008,
+      "sha256": "adfc97bc8128df2d4787888424e1edd41b158a43932b9e369b4523e49932e9b2"
+    },
+    "passed": false,
+    "shaderErrors": 53,
+    "allSameRedefinition": true,
+    "browserClosed": true,
+    "preservation": {
+      "savedVillageByteIdentical": true,
+      "preferencesByteIdentical": true,
+      "allBlankStoredStringsByteIdentical": true,
+      "gameOrAssetRequests": 0,
+      "blankRequests": 1
+    }
+  },
+  "cause": "Three r185 expands each directional-light iteration into one containing scope. The injected cfDirectionalWorld declaration was repeated once for sun and once for moon. The new compound statement keeps each unchanged selector/gain expression local to its expanded iteration.",
+  "runtimeDelta": {
+    "directionalSelectorArithmetic": "unchanged",
+    "directShadowAndREDirectOrdering": "unchanged",
+    "liveProgramKey": "queued-world-environment-v7",
+    "staticCloudOccupancyTransportTerrainCacheKeys": "unchanged",
+    "qualityFeatures": "retained",
+    "sourceAssetsGeometryWorldSave": "unchanged"
+  },
+  "checks": {
+    "gpu": {
+      "path": "/tmp/crownfall-high-directional-cloud-gpu-complete.log",
+      "bytes": 3934,
+      "sha256": "ccfc4dbfaa717bbda491b03d0b410ff39d7da36618e4b744ac49ad03e4248a5a"
+    },
+    "actualDriverResult": {
+      "scope": "Actual installed Desktop/IWSDK r185 chunk expansion and renderer loop-unrolling; real WebGL2 compile/link plus 1x1 numeric readback. No world, scene picture, hardware or visual acceptance.",
+      "programVersion": "queued-world-environment-v7",
+      "runtimes": [
+        {
+          "name": "desktop",
+          "rendererSha256": "a341febd40f5f16253c1fd624f6ae7d0ca34b7a5411fcee1699b87962081ec72"
+        },
+        {
+          "name": "native",
+          "rendererSha256": "de964fe2863a1efa82e8e97fc3a3226a00c13fa2e7f18668dab014d8994b711a"
+        }
+      ],
+      "rows": [
+        {
+          "name": "desktop-plain-0dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-plain-1dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-plain-2dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-plain-3dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-wind-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-bank-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-water-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-gi-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-bank-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-water-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-gi-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "desktop-plain-2dir-shadow0-first0-OLD",
+          "legacy": true,
+          "linked": false,
+          "log": "ERROR: 0:1766: 'cfDirectionalWorld' : redefinition\n\nFragment shader is not compiled.\n"
+        },
+        {
+          "name": "native-plain-0dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-plain-1dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-plain-2dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-plain-3dir-shadow0-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-wind-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-bank-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-water-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-gi-2dir-shadow1-first0",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-bank-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-water-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-gi-2dir-shadow1-first1",
+          "legacy": false,
+          "linked": true,
+          "log": ""
+        },
+        {
+          "name": "native-plain-2dir-shadow0-first0-OLD",
+          "legacy": true,
+          "linked": false,
+          "log": "ERROR: 0:1766: 'cfDirectionalWorld' : redefinition\n\nFragment shader is not compiled.\n"
+        }
+      ],
+      "samples": [
+        {
+          "name": "desktop-0dir-numeric",
+          "lights": 0,
+          "clear": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "desktop-1dir-numeric",
+          "lights": 1,
+          "clear": [
+            1.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "desktop-2dir-numeric",
+          "lights": 2,
+          "clear": [
+            1.125,
+            0.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            2.375,
+            1
+          ]
+        },
+        {
+          "name": "desktop-3dir-numeric",
+          "lights": 3,
+          "clear": [
+            1.125,
+            3.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            3.25,
+            2.375,
+            1
+          ]
+        },
+        {
+          "name": "native-0dir-numeric",
+          "lights": 0,
+          "clear": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.125,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "native-1dir-numeric",
+          "lights": 1,
+          "clear": [
+            1.125,
+            0.25,
+            0.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            0.375,
+            1
+          ]
+        },
+        {
+          "name": "native-2dir-numeric",
+          "lights": 2,
+          "clear": [
+            1.125,
+            0.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            0.25,
+            2.375,
+            1
+          ]
+        },
+        {
+          "name": "native-3dir-numeric",
+          "lights": 3,
+          "clear": [
+            1.125,
+            3.25,
+            2.375,
+            1
+          ],
+          "clouded": [
+            0.8262852430343628,
+            3.25,
+            2.375,
+            1
+          ]
+        }
+      ],
+      "error": 0
+    },
+    "focused": {
+      "path": "/tmp/crownfall-high-directional-cloud-focused.log",
+      "bytes": 5890,
+      "sha256": "bab3f2ee2b906cd91504a9cfc7223ff336116c407ed6daf21a8ba2d72b2b04c1"
+    },
+    "focusedResult": {
+      "pass": 39,
+      "skip": 1,
+      "fail": 0,
+      "skipReason": "opt-in GPU suite; separately executed2/2 successfully"
+    },
+    "exactOldProducer": {
+      "path": "/tmp/crownfall-high-directional-cloud-exact-control.log",
+      "bytes": 367,
+      "sha256": "24759781bf7c7fc57aac4a34155699fc534b956f91fd3999601c8bb6c3f062d1"
+    },
+    "oldProducerProof": {
+      "frozenSource": "2efc0db5d42369f5d5abef02b766645485cb5531",
+      "beforeSha256": "c0ad61557fb509e2d6b907c6c33b4e98bd9957436e50770eca7ffbf60df395bf",
+      "unscopedControlMatchesActualOldProducerForLandAndWater": true,
+      "vertexByteIdentical": true,
+      "scope": "CPU comparison only; after removing the added lexical block, both actual producers emit identical land/water fragment tokens."
+    },
+    "retainedHarnessFailures": [
+      {
+        "path": "/tmp/crownfall-high-directional-cloud-gpu.log",
+        "bytes": 1243,
+        "sha256": "97ce131bd9bfad643fcd3340e16c666fa206dd3793eb93c6c48e5d6860a7947b"
+      },
+      {
+        "path": "/tmp/crownfall-high-directional-cloud-gpu-final.log",
+        "bytes": 1167,
+        "sha256": "a6526c876aa48da3ed396d9206773c7e82a6742281bf1afc86454c098acc90df"
+      },
+      {
+        "path": "/tmp/crownfall-high-directional-cloud-gpu-corrected.log",
+        "bytes": 7039,
+        "sha256": "deb811cf515af3a9587de6d3271cebf72f9a08b5cc6ae741dc27c2a347b4ff85"
+      }
+    ]
+  },
+  "limitations": [
+    "No actual fixed High Crownfall scene or screenshot yet; central full builds/types/sync and matched High recapture remain root-owned.",
+    "Native uses the installed super-three r185 shaders and actual renderer preprocessor functions on the software WebGL2 driver, not an active IWSDK/XR session or physical Quest.",
+    "Scalar sunlight-selector proof uses identity view/source origin. Fire is an additive unaffected local-light control, not a rendered point-light intensity measurement. Full PBR compile fixtures include one point light.",
+    "Three initial tiny fixtures failed only on omitted scalar declaration/position and shadow sampler precision. All browsers were closed in finally; logs retained. The final fixture uses both installed renderer unrolling and generatePrecision functions.",
+    "No visual score, frame-rate, warm-cache or hardware claim."
+  ]
+}

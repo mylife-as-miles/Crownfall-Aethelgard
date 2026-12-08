@@ -1,0 +1,29 @@
+{
+  "sourceRevision": "aadbba0",
+  "focusedTests": {
+    "pass": 13,
+    "fail": 0
+  },
+  "desktopBuildAndTypecheck": "pass",
+  "nativeBuildAndTypecheck": "pass",
+  "sync": "pass",
+  "camera": {
+    "oldFov": 45,
+    "newFov": 58,
+    "oldRepresentativeCrownCornersVisible": 4,
+    "newRepresentativeCrownCornersVisible": 8,
+    "totalCrownCorners": 8
+  },
+  "limits": [
+    "Projection and scheduling regression tests do not establish visual quality or target-device performance.",
+    "No physical Quest or Quadro T1000 test."
+  ],
+  "prototypeComparison": {
+    "highBranchTriangles": 286366,
+    "lowBranchTriangles": 78074,
+    "foliageTrianglesBoth": 13338,
+    "foliageBuffersAndMaterials": "byte-identical",
+    "assetBytesHigh": 12105552,
+    "assetBytesLow": 4247216
+  }
+}

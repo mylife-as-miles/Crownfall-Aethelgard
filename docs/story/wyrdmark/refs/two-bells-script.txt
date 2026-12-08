@@ -1,0 +1,1071 @@
+INTERACTIVE CINEMATIC / MASTER SCRIPT V2
+
+
+
+
+THE TWO
+BELLS OF
+WYRDMARK
+Crownfall: Aethelgard
+
+
+
+The Korvenian Knight vs. Veyr
+Cael: The Pawn Who Won't Die
+
+
+
+
+NO EXPLORATION
+
+QTE-DRIVEN CINEMATIC ACTION
+
+ONE BOARD SUMMONING
+
+CHESS-LEGAL BOSS RESOLUTION
+
+
+
+
+SOURCE-INTEGRATED PRODUCTION BLUEPRINT
+16 NOV 2026 / WORKING PROPOSAL - NOT FINAL CANON
+ DOCUMENT STATUS / REVISED DESIGN
+
+
+
+ The opening we are actually building
+ A playable, cinematic cold open in Wyrdmark: first the Korvenian Knight fights Veyr in the burial grounds; then Cael
+ awakens on Veyr's shoulder, injures him, strikes the mask, hears the answering bell, and enters a single special 8 x 8
+ ritual judgment. There is no exploration segment.
+
+
+    FORMAT DECISION
+    Third-person PC / console-style story presentation. This is not the VR interaction specification. The film-only
+    cut and the source document's board-based Knight fight are treated as alternate drafts, not mixed into this
+    playable master.
+
+
+
+ What is locked
+
+   ELEMENT                        MASTER SCRIPT RULE
+
+
+   Dialogue                       Exactly four dialogue lines in the successful opening: “Korvenian.” / “Your empire has no dominion
+                                  here.” / “Put me down.” / “Quiet, mortal.”
+
+
+   The Knight                     User-supplied blonde Korvenian woman; silver plate, braids, ivory, violet and antique-gold occult trim.
+                                  She has her own purpose.
+
+
+   Veyr                           Colossal Bishop with ruined mitre, massive iron cross above the head, cracked funerary mask, bladed
+                                  crosier, bells, chains and dragging burial cloth.
+
+
+   The two bells                  Iron bell hangs from Veyr's belt; stolen silver bell is mounted in his cross. The silver bell answers from
+                                  below.
+
+
+   Pacing                         Violence is interrupted by audible breath and near-silence. After the mask strike, exactly 2.2 seconds of
+                                  full silence.
+
+
+   Gameplay                       Short interactive animation segments with genuine QTE input, checkpoint/retry and cinematic handoff.
+                                  Chess engine is sole authority for the ritual board.
+
+
+   World rules                    This is a special Wyrdmark judgment, not a standard 32-piece King's Gambit or a rewrite of how
+                                  witnessed formal Gambits work.
+
+
+ Proposed playable runtime: approximately 6:30 of successful cinematic playback, excluding how long the player studies the
+ chessboard or spends retrying. This prioritizes playable tension over the source document's separate five-minute film cut.
+
+
+ Source reconciliation
+ This master incorporates the seven-page Film Cold Open + Boss Fight Redesign, the earlier 23-page interactive script,
+ the user's locked dialogue corrections, and motion lessons from the uploaded 21-second combat reference. The source
+ document contains two incompatible alternatives (Knight fight without a board vs. a separate Knight board phase); the
+ explicit newer direction chooses no board until Cael.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                     WORKING SCRIPT / 02
+ DIRECTOR’S MAP
+
+
+
+ Pacing: explosion, silence, decision
+
+
+       KNIGHT DUEL                              CAEL CARRY                            BOARD RISE                           CHESS RITUAL
+
+       4 QTEs | no board                        4 QTEs | contact                     single set-piece                     legal moves + bell
+
+
+
+
+                                 Every rectangle is a real interactive module with its own checkpoint and recovery.
+
+
+
+   TIME / BEST PATH        SCENE                                   MODE                                  EMOTIONAL BEAT
+
+
+   00:00–00:25             A. The binding                          Cinematic                             A final human gesture; unanswered
+                                                                                                         identity
+
+
+   00:25–00:55             B. The Korvenian                        Cinematic                             Reveal colossal Bishop; four locked
+                                                                                                         lines begin
+
+
+   00:55–02:25             C. Silver against iron                  4 playable QTE modules                Impact / recovery / injury / theft
+
+
+   02:25–02:35             D. Broken crown                         Seamless bridge                       A breath before new POV
+
+
+   02:35–03:15             E. Put me down                          4 playable QTE modules                Disorientation / physical survival
+
+
+   03:15–03:40             F. The answering bell                   Impact + 2.2s silence                 Fear becomes visible
+
+
+   03:40–04:25             G. The only board summoning             Cinematic transition                  World-scale reveal
+
+
+   04:25–06:15             H. Pawn versus Bishop                   Turn-based + tactical bell            Risk, failure, a planned lure
+
+
+   06:15–06:35             I. Capture / title                      Cinematic payoff                      No victory fanfare
+
+
+
+    A NOTE ABOUT DURATIONS
+    All timestamps are the first-success cinematic route. During chess turns, the shot can hold indefinitely at a safe
+    tactical decision camera. On QTE failure, restart the local 3–8 second beat, not the opening.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                         WORKING SCRIPT / 03
+ CHARACTER AND LOOK CONTINUITY
+
+
+
+ Three people. Two bells. One wound.
+
+
+
+
+ Reference lock: preserve the supplied woman's face, blonde side-swept hair, green eye, braided rear silhouette, and silver
+ chest/shoulder plate architecture. Add Korvenian materials sparingly: ivory garment underlay, a deep-violet accent, and minute
+ gold/rune detailing. Do not redesign her into a generic black-armored soldier.
+
+
+ The physical baton pass
+
+   CHARACTER                PHYSICAL MOTIF                                       HOW IT PAYS OFF
+
+
+   Korvenian Knight         Cuts the exposed seam of Veyr's right gauntlet.      Cael notices the existing wrist damage. The silver bell
+                            Later breaks his cross-frame and steals the silver   later changes Veyr's priorities.
+                            bell.
+
+
+   Veyr                     First appears hauling a shrouded body whose          His identity is practical and gravebound: an undertaker
+                            sword is bound to the wrist. His gauntlet is still   whose work is interrupted, not a speechmaking villain.
+                            wounded after the Knight's fight.
+
+
+   Cael                     His sword is bound by unseen hands. When he          His desperate wrist-cut mirrors the Knight's earlier
+                            wakes, he recognizes the binding before the          attack. He later chooses when to ring the iron bell.
+                            audience understands it.
+
+
+
+    CANON BOUNDARY
+    Korvenia's precise constitutional title is not resolved here. Veyr's line “Your empire has no dominion here” is
+    retained as his accusation; it does not itself establish Korvenia's formal modern government. The identity of the
+    hands binding Cael's sword is deliberately unrevealed.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                  WORKING SCRIPT / 04
+ SCREENPLAY / ACT ONE
+
+
+
+ A. The binding
+ 00:00–00:25 | CINEMATIC | POV: UNKNOWN
+ A.01 / BLACK / ABSOLUTE CLOSE SOUND
+ A breath leaves a body. It does not return. Rain starts against a palm, close enough to sound like fingernails on
+ skin.
+
+ A.02 / EXTREME CLOSE / SWORD-HILT
+ A dead young man's hand lies open in mud. Another pair of hands enters the frame, shaking. They close his
+ fingers around the hilt of a modest sword. Leather goes around hilt and wrist: three turns, one knot, pulled
+ tight with teeth. No face. No name. Only a hurried attempt to keep something with him.
+
+ A.03 / SHROUD WIPE
+ A small iron bell sounds offscreen. A burial shroud descends over the lens. Cut to black. A quick metallic drag
+ takes us into the next place.
+
+
+    DIRECTORIAL RULE
+    The unseen person is not identified, even in internal subtitles. We need the gesture, not its explanation. The
+    sword must have a real practical reason to remain with Cael when Veyr later carries him.
+
+
+
+
+ B. The Korvenian
+ 00:25–00:55 | CINEMATIC | EXT. BURIAL ROAD, WYRDMARK
+ B.01 / GROUND-LEVEL / NO SCORE
+ A polished silver gauntlet breaks through a wet grave mound. The blonde Korvenian Knight drags herself out,
+ breath catching, violet velvet torn from the shoulder. No lengthy introduction. She finds her sword in the
+ same movement that gets her upright.
+
+ B.02 / PROCESSION ROAD / TWO-SHOT REVEAL
+ A huge shape approaches through the fog, hauling a shrouded figure by the ankle. Under that shroud: the
+ outline of a sword strapped to a wrist. Veyr stops and lets the body fall carefully out of his grip. He does not
+ step on it.
+
+ B.03 / VERTICAL REVEAL / HELD
+ His massive iron cross rises above his mitre. He is carrying a bladed ceremonial staff. Burial cloth and chains
+ drag across the stone behind him. He stops several metres away. The iron bell hangs at his belt; the much
+ smaller silver bell hangs within the elevated cross-frame.
+
+ VEYR “Korvenian.”
+
+ The woman says nothing. Her blade lowers half an inch—balance, never surrender.
+
+ VEYR “Your empire has no dominion here.”
+
+ A slow push into the fractured funerary mask. No reply. He shifts his grip on the crosier. The Knight sets her
+ feet.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                     WORKING SCRIPT / 05
+    ACTOR NOTES
+    Veyr is not a beast. He believes this interruption is a desecration of his work. Her response is professional
+    defiance, not smugness. Give both a clear decision to fight before the first violent movement.
+
+
+
+
+ C. Silver against iron — QTE duel
+ 00:55–02:25 | NO BOARD | CONTROL: KORVENIAN KNIGHT
+ The battle must alternate abrupt violence with perceptible recovery. After each collision, preserve one clean
+ image the audience can read: bent armor, an opened hand, a demolished arch, a swinging bell. This is a
+ free-ground cinematic duel; a martial “Knight” title does not impose chess movement before a board exists.
+
+
+ C1 — Resist the crosier (00:55–01:17)
+ SHOT C1.1 / UNDER-ARM / ATTACK READ
+ Veyr rolls his right shoulder back. His crosier lifts across the sky, forming a clean diagonal silhouette. A scrape
+ of metal occurs before the blow—not a UI flash. He drops the weapon. She meets it with both hands on her
+ sword.
+
+ SHOT C1.2 / CLOSE LOCK / PLAYABLE QTE
+ The weapon lock buckles her shoulder armor. She slides on one knee through mud. The camera moves with
+ her, not with the giant. The player holds both triggers to keep her from being crushed. Each breath and
+ micro-adjustment matches the pressure meter.
+
+
+    QTE-K1: BRACE — HOLD
+    Controller: L2 + R2 / LT + RT. Keyboard fallback: Q + E. A hold of roughly 1.5 seconds succeeds; early release
+    drains progress. Failure: crosier crushes the nearest tomb, dust-whip, reset at weapon contact (3–4 seconds).
+    Success: she rolls the blade away and Veyr destroys the tomb behind her.
+
+
+ SHOT C1.3 / RELIEF
+ Two beats of damaged armor creaking. No choir yet. Veyr looks at the hole he made. She looks at his wrist.
+
+
+ C2 — Cut the wrist (01:17–01:34)
+ SHOT C2.1 / HAND-LEVEL / TIMED OPENING
+ Veyr changes grip, exposing the seam of his right gauntlet. She slips beneath his weapon arm. The camera
+ frames the seam and the blade in the same shot. The player strikes on the opening, not on a floating timer.
+
+
+    QTE-K2: PRECISION STRIKE — TIMED
+    Controller: R2 / RT. Keyboard: left mouse. Valid input window is tied to animation marker gauntlet_open,
+    not clip percentages. Failure: the strike glances off, Veyr swats her aside, reset from this opening. Success: blade
+    enters exposed wrist seam; black fluid splashes the marble. Set veyr.rightWristDamaged = true.
+
+
+ Veyr turns his masked face toward the wound. A sudden, intimate pause. For the first time he has noticed
+ <i>her</i>, not just the interruption.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                      WORKING SCRIPT / 06
+ C3 — Break the grip (01:34–02:02)
+ SHOT C3.1 / TRACKING SIDEWAYS / PHYSICAL DRAG
+ The damaged gauntlet clamps her silver breastplate. He hauls her sideways through a row of grave markers.
+ The camera tracks her tumbling boots; chunks of stone pass in the foreground. Her fingers peel back the
+ injured hand.
+
+
+    QTE-K3: BREAK FREE — REPEAT
+    Controller: repeated Square / X. Keyboard: repeated Space. Accessibility maps this to sustained hold. Failure:
+    he slams her against the first arch and a 4-second recovery begins. Success: she opens his fingers before impact,
+    yet momentum still throws her through the collapsing arch. Success changes her control and recovery pose, not
+    the destination of the dramatic event.
+
+
+ SHOT C3.2 / QUIET THREE SECONDS
+ Dust swallows the screen. We hear only masonry and her breathing. The crosier point touches stone near the
+ lens; a small violet line is visible through the dust.
+
+
+ C4 — The silver bell (02:02–02:25)
+ SHOT C4.1 / WEAPON RAMP
+ She bursts from the collapsed arch and steps onto Veyr's lowered crosier. Camera rises with her boots along
+ the blade-shaft. He tries to wrench it away. Her final step launches her toward the huge cross above his mitre.
+
+ SHOT C4.2 / CLEAR TARGET, ONE PRESS
+ The silver bell swings on a short chain within the cross-frame. The blade and chain align for a fraction of a
+ second.
+
+
+    QTE-K4: SEVER AND CATCH — TIMED
+    Controller: R2 / RT. Keyboard: left mouse. Input marker chain_aligned. Failure: strike glances away; Veyr
+    catches her and the 5-second ramp/reach moment restarts. Success: sword cuts chain; her free hand catches
+    the falling bell. Set silverBellTaken = true and veyr.crossFrameDamaged = true.
+
+
+ SHOT C4.3 / IMPACT AND FALL
+ Veyr closes his wounded hand around her torso and drives her through the cathedral wall. For one heartbeat
+ their faces are close: scratched silver armor beside the funerary mask. She stabs the damaged wrist again. His
+ hand opens. The camera drops with her into the under-cathedral. One brief violet reflection. Gone.
+
+
+
+ D. The broken crown
+ 02:25–02:35 | 10-SECOND BREATH | TRANSITION
+ Veyr touches the broken cross-frame. He studies the black fluid on his gauntlet. No music. He looks back at the
+ shrouded body he left on the road. He gathers it with rough but careful hands. The bell at his belt swings as he
+ lifts the corpse over his shoulder.
+
+ MATCH CUT on the passing burial shroud to black. Boots. Scrape. Boots. Scrape.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                    WORKING SCRIPT / 07
+ SCREENPLAY / ACT TWO
+
+
+
+ E. Put me down
+ 02:35–03:15 | CINEMATIC QTEs | CAEL POV
+ SHOT E1 / UPSIDE-DOWN SHOULDER POV
+ Cael opens his eyes over Veyr's shoulder. Below, a cathedral nave stretches away: hundreds of mourners sit in
+ silence with bowed heads. Cael's ankle drags against every fourth stair. He can hear his own frightened
+ breathing against the metal of Veyr's armor.
+
+ CAEL “Put me down.”
+
+ Veyr stops. Every head in the pews turns in a single, soundless wave. His carrying hand tightens.
+
+ VEYR “Quiet, mortal.”
+
+ Veyr keeps walking. The camera rotates enough to show Cael's restrained wrist and the hilt bound to it. His
+ gaze catches on the three-turn knot. A flicker of recognition crosses his face, but no memory flash explains it.
+
+ E2 / QTE-C1 / FREE THE ARM
+
+    QTE-C1: FREE ARM — HOLD
+    Hold L2 / LT (keyboard Q) to work a hand free from the burial cloth. If released, the cloth tightens; after a short
+    miss, reset only this 3-second gesture. The player controls actual arm and cloth animation, not a canned video.
+
+
+ E3 / QTE-C2 / DRAW THE SWORD
+ Cael pulls. The leather binding resists. His fingers slide along the hilt. Veyr notices the movement and reaches
+ back with the already damaged right hand.
+
+
+    QTE-C2: DRAW — REPEAT
+    Repeat Square / X (keyboard Space); accessibility mode converts to hold. Each successful increment draws
+    more blade from the scabbard beneath the shroud. The final press releases it completely. Failure: Veyr catches
+    the wrist and the sword-draw beat restarts.
+
+ E4 / QTE-C3 / CUT THE WOUNDED HAND
+ Veyr's injured fingers close around Cael's forearm. Cael sees the split gauntlet seam. The player sees exactly
+ the wound they made as the Knight. Cael drags the blade across it at point-blank range. The cut is ugly,
+ hurried, entirely credible.
+
+
+    QTE-C3: WRIST CUT — TIMED
+    R2 / RT (keyboard left click) on the visible wrist_seam_exposed animation marker. Success: the hand
+    releases; Veyr drops Cael into a pew. Failure: a harder slam against Veyr's armor and local retry. No new wound
+    flag: this exacerbates the existing scar.
+
+ E5 / CRASH / MOMENTARY CONTROL
+ Cael hits an oak pew, rolls across the marble and impacts a pillar. His sword scrapes out of reach. He rises on
+ his palms, gasping. The camera stays low enough that Veyr's boots fill the far foreground. Two huge steps close
+ the distance.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                      WORKING SCRIPT / 08
+ F. The mask, and the answering bell
+ 03:15–03:40 | CLIMAX + 2.2 SECONDS OF ABSOLUTE SILENCE
+ F1 / PINNED AT THE PILLAR
+ Veyr pins Cael by the throat against fractured stone. Cael braces the sword between his body and Veyr's fist;
+ the impact forces the sword free. His feet hang above the floor. The camera creeps toward Cael's eyes, then
+ drops to the iron funeral bell at Veyr's waist.
+
+ F2 / QTE-C4 / THE IRON BELL
+
+    QTE-C4: MASK STRIKE — TIMED
+    R2 / RT (keyboard left click) on the accessible chain arc iron_bell_in_reach. Failure: the chain slips, Veyr
+    slams Cael back against stone, and the same short beat restarts. Success: Cael pulls the iron bell and smashes it
+    into Veyr's mask. No second chance to replay the successful hit.
+
+
+ F3 / ONE IMPACT / NO CUT
+ A single clean metallic note. The mask fractures from brow to jaw. Veyr releases Cael. The camera does not
+ whip away; it remains between the falling boy and the broken face. One thin shard of mask tumbles through
+ the air.
+
+
+    LOCKED SOUND MOMENT — EXACTLY 2.2 SECONDS
+    At impact + 0.00 seconds: cut music, ambience, environmental SFX, voice, and gameplay/UI cues to absolute
+    digital silence. Let the fragment spin in view. At + 2.20 seconds: the distant silver bell answers from beneath the
+    cathedral. Do not play a tinnitus whistle or suspense drone. The absence of sound is the effect.
+
+
+ F4 / FIRST HUMAN EYE
+ The fractured mask exposes one very human eye. Veyr looks not at Cael, but at the altar. The eye is frightened.
+ Every candle flame tilts toward the floor; dust and burial-cloth threads draw into the seams between stones.
+ Cael notices where Veyr looks. We understand their shared sightline without any explanation.
+
+
+
+ G. The board rises once
+ 03:40–04:25 | THE OPENING SHOWSTOPPER
+ G1 / CROSIER IMPACT / STONE ENGINE
+ Veyr plants the bladed crosier into the floor. No line of dialogue. An impossibly deep bell tone vibrates
+ through the cathedral. Pew legs splinter. Pale tomb slabs and black altar stones rise from below; sixty-four
+ squares lock into one complete 8 x 8 board.
+
+ G2 / CAEL RIDES THE FLOOR
+ Stay with Cael. His slab ascends unexpectedly. He slides, catches a narrow stone seam, and hauls himself away
+ from the edge. The move is briefly interactive—a forgiving hold to grip and recover, not a lethal QTE that
+ would delay the hero reveal.
+
+ G3 / THE ONLY WIDE REVEAL
+ The camera clears the falling masonry for the first overhead view. A black-and-ivory board hangs inside the
+ cathedral. One black square under the altar bears silver-violet light in its seams. Hundreds of mourners stand
+ around the rim. The Bishop's cross-crown casts a perfectly straight diagonal shadow.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                      WORKING SCRIPT / 09
+ G4 / CAMERA DROPS INTO TACTICS
+ Without a hard edit, the camera moves to a three-quarter tactical angle. The player sees Cael and Veyr as
+ living people on square centers, with their legally reachable tiles visibly marked. The choir cuts at the moment
+ the choice appears. Gameplay is now turn-based.
+
+ SCREENPLAY / ACT THREE
+
+
+
+ H. The Pawn makes the bet
+ 04:25–06:15, EXCLUDING PLAYER THINK TIME | STORY RITUAL BOARD
+ This encounter is not a full, formal King's Gambit match. It uses actual chess-legal piece movement and
+ captures inside a curated Wyrdmark ritual. The two kings in the technical FEN are <b>invisible engine
+ scaffolding</b>, not invented sealed royal witnesses. The player controls Cael's Pawn; Veyr controls the
+ Bishop.
+
+
+ The board's first teachable choice
+ Cael tries to step backward. The slab behind him drops a few inches and refuses his heel. The player
+ understands he cannot retreat. Two forward destinations illuminate from d2: d3 and d4. Veyr's long diagonal
+ shadow crosses d4, not d3. The player can inspect the enemy reach from an overhead view without a tutorial
+ speech.
+
+ An impatient player may choose <b>1.d4</b>. It is legal chess, and it loses: Veyr has <b>1...Bxd4</b>. He drops
+ the crosier on the exposed square, the board swallows Cael, and the checkpoint returns him to d2. No menu.
+ No extra dialogue. The state of this ritual reset is a working story proposal, not a declaration of universal
+ immortality.
+
+ A cautious player chooses <b>1.d3</b>. Cael stops on the pale square. Veyr glides from g7 to f6: <b>1...Bf6</b>.
+ His weapon smashes along the dark diagonal, stopping at the light boundary. That movement exposes the first
+ silver-violet fissure in the altar stone e5.
+
+
+ The choice is not only where to step, but when to ring
+ From d3, the player is shown the next forward square d4, now in Veyr's direct reach. The iron bell is
+ physically in Cael's hand. The bell can be rung as an authored <b>mission action</b> while moving; it is not a
+ chess capture and does not alter the board's legal moves. If the player chooses d4 without ringing it, Veyr takes
+ him with <b>2...Bxd4</b>.
+
+ If the player deliberately selects <b>2.d4 + RING</b>, Cael commits to the dark square and strikes the bell. The
+ silver bell answers below. The fissured altar square e5 pulses. Through his split mask, Veyr looks from Cael to
+ the seal and understands that whatever lies below can now breach it. He could capture Cael on d4. Instead, he
+ abandons the kill and moves f6 to e5 to cover the breach: <b>2...Be5</b>.
+
+ The Bishop has not blundered. He has chosen a second objective the player deliberately activated. The player
+ sees that decision because both the threatened Pawn and the open altar are visible in the same frame. A single
+ diagonal destination illuminates under Cael's sword arm: <b>3.dxe5</b>.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                WORKING SCRIPT / 10
+ The final capture
+ The player chooses the capture. Cael explodes sideways into the Bishop's square. Veyr raises the damaged
+ hand to stop him; the two earlier cuts make the fingers fail to close. Cael drives his sword into the open wrist
+ seam. The crosier falls. The board gives its deep capture note. Veyr looks down toward the silver bell and
+ allows the black seams to claim him rather than abandon the seal.
+
+ No QTE is required to make a completed legal capture count. The camera and contact animation supply the
+ violence; the chess engine supplies the result.
+
+
+
+ I. After the capture
+ 06:15–06:35 | CINEMATIC PAYOFF | NO EXPLORATION
+ I1 / THE CATHEDRAL HOLDS STILL
+ Veyr sinks through the altar square: damaged hand, breastplate, ruined mitre, enormous iron cross. The
+ mourners bow without a sound. Cael stands on e5, burial cloth off one shoulder, hands trembling. The camera
+ cannot find a triumphant angle because Cael does not feel triumphant.
+
+ I2 / DARKNESS
+ Hard cut to black. From beneath Wyrdmark, one more silver bell rings. Title: <b>THE PAWN WHO WON'T
+ DIE.</b> The sound carries straight into the next authored story scene. There is no playable exploration gap.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                               WORKING SCRIPT / 11
+ INTERACTIVE GAME SPEC
+
+
+
+ QTE contract and failure behavior
+ There are four primary QTEs for the Korvenian Knight and four for Cael. An additional forgiving grip during the board
+ rise may be presented as a cinematic control gesture but is not a hard failure gate. No prompts during ordinary chess
+ turn selection.
+
+
+   ID        INPUT                   SUCCESS                                    FAILURE / RETRY
+
+
+   K1        Hold L2+R2              She redirects the crosier.                 Short contact retry; no long replay.
+
+
+   K2        Timed R2                Opens Veyr's wrist seam.                   Missed contact; replay the opening.
+
+
+   K3        Repeat Square           Forces the giant fingers apart.            He slams her sooner; 4s checkpoint.
+
+
+   K4        Timed R2                Steals silver bell; cracks cross.          Missed chain; 5s ramp retry.
+
+
+   C1        Hold L2                 Frees Cael's arm.                          Regripped cloth; 3s retry.
+
+
+   C2        Repeat Square           Draws the bound funerary sword.            Wrist caught; local retry.
+
+
+   C3        Timed R2                Cuts damaged gauntlet seam.                Painful collision; local retry.
+
+
+   C4        Timed R2                Cracks mask using iron bell.               Bell chain slips; local retry.
+
+
+
+    ACCESSIBILITY AND FAIRNESS
+    Allow “repeated press → hold”, extended input windows, prompt opacity scaling, remapping and an optional
+    automatic QTE success setting. These are user preferences, not a hidden change to chess logic. Every failed
+    branch returns to an immediate checkpoint with the same stable animation pose and prop positions.
+
+
+
+ Where QTEs cannot interfere
+ Once a chess move is legally selected, it is authoritative. A missed cinematic parry cannot undo that move, teleport an
+ actor to another square, kill a piece without a capture, or create a free bishop attack. If a board capture is selected, the
+ camera shows the result without a success-gating QTE. This prevents a tension between “turn-based game” and
+ “cinematic action game.”
+
+ TACTICAL BOARD / COORDINATE REFERENCE
+
+
+
+ The chess-legal Bishop trap
+ The source redesign uses the move line 1.d3 Bf6 2.d4 Be5 3.dxe5. This master preserves its legal geometry and makes the
+ bell lure a visible player decision. The full initial technical FEN is:
+
+ 7k/6b1/8/8/8/8/3P4/1K6 w - - 0 1
+
+
+ White Pawn = Cael on d2. Black Bishop = Veyr on g7. The kings on b1/h8 exist only so a conventional chess library can
+ validate ordinary moves; they are hidden and not part of the scene or lore. This scenario uses chess-legality checks but
+ does not claim to be a complete standard chess match.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                WORKING SCRIPT / 12
+    START - choose caution or panic
+
+                                                    READING THE BOARD
+    8
+                                                     P    Cael / white Pawn
+
+    7                                 B              B    Veyr / dark Bishop
+
+    6
+                                                    Red lines: legal Bishop reach
+
+    5
+                                                    Violet frame: altar e5
+
+    4
+                                                    Gold: pivotal destination
+
+    3
+
+
+    2                 P                             d4 sits on Veyr's diagonal. 1.d4 loses to Bxd4.
+                                                    d3 is safe.
+    1
+
+        a    b    c    d    e    f    g    h
+
+
+
+
+    AFTER 1.d3 Bf6 - the seal is exposed
+
+                                                    READING THE BOARD
+    8
+                                                     P    Cael / white Pawn
+
+    7
+                                                     B    Veyr / dark Bishop
+
+    6                           B                   Red lines: legal Bishop reach
+
+    5
+                                                    Violet frame: altar e5
+
+    4
+                                                    Gold: pivotal destination
+
+    3                 P
+
+    2                                               Veyr now threatens d4. The faint fissure on e5 is
+                                                    the clue. The player must plan the bell.
+    1
+
+        a    b    c    d    e    f    g    h
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                       WORKING SCRIPT / 13
+    AFTER 2.d4 + BELL, 2...Be5
+
+                                                             READING THE BOARD
+    8
+                                                              P   Cael / white Pawn
+
+    7
+                                                              B   Veyr / dark Bishop
+
+    6
+                                                             Red lines: legal Bishop reach
+
+    5                              B                         Violet frame: altar e5
+
+    4                          P                             Gold: pivotal destination
+
+    3
+
+
+    2                                                        Veyr has elected to occupy e5 and protect the
+                                                             seal. 3.dxe5 is a legal Pawn capture.
+    1
+
+          a     b     c        d   e   f      g      h
+
+
+
+ Loss, success and alternatives
+
+   PLAYER ACTION                           BISHOP RESPONSE            RESULT
+
+
+   Move directly d2-d4                     ...Bxd4                    Immediate legal capture; short ritual restart.
+
+
+   Choose d2-d3                            ...Bf6                     Legal safe square. Exposes altar fissure; threat line is now
+                                                                      obvious.
+
+
+   Then d3-d4 without ringing              ...Bxd4                    Legal capture; player learns the bell matters.
+
+
+   Then d3-d4 with iron bell               ...Be5                     Bishop prioritizes the seal; legal opponent move.
+
+
+   Then d4xe5                              Pawn captures Bishop       Legal decisive move. Bishop is removed by ritual judgment, not
+                                                                      necessarily killed.
+
+
+
+    WHAT IS HONEST AND WHAT IS AUTHORED
+    Honest chess: every displayed move is legal; bishops remain on their color; Pawn only advances forward and
+    captures diagonally. Authored story behavior: the bell causes Veyr to prioritize protecting the seal over
+    capturing Cael. That is a mission objective, not a property of normal chess. It is plainly signaled to the player.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                WORKING SCRIPT / 14
+ DIRECTION AND TECHNICAL NOTES
+
+
+
+ Camera, animation and sound
+ Camera grammar
+
+   SHOT TYPE                       USE                                            RULE
+
+
+   Human close-up                  Wrist cut, mask crack, bell theft              Keep weapon, hand, and contact point in the same
+                                                                                  shot.
+
+
+   Low-scale tracking              Crosier impacts, arch drag, board rise         Follow the vulnerable body, not always Veyr's weapon.
+
+
+   Overhead reveal                 Knight spatial orientation; Cael's 8x8 board   One full board reveal, after the cathedral transforms.
+
+
+   Fast vertical movement          Weapon ramp, fall below cathedral              Preserve up/down geography in transition shots.
+
+
+   Stillness                       After arch collapse, after bell-mask hit       Do not fill every silence with a reaction cut.
+
+
+
+
+ Animation contact locks
+ The crosier must have a true weapon trajectory and honest contact volume; armoring the rig in a generic ragdoll is not
+ enough. Export precise animation event markers for brace_contact, gauntlet_open, grip_release,
+ chain_aligned, sword_clears_binding, mask_bell_impact, silence_end and actor_reconcile.
+
+ Keep the damaged wrist consistent between Knight duel and Cael struggle. The mask must fracture in view; never
+ replace it with a clean model in a hidden cut. The silver bell must remain in the Knight's hand as she falls. The iron bell
+ stays on Veyr's belt until Cael strikes him.
+
+
+ Mix and music
+ 0:00–0:55 dirt, breath, metal drag, no score. 0:55–2:25 percussive score enters after first heavy clash, then falls away
+ in the arch-collapse dust. 2:25–3:15 claustrophobic bootsteps, armor, cloth and breath. 3:32 impact chime, then
+ 2.2-second bus mute, then distant silver bell. 3:40–4:25 low original choir as the board forms. 4:25–6:15 tactical space
+ returns, with audio telegraphs rather than constant bombast. Ending: no victory theme.
+
+
+
+ Video reference: what to borrow, not copy
+ The supplied 338359.mp4 clip is approximately 21 seconds long. It shows a small agile fighter approaching a towering grotesque
+ enemy in a foggy ruined field. These frames are reference for camera behavior, scale and action timing only; they are not final
+ Crownfall character designs or production assets.
+
+
+
+
+ Motion notes: 02s - overhead spatial scale; 06s - intimidating low giant close-up; 10s - directional motion and debris; 12s - readable
+ fighter recovery pose. Build original equivalents for the Korvenian Knight and cross-crowned Veyr.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                   WORKING SCRIPT / 15
+ DEVELOPER APPENDIX / DATA CONTRACTS
+
+
+
+ Playable sequence engine — TypeScript
+ reference
+ Implementation-oriented pseudocode compatible with a TypeScript / Three.js architecture. It is a scaffold, not copy-paste
+ production code: replace the named interfaces with Crownfall's animation, audio, input, camera, checkpoint and chess adapters. All
+ camera and action events run in engine, not in a video player.
+
+ type Stage =
+     | 'BINDING' | 'KNIGHT_REVEAL' | 'KNIGHT_QTES'
+     | 'CAEL_CARRIED' | 'MASK_AND_SILENCE'
+     | 'BOARD_SUMMON' | 'PAWN_TRIAL' | 'CAPTURE_END';
+
+
+ type StoryFlags = {
+     wristDamaged: boolean;
+     crossFrameDamaged: boolean;
+     silverBellTaken: boolean;
+     maskCracked: boolean;
+     altarExposed: boolean;
+     ironBellUsed: boolean;
+ };
+
+
+ type QteId = 'K1'|'K2'|'K3'|'K4'|'C1'|'C2'|'C3'|'C4';
+ interface World {
+     playClip(id: string): Promise<void>;
+     // Must register listener before playback begins.
+     playClipWithMarker(
+       id: string, marker: string, onHit: () => Promise<void>
+     ): Promise<void>;
+     playQte(id: QteId): Promise<boolean>;
+     checkpoint(key: string): void;
+     restore(key: string): Promise<void>;
+     camera(target: string): Promise<void>;
+     silence(seconds: number): Promise<void>;
+     sound(name: string): void;
+     state: StoryFlags;
+ }
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                             WORKING SCRIPT / 16
+ Event-sourced cinematic progression
+ async function retryBeat(w: World, checkpoint: string,
+                                qte: QteId, successClip: string) {
+     w.checkpoint(checkpoint);
+     for (;;) {
+         if (await w.playQte(qte)) break;
+         await w.playClip(`${qte}_fail_reaction`);
+         await w.restore(checkpoint); // replay local seconds
+     }
+     if (successClip) await w.playClip(successClip);
+ }
+
+
+ async function knightDuel(w: World) {
+     await w.playClip('K_reveal_and_dialogue');
+     await retryBeat(w,'K1_contact','K1','K1_deflect');
+     await retryBeat(w,'K2_wrist_open','K2','K2_wrist_cut');
+     w.state.wristDamaged = true;
+     await retryBeat(w,'K3_grab','K3','K3_escape_arch');
+     await retryBeat(w,'K4_chain','K4','K4_bell_catch');
+     w.state.crossFrameDamaged = true;
+     w.state.silverBellTaken = true;
+     await w.playClip('K_fall_to_under_cathedral');
+ }
+
+
+
+
+ Cael's carry: markers before prompts
+ async function caelCarry(w: World) {
+     await w.playClip('C_upside_down_awake');
+     // Spoken lines are the locked: Put me down / Quiet, mortal.
+     await retryBeat(w,'C1_shroud','C1','C1_arm_free');
+     await retryBeat(w,'C2_sword','C2','C2_sword_clears');
+     if (!w.state.wristDamaged) throw Error('Wrist flag lost');
+     await retryBeat(w,'C3_seam','C3','C3_wrist_cut');
+     await w.playClip('C_pillar_grab');
+     await retryBeat(w,'C4_bell','C4','');
+     w.state.maskCracked = true;
+     await w.playClipWithMarker(
+         'C4_mask_strike', 'mask_bell_impact', async () => {
+             await w.silence(2.2);
+             w.sound('silver_bell_from_below');
+         }
+     );
+     await w.playClip('Veyr_eye_and_altar_reaction');
+ }
+
+
+
+     CRITICAL TIMING NOTE
+     The playClipWithMarker adapter must register the event listener before playback begins, prevent duplicate
+     callbacks, and apply the 2200 ms silence on the actual contact marker. This avoids races against clip completion.
+
+
+
+ Chess ritual controller: legal moves and authored objectives
+ The snippet below intentionally separates chess legality from the bell objective. The only allowable board moves for the playable
+ Pawn are selected from the live chess library. The bell does not move a piece and cannot manufacture an illegal capture.
+
+ import { Chess } from 'chess.js';
+ const START_FEN = '7k/6b1/8/8/8/8/3P4/1K6 w - - 0 1';
+ type TrialTurn = 0 | 1 | 2 | 3;
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                              WORKING SCRIPT / 17
+ class VeyrTrial {
+     chess = new Chess(START_FEN);
+     turn: TrialTurn = 0;
+     finished = false;
+
+
+     legalPawnDestinations(): string[] {
+         const from = this.turn === 0 ? 'd2'
+             : this.turn === 1 ? 'd3' : 'd4';
+         return this.chess.moves({ square: from, verbose: true })
+             .filter(m => m.from === from).map(m => m.to);
+     }
+
+
+     // Input event is a story action selected before confirming 2.d4.
+     whiteMove(to: string, ring: boolean): 'LOSE'|'CONTINUE'|'WIN' {
+         if (this.finished) throw Error('Ritual already complete');
+         if (this.turn === 0 && ring) throw Error('Seal not exposed');
+         const from = this.turn === 0 ? 'd2'
+             : this.turn === 1 ? 'd3' : 'd4';
+         const legal = this.chess.moves({ square: from, verbose: true });
+         if (!legal.some(m => m.to === to)) throw Error('Illegal Pawn');
+         this.chess.move({ from, to });
+
+
+         if (this.turn === 0 && to === 'd4') {
+             this.chess.move({ from: 'g7', to: 'd4' });
+             return 'LOSE';
+         }
+         if (this.turn === 0 && to === 'd3') {
+             this.chess.move({ from: 'g7', to: 'f6' });
+             this.turn = 1;
+             return 'CONTINUE';
+         }
+         if (this.turn === 1 && to === 'd4') {
+             if (!ring) {
+                 this.chess.move({ from: 'f6', to: 'd4' });
+                 return 'LOSE';
+             }
+             this.chess.move({ from: 'f6', to: 'e5' });
+             this.turn = 2;
+             return 'CONTINUE';
+         }
+         if (this.turn === 2 && to === 'e5') {
+             this.finished = true; // d4xe5 was legal.
+             this.turn = 3;
+             return 'WIN';
+         }
+         throw Error('Outside this curated story encounter');
+     }
+ }
+
+
+
+     IMPLEMENTATION CAVEAT
+     This code is a curated tactical encounter prototype. A production chess.js build must explicitly reject bell use on
+     turn 1, handle full turn ownership, guard reset states, and validate every attempted chess move with the actual
+     library. The Kings in the FEN are non-interactive implementation scaffolds; ordinary Crownfall matches remain
+     full legal chess.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                      WORKING SCRIPT / 18
+ Camera / animation event bus
+ type CinematicEvent =
+   | { type:'CAMERA'; rig:string; blendMs:number }
+   | { type:'MARKER'; name:string; atSeconds:number }
+   | { type:'QTE'; id:QteId; checkpoint:string }
+   | { type:'AUDIO_SILENCE'; durationMs:2200 }
+   | { type:'BOARD_CHOICE'; legalMoves:string[] }
+   | { type:'ACTOR_RECONCILE'; square:string };
+
+
+ // End-of-shot invariant:
+ // authoritativeSquare === renderedActorRootSquare
+ // No cinematic or QTE event may override chess.move() result.
+
+
+
+ VERIFICATION AND ACCEPTANCE
+
+
+
+ What must pass before the first trailer
+   AREA                       PASS CRITERION
+
+
+   Dialogue                   Exactly four spoken lines; “Quiet, mortal.” is preserved. No unapproved alternatives or discarded
+                              dialogue.
+
+
+   Single board reveal        The Korvenian Knight's full duel uses graveyard geometry. Only Cael receives an 8 x 8 board
+                              summoning.
+
+
+   Character continuity       The gauntlet wound persists; the cross remains fractured; silver bell stays with the falling Knight; iron
+                              bell stays at waist.
+
+
+   Interactive quality        Eight QTEs accept real input and have short replayable failure branches with deterministic checkpoints.
+
+
+   Sound                      Mask impact is followed by exactly 2200 ms of full mix silence; distant silver bell is the first returning
+                              sound.
+
+
+   Tactics                    1.d4 is a legal losing choice; 1.d3 is safe; 2.d4 requires an intentional bell action; 3.dxe5 is a legal capture.
+
+
+   Chess authority            No board position changes due to QTE grades; all Pawn and Bishop destinations pass chess.js validation.
+
+
+   Pacing                     All eight segments work without exploration or mandatory lengthy dialogue; retries begin at local
+                              checkpoints.
+
+
+   Accessibility              Repeated press can be replaced with hold, timing windows adjustable, QTE auto-success available.
+
+
+   Canon safety               No established player secret or universal resurrection rule is revealed accidentally; special Wyrdmark
+                              ritual does not redefine formal King's Gambit.
+
+
+
+
+ Open design questions for later - not required to prototype
+ Who bound the sword to Cael's wrist? What exactly does the silver bell protect or awaken? What are the ultimate
+ consequences of the Bishop being removed from a story ritual? Does ritual reset equal resurrection or simply another
+ layer of Wyrdmark? These questions are intentionally left open rather than smuggled into canon through a technical
+ script.
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                                    WORKING SCRIPT / 19
+    BUILD ORDER
+    First implement the 35-second Cael carry → wrist cut → bell mask strike → 2.2-second silence → answering
+    bell. Then prototype the four Knight QTEs and her fall. Next implement the altar/bell tactical puzzle on a
+    gray-box board. Only then build the collapsing cathedral hero reveal and final animation polish.
+
+
+
+
+ End of master script
+ The Knight cuts his hand. Cael recognizes the wound. The bell answers. Veyr chooses duty over killing the
+ Pawn. The Pawn takes the Bishop. What matters is that the player caused each link in the chain.
+
+ WORKING CINEMATIC DESIGN / SCRIPT VERSION 2.0 / 16 NOVEMBER 2026
+
+
+
+
+CROWNFALL: AETHELGARD / THE TWO BELLS OF WYRDMARK                                                      WORKING SCRIPT / 20
+

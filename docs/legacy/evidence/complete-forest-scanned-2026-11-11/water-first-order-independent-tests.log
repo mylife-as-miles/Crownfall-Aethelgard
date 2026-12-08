@@ -1,0 +1,62 @@
+✔ river adapter ignores display-root scale, includes actual bounds and disposes only owned state (1832.740405ms)
+✔ default valley material borrows complete earth/rock PBR sets and keeps source-space maps, geometry and water intact (1233.025331ms)
+✔ grass option is borrowed only by outside land and preserves source geometry, water and map ownership (2194.901457ms)
+✔ qualified bank/meadow pair changes only generated land shading in source metres and borrows every map (2185.55446ms)
+✔ incomplete layer targets retain v2 while qualified targets and physical tile sizes identify distinct programs (2919.57128ms)
+✔ water look owns replacements, preserves shared source textures and restores exact assignments (12.352725ms)
+✔ owned ripple time freezes under pause and keeps miniature waves at source-metre scale (1.521313ms)
+✔ source-root ripple sampling survives miniature zoom, rotation and translated recentering (7.492331ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ river adapter ignores display-root scale, includes actual bounds and disposes only owned state (2049.659201ms)
+✔ default valley material borrows complete earth/rock PBR sets and keeps source-space maps, geometry and water intact (1454.337994ms)
+✔ grass option is borrowed only by outside land and preserves source geometry, water and map ownership (2087.085738ms)
+✔ qualified bank/meadow pair changes only generated land shading in source metres and borrows every map (1980.930823ms)
+✔ incomplete layer targets retain v2 while qualified targets and physical tile sizes identify distinct programs (3789.905193ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Native water look never edits cached source materials or disposes borrowed resources (8.960674ms)
+✔ owned ripple time freezes under pause and keeps miniature waves at source-metre scale (1.558403ms)
+✔ source-root ripple sampling survives miniature zoom, rotation and translated recentering (3.550441ms)
+✔ water consumes the actual world wind contract, normalizes its bearing and stays calm before a valid sample (2.436734ms)
+✔ active surface phase is bounded through fallback clock changes, pause, rewind and unavailable time (0.337846ms)
+✔ wind turns smoothly, settles when calm or invalid and never owns downstream current time (0.621501ms)
+✔ river field consumes the already-declared contact in either weather order without new uniforms or resources (4.361092ms)
+✔ missing source/contact or unsupported PBR seams reject atomically instead of compiling a partial water material (3.576904ms)
+✔ river program identity advances independently of existing shore, static occupancy and authored geometry (0.737672ms)
+✔ phase filtering never differentiates a derivative-built tangent or velocity (1.650192ms)
+✔ quest: runtime shore attributes own only two scalar floats per vertex and preserve source data (1836.160831ms)
+✔ desktop: runtime shore attributes own only two scalar floats per vertex and preserve source data (1224.784051ms)
+✔ signed interpolation resolves channel shallows and deep centres across the widened inlet, without an open-end band (1049.743111ms)
+✔ sea shallows follow genuine coastline, skip the river mouth and ignore open chunk boundaries (956.689729ms)
+✔ regional contact optics compose with existing PBR ripple and neutral-light hooks without new samplers or alpha (14.065091ms)
+✔ only the regional shader reduces the weather sky replacement at the real bank contact, including map-less fallback (2.1184ms)
+✔ invalid shape and mismatched strips reject without rewriting source or partially patching a shader (676.332597ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18638.861851

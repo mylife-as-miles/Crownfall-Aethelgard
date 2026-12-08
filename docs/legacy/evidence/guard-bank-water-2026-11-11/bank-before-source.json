@@ -1,0 +1,148 @@
+{
+  "villageFootprint": {
+    "minX": -21.427578718051578,
+    "maxX": 82.40871298897653,
+    "minZ": -19.969437122002,
+    "maxZ": 77.13642795293566
+  },
+  "edgeBands": [
+    {
+      "distanceFromVillageBoundary": 12,
+      "trees": 35,
+      "shrubs": 50,
+      "rocks": 58,
+      "grass": 170
+    },
+    {
+      "distanceFromVillageBoundary": 20,
+      "trees": 100,
+      "shrubs": 217,
+      "rocks": 232,
+      "grass": 621
+    },
+    {
+      "distanceFromVillageBoundary": 40,
+      "trees": 410,
+      "shrubs": 1058,
+      "rocks": 938,
+      "grass": 2845
+    },
+    {
+      "distanceFromVillageBoundary": 60,
+      "trees": 756,
+      "shrubs": 1597,
+      "rocks": 1532,
+      "grass": 5106
+    },
+    {
+      "distanceFromVillageBoundary": 100,
+      "trees": 1236,
+      "shrubs": 1638,
+      "rocks": 1576,
+      "grass": 8192
+    }
+  ],
+  "source": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+  "layoutPreparationMs": 52468.314428,
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "profile": "desktop",
+  "version": "ealdholt-solstice-woodland-v7-root-contact",
+  "groundcoverVersion": "riparian-clusters-v1",
+  "riparianGrass": 93,
+  "groundcoverDiagnostics": {
+    "attempted": 98304,
+    "accepted": 93,
+    "rejected": {
+      "excess-soil-burial": 52347,
+      "unsupported-or-overlapping-footprint": 21975,
+      "cluster-opening": 21636,
+      "low-wet-bank": 1393,
+      "root-rock-or-landmark-envelope": 306,
+      "existing-or-riparian-grass-spacing": 430,
+      "channel-range": 124
+    }
+  },
+  "riparianBounds": {
+    "minX": -66.67727661132812,
+    "maxX": 48.002777099609375,
+    "minZ": 128.4345703125,
+    "maxZ": 139.2281036376953
+  },
+  "groundcoverSource": {
+    "radius": 0.5016434976666795,
+    "minimumHeight": 0.21206654328852892,
+    "maximumHeight": 0.24292815197259188,
+    "families": [
+      "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+      "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+      "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+    ]
+  },
+  "sourceEnvelope": {
+    "minX": -50.3999977,
+    "maxX": 101.7839352344893,
+    "minZ": -50.3999977,
+    "maxZ": 101.7839352344893
+  },
+  "trees": 56287,
+  "shrubs": 8192,
+  "grass": 8192,
+  "cells": 733,
+  "bands": [
+    {
+      "radius": 250,
+      "trees": 2334,
+      "shrubs": 1741
+    },
+    {
+      "radius": 500,
+      "trees": 7409,
+      "shrubs": 2272
+    },
+    {
+      "radius": 1000,
+      "trees": 17852,
+      "shrubs": 3584
+    },
+    {
+      "radius": 2000,
+      "trees": 38358,
+      "shrubs": 6274
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "western-fort",
+      "x": 103.5607681274414,
+      "y": 13.759013742907932,
+      "z": -810.3999977,
+      "yaw": 3.141592653589793,
+      "radius": 140,
+      "foundationDepth": 2
+    },
+    {
+      "id": "temple-ruins",
+      "x": 1771.7839352344893,
+      "y": 100.9679877622064,
+      "z": -570.3999977,
+      "yaw": 0.18,
+      "radius": 55,
+      "foundationDepth": 13.328146352182301
+    }
+  ],
+  "attempts": 1033788,
+  "rejected": {
+    "natural-clearing": 391153,
+    "water": 165155,
+    "unsupported-or-alpine": 114075,
+    "landmark-clearing": 3879,
+    "trunk-spacing": 243574,
+    "shore-canopy": 1630,
+    "unsupported-root-footprint": 321,
+    "authored-canopy-clearance": 1560,
+    "authored-settlement": 145
+  },
+  "placementsSha256": "5bf56a2ef2d99b50ab4aea4b231db1734735c7572a2318ea7f98b618d7ce98dd",
+  "rocksSha256": "f3ba2c8ff2589aac942f818f7e4c148457b5a9f7ddd3033e635cce8826772863",
+  "groundcoverSha256": "e90090941411630d11f9cb3f3b5f0f0496e55cf85dfa94976b2c841041fb6914"
+}

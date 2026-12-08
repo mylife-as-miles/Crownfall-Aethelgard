@@ -1,0 +1,124 @@
+{
+  "sourceCommit": "3f83ceaaca7da881dcaa196c0f9edd284086fbca",
+  "scope": "Loader-handedness fix over the full verified efa4f3f integration: both builds/types/sync, all natural-source lifecycle/admission/mutation regressions, canonical assets and actual browser Loader-to-prepare. Existing full environment/resident/draw/canvas results at efa4f3f are preserved separately; this changes only the two natural-source qualifiers, tests and intake helper. No visual, Native-SDK or hardware claim.",
+  "startedAt": "2026-11-12T00:03:24.404Z",
+  "node": "v24.22.1",
+  "checks": [
+    {
+      "name": "typechecks",
+      "program": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 41375,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/typechecks.log",
+      "summary": []
+    },
+    {
+      "name": "desktop-build",
+      "program": "npm",
+      "args": [
+        "run",
+        "build:desktop"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 40476,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/desktop-build.log",
+      "summary": []
+    },
+    {
+      "name": "native-build",
+      "program": "npm",
+      "args": [
+        "run",
+        "build:quest"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 67029,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/native-build.log",
+      "summary": []
+    },
+    {
+      "name": "sync",
+      "program": "npm",
+      "args": [
+        "run",
+        "check:sync"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 2948,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/sync.log",
+      "summary": []
+    },
+    {
+      "name": "natural-source-regressions",
+      "program": "node",
+      "args": [
+        "main-game-vr/node_modules/tsx/dist/cli.mjs",
+        "--test",
+        "--test-concurrency=2",
+        "main game/src/legacy/aethelgard/natural-riparian-admission.test.ts",
+        "main game/src/legacy/aethelgard/natural-riparian-plants.test.ts",
+        "main game/src/legacy/aethelgard/natural-riparian-source.test.ts",
+        "main-game-vr/src/legacy/aethelgard/natural-riparian-admission.test.ts",
+        "main-game-vr/src/legacy/aethelgard/natural-riparian-plants.test.ts",
+        "main-game-vr/src/legacy/aethelgard/natural-riparian-source.test.ts",
+        "shared/legacy/aethelgard/environment/natural-riparian-policy.test.ts"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 10548,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/natural-source-regressions.log",
+      "summary": [
+        "ℹ tests 39",
+        "ℹ pass 39",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 10189.987346"
+      ]
+    },
+    {
+      "name": "plant-assets-and-alpha",
+      "program": "node",
+      "args": [
+        "--test",
+        "scripts/environment/natural-riparian-assets.test.mjs",
+        "scripts/environment/riparian-plant-maps.test.mjs"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 344,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/plant-assets-and-alpha.log",
+      "summary": [
+        "ℹ tests 3",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 283.402777"
+      ]
+    },
+    {
+      "name": "actual-browser-loader-intake",
+      "program": "node",
+      "args": [
+        "main game/scripts/verify-natural-riparian-intake.mjs"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMilliseconds": 3553,
+      "log": "/workspace/scratch/natural-riparian-loader-fix-checks-2026-11-12-01/actual-browser-loader-intake.log",
+      "summary": []
+    }
+  ],
+  "passed": true,
+  "targetedFiles": 7,
+  "finishedAt": "2026-11-12T00:05:30.217Z"
+}

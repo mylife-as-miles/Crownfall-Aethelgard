@@ -1,0 +1,38 @@
+{
+  "sourcePin": "7aaa58e0c3771150233d39088007e3b50dd85992",
+  "manifestGitBlobSha256": "add5aa126c192ba621370abaebaf4572ba1574bf1f0422e8acc72478f6e085f2",
+  "sourceFile": "/workspace/private-assets/crownfall/recovered-2026-11-11/elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+  "sourceGlbSha256VerifiedInPriorPlanReview": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "method": "Independent Python GLB accessor reader and deterministic first-reference compaction; no meshoptimizer/JS producer invocation, renderer or image reads.",
+  "parts": [
+    {
+      "part": 0,
+      "sourceVertices": 3030,
+      "selectedTriangles": 1346,
+      "packedVertices": 1242,
+      "allSourceFingerprintsMatch": true,
+      "packedIndexAndAllSixChannelFingerprintsMatch": true,
+      "selectedOriginalIndexSha256": "3df798f1d6d255ad141a1a80c812a99fb4362a358a6e1fe610c94a096d19829b"
+    },
+    {
+      "part": 1,
+      "sourceVertices": 3795,
+      "selectedTriangles": 1398,
+      "packedVertices": 1517,
+      "allSourceFingerprintsMatch": true,
+      "packedIndexAndAllSixChannelFingerprintsMatch": true,
+      "selectedOriginalIndexSha256": "481cc6c121df5e5e58df0591e4ace6c4b63e105ede47c400c43f648d3ffd12e3"
+    },
+    {
+      "part": 2,
+      "sourceVertices": 76843,
+      "selectedTriangles": 31845,
+      "packedVertices": 48974,
+      "allSourceFingerprintsMatch": true,
+      "packedIndexAndAllSixChannelFingerprintsMatch": true,
+      "selectedOriginalIndexSha256": "e33efb1ea0e132b085659cfe4b9ce6f0ca24d0f1a3b56ae9f370a907ba1f4955"
+    }
+  ],
+  "triangles": 34589,
+  "seconds": 1.7873783920003916
+}

@@ -1,0 +1,22 @@
+@font-face { font-family: Barlow; src: url('/fonts/7cHqv4kjgoGqM7E3_-gc4A.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+:root { font-family: Barlow, Arial, sans-serif; color: #cdc6b8; background: #100d08; color-scheme: dark; }
+body { margin: 0; }
+#scene-container { position: fixed; inset: 0; }
+/* The splash, as desktop opens (main game/index.html): the key art fills the page outside VR, the entry card sits on it. */
+.quest-splash { position: fixed; inset: 0; z-index: 5; background: #090a13; }
+.quest-splash img { display: block; width: 100%; height: 100%; object-fit: contain; }
+body[data-xr='presenting'] .quest-splash { display: none; }
+/* Only the Enter VR button sits on the key art: no frame, no title (the art carries the logo). Its status line shows
+   only while preparing or when something needs attention. */
+.quest-entry { position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: 6vh; width: min(420px, calc(100vw - 48px)); box-sizing: border-box; text-align: center; }
+.quest-entry h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quest-entry p#quest-status:empty { display: none; }
+.quest-entry p { text-shadow: 0 1px 6px #000; }
+.quest-entry p { font-size: 15px; line-height: 1.45; margin: 8px 0 14px; }
+.quest-entry button { font: inherit; min-height: 48px; border: 1px solid #bf791a; color: #e0c69c; padding: 10px 22px; background: #32291a; cursor: pointer; }
+.quest-entry button:focus-visible { outline: 2px solid #df8a26; outline-offset: 4px; }
+.quest-entry button:disabled { cursor: default; opacity: .5; }
+body[data-xr='presenting'] .quest-entry { display: none; }
+body[data-boot='loading'] .quest-entry button { display: none; }
+.quest-entry .quest-legacy-session { font-size: 14px; line-height: 1.4; color: #f2c672; border-left: 3px solid #bf791a; padding: 6px 10px; margin: 0 0 14px; background: #2a1f0e; }
+body[data-boot='loading'] .quest-entry .quest-legacy-session { display: none; }

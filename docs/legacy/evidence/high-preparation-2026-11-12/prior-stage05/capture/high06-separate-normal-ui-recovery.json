@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "sourceCommit": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "startedAt": "2026-11-12T06:15:08.452Z",
+  "scope": "Original owned profile menu/Settings only; exactly one trusted Window Mode pointer click after all restored tabs close. Explicit whole-browser close then zero-startup blocked-restore blank audit. No world entry, save import/reset/rebind, value/storage setters or graphics changes.",
+  "actions": [
+    {
+      "at": "2026-11-12T06:15:21.235Z",
+      "selector": ".main-nav [role=\"tab\"][aria-label=\"Settings\"]",
+      "method": "checked semantic DOM button.click; userGesture:false"
+    },
+    {
+      "at": "2026-11-12T06:15:21.270Z",
+      "selector": ".settings-grid button[aria-label=\"Video\"]",
+      "method": "checked semantic DOM button.click; userGesture:false"
+    },
+    {
+      "at": "2026-11-12T06:15:21.598Z",
+      "selector": ".settings-detail--video button[aria-label=\"Change window mode\"]",
+      "method": "single real trusted pointer click"
+    }
+  ],
+  "startupRouting": {
+    "blankUrl": "http://127.0.0.1:4191/__high06_fullscreen_repair_before_1794464109141_154619__",
+    "initialPages": [],
+    "requests": [
+      "http://127.0.0.1:4191/__high06_after_1794463235503_152685__",
+      "http://127.0.0.1:4191/?ealdholt-preview=1&ealdholtWorldTrace=1",
+      "http://127.0.0.1:4191/__high06_fullscreen_repair_before_1794464109141_154619__"
+    ],
+    "blockedRestoreRequests": [
+      {
+        "url": "http://127.0.0.1:4191/__high06_after_1794463235503_152685__",
+        "outcome": "blocked204"
+      },
+      {
+        "url": "http://127.0.0.1:4191/?ealdholt-preview=1&ealdholtWorldTrace=1",
+        "outcome": "blocked204"
+      }
+    ],
+    "blankPageRequests": [
+      "http://127.0.0.1:4191/__high06_fullscreen_repair_before_1794464109141_154619__"
+    ],
+    "servedBlankResponses": 1,
+    "mode": "owned-page",
+    "browserClosed": true,
+    "unownedTabs": {
+      "seen": 2,
+      "closed": 2,
+      "events": [
+        {
+          "url": "",
+          "phase": "before-snapshot",
+          "outcome": "closed"
+        },
+        {
+          "url": "",
+          "phase": "before-snapshot",
+          "outcome": "close-requested"
+        }
+      ]
+    }
+  },
+  "beforeAllStringsSha256": "3b3538f3ad8c480e659777b2ccb387d4a476a31e911304cb0dec0aafe652abd7",
+  "beforeOnlyDifference": "preferences.fullscreen true\u2192false",
+  "beforeTrustedWindowState": {
+    "fullscreen": false,
+    "enabled": true,
+    "activation": {
+      "active": false,
+      "ever": false
+    }
+  },
+  "afterTrustedWindowState": {
+    "fullscreen": true,
+    "enabled": true,
+    "activation": {
+      "active": true,
+      "ever": true
+    }
+  },
+  "preCloseOnlyOwnedPage": true,
+  "gameClosed": true,
+  "blankRouting": {
+    "blankUrl": "http://127.0.0.1:4191/__high06_fullscreen_repair_after_1794464121872_154619__",
+    "initialPages": [],
+    "requests": [
+      "http://127.0.0.1:4191/?ealdholt-preview=1&ealdholtWorldTrace=1",
+      "http://127.0.0.1:4191/__high06_fullscreen_repair_after_1794464121872_154619__"
+    ],
+    "blockedRestoreRequests": [
+      {
+        "url": "http://127.0.0.1:4191/?ealdholt-preview=1&ealdholtWorldTrace=1",
+        "outcome": "blocked204"
+      }
+    ],
+    "blankPageRequests": [
+      "http://127.0.0.1:4191/__high06_fullscreen_repair_after_1794464121872_154619__"
+    ],
+    "servedBlankResponses": 1,
+    "mode": "blank",
+    "browserClosed": true,
+    "unownedTabs": {
+      "seen": 1,
+      "closed": 1,
+      "events": [
+        {
+          "url": "",
+          "phase": "blank-audit-owned-only",
+          "outcome": "closed"
+        }
+      ]
+    }
+  },
+  "originalStoredStringsSha256": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+  "cleanupPreservation": {
+    "canonicalByteIdentical": true,
+    "observerAndOtherStoredStringsByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "allOriginalStoredStringsByteIdentical": true
+  },
+  "browsersClosed": true,
+  "sourceStable": true,
+  "finishedAt": "2026-11-12T06:15:22.559Z"
+}

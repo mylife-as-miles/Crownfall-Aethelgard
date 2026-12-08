@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "status": "private-additive-stage-only-no-visual-acceptance",
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "runtimeEquivalentTo": "fb437bcefb521541462b1fda1c9d113e6426a432",
+  "createdAt": "2026-11-12T03:40:27.197576+00:00",
+  "inputStage": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12",
+  "high03UntouchedManifestSha256": "fb51e89081ecf3531adc9512cb40a8d09adb9e3848aed641514fa8ab6c2e7f6d",
+  "members": [
+    {
+      "file": "README.md",
+      "bytes": 5677,
+      "sha256": "c647b8fa7c512742443c265b359d70d6cb279e82b78605eea93372d99539e009"
+    },
+    {
+      "file": "delivery/current-2ef-small-files-check.json",
+      "bytes": 1871,
+      "sha256": "2d956f83a68113624b1366e5b29a26bdfd0457f2231b27fbb6f4afa0cf67d733"
+    },
+    {
+      "file": "delivery/native-built-HTTP-assets.json",
+      "bytes": 1340,
+      "sha256": "1414ab4f590b3b8a052debd767cfc82f08fb42cfd3c0ff93fe5c5ae8c087a271"
+    },
+    {
+      "file": "guard/dense-07-before.json",
+      "bytes": 1837,
+      "sha256": "f095e2cd63b7f689a07acad607333ae1e01c094042f1f56c7c4a84d17574db59"
+    },
+    {
+      "file": "guard/dense-07-verification.json",
+      "bytes": 3562,
+      "sha256": "96d7efe4f4cf6026da9221127e959453f6c4c20978def2329d8980adbd04e3ba"
+    },
+    {
+      "file": "guard/dense-07.log",
+      "bytes": 1051,
+      "sha256": "9f1e40eb170885ae551b05755a225149d9bb6acd302990224eed598cdb19bb86"
+    },
+    {
+      "file": "guard/final-0f646-ingestion-07-review.json",
+      "bytes": 4354,
+      "sha256": "d5d8dc6e05b3815ddfdb9966b751adc8f19f0a1c0a270804013d9a2ef8d3fea5"
+    },
+    {
+      "file": "guard/independent-proof-07-ingestion.json",
+      "bytes": 1670,
+      "sha256": "8bfe61ef8d38b73e6ec9b191eda1cd25a7b3c067fac09a76091cde7c8ecdb1de"
+    },
+    {
+      "file": "guard/post-independent-07-ingestion-tests.log",
+      "bytes": 1641,
+      "sha256": "92250d0580fee44faf637cf37d2f512bc1625848809eae83b442551f138c8556"
+    },
+    {
+      "file": "guard/published-compact-SOURCES.md",
+      "bytes": 633,
+      "sha256": "c88215729985edf288e1e709b526bd68cb78e38fb94500237acd457bf992c584"
+    },
+    {
+      "file": "guard/published-compact-measurement-07.json",
+      "bytes": 9354,
+      "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7"
+    },
+    {
+      "file": "guard/published-compact-provenance.json",
+      "bytes": 3934,
+      "sha256": "2fb2654feadd5ed0f8d9c3cedf0139e465bdc70e3151499cb8d8e69ac90fa331"
+    },
+    {
+      "file": "guard/source-review-b771.json",
+      "bytes": 6958,
+      "sha256": "cde21afbef6ec92c9e6ec87f697004d11f6bf4ca7dcdefb7f59be7581f165d34"
+    },
+    {
+      "file": "history/2495d5c-verification.json",
+      "bytes": 20666,
+      "sha256": "3beb13545167fb6bbf11bd514047431dbb3cbdbc9fb8badeda83e951ea60d94e"
+    },
+    {
+      "file": "history/accepted-visual-baseline-5.1125.json",
+      "bytes": 4997,
+      "sha256": "e6ff8552145bc5691e8f65753794e4ba4fb9446eed1bfe72bca068873567054e"
+    },
+    {
+      "file": "history/failed-low2ef-v2-retained-summary.json",
+      "bytes": 1401,
+      "sha256": "07bf27862728165e93ebe9feef51bc1acad270412648656810aaa5496ecbfd78"
+    },
+    {
+      "file": "history/failed-low52-retained-summary.json",
+      "bytes": 1514,
+      "sha256": "0343dca0fa1dbf9879eeb2bf4b39c2fe9d6d7f8256ca2d4ff569d7b7b451095b"
+    },
+    {
+      "file": "history/high03-root-launch-decision.json",
+      "bytes": 955,
+      "sha256": "cc3999b1e3b0fd5eebae82277d77a4817b2008558e7f346403ff6ba73a69028f"
+    },
+    {
+      "file": "limits/disabled-route420-compatibility.json",
+      "bytes": 2740,
+      "sha256": "c2a894dea9a2103a000597d7862f50a19a2880bbfb1a0673a7d5b3d549794ddb"
+    },
+    {
+      "file": "limits/resident-work-coverage-summary.json",
+      "bytes": 4054,
+      "sha256": "474e692b9a1dac141983626d46ca8e7f336d0b5cd10cba66ab9d87ae58f6fb0d"
+    },
+    {
+      "file": "reviews/a316-cache-watchdog-independent-review.json",
+      "bytes": 4086,
+      "sha256": "408107819605b5293aa15555f2ac5db33f161b070f9816f17717a302ce00fe7b"
+    },
+    {
+      "file": "reviews/a316-final-native-IDB-probe.json",
+      "bytes": 14518,
+      "sha256": "79edbc52312d24305d9027c8171b64c8e3e91d0f60dcb5e4591e95ea5ddeb543"
+    },
+    {
+      "file": "reviews/bank-source-independent-review.json",
+      "bytes": 8715,
+      "sha256": "845967e6d96e72058cc4e256131dec178ce74c776b8268c6efc8a2c289a6ee05"
+    },
+    {
+      "file": "reviews/c25-preparation-progress-independent-review.json",
+      "bytes": 5053,
+      "sha256": "4bea108a868ef8d18f87bd6cac4dd89b62c86f5f0c0ff3608a6a7ee867532266"
+    },
+    {
+      "file": "reviews/cache-phase-final-review.json",
+      "bytes": 4769,
+      "sha256": "6a574d8dd738eb15fb3c12b8ee9f659acda0d430de1263068cba657620aba826"
+    },
+    {
+      "file": "reviews/cache-phase-functional-review.json",
+      "bytes": 4048,
+      "sha256": "1c3c29563be0004fab26022c9fd788902f026fbc92684708810c3782d378de98"
+    },
+    {
+      "file": "reviews/cache-phase-hotread-negative-control.json",
+      "bytes": 2325,
+      "sha256": "94b21f671efe2feefb6b56d56706bd3cddb392bff62a26066c914eafbc089363"
+    },
+    {
+      "file": "source/current-2ef-runtime-fingerprints.json",
+      "bytes": 13951,
+      "sha256": "0cd1e5db3b790af6a4667a01c224f480674231346ff17b5668224af72ebd707d"
+    },
+    {
+      "file": "source/environment-input-identities.json",
+      "bytes": 3038,
+      "sha256": "68c01cdaa5b9751fb3af41d7fadeeab74b26f0663bcbea41f93eefec388fba1f"
+    },
+    {
+      "file": "source/published-character-asset-identities.json",
+      "bytes": 78995,
+      "sha256": "a1960cbabf77fba364fe9b49404344fa2ba7835b90b64a4b5511ed8756fb8352"
+    },
+    {
+      "file": "verification/2efc0db-test-only-delta.patch",
+      "bytes": 3862,
+      "sha256": "80c83193b22c84513a1700789c2eb0ca2e50df3dda39cd0befdae50167a1f0e8"
+    },
+    {
+      "file": "verification/check-summary.json",
+      "bytes": 4407,
+      "sha256": "46f3b9095e91c3dcbae73e7f16b6026a7bbca450c7975b1cb1354771516fc553"
+    },
+    {
+      "file": "verification/final-2efc0db-continuation-verification.json",
+      "bytes": 22991,
+      "sha256": "80e71c14ac3f58b2e60e69dfbeeee923c234b9eb2549b64ebf50a394c9a7fef1"
+    },
+    {
+      "file": "verification/final-canvas-readback.log",
+      "bytes": 1499,
+      "sha256": "99da397805994d44971e6c00ffdf02fa477c09c8ba3b2f0d6f5610781095d2c7"
+    },
+    {
+      "file": "verification/final-draw-attribution.log",
+      "bytes": 1697,
+      "sha256": "b937dfa9dc74fe98aa22d9acb4c065f570c7e19308618fd1a08002d10307b8e0"
+    },
+    {
+      "file": "verification/final-guard-addon-assets.log",
+      "bytes": 1436,
+      "sha256": "1cb2f798581f705461a743ede3665aa3258771e81e1297e979d4afb5d0138efa"
+    },
+    {
+      "file": "verification/full05-actual-browser-loader-intake.log",
+      "bytes": 166,
+      "sha256": "da8116b66f4c79a47f6732332563252fd79e52e4126cd19533f87a4f05912365"
+    },
+    {
+      "file": "verification/full05-bank-full-pbr-gpu.log",
+      "bytes": 1316,
+      "sha256": "ee6ba5944994cdea6c5327f2d496d445e47a1c01f905896292f2b35717224172"
+    },
+    {
+      "file": "verification/full05-fb437bc-verification.json",
+      "bytes": 21597,
+      "sha256": "1e0966ffa85fd34d20e3b07681c18d9059ca2302ab4dacf6062d4be9ac18b020"
+    },
+    {
+      "file": "verification/full05-riparian-asset-integrity.log",
+      "bytes": 410,
+      "sha256": "f73046ccd07929d36878803ba81c88d22284cb23a2327af4006637a6760171ba"
+    },
+    {
+      "file": "verification/full05-sync.log",
+      "bytes": 1690,
+      "sha256": "971e282b0bfe4c255364bcd2eec30e6b6485fedf16223dacbe531555e01cd9d3"
+    },
+    {
+      "file": "verification/full05-typechecks.log",
+      "bytes": 87,
+      "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+    },
+    {
+      "file": "verification/full05-water-gpu-compile-and-scalars.log",
+      "bytes": 3659,
+      "sha256": "1b5b1c1ed180a7ce29080324a22827433df05336f8b860775b5dab8fcf2b7dd1"
+    },
+    {
+      "file": "verification/retained-full05-patrol-assertion-failure.log",
+      "bytes": 2046,
+      "sha256": "e7e21d0c0d01a9705d8e453c8ff172f01c6c1b86f2a78f1dc6eb5329693299ad"
+    }
+  ],
+  "provenance": [
+    {
+      "member": "verification/full05-fb437bc-verification.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/verification.json",
+        "bytes": 21597,
+        "sha256": "1e0966ffa85fd34d20e3b07681c18d9059ca2302ab4dacf6062d4be9ac18b020"
+      }
+    },
+    {
+      "member": "verification/final-2efc0db-continuation-verification.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/verification.json",
+        "bytes": 22991,
+        "sha256": "80e71c14ac3f58b2e60e69dfbeeee923c234b9eb2549b64ebf50a394c9a7fef1"
+      }
+    },
+    {
+      "member": "history/2495d5c-verification.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12/2495d5c-verification.json",
+        "bytes": 20666,
+        "sha256": "3beb13545167fb6bbf11bd514047431dbb3cbdbc9fb8badeda83e951ea60d94e"
+      }
+    },
+    {
+      "member": "reviews/bank-source-independent-review.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12/bank-source-independent-review.json",
+        "bytes": 8715,
+        "sha256": "845967e6d96e72058cc4e256131dec178ce74c776b8268c6efc8a2c289a6ee05"
+      }
+    },
+    {
+      "member": "reviews/cache-phase-final-review.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12/cache-phase-final-review.json",
+        "bytes": 4769,
+        "sha256": "6a574d8dd738eb15fb3c12b8ee9f659acda0d430de1263068cba657620aba826"
+      }
+    },
+    {
+      "member": "reviews/cache-phase-functional-review.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12/cache-phase-functional-review.json",
+        "bytes": 4048,
+        "sha256": "1c3c29563be0004fab26022c9fd788902f026fbc92684708810c3782d378de98"
+      }
+    },
+    {
+      "member": "reviews/cache-phase-hotread-negative-control.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-next-evidence-stage-2026-11-12/cache-phase-hotread-red.json",
+        "bytes": 2325,
+        "sha256": "94b21f671efe2feefb6b56d56706bd3cddb392bff62a26066c914eafbc089363"
+      }
+    },
+    {
+      "member": "reviews/c25-preparation-progress-independent-review.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/preparation-progress-independent-review-2026-11-12/review-c25f49b.json",
+        "bytes": 5053,
+        "sha256": "4bea108a868ef8d18f87bd6cac4dd89b62c86f5f0c0ff3608a6a7ee867532266"
+      }
+    },
+    {
+      "member": "reviews/a316-cache-watchdog-independent-review.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/cache-watchdog-independent-review-2026-11-12/review-a316d0f.json",
+        "bytes": 4086,
+        "sha256": "408107819605b5293aa15555f2ac5db33f161b070f9816f17717a302ce00fe7b"
+      }
+    },
+    {
+      "member": "reviews/a316-final-native-IDB-probe.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/cache-late-watchdog-turn-final-2026-11-12/native-final-production-probe.json",
+        "bytes": 14518,
+        "sha256": "79edbc52312d24305d9027c8171b64c8e3e91d0f60dcb5e4591e95ea5ddeb543"
+      }
+    },
+    {
+      "member": "guard/independent-proof-07-ingestion.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/private-assets/crownfall/guard-watch-review-evidence-2026-11-12/independent-proof-07-ingestion.json",
+        "bytes": 1670,
+        "sha256": "8bfe61ef8d38b73e6ec9b191eda1cd25a7b3c067fac09a76091cde7c8ecdb1de"
+      }
+    },
+    {
+      "member": "guard/post-independent-07-ingestion-tests.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/private-assets/crownfall/guard-watch-review-evidence-2026-11-12/post-independent-07-ingestion-tests.log",
+        "bytes": 1641,
+        "sha256": "92250d0580fee44faf637cf37d2f512bc1625848809eae83b442551f138c8556"
+      }
+    },
+    {
+      "member": "guard/published-compact-measurement-07.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1/measurement.json",
+        "bytes": 9354,
+        "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7"
+      }
+    },
+    {
+      "member": "guard/published-compact-provenance.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1/provenance.json",
+        "bytes": 3934,
+        "sha256": "2fb2654feadd5ed0f8d9c3cedf0139e465bdc70e3151499cb8d8e69ac90fa331"
+      }
+    },
+    {
+      "member": "guard/published-compact-SOURCES.md",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/Crownfall-resident-lives/main game/public/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1/SOURCES.md",
+        "bytes": 633,
+        "sha256": "c88215729985edf288e1e709b526bd68cb78e38fb94500237acd457bf992c584"
+      }
+    },
+    {
+      "member": "delivery/native-built-HTTP-assets.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/native-guard-delivery-2026-11-12.json",
+        "bytes": 1340,
+        "sha256": "1414ab4f590b3b8a052debd767cfc82f08fb42cfd3c0ff93fe5c5ae8c087a271"
+      }
+    },
+    {
+      "member": "history/accepted-visual-baseline-5.1125.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/Crownfall-resident-lives/docs/legacy/evidence/living-woodland-2026-11-12/visual-comparison.json",
+        "bytes": 4997,
+        "sha256": "e6ff8552145bc5691e8f65753794e4ba4fb9446eed1bfe72bca068873567054e"
+      }
+    },
+    {
+      "member": "limits/disabled-route420-compatibility.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/private-assets/crownfall/smith-home-well-connector-independent-2026-11-12-01/compatibility-report.json",
+        "bytes": 2740,
+        "sha256": "c2a894dea9a2103a000597d7862f50a19a2880bbfb1a0673a7d5b3d549794ddb"
+      }
+    },
+    {
+      "member": "verification/full05-typechecks.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/typechecks.log",
+        "bytes": 87,
+        "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+      }
+    },
+    {
+      "member": "verification/full05-sync.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/sync.log",
+        "bytes": 1690,
+        "sha256": "971e282b0bfe4c255364bcd2eec30e6b6485fedf16223dacbe531555e01cd9d3"
+      }
+    },
+    {
+      "member": "verification/full05-water-gpu-compile-and-scalars.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/water-gpu-compile-and-scalars.log",
+        "bytes": 3659,
+        "sha256": "1b5b1c1ed180a7ce29080324a22827433df05336f8b860775b5dab8fcf2b7dd1"
+      }
+    },
+    {
+      "member": "verification/full05-bank-full-pbr-gpu.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/bank-full-pbr-gpu.log",
+        "bytes": 1316,
+        "sha256": "ee6ba5944994cdea6c5327f2d496d445e47a1c01f905896292f2b35717224172"
+      }
+    },
+    {
+      "member": "verification/full05-riparian-asset-integrity.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/riparian-asset-integrity.log",
+        "bytes": 410,
+        "sha256": "f73046ccd07929d36878803ba81c88d22284cb23a2327af4006637a6760171ba"
+      }
+    },
+    {
+      "member": "verification/full05-actual-browser-loader-intake.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/actual-browser-loader-intake.log",
+        "bytes": 166,
+        "sha256": "da8116b66f4c79a47f6732332563252fd79e52e4126cd19533f87a4f05912365"
+      }
+    },
+    {
+      "member": "verification/final-guard-addon-assets.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/guard-addon-assets.log",
+        "bytes": 1436,
+        "sha256": "1cb2f798581f705461a743ede3665aa3258771e81e1297e979d4afb5d0138efa"
+      }
+    },
+    {
+      "member": "verification/final-draw-attribution.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/draw-attribution.log",
+        "bytes": 1697,
+        "sha256": "b937dfa9dc74fe98aa22d9acb4c065f570c7e19308618fd1a08002d10307b8e0"
+      }
+    },
+    {
+      "member": "verification/final-canvas-readback.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/canvas-readback.log",
+        "bytes": 1499,
+        "sha256": "99da397805994d44971e6c00ffdf02fa477c09c8ba3b2f0d6f5610781095d2c7"
+      }
+    },
+    {
+      "member": "guard/source-review-b771.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/source-review-b771.json",
+        "bytes": 6958,
+        "sha256": "cde21afbef6ec92c9e6ec87f697004d11f6bf4ca7dcdefb7f59be7581f165d34"
+      }
+    },
+    {
+      "member": "guard/dense-07-before.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/dense-07-before.json",
+        "bytes": 1837,
+        "sha256": "f095e2cd63b7f689a07acad607333ae1e01c094042f1f56c7c4a84d17574db59"
+      }
+    },
+    {
+      "member": "guard/dense-07-verification.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/dense-07-verification.json",
+        "bytes": 3562,
+        "sha256": "96d7efe4f4cf6026da9221127e959453f6c4c20978def2329d8980adbd04e3ba"
+      }
+    },
+    {
+      "member": "guard/final-0f646-ingestion-07-review.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/final-0f646-ingestion-07-review.json",
+        "bytes": 4354,
+        "sha256": "d5d8dc6e05b3815ddfdb9966b751adc8f19f0a1c0a270804013d9a2ef8d3fea5"
+      }
+    },
+    {
+      "member": "guard/dense-07.log",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/dense-07.log",
+        "bytes": 1051,
+        "sha256": "9f1e40eb170885ae551b05755a225149d9bb6acd302990224eed598cdb19bb86"
+      }
+    },
+    {
+      "member": "verification/retained-full05-patrol-assertion-failure.log",
+      "copy": "Exact contiguous tail from original count summary through both failure traces.",
+      "source": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/living-resident-regressions.log",
+        "bytes": 67511,
+        "sha256": "978e19bdd01b5ecb7c3e18392d9661c3904ffe16d9a79a1d1bf7580421c4c11f"
+      }
+    },
+    {
+      "check": "typechecks",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/typechecks.log",
+        "bytes": 87,
+        "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+      },
+      "included": true
+    },
+    {
+      "check": "desktop-build",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/desktop-build.log",
+        "bytes": 28957,
+        "sha256": "2953df107b4945d453ddb7635469892ee0b18b55584ea4d6da19a51cf14ef05e"
+      },
+      "included": false
+    },
+    {
+      "check": "native-build",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/native-build.log",
+        "bytes": 18207,
+        "sha256": "6e6133f4132935eb873c4086e049bcc243c02e4cd05efbfc416b9ed9bd792bd1"
+      },
+      "included": false
+    },
+    {
+      "check": "sync",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/sync.log",
+        "bytes": 1690,
+        "sha256": "971e282b0bfe4c255364bcd2eec30e6b6485fedf16223dacbe531555e01cd9d3"
+      },
+      "included": true
+    },
+    {
+      "check": "environment-regressions",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/environment-regressions.log",
+        "bytes": 106784,
+        "sha256": "c985609be1d9aeea416cec70b83caa63c25fadc35b8423ed9af3ca6e56cb200f"
+      },
+      "included": false
+    },
+    {
+      "check": "water-gpu-compile-and-scalars",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/water-gpu-compile-and-scalars.log",
+        "bytes": 3659,
+        "sha256": "1b5b1c1ed180a7ce29080324a22827433df05336f8b860775b5dab8fcf2b7dd1"
+      },
+      "included": true
+    },
+    {
+      "check": "bank-full-pbr-gpu",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/bank-full-pbr-gpu.log",
+        "bytes": 1316,
+        "sha256": "ee6ba5944994cdea6c5327f2d496d445e47a1c01f905896292f2b35717224172"
+      },
+      "included": true
+    },
+    {
+      "check": "riparian-asset-integrity",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/riparian-asset-integrity.log",
+        "bytes": 410,
+        "sha256": "f73046ccd07929d36878803ba81c88d22284cb23a2327af4006637a6760171ba"
+      },
+      "included": true
+    },
+    {
+      "check": "actual-browser-loader-intake",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/actual-browser-loader-intake.log",
+        "bytes": 166,
+        "sha256": "da8116b66f4c79a47f6732332563252fd79e52e4126cd19533f87a4f05912365"
+      },
+      "included": true
+    },
+    {
+      "check": "living-resident-regressions",
+      "runSourceCommit": "fb437bcefb521541462b1fda1c9d113e6426a432",
+      "originalLog": {
+        "path": "/workspace/scratch/bank-art-cache-visibility-integration-checks-2026-11-12-05/living-resident-regressions.log",
+        "bytes": 67511,
+        "sha256": "978e19bdd01b5ecb7c3e18392d9661c3904ffe16d9a79a1d1bf7580421c4c11f"
+      },
+      "included": false
+    },
+    {
+      "check": "living-resident-regressions",
+      "runSourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+      "originalLog": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/living-resident-regressions.log",
+        "bytes": 65592,
+        "sha256": "de16b58eb3e88426a58e0d5ac1858f6321bc55a9788049b413d0ea10ab4e3b7c"
+      },
+      "included": false
+    },
+    {
+      "check": "guard-addon-assets",
+      "runSourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+      "originalLog": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/guard-addon-assets.log",
+        "bytes": 1436,
+        "sha256": "1cb2f798581f705461a743ede3665aa3258771e81e1297e979d4afb5d0138efa"
+      },
+      "included": true
+    },
+    {
+      "check": "draw-attribution",
+      "runSourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+      "originalLog": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/draw-attribution.log",
+        "bytes": 1697,
+        "sha256": "b937dfa9dc74fe98aa22d9acb4c065f570c7e19308618fd1a08002d10307b8e0"
+      },
+      "included": true
+    },
+    {
+      "check": "canvas-readback",
+      "runSourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+      "originalLog": {
+        "path": "/workspace/scratch/guard-integration-final-checks-2026-11-12-01/canvas-readback.log",
+        "bytes": 1499,
+        "sha256": "99da397805994d44971e6c00ffdf02fa477c09c8ba3b2f0d6f5610781095d2c7"
+      },
+      "included": true
+    },
+    {
+      "member": "history/failed-low2ef-v2-retained-summary.json",
+      "copy": "Sanitized safe allowlist of final failed report; raw observer/storage datasets remain private.",
+      "source": {
+        "path": "/workspace/private-assets/crownfall/evidence-local-stage-bank-composition-2026-11-12-02/preview-verification.json",
+        "bytes": 147476,
+        "sha256": "819164fba7ca99c079bba0553457d9c44758c82390e2856eb87f9d0948372279"
+      }
+    },
+    {
+      "member": "history/high03-root-launch-decision.json",
+      "copy": "exact unchanged bytes",
+      "source": {
+        "path": "/workspace/scratch/high-riverside-root-launch-decision-2026-11-12.json",
+        "bytes": 955,
+        "sha256": "cc3999b1e3b0fd5eebae82277d77a4817b2008558e7f346403ff6ba73a69028f"
+      }
+    }
+  ],
+  "sourcePolicy": "No browser/test/build/scene/GLB parse or source/config/save mutation during staging.",
+  "exclusions": [
+    "Raw canonical saves",
+    "Raw stored observer/preferences strings",
+    "Credentials",
+    "Original asset binaries",
+    "PNGs",
+    "Large logs; original sizes/hashes retained in provenance"
+  ],
+  "safeScan": {
+    "credentialPatterns": 0,
+    "forbiddenRawStorageKeys": 0,
+    "rawCanonicalStoragePrefixes": 0
+  },
+  "acceptance": {
+    "newBankPng": false,
+    "currentVisualBaseline": 5.1125,
+    "guardActualRenderProof": false,
+    "nativeRuntimeOrHardwareProof": false,
+    "workplaceGapResidents": 45,
+    "workplaceGapPlaces": 15,
+    "route420Installed": false,
+    "route420CurrentRoutineBenefits": 0,
+    "lowV2Passed": false,
+    "lowV2BrowserClosedAndPreserved": true,
+    "high03Status": "capture-active-unaccepted",
+    "high03PinsSuperseded": false
+  },
+  "updatedAt": "2026-11-12T03:42:37.566209+00:00"
+}

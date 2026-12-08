@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-01",
+  "captures": [
+    {
+      "file": "artifacts/settings/functional-audio-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "audioState": "running",
+      "scope": "Actual desktop UI with illustration fallback; actual GLB rendering is verified separately"
+    },
+    {
+      "file": "artifacts/settings/functional-audio-844.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "audioState": "running",
+      "scope": "Actual desktop UI with illustration fallback; actual GLB rendering is verified separately"
+    }
+  ]
+}

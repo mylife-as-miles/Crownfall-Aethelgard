@@ -1,0 +1,13 @@
+/* The First Lesson's entry under the Play cards: the same row on Quest (scripts/generate-quest-ui.ts Play_Lesson). */
+.lesson-entry { position: absolute; z-index: 3; left: 10.86cqw; top: 72.2cqh; width: var(--menu-play-width, 62.5cqw); display: flex; align-items: center; gap: 1.25cqw; animation: lesson-entry-in .4s .2s both ease-out; }
+.lesson-entry-button { display: inline-flex; align-items: center; gap: .7cqw; min-height: max(3.2cqw, 40px); padding: 0 1.4cqw; border: 0; background: #17140ee0; box-shadow: inset 0 0 0 1px #bf791a66; color: #e8dcc2; font-family: var(--menu-font-condensed, "Barlow Condensed"), sans-serif; font-size: max(1.15cqw, 13px); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background .16s, box-shadow .16s, color .16s; }
+.lesson-entry-button:hover, .lesson-entry-button:focus-visible { background: #2c2112; box-shadow: inset 0 0 0 1px var(--menu-accent, #bf791a); color: #fff3da; outline: none; }
+.lesson-entry-mark { width: .7cqw; min-width: 8px; aspect-ratio: 1; transform: rotate(45deg); background: var(--menu-accent, #bf791a); box-shadow: 0 0 8px #e0a948; }
+.lesson-entry.is-offered .lesson-entry-button { background: linear-gradient(#bf791a, #8a520f); box-shadow: inset 0 0 0 1px #f2c67a80, 0 0 18px #e0a94855; color: #fff8ea; }
+.lesson-entry.is-offered .lesson-entry-mark { background: #fff3da; }
+.lesson-entry-offer { flex: 1; margin: 0; color: #cdc6b8; font-size: max(.98cqw, 12px); line-height: 1.35; }
+.lesson-entry-offer b { color: #ead9b4; font-weight: 600; }
+.lesson-entry-later { min-height: max(3.2cqw, 40px); padding: 0 1.1cqw; border: 0; background: transparent; color: #9b9588; font-size: max(1.02cqw, 12px); cursor: pointer; }
+.lesson-entry-later:hover, .lesson-entry-later:focus-visible { color: #e5d7bd; outline: none; }
+@keyframes lesson-entry-in { from { opacity: 0; transform: translateY(6px); } }
+.reduce-motion .lesson-entry { animation: none; }

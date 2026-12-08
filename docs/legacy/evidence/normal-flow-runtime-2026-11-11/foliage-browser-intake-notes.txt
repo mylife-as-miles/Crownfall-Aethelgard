@@ -1,0 +1,35 @@
+Actual generated regional foliage intake — completed private evidence
+
+PASS at exact source/docs head f2b8dc1f3efdd809d75269d5805f2747a87ddba6.
+Run: 2026-11-11 20:47:31.836–20:47:38.957 UTC (7.121 seconds).
+Actual report: run-f2b8dc1-4191-01/intake.json
+SHA-256: 289f08149870b1a87afe4aaf1830889c59fe1b1b51a0d03bb284c2f6bf97ee9c
+
+Eight real served-module source maps match committed source. Actual public
+Desktop and Quest GLB bytes match current profile pins. Both parse through the
+actual Desktop environment GLTFLoader factory on4191, with original real
+materials, geometry and ImageBitmap maps. Neither GLB requests compression
+extensions; optional renderer-dependent KTX2 detection is omitted. No alternate
+loader, synthetic material/texture/geometry or normal assignment is substituted.
+
+Both files qualify15/15 assignments before and after. Each profile's six
+encoded PNG, actual decoded/canonical RGBA and actual foliageNormals worker
+results pass. Desktop256 mips total2,097,144bytes; Quest-file128 mips total
+524,280bytes. Every mip has a recorded data digest. Source geometry/material/UV/
+colour/sampler/image fields and object references remain unchanged; before/after
+within-profile data fingerprints match. The separate profile fingerprints
+include per-parse UUIDs and must not be treated as a cross-run content hash.
+
+Each owned decode releases30geometries/14materials/9textures and closes9
+ImageBitmaps. Decoder pending0, retired/released; worker terminated; browser
+closed. No Scene, renderer, camera, replacement geometry, shader, upload,
+world entry, profile/save/config/root edit, screenshot or visible-art proof.
+Quest file data was checked under Desktop parser, not Native runtime or hardware.
+
+Helper syntax and3 validation-only tests pass. Those tests do not stand in for
+this actual browser intake. helper-SHA256SUMS pins the exact executed helpers.
+To repeat only after root clears competing captures, choose a NEW output child:
+
+CROWNFALL_FOLIAGE_INTAKE_RUN=1 CROWNFALL_FOLIAGE_INTAKE_SOURCE_COMMIT=f2b8dc1f3efdd809d75269d5805f2747a87ddba6 CROWNFALL_FOLIAGE_INTAKE_OUTPUT=/workspace/private-assets/crownfall/generated-foliage-actual-intake-2026-11-11-01/run-f2b8dc1-4191-02 node /workspace/private-assets/crownfall/generated-foliage-actual-intake-2026-11-11-01/prepare-and-run-intake.mjs
+
+No automatic retry or relaxed provenance/qualification gate was used.

@@ -1,0 +1,77 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-09T14:44:23.573Z",
+  "views": [],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, normal-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "reducedActionabilityWaits": true,
+  "domActivatedControls": true,
+  "directCompositorCapture": true,
+  "controlExecutionRealm": "main-page-dom",
+  "quality": "low",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "renderScale": 50,
+  "reducedMotion": "no-preference",
+  "environmentOnly": true,
+  "persistentCaptureProfile": true,
+  "extraCaptureTabsClosed": 0,
+  "graphicsMessages": [
+    "[.WebGL-0x2124001f4e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2124001f4e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2124001f4e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2124001f4e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "lastWorldEnvironment": {
+    "status": "ready",
+    "error": "",
+    "clock": "existing-persisted-village-clock",
+    "hour": 10,
+    "minute": 34,
+    "day": 0,
+    "weather": "clear",
+    "rain": 0,
+    "wetness": 0,
+    "daylight": 1,
+    "cloudVolume": [
+      64,
+      24,
+      64
+    ],
+    "cloudBytes": 98304,
+    "cloudSteps": 12,
+    "cloudBackend": "persistent-density",
+    "cloudFallbackReason": "",
+    "cloudDensityBuilds": 0,
+    "cloudDensityRestores": 1,
+    "cloudMotionSeconds": 2538.111,
+    "cloudOffset": [
+      1893.8016333996256,
+      2803.6307594754853
+    ],
+    "materials": 181,
+    "materialProgramsPending": 0,
+    "surfaceWeather": "global-lighting-fallback",
+    "surfaceWeatherError": "",
+    "nativeAmbientFallback": false,
+    "cache": {
+      "available": true,
+      "hits": 1,
+      "misses": 0,
+      "writes": 0,
+      "invalid": 0,
+      "evicted": 0,
+      "bytes": 16565170,
+      "entries": 43,
+      "warning": ""
+    }
+  },
+  "failure": "Capture exceeded its 1200000 ms limit.",
+  "captureError": "cdpSession.detach: Target page, context or browser has been closed",
+  "finishedAt": "2026-11-09T15:04:23.921Z"
+}

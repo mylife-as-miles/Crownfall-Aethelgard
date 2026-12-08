@@ -1,0 +1,9 @@
+{
+ "id": "g3-ab-mass",
+ "camera": "ext_hero",
+ "X": "after",
+ "Y": "before",
+ "before": "docs/story/wyrdmark/judge/maps/g3-ab-mass/before_ext_hero.jpg",
+ "after": "docs/story/wyrdmark/judge/maps/g3-ab-mass/after_ext_hero.jpg",
+ "made": "2026-11-17T01:12:26.567Z"
+}

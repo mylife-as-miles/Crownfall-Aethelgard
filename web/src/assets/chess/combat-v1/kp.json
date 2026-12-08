@@ -1,0 +1,810 @@
+{
+  "version": "crownfall-pawn-combat-1",
+  "archetype": "kp",
+  "bytes": 528648,
+  "sha256": "6e37f8ac54e042406c34b2616f63c84d3406552745ef7e492edb89334b3c0428",
+  "socketSourceSha256": "e831ef3ae7f563ca1055ae74e9f340040e369b41ee333291b128199d93e9a433",
+  "generatorSha256": "0b74a584390427d5a7ab98a4aa91fdc227d41e2f5600f7880c7873ade6b73073",
+  "clips": [
+    {
+      "id": "attack.thrust",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "attack",
+        "polearm",
+        "mid",
+        "thrust"
+      ],
+      "fps": 30,
+      "duration": 1.4,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 8,
+          "time": 0.26666666666666666
+        },
+        {
+          "name": "contact",
+          "frame": 24,
+          "time": 0.8
+        },
+        {
+          "name": "impact",
+          "frame": 24,
+          "time": 0.8
+        },
+        {
+          "name": "recovery",
+          "frame": 34,
+          "time": 1.1333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 42,
+          "time": 1.4
+        }
+      ]
+    },
+    {
+      "id": "attack.bash-thrust",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "attack",
+        "polearm",
+        "mid",
+        "shield"
+      ],
+      "fps": 30,
+      "duration": 2.2,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 3,
+          "time": 0.1
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 8,
+          "time": 0.26666666666666666
+        },
+        {
+          "name": "ready",
+          "frame": 8,
+          "time": 0.26666666666666666
+        },
+        {
+          "name": "clash",
+          "frame": 20,
+          "time": 0.6666666666666666
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 20,
+          "time": 0.6666666666666666
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 21,
+          "time": 0.7
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 23,
+          "time": 0.7666666666666667
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 24,
+          "time": 0.8
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 34,
+          "time": 1.1333333333333333
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 39,
+          "time": 1.3
+        },
+        {
+          "name": "contact",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "impact",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "recovery",
+          "frame": 57,
+          "time": 1.9
+        },
+        {
+          "name": "end",
+          "frame": 66,
+          "time": 2.2
+        }
+      ]
+    },
+    {
+      "id": "attack.feint-step",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "attack",
+        "polearm",
+        "mid",
+        "feint"
+      ],
+      "fps": 30,
+      "duration": 2.4,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 1,
+          "time": 0.03333333333333333
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 1,
+          "time": 0.03333333333333333
+        },
+        {
+          "name": "ready",
+          "frame": 8,
+          "time": 0.26666666666666666
+        },
+        {
+          "name": "feint",
+          "frame": 20,
+          "time": 0.6666666666666666
+        },
+        {
+          "name": "contact",
+          "frame": 49,
+          "time": 1.6333333333333333
+        },
+        {
+          "name": "impact",
+          "frame": 49,
+          "time": 1.6333333333333333
+        },
+        {
+          "name": "recovery",
+          "frame": 63,
+          "time": 2.1
+        },
+        {
+          "name": "end",
+          "frame": 72,
+          "time": 2.4
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 72,
+          "time": 2.4
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 72,
+          "time": 2.4
+        }
+      ]
+    },
+    {
+      "id": "defend.block",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "defense",
+        "shield",
+        "mid"
+      ],
+      "fps": 30,
+      "duration": 1.2,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "guard",
+          "frame": 14,
+          "time": 0.4666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 36,
+          "time": 1.2
+        }
+      ]
+    },
+    {
+      "id": "defend.parry",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "defense",
+        "polearm",
+        "mid"
+      ],
+      "fps": 30,
+      "duration": 1.2,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "guard",
+          "frame": 14,
+          "time": 0.4666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 36,
+          "time": 1.2
+        }
+      ]
+    },
+    {
+      "id": "defend.evade",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "defense",
+        "evade",
+        "mid"
+      ],
+      "fps": 30,
+      "duration": 1.4,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 1,
+          "time": 0.03333333333333333
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 1,
+          "time": 0.03333333333333333
+        },
+        {
+          "name": "evade",
+          "frame": 16,
+          "time": 0.5333333333333333
+        },
+        {
+          "name": "recovery",
+          "frame": 34,
+          "time": 1.1333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 42,
+          "time": 1.4
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 42,
+          "time": 1.4
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 42,
+          "time": 1.4
+        }
+      ]
+    },
+    {
+      "id": "hit.light",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "hit",
+        "light",
+        "front"
+      ],
+      "fps": 30,
+      "duration": 1.0,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 5,
+          "time": 0.16666666666666666
+        },
+        {
+          "name": "recovery",
+          "frame": 24,
+          "time": 0.8
+        },
+        {
+          "name": "end",
+          "frame": 30,
+          "time": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hit.medium",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "hit",
+        "medium",
+        "front"
+      ],
+      "fps": 30,
+      "duration": 1.3,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 7,
+          "time": 0.23333333333333334
+        },
+        {
+          "name": "recovery",
+          "frame": 32,
+          "time": 1.0666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 39,
+          "time": 1.3
+        }
+      ]
+    },
+    {
+      "id": "hit.heavy",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "hit",
+        "heavy",
+        "front"
+      ],
+      "fps": 30,
+      "duration": 1.6,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 9,
+          "time": 0.3
+        },
+        {
+          "name": "recovery",
+          "frame": 40,
+          "time": 1.3333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 48,
+          "time": 1.6
+        }
+      ]
+    },
+    {
+      "id": "death.front",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "death",
+        "front"
+      ],
+      "fps": 30,
+      "duration": 1.7,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 4,
+          "time": 0.13333333333333333
+        },
+        {
+          "name": "land",
+          "frame": 43,
+          "time": 1.4333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 51,
+          "time": 1.7
+        }
+      ]
+    },
+    {
+      "id": "death.backward",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "death",
+        "backward"
+      ],
+      "fps": 30,
+      "duration": 1.9,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 4,
+          "time": 0.13333333333333333
+        },
+        {
+          "name": "land",
+          "frame": 48,
+          "time": 1.6
+        },
+        {
+          "name": "end",
+          "frame": 57,
+          "time": 1.9
+        }
+      ]
+    },
+    {
+      "id": "death.dramatic",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "death",
+        "heavy"
+      ],
+      "fps": 30,
+      "duration": 2.2,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 5,
+          "time": 0.16666666666666666
+        },
+        {
+          "name": "land",
+          "frame": 56,
+          "time": 1.8666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 66,
+          "time": 2.2
+        }
+      ]
+    },
+    {
+      "id": "ready.raise",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "ready",
+        "polearm"
+      ],
+      "fps": 30,
+      "duration": 1.0,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 20,
+          "time": 0.6666666666666666
+        },
+        {
+          "name": "end",
+          "frame": 30,
+          "time": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ready.stance",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "ready",
+        "shield"
+      ],
+      "fps": 30,
+      "duration": 1.2,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 25,
+          "time": 0.8333333333333334
+        },
+        {
+          "name": "end",
+          "frame": 36,
+          "time": 1.2
+        }
+      ]
+    },
+    {
+      "id": "recovery.stance",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "recovery"
+      ],
+      "fps": 30,
+      "duration": 0.9,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "recovery",
+          "frame": 22,
+          "time": 0.7333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 27,
+          "time": 0.9
+        }
+      ]
+    },
+    {
+      "id": "recovery.victory",
+      "version": "crownfall-pawn-combat-1",
+      "archetype": "kp",
+      "tags": [
+        "recovery",
+        "victory"
+      ],
+      "fps": 30,
+      "duration": 1.5,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "victory",
+          "frame": 23,
+          "time": 0.7666666666666667
+        },
+        {
+          "name": "recovery",
+          "frame": 39,
+          "time": 1.3
+        },
+        {
+          "name": "end",
+          "frame": 45,
+          "time": 1.5
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "/models/kwind09/p-rigged.glb",
+      "sha256": "472ea5542df421790b045632f01fcf46aa4acc5a7ef373ea2f23dff4610470c2",
+      "bytes": 929232
+    },
+    {
+      "role": "idle",
+      "url": "/models/kwind09/p-idle.glb",
+      "sha256": "9fc23b39cc7e1541e781103d5cf1e1b97a0c9e5108b2dd0bd491b15b03b4ce38",
+      "bytes": 39656
+    },
+    {
+      "role": "attack",
+      "url": "/models/kwind09/p-attack.glb",
+      "sha256": "39aa75282fca949bb945150521fbd6682e5eb15980b3df042006eb8fda84bf6d",
+      "bytes": 50936
+    },
+    {
+      "role": "death",
+      "url": "/models/kwind09/p-death.glb",
+      "sha256": "5dba6b42ef36683ca5e9e6f89a3648cede3cf24ae808704a16fa509ec337ee40",
+      "bytes": 53048
+    }
+  ]
+}

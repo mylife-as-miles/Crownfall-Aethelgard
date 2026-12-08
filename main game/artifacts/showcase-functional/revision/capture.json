@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "shots": [
+    "artifacts/showcase-functional/revision/battle-1280.png",
+    "artifacts/showcase-functional/revision/replays-1280.png",
+    "artifacts/showcase-functional/revision/arena-1280.png",
+    "artifacts/showcase-functional/revision/arena-landscape.png",
+    "artifacts/showcase-functional/revision/battle-landscape.png"
+  ],
+  "errors": [],
+  "settings": {
+    "quality": "high",
+    "renderScale": 100,
+    "motion": true
+  },
+  "renderer": "Chromium SwiftShader, GLB disabled for Showcase-only capture; no hardware performance claim",
+  "recording": "artifacts/showcase-functional/revision/showcase-motion.webm"
+}

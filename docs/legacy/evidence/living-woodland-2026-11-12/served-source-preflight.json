@@ -1,0 +1,107 @@
+[
+  {
+    "route": "/src/legacy/aethelgard/world-environment.ts",
+    "file": "main game/src/legacy/aethelgard/world-environment.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/voxel-gi.ts",
+    "file": "main game/src/legacy/aethelgard/voxel-gi.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/owned-vegetation-resources.ts",
+    "file": "main game/src/legacy/aethelgard/owned-vegetation-resources.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/vegetation-cell-hlod.ts",
+    "file": "main game/src/legacy/aethelgard/vegetation-cell-hlod.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/world-resource-retirement.ts",
+    "file": "main game/src/legacy/aethelgard/world-resource-retirement.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/world-owner-retirement.ts",
+    "file": "shared/legacy/aethelgard/environment/world-owner-retirement.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/world-geometry-readers.ts",
+    "file": "shared/legacy/aethelgard/environment/world-geometry-readers.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/world-bake-cache.ts",
+    "file": "shared/legacy/aethelgard/environment/world-bake-cache.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/regional-forest.ts",
+    "file": "main game/src/legacy/aethelgard/regional-forest.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/natural-riparian-plants.ts",
+    "file": "main game/src/legacy/aethelgard/natural-riparian-plants.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/natural-riparian-source.ts",
+    "file": "main game/src/legacy/aethelgard/natural-riparian-source.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/forest01-density-source.ts",
+    "file": "main game/src/legacy/aethelgard/forest01-density-source.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/realistic-regional-trees.ts",
+    "file": "main game/src/legacy/aethelgard/realistic-regional-trees.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/realistic-regional-woodland.ts",
+    "file": "main game/src/legacy/aethelgard/realistic-regional-woodland.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/generated-foliage-normals.ts",
+    "file": "main game/src/legacy/aethelgard/generated-foliage-normals.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/far-surround.ts",
+    "file": "main game/src/legacy/aethelgard/far-surround.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/vegetation-hlod.ts",
+    "file": "main game/src/legacy/aethelgard/vegetation-hlod.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/src/legacy/aethelgard/regional-world.worker.ts?worker_file&type=module",
+    "file": "main game/src/legacy/aethelgard/regional-world.worker.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/river-flow-shader.ts",
+    "file": "shared/legacy/aethelgard/environment/river-flow-shader.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/river-broad-field.ts",
+    "file": "shared/legacy/aethelgard/environment/river-broad-field.ts",
+    "originalSourceEqualsDisk": true
+  },
+  {
+    "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/environment/regional-world-layout.ts",
+    "file": "shared/legacy/aethelgard/environment/regional-world-layout.ts",
+    "originalSourceEqualsDisk": true
+  }
+]

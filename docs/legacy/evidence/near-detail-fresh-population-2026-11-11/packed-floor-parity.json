@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "scope": "Numeric-only texture/shader unit parity against exact pre-pack production shader558cc36. Real512pxcanonical litter and0..255cover fixture, DOM/ImageBitmap orientations, cover borders/LOD0,RGBmips. No world/scene/image capture, clock or application state.",
+  "errors": [],
+  "result": {
+    "size": 512,
+    "variants": [
+      {
+        "id": "dom-flip",
+        "sourceFlipY": true,
+        "effectiveFlipY": true,
+        "sourceVersionUnchanged": true,
+        "blendMaximumByteDelta": 0,
+        "litterMipMaximumByteDelta": 0,
+        "coverMaximumByteDelta": 0,
+        "comparisons": 82,
+        "glError": 0
+      },
+      {
+        "id": "dom-no-flip",
+        "sourceFlipY": false,
+        "effectiveFlipY": false,
+        "sourceVersionUnchanged": true,
+        "blendMaximumByteDelta": 0,
+        "litterMipMaximumByteDelta": 0,
+        "coverMaximumByteDelta": 0,
+        "comparisons": 82,
+        "glError": 0
+      },
+      {
+        "id": "bitmap-none",
+        "sourceFlipY": true,
+        "effectiveFlipY": false,
+        "sourceVersionUnchanged": true,
+        "blendMaximumByteDelta": 0,
+        "litterMipMaximumByteDelta": 0,
+        "coverMaximumByteDelta": 0,
+        "comparisons": 82,
+        "glError": 0
+      },
+      {
+        "id": "bitmap-flipY",
+        "sourceFlipY": true,
+        "effectiveFlipY": false,
+        "sourceVersionUnchanged": true,
+        "blendMaximumByteDelta": 0,
+        "litterMipMaximumByteDelta": 0,
+        "coverMaximumByteDelta": 0,
+        "comparisons": 82,
+        "glError": 0
+      }
+    ],
+    "allWithinOneByte": true
+  }
+}

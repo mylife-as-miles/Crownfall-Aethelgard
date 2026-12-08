@@ -1,0 +1,33 @@
+{
+  "kind": "preservation-linkage-for-in-progress-High-screen",
+  "sourceCommit": "6bedcf6d6adb391fd72ed75bf02e10e93041da1b",
+  "screenshotVisualAcceptance": false,
+  "originalCapturePassed": false,
+  "warmCapturePassed": false,
+  "warmCaptureQualified": false,
+  "originalCaptureReportSha256": "8a67d824c4b1552191f07c69727fdc81d1dfade351d52d98c224f4b78c3ba96d",
+  "warmCaptureReportSha256": "ee64a3a534ed843a4f238d08598a37b4c460e6bf03c167097f2f71a93fa757c0",
+  "originalBrowserClosed": true,
+  "sourceStableAcrossOriginalRun": true,
+  "errors": [],
+  "cleanupWindowState": {
+    "fullscreen": false,
+    "activation": {
+      "active": false,
+      "ever": false
+    }
+  },
+  "cleanupPreservation": {
+    "savedVillageByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "allBlankStoredStringsByteIdentical": true,
+    "gameOrAssetResponsesServed": 0,
+    "blankPageRequests": 1,
+    "blockedRestoreNavigationAttempts": 1,
+    "keysCompared": 5
+  },
+  "originalStoredStringsSha256": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+  "beforeAfterStringsMatch": true,
+  "rawSaveStringsPublished": false,
+  "finishedAt": "2026-11-12T08:58:39.455Z"
+}

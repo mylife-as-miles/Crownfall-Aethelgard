@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "captures": [
+    {
+      "path": "artifacts/showcase-functional/round3/battle-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "contextLost": false
+    },
+    {
+      "path": "artifacts/showcase-functional/round3/crystal-arena-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "contextLost": false
+    },
+    {
+      "path": "artifacts/showcase-functional/round3/crystal-arena-landscape.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "contextLost": false
+    }
+  ],
+  "errors": [],
+  "quality": "high",
+  "renderScale": 100,
+  "reducedMotion": true,
+  "renderer": "Desktop Chromium SwiftShader; no physical hardware performance claim"
+}

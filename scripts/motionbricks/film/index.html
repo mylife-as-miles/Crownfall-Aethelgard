@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MotionBricks old vs new</title>
+<style>
+html,body{margin:0;background:#1d2024;overflow:hidden;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#c{position:absolute;inset:0}
+.cap{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:26px;font-weight:600;letter-spacing:.3px}
+.verdict{position:absolute;left:0;right:0;top:48px;text-align:center;font-size:17px;color:#ffd479}
+.side{position:absolute;top:84px;width:46%;text-align:center;font-size:19px;font-weight:600}
+.l{left:2%}.r{right:2%}
+.tab{position:absolute;bottom:34px;width:46%;font-size:14px;line-height:1.35;background:rgba(0,0,0,.45);padding:8px 10px;box-sizing:border-box;border-radius:6px}
+.tab b{color:#9fd3ff}
+.foot{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:11px;color:#aaa}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<div class="cap" id="cap"></div><div class="verdict" id="ver"></div>
+<div class="side l" id="lh">Current clip</div><div class="side r" id="rh">MotionBricks</div>
+<div class="tab l" id="lt"></div><div class="tab r" id="rt"></div>
+<div class="foot">Foot numbers on the rig's skeleton, travel applied: slide = max drift of a planted foot point (cm); contact speed = mean planted-foot speed (cm/s); below ground = deepest foot point under standing height (cm); hover = planted foot above standing height (cm)</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+const W = 1280, H = 720;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a2f36);
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x4a4036, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
+// a checker floor of 25 cm tiles under each figure, so a sliding foot reads against the tiles
+const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = '#4a4f55'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#5d636a'; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); t.anisotropy = 8;
+  t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+for (const x of [-50, 50]) {
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(x, 0, 0); scene.add(ground);
+}
+const cams = [new THREE.PerspectiveCamera(30, (W / 2) / H, 0.05, 200), new THREE.PerspectiveCamera(30, (W / 2) / H, 0.05, 200)];
+const loader = new GLTFLoader(); const cache = new Map();
+const load = (u) => { if (!cache.has(u)) cache.set(u, loader.loadAsync(u)); return cache.get(u); };
+const data = await (await fetch('data.json')).json();
+let figs = [], seg = null;
+const fmt = (n) => !n ? '<i>none</i>' : `slide <b>${n.maxSlideCm}</b> · contact speed <b>${n.meanContactSpeedCmS}</b> · below ground <b>${n.penetrationCm}</b> · hover <b>${n.hoverCm ?? '-'}</b>` + (n.airborneFrames !== undefined ? ` · airborne frames <b>${n.airborneFrames}</b>` : n.maxSpeedJumpDegS !== undefined ? ` · speed jump <b>${n.maxSpeedJumpDegS}</b>°/s` : '');
+function makeFig(gltf, lib, clipName, x, scale) {
+  const root = SkeletonUtils.clone(gltf.scene); const g = new THREE.Group(); g.add(root); g.scale.setScalar(scale); scene.add(g);
+  const clip = clipName ? lib.animations.find(a => a.name === clipName) : lib.animations.find(a => a.name === 'idle' || a.name === 'ready.guard');
+  const mixer = new THREE.AnimationMixer(root); let action = null;
+  if (clip) { action = mixer.clipAction(clip); action.play(); }
+  return { g, root, mixer, clip, x, scale, base: new THREE.Vector3(x, 0, 0), action };
+}
+window.setup = async (i) => {
+  for (const f of figs) scene.remove(f.g); figs = [];
+  seg = data[i];
+  const [model, lib] = await Promise.all([load(seg.model), load(seg.lib)]);
+  figs = [makeFig(model, lib, seg.old, -50, seg.scale), makeFig(model, lib, seg.new, 50, seg.scale)];
+  figs[0].travel = seg.oldTravel; figs[1].travel = seg.newTravel;
+  document.getElementById('cap').textContent = seg.title;
+  document.getElementById('ver').textContent = seg.verdict;
+  document.getElementById('lh').textContent = seg.old ? `Current: ${seg.old}` : 'No current clip for this motion';
+  document.getElementById('rh').textContent = 'MotionBricks (NVIDIA), retargeted';
+  document.getElementById('lt').innerHTML = fmt(seg.old_n); document.getElementById('rt').innerHTML = fmt(seg.new_n);
+  const durs = figs.map(f => f.clip ? f.clip.duration : 1); figs.forEach(f => { f.anchor = undefined; });
+  seg.span = Math.max(...durs) + 0.5;
+  seg.frames = Math.max(60, Math.min(96, Math.round(30 * (seg.span * 2))));
+  return seg.frames;
+};
+window.frame = (k) => {
+  const t = (k / 30) % seg.span;
+  renderer.setScissorTest(true); renderer.clear();
+  figs.forEach((f, i) => {
+    if (f.clip) {
+      const tt = Math.min(t, f.clip.duration); f.mixer.setTime(tt);
+      const fi = Math.min(Math.round(tt * 30), (f.travel?.length ?? 1) - 1);
+      const dz = f.travel ? f.travel[Math.max(0, fi)] * f.scale : 0;
+      f.g.position.set(f.base.x, 0, dz);
+    } else { f.mixer.setTime(0); f.g.position.set(f.base.x, 0, 0); }
+    f.root.updateMatrixWorld(true);
+    const hips = f.root.getObjectByName('hips') || f.root.getObjectByName('Hips');
+    const p = new THREE.Vector3(); hips.getWorldPosition(p);
+    // both views follow their figure's pelvis on the ground, from the same front-left three-quarter angle
+    if (f.anchor === undefined || k === 0) f.anchor = p.clone();
+    f.anchor.lerp(p, 0.15);
+    const h = seg.kind === 'pawn' ? 0.95 : 0.88 * seg.scale;
+    const cam = cams[i]; cam.position.set(f.anchor.x + 3.1, h + 0.35, f.anchor.z + 3.0); cam.lookAt(f.anchor.x, h * 0.78, f.anchor.z);
+    renderer.setViewport(i * W / 2, 0, W / 2, H); renderer.setScissor(i * W / 2, 0, W / 2, H);
+    renderer.render(scene, cam);
+  });
+  renderer.setScissorTest(false);
+};
+document.body.dataset.ready = '1';
+</script></body></html>

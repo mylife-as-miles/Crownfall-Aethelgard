@@ -1,0 +1,482 @@
+/* The encyclopedia as a library: a bookcase of cloth-bound books on a panelled wall, a book
+   taken down and opened, the full page on parchment with numbered paragraphs and marks, and
+   the book whose leaves turn. Type is Geist Serif, bundled with the game, so it reads offline. */
+
+.enc-room {
+  --pg-paper: #f1e5ca;
+  --pg-paper-2: #e7d8b6;
+  --pg-ink: #2a2118;
+  --pg-ink-2: #43382b;
+  --pg-ink-3: #7d6e57;
+  --pg-rule: #d3c19c;
+  --pg-pen: #9a3a1a;
+  --pg-gold: rgb(226 172 48 / .42);
+  --pg-rose: rgb(206 96 108 / .32);
+  --pg-sage: rgb(110 156 92 / .34);
+  --pg-sky: rgb(88 142 200 / .3);
+  --pg-read: 19px;
+  --bk-read: 16.5px;
+  --wood: #3a2717;
+  --wood-light: #6a4628;
+}
+.enc-room[data-theme="night"] {
+  --pg-paper: #1f1914;
+  --pg-paper-2: #262019;
+  --pg-ink: #e8ddc8;
+  --pg-ink-2: #cfc2aa;
+  --pg-ink-3: #918570;
+  --pg-rule: #3c3226;
+  --pg-pen: #eba16b;
+  --pg-gold: rgb(228 178 64 / .26);
+  --pg-rose: rgb(214 110 120 / .24);
+  --pg-sage: rgb(128 170 104 / .24);
+  --pg-sky: rgb(110 160 214 / .24);
+}
+.enc-room[data-size="0"] { --pg-read: 17px; --bk-read: 15px; }
+.enc-room[data-size="2"] { --pg-read: 22px; --bk-read: 18.5px; }
+.enc-room--projected { --pg-read: 24px; --bk-read: 19px; }
+.enc-room--projected[data-size="0"] { --pg-read: 21px; --bk-read: 17px; }
+.enc-room--projected[data-size="2"] { --pg-read: 28px; --bk-read: 21px; }
+
+/* ---------------------------------------------------------------- layouts */
+.enc-room[data-layout="wide"] { grid-template-areas: "bar bar bar" "nav main main"; }
+.enc-room[data-layout="book"] { grid-template-areas: "bar bar bar" "main main main"; }
+.enc-room[data-layout="book"] .enc-nav { display: none; }
+.enc-room--projected[data-layout="wide"] { grid-template-areas: "bar bar bar" "nav main main" "nav pager pager"; }
+.enc-room--projected[data-layout="book"] { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "bar bar bar" "main main main"; }
+@container (max-width: 1100px) {
+  .enc-room[data-layout="wide"] { grid-template-areas: "bar bar" "nav main"; }
+  .enc-room[data-layout="book"] { grid-template-areas: "bar bar" "main main"; }
+  .enc-room.enc-room--projected[data-layout="wide"] { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "bar bar" "nav main" "nav pager"; }
+  .enc-room.enc-room--projected[data-layout="book"] { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "bar bar" "main main"; }
+}
+@container (max-width: 720px) {
+  .enc-room[data-layout] { grid-template-areas: "bar" "nav" "main"; }
+  .enc-room[data-layout="book"] { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "bar" "main"; }
+  .enc-room.enc-room--projected[data-layout] { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "bar" "nav" "main" "pager"; }
+  .enc-room.enc-room--projected[data-layout="book"] { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "bar" "main"; }
+}
+
+/* A panelled wall behind the bookcase. */
+.enc-room[data-layout="wide"] .enc-main {
+  background:
+    linear-gradient(180deg, #0000 0, #0000 70%, #00000040 100%),
+    repeating-linear-gradient(90deg, #24180f 0 2px, #2c1e13 2px 118px, #271a10 118px 120px),
+    #26190f;
+}
+.enc-room[data-layout="book"] .enc-main {
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, #2b2016 0%, #1a130d 70%, #120d09 100%);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- the shelf's tools */
+.lib-head { max-width: none; }
+.lib-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px;
+  margin: 0 0 max(1.6cqh, 12px);
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif;
+}
+.lib-tools-label { margin: 0 2px 0 10px; font-size: max(.78cqw, 11px); letter-spacing: .14em; text-transform: uppercase; color: #9a8b72; }
+.lib-tools-label:first-child { margin-left: 0; }
+
+/* ---------------------------------------------------------------- the bookcase */
+.bookcase { position: relative; width: 100%; margin: max(2cqh, 14px) 0 0; }
+.bookcase.is-empty { min-height: 8em; }
+.plank {
+  position: absolute; left: 0; right: 0; top: 0; height: 16px;
+  background: linear-gradient(180deg, #7a5331 0, #5b3c22 40%, #3e2915 100%);
+  border-radius: 2px;
+  box-shadow: 0 10px 18px -6px #000c, inset 0 1px 0 #a0764c88;
+}
+.plank::after { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 22px; background: linear-gradient(180deg, #00000066, #0000); }
+.plank-label {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 3px 10px !important; border-radius: 2px;
+  background: linear-gradient(180deg, #e9dcbc, #d7c59c) !important; color: #3a2c1c !important;
+  box-shadow: 0 1px 2px #0008, inset 0 0 0 1px #9b845a;
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif !important; font-size: 12.5px !important; font-weight: 600 !important; white-space: nowrap; line-height: 1.4 !important;
+}
+button.plank-label:hover { background: linear-gradient(180deg, #f4e8c8, #e2d0a6) !important; }
+.plank-n { font-weight: 400; color: #7a6646; }
+.bookend { position: absolute; left: 0; top: 0; color: #2a1c10; }
+.bk-place { position: absolute; left: 0; top: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.bookcase.is-still .bk-place { transition: none; }
+.bk { display: block; padding: 0 !important; transition: transform .22s cubic-bezier(.22, 1, .36, 1), filter .22s; transform-origin: 50% 100%; }
+.bk:hover, .bk:focus-visible { transform: translateY(-9px); filter: brightness(1.08); }
+.bk:focus-visible { outline: 2px solid var(--enc-focus) !important; outline-offset: 3px; }
+.bk[data-open] { visibility: hidden; }
+.bookcase.is-still .bk { transition: none; }
+
+.spine {
+  position: relative; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;
+  padding: 12px 0 10px; border-radius: 2px 2px 1px 1px; overflow: visible;
+  box-shadow:
+    inset 3px 0 4px -1px #ffffff26, inset -4px 0 6px -2px #0000006b,
+    inset 0 2px 0 #ffffff1a, 0 1px 0 #0006, 2px 0 3px -1px #00000080;
+  background-image: linear-gradient(90deg, #0000 0, #ffffff12 30%, #0000 55%, #00000020 100%) !important;
+  background-blend-mode: normal;
+}
+.spine::before {
+  /* the weave of the cloth */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .14;
+  background: repeating-linear-gradient(45deg, #fff 0 1px, #0000 1px 3px), repeating-linear-gradient(-45deg, #000 0 1px, #0000 1px 3px);
+}
+.spine-title-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.spine-title {
+  writing-mode: vertical-rl;
+  font-family: "Geist Serif", Georgia, serif; line-height: 1.08; letter-spacing: .02em;
+  white-space: nowrap; max-height: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.spine-title.is-wide { white-space: normal; text-align: center; }
+.spine-title-wrap.is-label { margin: 10px 4px; padding: 8px 2px; border-radius: 2px; background: #efe3c8; color: #2a2119; box-shadow: inset 0 0 0 1px #0000002e; }
+.spine-bands { position: absolute; left: 0; right: 0; height: 9px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: .55; }
+.spine-bands.is-top { top: 22px; }
+.spine-bands.is-bottom { bottom: 38px; }
+.spine-orn { position: relative; margin-bottom: 6px; font-size: 11px; opacity: .8; color: #e6c46e; }
+.spine[data-light] .spine-orn { color: #7a5a1c; }
+.spine-device { position: relative; flex: none; margin-top: 8px; border-radius: 50%; box-shadow: 0 0 0 1px #0000004d; }
+.spine-ribbon { position: absolute; top: -12px; right: 22%; width: 6px; height: 34px; background: #b1302a; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); z-index: 1; }
+
+/* ---------------------------------------------------------------- a book in the hands */
+.ob-stage { position: absolute; inset: 0; z-index: 30; overflow: hidden; }
+.ob-backdrop { position: absolute; inset: 0; background: #0a0704b3; backdrop-filter: blur(2px); animation: ob-fade .4s ease both; }
+.ob-stage[data-phase="out"] .ob-backdrop { opacity: 0; transition: opacity .7s ease .3s; }
+.ob-stage[data-phase="leaving"] { opacity: 0; transition: opacity .3s ease; }
+@keyframes ob-fade { from { opacity: 0; } }
+.ob-world { position: absolute; inset: 0; perspective: 2000px; pointer-events: none; }
+.ob-shift { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.ob-book { position: absolute; left: 0; top: 0; transform-style: preserve-3d; pointer-events: auto; }
+.ob-face { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ob-back, .ob-board { width: 100%; height: 100%; border-radius: 3px 5px 5px 3px; }
+.ob-board { box-shadow: 0 30px 60px -20px #000e; }
+.ob-spine { height: 100%; overflow: hidden; }
+/* Open, the spine faces sideways at the hinge: Chromium draws a thick book's spine across the first page there. */
+.ob-stage[data-phase="open"] .ob-spine, .ob-stage[data-phase="leaving"] .ob-spine { visibility: hidden; }
+.ob-edge { background: repeating-linear-gradient(90deg, #efe3c8 0 1px, #d7c6a2 1px 2px); }
+.ob-edge.is-top { background: repeating-linear-gradient(0deg, #efe3c8 0 1px, #d7c6a2 1px 2px); }
+.ob-page { background: var(--pg-paper); color: var(--pg-ink); border-radius: 1px 4px 4px 1px; overflow: hidden; box-shadow: inset 12px 0 18px -14px #0006; }
+.ob-page-in { height: 100%; box-sizing: border-box; overflow: auto; padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.ob-kicker { display: flex; align-items: center; gap: 7px; margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pg-ink-3); }
+.ob-title { margin: 2px 0 0; font-family: "Geist Serif", Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.12; color: var(--pg-ink); }
+.ob-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 12px; }
+.ob-page .enc-label { background: var(--pg-paper-2); color: var(--pg-ink-2); }
+.ob-page .enc-marker { color: #8a5a1c; border-color: #b58d4f; }
+.ob-facts { margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 12.5px; color: var(--pg-ink-3); }
+.ob-dek { margin: 2px 0 0; font-family: "Geist Serif", Georgia, serif; font-size: 15px; line-height: 1.5; color: var(--pg-ink-2); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.ob-progress { display: grid; gap: 5px; margin-top: auto; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 12px; color: var(--pg-ink-3); }
+.ob-bar { display: block; height: 4px; border-radius: 2px; background: var(--pg-paper-2); overflow: hidden; }
+.ob-bar > span { display: block; height: 100%; background: #b1302a; }
+.ob-actions { display: grid; gap: 8px; }
+.ob-read, .ob-flip {
+  display: flex !important; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+  border-radius: 999px; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif !important; font-size: 14px; font-weight: 600; text-align: center !important;
+}
+.ob-read { background: #2a2118 !important; color: #f3e9d2 !important; }
+.enc-room[data-theme="night"] .ob-read { background: #e8ddc8 !important; color: #1f1914 !important; }
+.ob-flip { border: 1px solid var(--pg-rule) !important; color: var(--pg-ink) !important; }
+.ob-read:hover { filter: brightness(1.15); }
+.ob-flip:hover { border-color: var(--pg-ink-3) !important; }
+/* An article that plays its game on the board: a gold rule, as the shelf marks a book being read. */
+.ob-watch { border-color: #b8862b !important; }
+.ob-sub { display: flex; justify-content: space-between; gap: 10px; }
+.ob-link { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 12.5px; color: var(--pg-ink-3) !important; }
+.ob-link:hover, .ob-link.is-on { color: var(--pg-ink) !important; }
+.ob-link kbd { padding: 0 5px; border: 1px solid var(--pg-rule); border-radius: 3px; font: 11px/1.5 inherit; }
+.ob-page :focus-visible { outline: 2px solid var(--pg-pen) !important; outline-offset: 2px; }
+.ob-cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; }
+.ob-cover-front { width: 100%; height: 100%; }
+.ob-cover-inside { width: 100%; height: 100%; transform: rotateY(180deg); border-radius: 5px 3px 3px 5px; background: var(--c); display: grid; place-items: center; }
+.ex-libris {
+  width: 72%; padding: 22px 16px 18px; text-align: center; box-sizing: border-box;
+  background: #efe3c8; color: #2a2119; border-radius: 2px;
+  box-shadow: 0 1px 3px #0006, inset 0 0 0 5px #efe3c8, inset 0 0 0 6px #2a211955;
+  font-family: "Geist Serif", Georgia, serif;
+}
+.ex-art img { display: block; margin: 0 auto 10px; }
+.ex-head { margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #6d5d44; }
+.ex-name { margin: 6px 0 0; font-size: 22px; }
+.ex-rule { display: block; width: 40%; height: 1px; margin: 10px auto; background: #2a211955; }
+.ex-meta { margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 11px; letter-spacing: .08em; color: #6d5d44; }
+.ob-stage.is-projected .ob-read, .ob-stage.is-projected .ob-flip { min-height: 48px; font-size: 17px; }
+.ob-stage.is-projected .ob-link { min-height: 40px; font-size: 15px; }
+.ob-stage.is-projected .ob-title { font-size: 30px; }
+.ob-stage.is-projected .ob-dek { font-size: 17px; }
+
+/* The front of a book. */
+.cover { position: relative; width: 100%; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6%; padding: 9% 9% 8% 12%; border-radius: 3px 5px 5px 3px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px #00000040, inset 0 0 40px #00000040; }
+.cover::before { content: ""; position: absolute; inset: 0; opacity: .12; pointer-events: none; background: repeating-linear-gradient(45deg, #fff 0 1px, #0000 1px 3px), repeating-linear-gradient(-45deg, #000 0 1px, #0000 1px 3px); }
+.cover-plate { position: relative; border: 1px solid #00000040; box-shadow: 0 1px 2px #0005; }
+.cover-plate img { display: block; width: 100%; height: auto; }
+.cover-type { position: relative; display: grid; gap: 6px; }
+.cover-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.cover-kicker img { border-radius: 50%; }
+.cover-title { margin: 0; font-family: "Geist Serif", Georgia, serif; font-size: clamp(18px, 7.2cqw, 28px); line-height: 1.12; }
+.cover-sub { margin: 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 12px; opacity: .8; }
+.cover-hinge { position: absolute; left: 0; top: 0; bottom: 0; width: 7%; background: linear-gradient(90deg, #00000059, #ffffff14 60%, #0000); }
+
+/* ---------------------------------------------------------------- the reader's text, on both page and leaf */
+.pg { position: relative; margin: 0 0 .9em; }
+.pg-text { -webkit-box-decoration-break: clone; }
+.pg-link { display: inline !important; padding: 0 !important; color: var(--pg-pen) !important; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pg-pen) 40%, transparent); text-underline-offset: .18em; font: inherit !important; text-align: inherit !important; }
+.pg-link:hover { text-decoration-color: var(--pg-pen); }
+.pg-mark { color: inherit; background: var(--pg-gold); border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; cursor: pointer; }
+.pg-mark[data-c="rose"] { background: var(--pg-rose); }
+.pg-mark[data-c="sage"] { background: var(--pg-sage); }
+.pg-mark[data-c="sky"] { background: var(--pg-sky); }
+.pg-mark.is-found { animation: pg-found 1.6s ease; }
+@keyframes pg-found { 0%, 40% { box-shadow: 0 0 0 3px var(--pg-pen); } 100% { box-shadow: 0 0 0 3px #0000; } }
+.pg-note-dot { position: relative; display: inline-block; width: 0; height: 0; }
+.pg-note-dot::after { content: ""; position: absolute; left: 1px; top: -.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--pg-pen); }
+.pg--heading { break-after: avoid; }
+.pg--quote { padding-left: 1.1em; border-left: 2px solid var(--pg-rule); font-style: italic; color: var(--pg-ink-2); }
+.pg--claim { padding: .7em .95em .75em; border: 1px solid var(--pg-rule); border-left: 3px solid var(--pg-claim, #8a7a60); background: color-mix(in srgb, var(--pg-paper-2) 55%, transparent); border-radius: 2px; }
+.pg--claim.is-cont { border-top-style: dashed; }
+.pg--claim.is-split { border-bottom-style: dashed; }
+.pg--claim[data-label="recorded"] { --pg-claim: #6f8a58; }
+.pg--claim[data-label="disputed"] { --pg-claim: #b97a25; }
+.pg--claim[data-label="testimony"] { --pg-claim: #6b7fa4; }
+.pg--claim[data-label="rumor"] { --pg-claim: #8f6a92; }
+.pg-claim-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .9em; margin-bottom: .25em; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: .74em; }
+.pg-claim-label { letter-spacing: .14em; text-transform: uppercase; color: var(--pg-claim, #8a7a60); font-weight: 600; }
+.pg-claim-source { font-size: 1em !important; }
+.pg-claim-text { margin: 0; }
+.pg--li { padding-left: 1.5em; margin-bottom: .45em; }
+.pg-bullet { position: absolute; left: 0; width: 1.2em; text-align: right; color: var(--pg-ink-3); }
+.pg--table { overflow-x: auto; }
+.pg-table { width: 100%; border-collapse: collapse; font-size: .84em; line-height: 1.42; }
+.pg-table th, .pg-table td { padding: .42em .6em; border-bottom: 1px solid var(--pg-rule); vertical-align: top; text-align: left; }
+.pg-table thead th { font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-weight: 600; font-size: .86em; letter-spacing: .06em; text-transform: uppercase; color: var(--pg-ink-3); }
+.pg-table tbody th { font-weight: 600; color: var(--pg-ink); }
+
+/* ---------------------------------------------------------------- the full page */
+.enc-room[data-layout="reader"][data-page="article"] .enc-main { background: linear-gradient(180deg, #1b140e, #140f0a); }
+.pg-sheet {
+  position: relative; max-width: 42em; margin: max(2.4cqh, 16px) auto max(4cqh, 24px);
+  padding: 2.6em 3.6em 3em 4.6em; box-sizing: border-box;
+  background: var(--pg-paper); color: var(--pg-ink-2);
+  border-radius: 3px; box-shadow: 0 1px 0 #0008, 0 24px 50px -24px #000;
+  font-size: var(--pg-read);
+}
+.pg-sheet::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.pg-sheet ::selection { background: color-mix(in srgb, var(--pg-pen) 22%, transparent); }
+.pg-head { position: relative; padding-bottom: 1em; margin-bottom: 1.4em; border-bottom: 1px solid var(--pg-rule); font-size: 16px; }
+.pg-head .enc-kicker { color: var(--pg-ink-3); }
+.pg-title { margin: 0; font-family: "Geist Serif", Georgia, serif; font-weight: 400; font-size: clamp(28px, 2.5cqw, 44px); line-height: 1.1; color: var(--pg-ink); }
+.pg-sheet .enc-article-meta { color: var(--pg-ink-3); }
+.pg-sheet .enc-label, .bk-room .enc-label { background: var(--pg-paper-2); color: var(--pg-ink-2); }
+.pg-sheet .enc-marker { color: #8a5a1c; border-color: #b58d4f; }
+.enc-room[data-theme="night"] .pg-sheet .enc-marker { color: #d8b37a; border-color: #8a6d3f; }
+.pg-tools { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1em; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; }
+.pg-sheet .enc-chip { border-color: var(--pg-rule) !important; color: var(--pg-ink-2) !important; }
+.pg-sheet .enc-chip.pg-watch, .bk-top .enc-chip.pg-watch { border-color: #b8862b !important; color: var(--pg-ink) !important; font-weight: 600; }
+.pg-sheet .enc-chip:hover, .pg-sheet .enc-chip.is-on { color: var(--pg-pen) !important; border-color: var(--pg-pen) !important; }
+.pg-body { position: relative; font-family: "Geist Serif", Georgia, serif; line-height: 1.66; }
+.pg-body .pg--p:first-child, .pg-body .pg--heading + .pg { margin-top: 0; }
+.pg-body .pg--heading { margin: 1.7em 0 .55em; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-weight: 600; font-size: .86em; letter-spacing: .1em; text-transform: uppercase; color: var(--pg-ink); }
+.pg-body .pg--p.is-initial::first-letter { float: left; margin: .06em .1em 0 0; font-size: 3.4em; line-height: .82; color: var(--pg-pen); }
+.pg-num {
+  position: absolute; left: -3.4em; top: .28em; width: 2.6em; min-height: 1.6em; padding: 0 !important;
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif !important; font-size: .62em !important; text-align: right !important;
+  color: var(--pg-ink-3) !important; opacity: .55; font-variant-numeric: tabular-nums;
+}
+.pg-num::before { content: "¶"; margin-right: .2em; opacity: 0; transition: opacity .15s; }
+.pg:hover > .pg-num, .pg-num:focus-visible { opacity: 1; }
+.pg:hover > .pg-num::before, .pg-num:focus-visible::before { opacity: 1; }
+.pg-num:hover { color: var(--pg-pen) !important; }
+.pg--claim > .pg-num { left: calc(-3.4em - .95em - 3px); top: .9em; }
+.pg--li > .pg-num { left: calc(-3.4em - 1.5em); }
+.pg--quote > .pg-num { left: calc(-3.4em - 1.1em - 2px); }
+.pg-sheet .enc-article-foot { display: block; margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid var(--pg-rule); }
+.pg-sheet .enc-aside-block h3 { color: var(--pg-ink-3); }
+.pg-sheet .enc-aside-link { color: var(--pg-ink-2) !important; }
+.pg-sheet .enc-aside-link:hover { color: var(--pg-pen) !important; border-left-color: var(--pg-pen) !important; }
+.enc-room:not([data-layout="reader"]) .enc-article-foot { display: block; }
+@container (min-width: 1101px) { .enc-room[data-layout="reader"] .pg-sheet .enc-article-foot { display: none; } }
+.pg-settings {
+  position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; display: grid; gap: 8px; padding: 12px;
+  background: #1b150f; border: 1px solid var(--enc-rule); border-radius: 6px; box-shadow: 0 16px 40px -12px #000;
+}
+.pg-settings-row { display: flex; align-items: center; gap: 6px; color: var(--enc-ink-soft); font-size: 12px; }
+.pg-settings .enc-chip { color: var(--enc-ink-soft) !important; border-color: var(--enc-rule) !important; }
+.pg-settings .enc-chip.is-on { color: var(--enc-gold) !important; border-color: var(--enc-gold-soft) !important; }
+.pg-size-0 { font-size: 11px !important; } .pg-size-1 { font-size: 14px !important; } .pg-size-2 { font-size: 17px !important; }
+
+/* Marks in the margin column. */
+.pg-margin li { position: relative; padding: .3em 0 .5em .7em; border-left: 3px solid var(--pg-mark-c, #c99a2e); margin-bottom: .4em; }
+.pg-margin li[data-c="rose"] { --pg-mark-c: #c36a72; }
+.pg-margin li[data-c="sage"] { --pg-mark-c: #7a9e66; }
+.pg-margin li[data-c="sky"] { --pg-mark-c: #6c97c4; }
+.pg-margin-quote { display: block; width: 100%; font-family: "Geist Serif", Georgia, serif !important; font-size: max(.86cqw, 12.5px) !important; line-height: 1.4; color: var(--enc-ink) !important; }
+.pg-margin-quote:disabled { opacity: .55; cursor: default; }
+.pg-margin-note { margin: .3em 0 0; font-size: max(.8cqw, 12px); color: var(--enc-ink-soft); }
+
+/* ---------------------------------------------------------------- the pen */
+.pen-bar, .pen-card {
+  position: absolute; z-index: 40; display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+  background: #1b150f; color: var(--enc-ink); border: 1px solid #5a4a32; border-radius: 999px;
+  box-shadow: 0 14px 36px -12px #000, 0 2px 6px #0008;
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 13px;
+  animation: pen-in .16s ease-out both;
+}
+@keyframes pen-in { from { opacity: 0; transform: translateY(4px); } }
+.pen-card { display: grid; gap: 8px; width: min(320px, 90%); padding: 10px 12px; border-radius: 10px; }
+.pen-card-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
+.pen-swatches { display: inline-flex; gap: 6px; }
+.pen-swatch { width: 22px; height: 22px; border-radius: 50% !important; box-shadow: inset 0 0 0 2px #0004; }
+.pen-swatch[data-c="gold"] { background: #e2ac30 !important; }
+.pen-swatch[data-c="rose"] { background: #ce606c !important; }
+.pen-swatch[data-c="sage"] { background: #6e9c5c !important; }
+.pen-swatch[data-c="sky"] { background: #588ec8 !important; }
+.pen-swatch.is-on, .pen-swatch:hover { box-shadow: 0 0 0 2px #1b150f, 0 0 0 4px var(--enc-gold); }
+.pen-act { padding: 4px 10px !important; border-radius: 999px; color: var(--enc-ink) !important; border: 1px solid #5a4a32 !important; white-space: nowrap; }
+.pen-act:hover { color: var(--enc-gold) !important; border-color: var(--enc-gold-soft) !important; }
+.pen-act.is-quiet { border-color: transparent !important; color: var(--enc-ink-soft) !important; padding-left: 0 !important; }
+.pen-note { margin: 0; font-family: "Geist Serif", Georgia, serif; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+.pen-note-edit { display: grid; gap: 6px; justify-items: end; }
+.pen-note-edit textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 8px; border: 1px solid #5a4a32; border-radius: 6px; background: #0d0a07; color: var(--enc-ink); font: 14px/1.45 "Geist Serif", Georgia, serif; }
+.enc-room--projected .pen-swatch { width: 40px; height: 40px; }
+.enc-room--projected .pen-card { width: min(460px, 90%); }
+.enc-room--projected .pen-act { min-height: 40px; font-size: 16px; }
+
+/* ---------------------------------------------------------------- the book */
+.bk-room { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.bk-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; padding: max(1.6cqh, 12px) 0 max(1.2cqh, 8px); }
+.bk-top-title { min-width: 0; }
+.bk-title { margin: 0; font-family: "Geist Serif", Georgia, serif; font-weight: 400; font-size: clamp(20px, 1.7cqw, 30px); line-height: 1.12; color: #efe4cf; }
+.bk-top .enc-article-meta { margin-top: .4em; }
+.bk-top .pg-tools { margin-top: 0; }
+.bk-top .pg-settings { left: auto; right: 0; }
+/* The book whose leaves turn: Flip.css. */
+
+/* ---------------------------------------------------------------- the notebook */
+.nb-entry { max-width: 46em; margin: 0 auto 1.4em; padding: 1em 1.2em; border: 1px solid #3a3024; background: #120e0a99; border-radius: 3px; }
+.nb-entry h4 { margin: 0; font-family: "Geist Serif", Georgia, serif; font-weight: 400; font-size: max(1.15cqw, 17px); }
+.nb-entry h4 .enc-aside-link { padding-left: 0 !important; border-left: 0 !important; color: #efe4cf !important; font-size: inherit; }
+.nb-meta { display: flex; flex-wrap: wrap; gap: .6em; align-items: center; margin: .3em 0 .8em; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: max(.8cqw, 12px); color: var(--enc-ink-soft); }
+.nb-entry ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .8em; }
+.nb-mark { padding-left: .9em; border-left: 3px solid var(--nb-c, #c99a2e); }
+.nb-mark[data-c="rose"] { --nb-c: #c36a72; }
+.nb-mark[data-c="sage"] { --nb-c: #7a9e66; }
+.nb-mark[data-c="sky"] { --nb-c: #6c97c4; }
+.nb-mark blockquote { margin: 0; font-family: "Geist Serif", Georgia, serif; font-size: max(1cqw, 15px); line-height: 1.55; color: var(--enc-ink); }
+.nb-note { margin: .4em 0 0; padding: .45em .7em; border-radius: 4px; background: #2a2016; color: #e8dcc4; font-size: max(.92cqw, 14px); white-space: pre-wrap; }
+.nb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: .5em 0 0; font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: max(.8cqw, 12px); color: #9a8b72; }
+.enc-notebook .enc-count { margin-left: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk, .bk-place { transition: none !important; }
+  .ob-backdrop, .pen-bar, .pen-card { animation: none !important; }
+}
+
+/* In a headset every control is at least a hand's width tall. */
+.enc-room--projected .plank-label { min-height: 32px; align-items: center; font-size: 14px !important; }
+.enc-room--projected .pg-num { min-height: 32px; min-width: 2.8em; opacity: .8; }
+.enc-room--projected .pg-num::before { opacity: 1; }
+.enc-room--projected :is(.pg-margin-quote, .nb-entry h4 .enc-aside-link) { min-height: 32px; }
+.enc-room--projected .lib-tools .enc-chip { font-size: 14px !important; }
+
+/* ---------------------------------------------------------------- walking the hall (LibraryWalk.tsx) */
+/* The hall fills the room behind the reader's bar and shelves; the page itself steps aside while it is walked. */
+.lib-walk { position: absolute; inset: 0; z-index: 0; pointer-events: none; visibility: hidden; }
+.lib-walk.is-active { visibility: visible; pointer-events: auto; }
+.lib-walk-view { position: absolute; inset: 0; touch-action: none; }
+.lib-walk-view > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: filter .2s linear; }
+/* The hall's book in the hands: the hall's last frame stays behind the reader's book, blurred and dimmed; putting the
+   book back, it comes into focus again as the reader's book returns to the hall's. */
+.lib-walk.is-holding { visibility: visible; }
+/* Reading the book in the hands: its leaves are dragged like the reader's own book's, by mouse, pen or finger. */
+.lib-walk.is-reading .lib-walk-view { touch-action: none; cursor: grab; }
+.lib-walk.is-reading .lib-walk-view:active { cursor: grabbing; }
+.ob-stage.is-from-hall .ob-backdrop { background: none; backdrop-filter: none; animation: none; }
+.enc-room[data-walk] { background: #050302; }
+.enc-room[data-walk] > .enc-main, .enc-room[data-walk] > .enc-aside { visibility: hidden; }
+/* The bar and shelves over the hall: away while walking; faint behind a scrim when still (full under the pointer or
+   focus); shown with the Menu. */
+.enc-room[data-walk] > .enc-bar, .enc-room[data-walk] > .enc-nav { position: relative; z-index: 2; transition: opacity .35s ease; }
+.enc-room[data-walk] > .enc-bar { background: linear-gradient(180deg, #0b0806e6, #0b080600); }
+.enc-room[data-walk] > .enc-nav { background: linear-gradient(90deg, #0b0806cc, #0b080600); }
+.enc-room[data-walk][data-walk-chrome="hidden"] > :is(.enc-bar, .enc-nav) { opacity: 0; pointer-events: none; }
+.enc-room[data-walk][data-walk-chrome="peek"] > :is(.enc-bar, .enc-nav) { opacity: .35; }
+.enc-room[data-walk][data-walk-chrome="peek"] > :is(.enc-bar, .enc-nav):is(:hover, :focus-within) { opacity: 1; }
+.enc-room[data-walk][data-walk-chrome="shown"] > :is(.enc-bar, .enc-nav) { opacity: 1; }
+.lib-walk-scrim { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: linear-gradient(90deg, #000b 0, #0000 22cqw), linear-gradient(180deg, #0009 0, #0000 90px); }
+.enc-room[data-walk-chrome="peek"] .lib-walk-scrim, .enc-room[data-walk-chrome="shown"] .lib-walk-scrim { opacity: 1; }
+.enc-room--still[data-walk] > :is(.enc-bar, .enc-nav), .lib-walk.is-still :is(.lib-walk-scrim, .lib-walk-hints, .lib-walk-view > canvas) { transition: none; }
+@keyframes lib-walk-in { from { opacity: 0; } to { opacity: 1; } }
+/* The reticle: a filled gold dot over a book that can be taken, a hollow ring over the archive's volumes. */
+.lib-walk-reticle {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; box-sizing: border-box;
+  background: #f3e3bdb3; box-shadow: 0 0 0 1px #0008, 0 0 8px #000a; pointer-events: none; transition: transform .15s, background .15s, border-color .15s;
+}
+.lib-walk-reticle[data-aim="book"] { transform: scale(1.8); background: #ffd98a; }
+.lib-walk-reticle[data-aim="volume"] { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: none; border: 2px solid #f6e8c8; box-shadow: 0 0 0 1px #000a, inset 0 0 0 1px #000a, 0 0 8px #000c; }
+/* The card names the book under the reticle; it is drawn at the room's level, above the bar and shelves (placeTip). */
+.lib-walk-tip {
+  position: absolute; left: 0; top: 0; z-index: 10; width: max-content; max-width: 340px; padding: 10px 14px 11px;
+  border-radius: 4px; background: #120d09ee; box-shadow: 0 6px 22px #000c, inset 0 0 0 1px #c9a25a55; color: #efe4cf; pointer-events: none;
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif;
+}
+.lib-walk-tip-kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #b9a582; }
+.lib-walk-tip-title { margin: 3px 0 4px; font-family: "Geist Serif", Georgia, serif; font-size: 18px; line-height: 1.2; }
+.lib-walk-tip-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 12px; }
+.lib-walk-tip-meta .chronicles-label { margin: 0; }
+.lib-walk-tip-marker { color: #e0b060; }
+.lib-walk-tip-act { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #e6d4b0; }
+/* Keycaps, as the entrance's (the menu's controller key): orange, dark type; round for a gamepad's face buttons. */
+.lib-walk-key {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 4px;
+  background: #9a541e; color: #1e1007; font: 700 12px/1 Arial, sans-serif; letter-spacing: 0; text-transform: none; box-shadow: 0 1px 0 #3a1e08, 0 0 6px #88551f44;
+}
+.lib-walk-key.is-round { min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; }
+/* The key hints, legible over the spines: on a scrim at the foot, resting while the visitor moves. */
+.lib-walk-hints {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px;
+  min-height: 120px; box-sizing: border-box; padding: 40px max(1.6cqw, 16px) max(2.4cqh, 14px); align-content: flex-end;
+  background: linear-gradient(180deg, #0000, #000a); pointer-events: none;
+  font-family: var(--menu-font-primary, "Barlow"), Arial, sans-serif; font-size: 14px; color: #f2e6cceb; text-shadow: 0 1px 3px #000;
+  transition: opacity .4s ease; animation: lib-walk-in .6s ease .3s both;
+}
+.lib-walk[data-quiet="true"] .lib-walk-hints { opacity: 0; }
+.lib-walk-hint-list { display: contents; }
+.lib-walk-hint { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.lib-walk-hint > .lib-walk-key:last-of-type { margin-right: 4px; }
+.lib-walk-list.enc-chip { display: inline-flex; align-items: center; gap: 8px; pointer-events: auto; padding: 5px 12px 5px 6px !important; font-size: 14px !important;
+  color: #f2e6cc !important; background: #140e09d9 !important; border: 1px solid #c9a25a99 !important; border-radius: 999px; }
+.lib-walk-list.enc-chip:hover, .lib-walk-list.enc-chip:focus-visible { border-color: #e6c47a !important; }
+/* The section's name in the lower third, in the game's condensed capitals, on arrival and after each blink. */
+.lib-walk-place {
+  position: absolute; left: max(4cqw, 24px); bottom: 150px; z-index: 3; display: flex; align-items: baseline; gap: 12px; margin: 0; pointer-events: none;
+  font-family: var(--menu-font-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif; color: #f4e7c8; text-shadow: 0 2px 10px #000, 0 0 2px #000;
+  animation: lib-walk-place 2.5s linear both;
+}
+.lib-walk-place-name { font-size: clamp(26px, 2.4cqw, 40px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.lib-walk-place-dot { font-size: 22px; color: #c9a25a; }
+.lib-walk-place-count { font-size: clamp(16px, 1.25cqw, 21px); font-weight: 500; letter-spacing: .06em; color: #d9c6a0; }
+@keyframes lib-walk-place { 0% { opacity: 0; transform: translateY(6px); } 10%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.lib-walk.is-still .lib-walk-place { animation: lib-walk-place-still 2.5s steps(1, end) both; }
+@keyframes lib-walk-place-still { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* A blink between places: black, faded by the walk's own clock. */
+.lib-walk-blink { position: absolute; inset: 0; z-index: 4; background: #000; opacity: 0; pointer-events: none; }
+
+/* "Show on the shelf" beside a search result or an index row. */
+.enc-entry-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+.enc-entry-row > .enc-entry { border-right: 0 !important; }
+.enc-entry-row > .enc-show-shelf { align-self: stretch; display: grid; place-items: center; padding: 0 1em !important; border: 1px solid #3a3024 !important; border-radius: 0 2px 2px 0;
+  font-size: max(.78cqw, 12px) !important; color: var(--enc-ink-soft) !important; white-space: nowrap; }
+.enc-entry-row > .enc-show-shelf:hover, .enc-entry-row > .enc-show-shelf:focus-visible { color: var(--enc-gold) !important; border-color: var(--enc-gold-soft) !important; }
+.enc-chronology li:has(> .enc-show-shelf) { grid-template-columns: 9.5em minmax(0, 1fr) auto; align-items: baseline; }
+.enc-chronology li > .enc-show-shelf { margin-left: auto; padding: 2px 10px !important; font-size: max(.74cqw, 11.5px) !important; opacity: .55; }
+.enc-chronology li:is(:hover, :focus-within) > .enc-show-shelf { opacity: 1; }
+.enc-room--projected .enc-show-shelf { min-height: 32px; font-size: 14px !important; opacity: 1 !important; }
+/* A book found on its shelf in the reader's own bookcase. */
+.bookcase .bk.is-sought { outline: 2px solid #ffb35c; outline-offset: 3px; animation: lib-sought 1.2s ease-in-out 2; }
+@keyframes lib-sought { 50% { outline-color: #ffb35c33; outline-offset: 6px; } }
+.enc-room--still .bookcase .bk.is-sought { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lib-walk-place { animation: lib-walk-place-still 2.5s steps(1, end) both; }
+  .bookcase .bk.is-sought { animation: none; }
+}

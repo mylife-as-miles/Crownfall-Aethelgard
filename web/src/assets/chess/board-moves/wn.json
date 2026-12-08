@@ -1,0 +1,625 @@
+{
+ "version": "crownfall-board-moves-1",
+ "archetype": "wn",
+ "figure": "Aethelgard Knight",
+ "kingdom": "ivory",
+ "kind": "n",
+ "bytes": 229360,
+ "sha256": "1858baf3a536fa8b2eff111ad4945f8c57ff7a97c92637e0f3225c51632d74c6",
+ "generatorSha256": "eb06018913b9f6aeb60eb95582fe8e138d5360af512f6485b451a83492f64fce",
+ "provenance": "provenance.json",
+ "sources": [
+  {
+   "role": "rigged",
+   "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-rigged.glb",
+   "sha256": "c6f3e9c4482231818097e050fc94b0208e17767c0c790a156791bc9576a5ad29",
+   "bytes": 977324
+  },
+  {
+   "role": "idle",
+   "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-combat-stance.glb",
+   "sha256": "cec4f3f6c1a9dc7b8a8eb40dae53c65a61238213dc2b816f565b9b09d9bb9396",
+   "bytes": 38760
+  },
+  {
+   "role": "walk",
+   "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-confident-strut-inplace.glb",
+   "sha256": "efe9af665ba2980b7b12669faf884ce1b481c7f69fca7343d03b7675a8a946dc",
+   "bytes": 49824
+  }
+ ],
+ "walk": {
+  "speedRigUnitsPerSecond": 167.30985579196974,
+  "cycleFrames": 23,
+  "boardRate": 1.7766666666666668,
+  "cadence": 2.609
+ },
+ "clips": [
+  {
+   "id": "move.walk",
+   "duration": 0.7666666666666667,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 23,
+     "time": 0.7666666666666667
+    }
+   ],
+   "quality": {
+    "frames": 24,
+    "seconds": 0.767,
+    "airborneFrames": 16,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.767,
+    "maxSlideCm": 1.84,
+    "meanContactSpeedCmS": 21.03,
+    "hoverCm": 1.64,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 1141.7,
+    "jumpAt": "LeftToeBase@18",
+    "gait": {
+     "footfalls": 2,
+     "sameFootRepeats": 0,
+     "asymmetry": null,
+     "hipBounceCm": 2.59
+    }
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.start",
+   "duration": 0.7,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_left_plant",
+     "frame": 2,
+     "time": 0.06666666666666667
+    },
+    {
+     "name": "foot_right_plant",
+     "frame": 4,
+     "time": 0.13333333333333333
+    },
+    {
+     "name": "foot_left_lift",
+     "frame": 9,
+     "time": 0.3
+    },
+    {
+     "name": "foot_right_lift",
+     "frame": 14,
+     "time": 0.4666666666666667
+    },
+    {
+     "name": "end",
+     "frame": 21,
+     "time": 0.7
+    }
+   ],
+   "quality": {
+    "frames": 22,
+    "seconds": 0.7,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.067,
+    "lastStepSeconds": 0.7,
+    "maxSlideCm": 4.27,
+    "meanContactSpeedCmS": 6.94,
+    "hoverCm": 0.13,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 566.4,
+    "jumpAt": "RightLeg@2"
+   },
+   "travelRigUnits": 43.99342832504932
+  },
+  {
+   "id": "move.stop-0",
+   "duration": 0.8333333333333334,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_left_plant",
+     "frame": 10,
+     "time": 0.3333333333333333
+    },
+    {
+     "name": "foot_right_plant",
+     "frame": 14,
+     "time": 0.4666666666666667
+    },
+    {
+     "name": "foot_left_lift",
+     "frame": 16,
+     "time": 0.5333333333333333
+    },
+    {
+     "name": "foot_right_lift",
+     "frame": 20,
+     "time": 0.6666666666666666
+    },
+    {
+     "name": "end",
+     "frame": 25,
+     "time": 0.8333333333333334
+    }
+   ],
+   "quality": {
+    "frames": 26,
+    "seconds": 0.833,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.833,
+    "maxSlideCm": 1.34,
+    "meanContactSpeedCmS": 6.95,
+    "hoverCm": 0.37,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 1078.5,
+    "jumpAt": "LeftLeg@23"
+   },
+   "travelRigUnits": 43.99342832504932
+  },
+  {
+   "id": "move.stop-11",
+   "duration": 0.7,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_right_plant",
+     "frame": 7,
+     "time": 0.23333333333333334
+    },
+    {
+     "name": "foot_right_lift",
+     "frame": 13,
+     "time": 0.43333333333333335
+    },
+    {
+     "name": "end",
+     "frame": 21,
+     "time": 0.7
+    }
+   ],
+   "quality": {
+    "frames": 22,
+    "seconds": 0.7,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.633,
+    "maxSlideCm": 1.66,
+    "meanContactSpeedCmS": 4.5,
+    "hoverCm": 0.23,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 524.0,
+    "jumpAt": "RightHand@2"
+   },
+   "travelRigUnits": 73.3223805417489
+  },
+  {
+   "id": "move.stop-17",
+   "duration": 0.5666666666666667,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_right_plant",
+     "frame": 4,
+     "time": 0.13333333333333333
+    },
+    {
+     "name": "foot_right_lift",
+     "frame": 10,
+     "time": 0.3333333333333333
+    },
+    {
+     "name": "end",
+     "frame": 17,
+     "time": 0.5666666666666667
+    }
+   ],
+   "quality": {
+    "frames": 18,
+    "seconds": 0.567,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.567,
+    "maxSlideCm": 2.27,
+    "meanContactSpeedCmS": 7.56,
+    "hoverCm": 0.37,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 492.0,
+    "jumpAt": "LeftUpLeg@14"
+   },
+   "travelRigUnits": 58.657904433399096
+  },
+  {
+   "id": "move.stop-5",
+   "duration": 0.7,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_left_plant",
+     "frame": 5,
+     "time": 0.16666666666666666
+    },
+    {
+     "name": "end",
+     "frame": 21,
+     "time": 0.7
+    },
+    {
+     "name": "foot_left_lift",
+     "frame": 21,
+     "time": 0.7
+    }
+   ],
+   "quality": {
+    "frames": 22,
+    "seconds": 0.7,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.7,
+    "maxSlideCm": 1.4,
+    "meanContactSpeedCmS": 2.82,
+    "hoverCm": 0.08,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 538.6,
+    "jumpAt": "LeftUpLeg@20"
+   },
+   "travelRigUnits": 43.99342832504932
+  },
+  {
+   "id": "move.step-25",
+   "duration": 1.9,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_left_plant",
+     "frame": 3,
+     "time": 0.1
+    },
+    {
+     "name": "foot_right_plant",
+     "frame": 3,
+     "time": 0.1
+    },
+    {
+     "name": "foot_left_lift",
+     "frame": 36,
+     "time": 1.2
+    },
+    {
+     "name": "foot_right_lift",
+     "frame": 37,
+     "time": 1.2333333333333334
+    },
+    {
+     "name": "end",
+     "frame": 57,
+     "time": 1.9
+    }
+   ],
+   "quality": {
+    "frames": 58,
+    "seconds": 1.9,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.067,
+    "lastStepSeconds": 1.8,
+    "maxSlideCm": 3.81,
+    "meanContactSpeedCmS": 2.97,
+    "hoverCm": 0.22,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 2163.0,
+    "jumpAt": "LeftLeg@37"
+   },
+   "travelRigUnits": 59.2611629053749
+  },
+  {
+   "id": "move.step-50",
+   "duration": 0.8333333333333334,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "foot_right_plant",
+     "frame": 6,
+     "time": 0.2
+    },
+    {
+     "name": "foot_right_lift",
+     "frame": 10,
+     "time": 0.3333333333333333
+    },
+    {
+     "name": "end",
+     "frame": 25,
+     "time": 0.8333333333333334
+    }
+   ],
+   "quality": {
+    "frames": 26,
+    "seconds": 0.833,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.167,
+    "lastStepSeconds": 0.833,
+    "maxSlideCm": 1.17,
+    "meanContactSpeedCmS": 3.49,
+    "hoverCm": 0.46,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 422.6,
+    "jumpAt": "RightLeg@12"
+   },
+   "travelRigUnits": 118.52232581074979
+  },
+  {
+   "id": "move.turn-r135",
+   "duration": 0.7,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 21,
+     "time": 0.7
+    }
+   ],
+   "quality": {
+    "frames": 22,
+    "seconds": 0.7,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.067,
+    "lastStepSeconds": 0.7,
+    "maxSlideCm": 3.23,
+    "meanContactSpeedCmS": 11.58,
+    "hoverCm": 0.49,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 435.0,
+    "jumpAt": "LeftUpLeg@1"
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.turn-r45",
+   "duration": 0.5666666666666667,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 17,
+     "time": 0.5666666666666667
+    }
+   ],
+   "quality": {
+    "frames": 18,
+    "seconds": 0.567,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.067,
+    "lastStepSeconds": 0.533,
+    "maxSlideCm": 5.43,
+    "meanContactSpeedCmS": 7.5,
+    "hoverCm": 0.34,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 1241.2,
+    "jumpAt": "LeftUpLeg@14"
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.turn-r90",
+   "duration": 0.5666666666666667,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 17,
+     "time": 0.5666666666666667
+    }
+   ],
+   "quality": {
+    "frames": 18,
+    "seconds": 0.567,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.567,
+    "maxSlideCm": 2.0,
+    "meanContactSpeedCmS": 10.42,
+    "hoverCm": 0.48,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 641.0,
+    "jumpAt": "LeftUpLeg@10"
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.turn-l135",
+   "duration": 0.7,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 21,
+     "time": 0.7
+    }
+   ],
+   "quality": {
+    "frames": 22,
+    "seconds": 0.7,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.1,
+    "lastStepSeconds": 0.7,
+    "maxSlideCm": 3.04,
+    "meanContactSpeedCmS": 8.17,
+    "hoverCm": 0.47,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 539.5,
+    "jumpAt": "RightLeg@2"
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.turn-180",
+   "duration": 0.7,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 21,
+     "time": 0.7
+    }
+   ],
+   "quality": {
+    "frames": 22,
+    "seconds": 0.7,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.067,
+    "lastStepSeconds": 0.7,
+    "maxSlideCm": 1.94,
+    "meanContactSpeedCmS": 10.95,
+    "hoverCm": 0.45,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 341.6,
+    "jumpAt": "LeftLeg@19"
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.turn-l45",
+   "duration": 0.5666666666666667,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 17,
+     "time": 0.5666666666666667
+    }
+   ],
+   "quality": {
+    "frames": 18,
+    "seconds": 0.567,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.0,
+    "lastStepSeconds": 0.567,
+    "maxSlideCm": 4.19,
+    "meanContactSpeedCmS": 6.03,
+    "hoverCm": 0.0,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 1020.9,
+    "jumpAt": "LeftLeg@13"
+   },
+   "travelRigUnits": 0.0
+  },
+  {
+   "id": "move.turn-l90",
+   "duration": 0.5666666666666667,
+   "markers": [
+    {
+     "name": "start",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "name": "end",
+     "frame": 17,
+     "time": 0.5666666666666667
+    }
+   ],
+   "quality": {
+    "frames": 18,
+    "seconds": 0.567,
+    "airborneFrames": 0,
+    "firstLiftSeconds": 0.1,
+    "lastStepSeconds": 0.567,
+    "maxSlideCm": 2.85,
+    "meanContactSpeedCmS": 8.5,
+    "hoverCm": 0.49,
+    "penetrationCm": 0.0,
+    "hyperextendedFrames": 0,
+    "worstHyperextensionDeg": 0.0,
+    "maxSpeedJumpDegS": 1098.6,
+    "jumpAt": "RightUpLeg@9"
+   },
+   "travelRigUnits": 0.0
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "decision": "clear-for-integration",
+  "remainingP1P2": [],
+  "reviewedFixCommit": "e857cfd9413372e2013a67edea6df16ae359c803",
+  "fixBase": "934a6db0e5ea1d3fcb2805c35df866126d00f845",
+  "preFixRootPin": "efa4f3f010a7aaa428454d5c986c73a9a3565d5f",
+  "findingAndCorrection": {
+    "confirmed": "Actual pinned GLTFLoader assignFinalMaterial uses derivative tangents when geometry has no tangent attribute and clones material with normalScale.y *= -1. All four actual plant meshes across two canonical GLBs have exactly normal/position/uv and loaded tangent-space normalScale [1,-1]. The old preparation required +1, rejected both assets and left fallback before uploads. Earlier CPU fixtures missed this real loader mutation.",
+    "fix": "Strictly qualify exact canonical mesh/primitive/material/accessor identities, Float32 POSITION/NORMAL/UV and Uint32 triangle indices, no tangent/colour/extra UV, tangent-space normal-map type, unmodified canonical normalTexture scale and exactly loaded normalScale [1,-1]. Preserve that sign in owned clones. No arbitrary +/- acceptance, normal forcing or source asset rewrite.",
+    "unchanged": "Texture/PBR/hash/mip/sampler guards, source positions/arrays/materials, original8192 grass IDs, footprint/water/nav qualification, grass ledger/6MiB-2MiB carve, render ownership/retirement/eye union, source site/pairs, saves and configuration."
+  },
+  "independentExecution": {
+    "realPreFixBrowser": {
+      "report": "pre-fix-efa4f3f-4191/intake.json",
+      "sha256": "8f6586bf307ca818190a77ca7aea84b8d370c3be1b3c2531b7a2f14b2235c21f",
+      "startedUtc": "2026-11-11T23:55:39.798Z",
+      "closedUtc": "2026-11-11T23:55:41.850Z",
+      "profiles": 2,
+      "actualOldGateRejectedBoth": true,
+      "realSigns": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "servedSourceMapsAndSourceHeadPinned": true,
+      "ownedParsedResourcesAndDecodersDisposed": true,
+      "rendererOrWorldCreated": false,
+      "sourceStorageUnchanged": true
+    },
+    "sourceOwnerAdmission": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 10592.997851,
+      "log": "focused.tap"
+    },
+    "frozenSourceMutationRetest": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 5307.317973,
+      "log": "frozen-mutations.tap",
+      "headBeforeAndAfter": "e857cfd9413372e2013a67edea6df16ae359c803",
+      "mutationKinds": [
+        "positive-normal-Y",
+        "negative-normal-X",
+        "other-normal-Y",
+        "object-space-normal-map",
+        "runtime-tangent",
+        "runtime-colour",
+        "runtime-UV1",
+        "primitive-tangent",
+        "primitive-wrong-accessor",
+        "primitive-wrong-material",
+        "accessor-normalized",
+        "accessor-wrong-type",
+        "runtime-normalized",
+        "runtime-wrong-item-size"
+      ],
+      "note": "These12 source cases are included within the32 unique focused cases, then repeated at the exact final frozen pin per parent request; counts are not additive."
+    }
+  },
+  "authorFixedBrowserReviewed": {
+    "report": "author-fixed-intake.json",
+    "originalReport": "/workspace/private-assets/crownfall/natural-riparian-fixed-loader-intake-2026-11-12-02/intake.json",
+    "sha256": "510c902beb1d99c9d2800ccf5cbf81a51daf4cc70176d96f5368b23f2788bc55",
+    "sourceCommit": "e857cfd9413372e2013a67edea6df16ae359c803",
+    "sourceTreeStatus": "",
+    "sourceStableAcrossRun": true,
+    "recordedHelperAndAllSourceModuleHashesMatchFrozenCommit": true,
+    "servedSourceMapMatches": true,
+    "browserClosed": true,
+    "serverClosed": true,
+    "profiles": [
+      {
+        "profile": "desktop",
+        "file": "natural-bank-desktop-v1.glb",
+        "sha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+        "plants": 2,
+        "normalScales": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "originalSnapshotUnchanged": true,
+        "accountedBytes": 4528850
+      },
+      {
+        "profile": "native",
+        "file": "natural-bank-native-v1.glb",
+        "sha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+        "plants": 2,
+        "normalScales": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "originalSnapshotUnchanged": true,
+        "accountedBytes": 1646297
+      }
+    ],
+    "decoder": {
+      "pending": 0,
+      "loaded": 2,
+      "lateReleased": 0,
+      "retired": true,
+      "decodersReleased": true
+    },
+    "reviewerReranFixedBrowser": false
+  },
+  "authorOtherChecksReviewed": {
+    "fullFocused": {
+      "passed": 53,
+      "skipped": 0,
+      "log": "author-focused53.log"
+    },
+    "types": {
+      "desktop": "author-desktop-types.log",
+      "native": "author-native-types.log",
+      "scope": "Author-reported complete nonincremental app typechecks; empty output means no diagnostics. Reviewer did not rerun full app types."
+    }
+  },
+  "provenance": "fix-provenance.json",
+  "scope": "Review-only; no root/application/assets/config/site/save/source-GLB edits, no commits/uploads. Private evidence only; failed Riverside report and old git source preserved.",
+  "limits": [
+    "Both profile GLBs were parsed through actual Desktop GLTFLoader. This does not establish actual IWSDK/Native SDK loading or physical Quest behavior.",
+    "No renderer, world scene, camera, canvas or screenshot was activated by the reviewer probe. GLTFLoader necessarily constructs its ordinary parsed source scene graph; no replacement world was created.",
+    "Successful source preparation is not shader readiness, main-pass drawing or visible plant proof. Root owns next actual world capture."
+  ]
+}

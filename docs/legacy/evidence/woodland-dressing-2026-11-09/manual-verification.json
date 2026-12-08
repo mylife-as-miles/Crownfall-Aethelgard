@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "Manual enabled game Camera UI, main-camera draw submissions and completed GPU frame; no physical Quest/T1000, full UI performance, warm restoration or 9/10 art claim.",
+  "treesPlaced": 56287,
+  "shrubsPlaced": 8192,
+  "rocksPlaced": 4096,
+  "treeBillboardsSubmitted": 39811,
+  "shrubBillboardsSubmitted": 860,
+  "rocksSubmitted": 358,
+  "landmarksSubmitted": [
+    "temple-ruins"
+  ],
+  "gpu": {
+    "pending": false,
+    "submitted": 41,
+    "completed": 41,
+    "deferred": 12,
+    "failures": 0
+  }
+}

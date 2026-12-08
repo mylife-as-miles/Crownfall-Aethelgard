@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "commit": "ea783afc0b9bde1656e93298c4a45f33e4ab9e1d",
+  "base": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "worktree": "/workspace/Crownfall-colour-publication-batching",
+  "clean": true,
+  "sourceFilesSha256": {
+    "docs/legacy/environment/PREPARATION_NOTIFICATIONS.md": "404700eab68e5ac5d1c236a0f3093bcd9300caa2f4dd0be7b3f872b9115167bb",
+    "main game/src/legacy/aethelgard/world-environment-colour-progress.test.ts": "677346653a3a94d0897de20fe2ebd94ddb1e366ce7c3b32ad65b2e38297b7845",
+    "main game/src/legacy/aethelgard/world-environment-progress.test.ts": "52903910bf82e96c01e5cc2fa170d11e0f028c28efcde1029fc00519fd84a228",
+    "main game/src/legacy/aethelgard/world-environment-shadow-progress.test.ts": "ee8d04b489159a1ed347f7565d8db1402e0bda4500f2a30990b2b7cdc5aa1ec1",
+    "main game/src/legacy/aethelgard/world-environment.test.ts": "c1a0b5e2d719dcacd654f98df9e0020df3d0332baf1f6fecf842fc9cfd5f30bf",
+    "main game/src/legacy/aethelgard/world-environment.ts": "dfe211723c16668d3ab03a7d7cee9c87d6e729703c7584bad5d1015e0dfa9359",
+    "main-game-vr/src/legacy/aethelgard/world-environment-colour-progress.test.ts": "147e24c0988fbab23aa6712ad4a2aa7802ba2907e1af2fa402464567a34206c6",
+    "main-game-vr/src/legacy/aethelgard/world-environment-progress.test.ts": "625b8e99956bacf4aca148cf249f9fe7838818249b649bdf121c8725a90db8a8",
+    "main-game-vr/src/legacy/aethelgard/world-environment-shadow-progress.test.ts": "a3b6062f94fdda95c080d82405dc4065216b20240403ec67d1eed7a1f81a6a08",
+    "main-game-vr/src/legacy/aethelgard/world-environment.test.ts": "68e91e6bededbdbe3f459104dabe449314775c1b98ee84448efbfc45eb5b112e",
+    "main-game-vr/src/legacy/aethelgard/world-environment.ts": "5032883309ea204fc41f6ec8af1360d0f5b95b0440bc4c05ba1cabd88ff70fb1",
+    "shared/legacy/aethelgard/environment/world-geometry-readers.test.ts": "ef6ae6b51121892f2560d28f1960764ea012fc5a107d1d6351a119c7f4aa6d1b",
+    "shared/legacy/aethelgard/environment/world-geometry-readers.ts": "7fa4b0ac99c784e5881805f3b008df3fef724ee77a4410f637234865885e4995"
+  },
+  "logs": {
+    "/tmp/crownfall-colour-publication-e1f-negative.log": "fbefb5a027b5a83f0da47f1b2ec976c79a034e215f93c7d3c9f3e2b773d17426",
+    "/tmp/crownfall-colour-publication-paired-final.log": "75d6f5add9117d5d155115503f0b93fd501c890199933c6d9e0bc9bd8a179c54",
+    "/tmp/crownfall-colour-publication-new-full.log": "43220603f0db477d51219cf05ab73106be87ee683e3589d0584135c501437a73"
+  },
+  "pairedCpuChecks": {
+    "passed": 102,
+    "failed": 0,
+    "skipped": 0,
+    "milliseconds": 13326.91692
+  },
+  "actualAdapterCpuCase": {
+    "variants": 70,
+    "compiles": 70,
+    "observedPublishedCohorts": [
+      32,
+      32,
+      6
+    ],
+    "visualOrReadyWakes": 3,
+    "clockReads": 0,
+    "worldRenderCalls": 0,
+    "bothSeparateThreeAdapters": true
+  },
+  "oldControl": {
+    "source": "e1f0154",
+    "failsOnFirstPrematurePrivatePublication": true,
+    "totalOldWakesNotMeasured": true
+  },
+  "invariants": {
+    "maximumColourMaterials": 384,
+    "maximumShadowMaterials": 128,
+    "maximumSimultaneousCompileJobs": 2,
+    "maximumSelectedColourCohortIncludingAdmitted": 32,
+    "sourceShadersAndCacheIdentityUnchanged": true,
+    "borrowedSourceAssetsUnchanged": true,
+    "partialReadyPressureContinuationOnlyAfterActualPublication": true,
+    "zeroReadyInitialRefusalExistingFiveSecondPolicyRetained": true,
+    "privateGeometryReadersAndGpuRetirementPreserved": true
+  },
+  "verificationLimits": [
+    "CPU/mock source evidence only",
+    "No browser/GPU/real High frame/FPS/hardware/warm-cache claim",
+    "Central app types/builds/sync belong to root and were not run by this author",
+    "No root/sourceasset/profile/save/config edits, no push or merge"
+  ]
+}

@@ -1,0 +1,112 @@
+/* The lesson card (LessonCard.tsx): dark glass edged in gold, the narrator's medallion breaking its frame, gold display
+   type, filigree at the foot. Gold, ivory and bronze; the HUD's Barlow. Shared by the menu lessons (LessonHost) and the
+   First Lesson's card in the match (and so in the headset's XR HUD panel, which draws this markup as a picture: no
+   backdrop blur is relied on there, the glass has its own solid backing). */
+.lc {
+  --lc-gold: #e0a948;
+  --lc-gold-deep: #bf791a;
+  --lc-bronze: #8a520f;
+  --lc-ivory: #f4ecda;
+  --lc-quiet: #bcae92;
+  --lc-condensed: var(--menu-font-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  position: absolute; box-sizing: border-box; width: min(26.5rem, calc(100% - 24px)); display: flex; flex-direction: column;
+  pointer-events: auto; text-align: left; color: var(--lc-ivory);
+  font-family: var(--menu-font-primary, "Barlow"), system-ui, sans-serif;
+  background:
+    radial-gradient(120% 70% at 0% 0%, #e0a9481a, transparent 60%),
+    linear-gradient(180deg, #17110aee 0%, #0e0a06f4 60%, #0b0805f7 100%);
+  box-shadow: inset 0 0 0 1px #e0a94842, inset 0 0 0 4px #0b0805, inset 0 0 0 5px #e0a9481c, 0 18px 50px #000b, 0 0 0 1px #000;
+  border-radius: 3px;
+  animation: lc-in .5s both cubic-bezier(.2, .75, .2, 1);
+}
+/* Gold corner ticks, like the spotlight's corners. */
+.lc::before, .lc::after { content: ""; position: absolute; z-index: 2; width: 14px; height: 14px; pointer-events: none; border: 1.5px solid #f0cd84; opacity: .85; }
+.lc::before { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
+.lc::after { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
+@supports (backdrop-filter: blur(4px)) { .lc { backdrop-filter: blur(8px) saturate(1.1); } }
+
+.lc-media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px 3px 0 0; background: #0b0805; }
+.lc-media img, .lc-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The picture's lower edge dissolves into the glass, and a fine gold rule runs under it. */
+.lc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, #0e0a06 100%), radial-gradient(130% 100% at 50% 40%, transparent 60%, #0008); box-shadow: inset 0 -1px 0 #e0a94855; }
+
+.lc-main { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 14px 18px 12px; }
+.lc.has-media .lc-main { padding-top: 0; }
+.lc-head { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.lc.has-media .lc-head { margin-top: -24px; }
+.lc-medallion { position: relative; flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; filter: drop-shadow(0 3px 6px #000c); }
+.lc-medallion svg { display: block; width: 100%; height: 100%; }
+.lc-medallion::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 6px 1px #e0a948; opacity: .3; pointer-events: none; transition: opacity .3s; }
+.lc-medallion[data-speaking="true"]::after { animation: lc-voice 1.6s ease-in-out infinite; }
+.lc-ribbon { position: relative; display: inline-flex; align-items: baseline; gap: 9px; min-width: 0; padding: 4px 18px 4px 12px; margin-left: -18px; padding-left: 22px;
+  background: linear-gradient(90deg, #100d08f2, #100d08d9); box-shadow: inset 0 0 0 1px #e0a94855;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  font-family: var(--lc-condensed); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.lc-lesson { color: var(--lc-gold); overflow: hidden; text-overflow: ellipsis; }
+.lc-count { color: var(--lc-quiet); letter-spacing: .1em; }
+.lc-dots { display: flex; gap: 5px; margin-left: auto; padding-left: 6px; }
+.lc-dots i { width: 8px; height: 8px; transform: rotate(45deg); box-shadow: inset 0 0 0 1px #e0a94888; }
+.lc-dots i[data-state="done"] { background: var(--lc-gold); box-shadow: none; }
+.lc-dots i[data-state="now"] { background: #f7ecd2; box-shadow: 0 0 8px var(--lc-gold); }
+
+.lc-words { display: grid; }
+.lc-layer { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.lc-enter { animation: lc-words-in .38s both ease-out; }
+.lc-leave { animation: lc-words-out .38s both ease-in; pointer-events: none; }
+.lc-title { position: relative; margin: 4px 0 0; font-family: var(--lc-condensed); font-size: 27px; font-weight: 600; line-height: 1.02; letter-spacing: .05em; text-transform: uppercase; }
+.lc-motif { position: absolute; left: -56px; top: 50%; width: 150px; height: 75px; transform: translateY(-50%); pointer-events: none; opacity: .6; }
+.lc-title-text { position: relative; display: inline-block; color: #f0c56c;
+  background: linear-gradient(100deg, #e9b65a 0%, #f6dc9c 42%, #fff6dc 50%, #f6dc9c 58%, #d99a3c 100%) 0 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 10px #e0a94833);
+  animation: lc-shimmer 1.5s .25s both ease-in-out; }
+.lc-line { margin: 0; font-size: 18.5px; line-height: 1.42; color: var(--lc-ivory); text-shadow: 0 1px 2px #000; }
+.lc-how { display: flex; align-items: baseline; gap: 9px; margin: 0; font-size: 15px; line-height: 1.5; color: #e9cf98; }
+.lc-how-mark { flex: 0 0 auto; font-family: var(--lc-condensed); font-weight: 700; color: var(--lc-gold); }
+.lc[data-lessons-passed="true"] .lc-how { color: var(--lc-quiet); }
+.lc[data-lessons-passed="true"] .lc-how-mark { color: #a8d890; }
+.lc-note { margin: 0; font-size: 12.5px; font-style: italic; color: var(--lc-quiet); }
+.lc-foot { display: block; width: 100%; height: 22px; margin: 2px 0 0; opacity: .9; }
+
+.lc-prompts { display: flex; flex-wrap: wrap; gap: 2px 2px; margin: 0 -8px; }
+.lc-prompt { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 5px 8px 5px 6px; border: 0; border-radius: 3px; background: transparent; color: #e8dfcd;
+  font: inherit; font-size: 14px; cursor: pointer; transition: background .16s, color .16s, box-shadow .16s; }
+.lc-prompt .lg { margin: 0; font-size: 18px; vertical-align: 0; }
+.lc-prompt-glyph { display: inline-flex; }
+.lc-prompt:hover, .lc-prompt:focus-visible { background: #2c2012cc; color: #fff4dc; outline: none; box-shadow: inset 0 0 0 1px #e0a94877; }
+.lc-prompt.is-primary { color: #fff1d0; font-family: var(--lc-condensed); font-size: 16.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  background: linear-gradient(180deg, #bf791a55, #8a520f33); box-shadow: inset 0 0 0 1px #e0a94888, 0 0 16px #e0a94833; }
+.lc-prompt.is-asking { color: #ffe1a6; box-shadow: inset 0 0 0 1px #f0b860; background: #3a2610cc; }
+
+/* The wide shape (a centred panel): title rule above, words on the left, the picture on the right, prompts below. */
+.lc--wide { width: min(48rem, calc(100% - 48px)); display: grid; grid-template-columns: 1fr minmax(0, 44%); grid-template-areas: "main media"; }
+.lc--wide .lc-media { grid-area: media; aspect-ratio: auto; min-height: 100%; border-radius: 0 3px 3px 0;
+  -webkit-mask-image: radial-gradient(120% 110% at 62% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(120% 110% at 62% 50%, #000 62%, transparent 100%); }
+.lc--wide .lc-media::after { background: radial-gradient(110% 100% at 60% 50%, transparent 55%, #0e0a06aa); box-shadow: none; }
+.lc--wide .lc-main { grid-area: main; padding: 14px 20px 12px 22px; }
+.lc--wide.has-media .lc-main { padding-top: 14px; }
+.lc--wide.has-media .lc-head { margin-top: 0; }
+
+/* The offer and the closing card: no media, the medallion and the title carry them. */
+.lc--offer .lc-title, .lc--done .lc-title { font-size: 25px; }
+.lc--done .lc-line { font-size: 15.5px; color: var(--lc-quiet); }
+
+@keyframes lc-in { from { opacity: 0; transform: translateX(var(--lc-from, 18px)); } }
+@keyframes lc-words-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes lc-words-out { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes lc-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes lc-voice { 0%, 100% { opacity: .35; box-shadow: 0 0 6px 1px #e0a948; } 50% { opacity: .85; box-shadow: 0 0 14px 3px #e0a948; } }
+
+@media (max-width: 760px) { .lc { width: calc(100% - 24px); } .lc-line { font-size: 16.5px; } .lc-title { font-size: 23px; } .lc--wide { grid-template-columns: 1fr; grid-template-areas: "media" "main"; } }
+@media (max-height: 460px) { .lc-media { display: none; } .lc.has-media .lc-head { margin-top: 0; } .lc.has-media .lc-main { padding-top: 12px; } .lc-foot { display: none; } }
+
+/* Reduced motion: the card stands in place, the words change without fading, the title is still gold, the voice glow
+   is steady while George speaks. */
+.lc.is-still, .lc.is-still .lc-enter, .lc.is-still .lc-title-text { animation: none; }
+.lc.is-still .lc-title-text { background-position: 0 0; }
+.lc.is-still .lc-medallion[data-speaking="true"]::after { animation: none; opacity: .65; box-shadow: 0 0 10px 2px #e0a948; }
+@media (prefers-reduced-motion: reduce) {
+  .lc, .lc-enter, .lc-title-text { animation: none; }
+  .lc-leave { display: none; }
+  .lc-medallion[data-speaking="true"]::after { animation: none; opacity: .65; }
+}

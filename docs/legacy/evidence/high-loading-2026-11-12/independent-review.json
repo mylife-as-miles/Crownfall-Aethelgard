@@ -1,0 +1,132 @@
+{
+  "reviewer": "/root/environment_fix_review",
+  "reviewedAtUtc": "2026-11-12T09:01:58.398223+00:00",
+  "status": "PRESERVATION_LINKAGE_CLEAR_IN_PROGRESS_IMAGE_ONLY",
+  "runtimeSourceCommit": "6bedcf6d6adb391fd72ed75bf02e10e93041da1b",
+  "scope": "Sanitized metadata/source/hash review, without viewing or decoding image pixels. No browser, debugger, process signal, source/profile/state modification by reviewer.",
+  "originalOwnerTen": {
+    "report": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-10/high-preset-verification.json",
+      "bytes": 175132,
+      "sha256": "8a67d824c4b1552191f07c69727fdc81d1dfade351d52d98c224f4b78c3ba96d"
+    },
+    "startedAt": "2026-11-12T07:37:35.023Z",
+    "finishedAt": "2026-11-12T08:58:39.455Z",
+    "passed": false,
+    "errorCount": 0,
+    "browserClosed": true,
+    "sourceStableAcrossRun": true,
+    "cleanupFailure": null,
+    "browserCloseFailure": null,
+    "cleanupWindowState": {
+      "fullscreen": false,
+      "activation": {
+        "active": false,
+        "ever": false
+      }
+    },
+    "preservation": {
+      "savedVillageByteIdentical": true,
+      "preferencesByteIdentical": true,
+      "allBlankStoredStringsByteIdentical": true,
+      "gameOrAssetResponsesServed": 0,
+      "blankPageRequests": 1,
+      "blockedRestoreNavigationAttempts": 1,
+      "keysCompared": 5
+    },
+    "before": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-10/before-stored-strings.json",
+      "bytes": 1261663,
+      "sha256": "3eb03ac7fd7ecb8dd08dec8ba300a9f58e7575e0b4dc1b2ee33bbb9c199d24f2"
+    },
+    "after": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-10/after-stored-strings.json",
+      "bytes": 1261663,
+      "sha256": "3eb03ac7fd7ecb8dd08dec8ba300a9f58e7575e0b4dc1b2ee33bbb9c199d24f2"
+    },
+    "allFiveOriginalRawStringsByteIdentical": true,
+    "allStoredStringsJsonStringifySha256": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+    "profileLocks": [
+      {
+        "name": "SingletonLock",
+        "absent": true
+      },
+      {
+        "name": "SingletonSocket",
+        "absent": true
+      }
+    ],
+    "wrongBankCriteriaUnchanged": {
+      "knots": 54,
+      "packedVectors": 41
+    }
+  },
+  "strictEleven": {
+    "report": {
+      "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-11/warm-verification.json",
+      "bytes": 6835,
+      "sha256": "ee64a3a534ed843a4f238d08598a37b4c460e6bf03c167097f2f71a93fa757c0"
+    },
+    "passed": false,
+    "captureQualified": false,
+    "finishedAt": "2026-11-12T08:57:09.881Z",
+    "sourceStableAcrossRun": true,
+    "failureClass": "AbortError",
+    "candidateAcceptanceFinalizerInvoked": false,
+    "acceptanceFileAbsent": true,
+    "strictCandidatePngAbsent": true,
+    "hostReport": {
+      "path": "/workspace/private-assets/crownfall/high11-host-inspector-handoff-2026-11-12-01/actual-attachment-report.json",
+      "bytes": 2389,
+      "sha256": "b092995e157d5fb2edd4348df292b2e1163647638f4a1952ace329df1f1ffcde"
+    },
+    "hostInspectorListenerClosed": true,
+    "ownerTerminatedByController": false,
+    "tenFilesPolicyOutcomeRewritten": false
+  },
+  "inProgressTwelve": {
+    "script": {
+      "path": "/workspace/private-assets/crownfall/high-in-progress-screen-2026-11-12-12/attempt-02/capture-current-screen.mjs",
+      "bytes": 4821,
+      "sha256": "cc8ece6dffdcbcaee88441f885ce95cd1492ee5d2a05cea457de31b227dcfabc"
+    },
+    "report": {
+      "path": "/workspace/private-assets/crownfall/high-in-progress-screen-2026-11-12-12/attempt-02/verification.json",
+      "bytes": 1891,
+      "sha256": "e7705464dfcedff673f12c8abd72bebeee6d5d63f6ad8966502e5be205b9aac4"
+    },
+    "image": {
+      "path": "/workspace/private-assets/crownfall/high-in-progress-screen-2026-11-12-12/attempt-02/current-high-loading.png",
+      "bytes": 977498,
+      "sha256": "ff57b1a2e9cca80b44a2d92d0d28ed3fc404b7b3f6991ad8c7e3e68fd0ccf3f6"
+    },
+    "configuredQuality": "high",
+    "renderScale": 100,
+    "view": "riverside",
+    "beforeFrame": "96",
+    "afterFrame": "96",
+    "readyDetailCells": 4,
+    "requestedDetailCells": 8,
+    "trees": 56287,
+    "shrubs": 8192,
+    "currentHighStoreSha256": "b8b3a65f491a289fcc74c50b642815a3c93056fd3dbfc64aff8a4ef9ce53f218",
+    "highStoreHashIndependentlyDerivedFromOriginalPlusAuthorizedVideoOnly": true,
+    "beforeAfterHighStoresEqual": true,
+    "passed": false,
+    "inProgress": true,
+    "visualAcceptance": false,
+    "imagePixelsViewedByReviewer": false,
+    "standardCurrentCompositorReadOnly": true,
+    "newBrowserPageOrCDPSessionCreatedByTwelve": false,
+    "onlyItsOwnNodeFrontendClosed": true,
+    "docsImageIfAlreadyCopied": null
+  },
+  "publicationPermittedScope": "Actual existing High100 Riverside screenshot while4/8near detail cells are ready. Delivered as in-progress, never strict same-render-event/clean-GL/full-quality acceptance. Both strict attempts remain failed; safe source/hash/preservation linkage may accompany the image.",
+  "limits": [
+    "No pixel critique, art/AAA score, fullHigh rendering completion, performance/FPS/motion/device/warm-cache or9/10 claim.",
+    "The compositor capture is genuine existing output but lacks the strict next-render-event/atomic clean-fence proof. Equal adjacent main-frame counters are not a replacement.",
+    "Original54/41 fixture criteria were wrong; canonical current source is56/42/f8df8c51. Later strict11 also failed its readiness bound at4/8. Neither failed result is rewritten.",
+    "Raw saved-world/preferences strings, world identifiers and inspector websocket identifiers are intentionally omitted from this review.",
+    "Root may change docs after the captured6bed runtime; no new runtime source acceptance is implied."
+  ]
+}

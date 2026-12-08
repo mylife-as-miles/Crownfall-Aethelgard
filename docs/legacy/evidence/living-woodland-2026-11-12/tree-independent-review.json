@@ -1,0 +1,158 @@
+{
+  "reviewer": "forest_visual_critic",
+  "timestampUtc": "2026-11-11T23:34:02.514545+00:00",
+  "status": "Cleared: both identified P2 findings resolved; no remaining P1/P2 in this reviewed pin.",
+  "base": "57d4b50ed9346358140b83a23b0ac5cf1baa077a",
+  "featureCommit": "7aaa58e0c3771150233d39088007e3b50dd85992",
+  "correctionCommit": "e0df4f00385fc1fc47ddfbccb4d86720d438ce0f",
+  "headVerified": "e0df4f00385fc1fc47ddfbccb4d86720d438ce0f",
+  "worktreeClean": true,
+  "plan": {
+    "v2Sha256": "02084c25b2111d9fb99f4e73338c583bf48ce7710b29b3c87e482314347904ab",
+    "roleAddendumSha256": "9dcdbb2eb4a4fbade3df0cb9b0c364b0a48174a84d94496aa6fce2216820ce2e"
+  },
+  "resolvedFindings": [
+    {
+      "priority": "P2",
+      "problem": "Optional per-owner buffers lacked a byte lease inside the shared complete-tree pool.",
+      "resolution": "A 32 KiB ownerBuffers pool lease is acquired before optional source/derived wrapper allocation. CellHLOD requires the lease and exposes whenRetired after its own deferred views/cards/instances cleanup. The tree owner waits for that promise, disposes hidden source wrappers, then releases the reservation and triangle role credit. Scoped release adds the existing conservative shared GPU barrier. Transient pool refusal remains retryable.",
+      "evidence": "Real resource-pool exhaustion regression holds all 32 KiB through an unresolved final cleanup fence, then releases it. Owner regression preserves primary L0/two PP3, records zero permanent density failures on pool pressure and admits the optional role after memory becomes available."
+    },
+    {
+      "priority": "P2",
+      "problem": "Current-version empty/truncated densityWalking packets could qualify IDs without testing the actual reduced wood.",
+      "resolution": "Producer, deterministic layout qualifier and presentation consumer bind exact canonical normalization/part frames, producer/profile/source, 79 triangles and exact 5,688 payload bytes (SHA 0835bf8c3eba8f7bf70fbe8c2ef86befa64d04ad6b470c850bfe02bc6cd2f08d). Invalid proof omits only optional qualification; primary cohort remains unchanged.",
+      "evidence": "Negative regressions for empty, truncated, mutated, stale, wrong-producer and wrong-normalization packets; independent actual-source/terrain replay retains exactly 101 primary IDs and qualifies all 101 optional IDs with zero rejection/uncertainty."
+    }
+  ],
+  "checkedContracts": [
+    "Desktop-only optional profile uses direct original whole-cluster index selection, bypassing meshoptimizer for leaves, preserving all six original vertex channels. Exact input/packed fingerprints protect the selection and independently verified L1 wood.",
+    "Separate geometry and compile lease identities include profile/version/source selection; original full/canopy capture parts, PBR/materials, static GI/cache identity and source transforms remain canonical.",
+    "Optional CellHLOD starts ready 0; physical required/allowed mask 14 prevents L0 preparation/compile/draw/fallback. Pending/partial/failing optional preparation remains on the existing source-matched atlas.",
+    "Current nearest full/L0-capable role and two original PP3 roles take priority. Full and optional failures are separated; a prior optional failure does not block that ID from later receiving full detail.",
+    "One canonical family+actor lease key prevents duplicate roles. Mode-specific role maxima include pending/live/retiring owners; PP3-only eight-slot mode drains before mixed admission. Weighted 112,766 credit alone does not authorize other role mixes.",
+    "Submitted all-active-level envelope 205,231 (including 512 full/top global-card triangles) fits 225,532. Rapid retarget tests actually retain four active full-role weights; no two-level assumption is used.",
+    "The same 16 MiB complete derived / 96 MiB total Desktop regional budgets remain. New reservation uses that same pool; original source/driver memory remains separate and unmeasured. Native keeps its previous 8 MiB complete / 32 MiB regional budgets and does not activate the new role.",
+    "Exact reduced wood used at L1 is reused at L2 for the optional role; its 79-triangle exterior walking proof is source-normalized and tested against preserved authoritative terrain at immutable actor rows. Foliage is an original triangle subset.",
+    "Promotion/demotion is serialized through original atlas coverage and complete preparation plus retirement; old resources and role credit remain charged through explicit owned cleanup.",
+    "Both adapters match after required Three import normalization; authored default, instanced actor, branch and resource-pool regression paths pass. No UI/game clock/simulation/save/geography or canonical source asset changes."
+  ],
+  "independentValidation": {
+    "desktopTypecheck": {
+      "command": "nice -n 19 node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "/workspace/Crownfall-forest01-extra-density-l1/main game",
+      "exitCode": 0
+    },
+    "nativeTypecheck": {
+      "command": "nice -n 19 node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "/workspace/Crownfall-forest01-extra-density-l1/main-game-vr",
+      "exitCode": 0
+    },
+    "focusedAndDefaults": {
+      "fileList": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/focused-files.txt",
+      "testFiles": 16,
+      "tests": 79,
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 12289.705974,
+      "exitCode": 0
+    },
+    "independentManifestReconstruction": {
+      "report": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/manifest-7aaa-independent.json",
+      "sha256": "060edbde40e1afaf90e1ad2bf190ffc96443d68b82faa7899004b29e650a67b2",
+      "method": "Separate Python GLB accessor reader/first-reference compactor, not the JS producer. All three selected index and six-channel packed fingerprints match. Manifest is byte-identical between 7aaa and e0df."
+    },
+    "actualSourceTerrainReplay": {
+      "report": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/runtime-source-audit-independent.json",
+      "sha256": "61173ef8db66661862955817d566e22cfa87a824beaa44592ba61038e84cbf81",
+      "producerClone": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/runtime-source-audit-independent.mts",
+      "cloneSha256": "897ac3abd40efffd1fe6fb7936d644548957b0bc43d958b6a0df1fcf77b2545c",
+      "exitCode": 0,
+      "primaryIds": 101,
+      "optionalQualifiedIds": 101,
+      "samePrimaryAndOptionalIdOrder": true,
+      "includes869": true,
+      "placementSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+      "placementBuffersUnchanged": true,
+      "proof": {
+        "version": "forest01-whole-leaf-clusters-v1",
+        "walkingGuardVersion": "terrain-walk-volume-v1",
+        "triangles": 79,
+        "sha256": "0835bf8c3eba8f7bf70fbe8c2ef86befa64d04ad6b470c850bfe02bc6cd2f08d",
+        "rejected": 0,
+        "uncertain": 0
+      },
+      "completeTriangles": 34589,
+      "allSixChannelsExact": true,
+      "leafMeshoptimizerCalls": 0,
+      "sourcePixelsDecoded": 0,
+      "scope": "Re-executed inspected source/terrain audit against frozen current helper. Only its output path changed to a private reviewer file; original author report/source assets are untouched. Numeric proof only."
+    }
+  },
+  "adapterParity": [
+    "realistic-regional-trees.ts",
+    "realistic-regional-woodland.ts",
+    "vegetation-cell-hlod.ts",
+    "vegetation-prototype.ts",
+    "forest01-density-source.ts",
+    "regional-forest.ts"
+  ],
+  "files": {
+    "docs/legacy/environment/WORLD_RENDERING_INTEGRATION.md": "7e987f6673596369ecd57031f8c1e09a20271b7d1f3edb0292fb5a398858bfae",
+    "main game/src/legacy/aethelgard/forest01-density-cell.test.ts": "ef4ac96c7e0126477174300a3dd300a04c4acb20f687668964dad59c05f0c8d2",
+    "main game/src/legacy/aethelgard/forest01-density-resource.test.ts": "82cfbad2ae9760e5959e70f5ac0f622452719d438f9deb2fe4811675b60c6003",
+    "main game/src/legacy/aethelgard/forest01-density-source.ts": "ed143a3015b183fe649ca15d549b7b7355c3d034cd7ab01732fc639d5dd302f1",
+    "main game/src/legacy/aethelgard/realistic-regional-trees.ts": "a1d282add25af79b7781b284135da8e8e87707135e95a8843802c575d3442567",
+    "main game/src/legacy/aethelgard/realistic-regional-woodland.test.ts": "32978c4846cfcb1a92b9630d539cd622f3435bd84f9322419a7363ce67df0a61",
+    "main game/src/legacy/aethelgard/realistic-regional-woodland.ts": "4d16a130bf1b3a5914e89bcaa16811ea7506c2d87a8c86b639a277fe04e84a4f",
+    "main game/src/legacy/aethelgard/regional-forest.ts": "ee01690bf3fdf2a07e5fdaa4fbc2af28e3bf25c7beee629b7f28f36f8f8e559c",
+    "main game/src/legacy/aethelgard/regional-world-worker.test.ts": "7c83884ff7fe06416b6eee0224a72a0a377dd53342c89a5b2a73c3845a7419ec",
+    "main game/src/legacy/aethelgard/vegetation-cell-hlod.ts": "be3656439c4336bc9a1a043ecf8d38d9bc243d40df7fdff0db74cfb7827be6e6",
+    "main game/src/legacy/aethelgard/vegetation-prototype.ts": "8633fd60ab8caeb8cc48575784ac60566291f202633a0aa22e31383426a6d397",
+    "main-game-vr/src/legacy/aethelgard/forest01-density-source.ts": "408308d9084c1fa6202908f641f7d25ec8775588a13968c0e444b02f6d9ba76f",
+    "main-game-vr/src/legacy/aethelgard/realistic-regional-trees.ts": "cd7867f42a7f09e0ac84628aaaa5fd6f1b7105bb9bdb59c8d282acf3e24f7437",
+    "main-game-vr/src/legacy/aethelgard/realistic-regional-woodland.ts": "6d1295526ef275bf65e8412df38a1a51f69cb11d636661ecf94b4cac31ea1f39",
+    "main-game-vr/src/legacy/aethelgard/regional-forest.ts": "5cb01342c40013347664122db1e7a0070fab5d20ebe3f58a86ec119376ba1e64",
+    "main-game-vr/src/legacy/aethelgard/vegetation-cell-hlod.ts": "4077df245526599c3a0ddf01f6fcf57ad8007a34bebd79a1e0a4ac68347223da",
+    "main-game-vr/src/legacy/aethelgard/vegetation-prototype.ts": "19eadab846576744d9d39f59d6e26290e2a5a86ae0050117402695aa872956b5",
+    "shared/legacy/aethelgard/environment/forest01-density-budget.test.ts": "c561a118777842216a682c41697ee084846c267d0ef7e14520bafcb4d8b26e15",
+    "shared/legacy/aethelgard/environment/forest01-density-data.ts": "add5aa126c192ba621370abaebaf4572ba1574bf1f0422e8acc72478f6e085f2",
+    "shared/legacy/aethelgard/environment/forest01-density-lod.test.ts": "8b87e8babcefd80d8b2077457ac6f1ea0c82f4988cb94cbd361930168dc7e925",
+    "shared/legacy/aethelgard/environment/forest01-density-lod.ts": "f9095c1c3e6c8d241bc9a4145e5cfa6b01bfdd01dc724fc028667db2bfd3d0a9",
+    "shared/legacy/aethelgard/environment/forest01-density-walking-data.ts": "f1fbddbcf8864928feabb916bd8d29bb0715949d05a9b1b77721b652211a1f9c",
+    "shared/legacy/aethelgard/environment/realistic-tree-budget.ts": "21cb98c35db746f8fefbdb419f535bb526ba3871314091ea545ee13d7bfe4543",
+    "shared/legacy/aethelgard/environment/realistic-tree-cohort.ts": "f017604beb611c7b8127d6e2d202ae89fd11e272233e66d5f5622e8cf54ffdfb",
+    "shared/legacy/aethelgard/environment/vegetation-packed-geometry.ts": "d87029f7fee0f5ed531649a5079b2fe63a7b95a256f146713c0b657b97fd7702",
+    "shared/legacy/aethelgard/environment/vegetation-resource-pool.ts": "7efe7b3c23c0e77ebcb3f0b270be660961aba79bb7a4fa94eff1914f2995cf7c"
+  },
+  "logs": {
+    "desktop-types.log": {
+      "path": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/desktop-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-types.log": {
+      "path": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/native-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-default-tests.log": {
+      "path": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/focused-default-tests.log",
+      "bytes": 13838,
+      "sha256": "0163fdfff4aebf01679f130e220c7d15e56afadf29d7fc4c2bdfcb651353cb84"
+    },
+    "runtime-source-audit-independent.log": {
+      "path": "/workspace/scratch/forest01-extra-l1-code-review-2026-11-11/runtime-source-audit-independent.log",
+      "bytes": 3672,
+      "sha256": "986a3b0678356df09fdf4b67e002a695ceb1b5deb872a0b0a7f1987c2c333e3b"
+    }
+  },
+  "limits": [
+    "No browser, image/pixel read, scene capture or score change. The prior Riverside visual baseline remains 4.975/10 until a new actual frame is judged.",
+    "No production builds/sync, measured GPU duration/memory, physical Quest or full-game acceptance performed by this review; root owns combined checks after integration.",
+    "Role IDs in diagnostics describe selected visible groups; actual main-pass submissions/pixel evidence are still required for the claimed scene improvement.",
+    "This pin retains the existing conservative global retirement barrier. The separately authored new retirement helper/adapters were not mixed into this review; root must validate combined behavior when integrating them.",
+    "No independent source edits, push/merge/upload, profile/save changes or new assets. Private review/audit records only."
+  ]
+}

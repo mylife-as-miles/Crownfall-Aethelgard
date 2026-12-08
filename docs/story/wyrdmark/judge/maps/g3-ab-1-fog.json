@@ -1,0 +1,9 @@
+{
+ "id": "g3-ab-1-fog",
+ "camera": "ext_hero",
+ "X": "after",
+ "Y": "before",
+ "before": "/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/wm-graveyard/shots/ab1/ext_hero_base0.jpg",
+ "after": "/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/wm-graveyard/shots/ab1/ext_hero_fog0.jpg",
+ "made": "2026-11-17T02:31:16.732Z"
+}

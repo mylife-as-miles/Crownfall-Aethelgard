@@ -1,0 +1,363 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "tree": "1cc79ed9a0a4751fcdd0f1aa66f1d8fdad807594",
+  "runtimeEquivalentTo": "fb437bcefb521541462b1fda1c9d113e6426a432",
+  "onlyDelta": "shared/legacy/aethelgard/characters/village-patrol-v4.test.ts",
+  "productionSourceFiles": [
+    {
+      "file": "main game/src/legacy/aethelgard/village-view.ts",
+      "bytes": 152547,
+      "sha256": "2c0d8a875386161d98287f61eb4ae33f1f44ac3c062067933345dbae600f33a3"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/architecture-suffix-visibility.ts",
+      "bytes": 9144,
+      "sha256": "b6bcca661257a792c7a79b5c07b19e6e86c404277c39d8659fd9a63c0794d86d"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/static-pbr-hooks.ts",
+      "bytes": 3113,
+      "sha256": "033b3359a44ce24c92167fe1416d0ee5d487b9b290fbf62f4fc2eebd01cb2503"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/neutral-fill.ts",
+      "bytes": 2629,
+      "sha256": "6957dc32a781f76bc70bdc3a0b83a175764c9b1ba52454b485eac33cf1c9c130"
+    },
+    {
+      "file": "shared/legacy/draw-diagnostics.ts",
+      "bytes": 17840,
+      "sha256": "18f51d7420e58859b90959a429bedd2526bcb38fa0f25d11cef3baee15069764"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/bank-material-diagnostics.ts",
+      "bytes": 7413,
+      "sha256": "0dc4a717f5868234e4181ad164e7ee48838593394960401a4964c501221645ae"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/architecture-suffix-render-scope.ts",
+      "bytes": 7722,
+      "sha256": "040a5f6ef629e427ee0510d1a8b5b4f21cbc1c2fe01a1214374baf020667dd65"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/river-valley.ts",
+      "bytes": 10519,
+      "sha256": "3ab55e0896c3690ef74e736fb10664bd23a363938af5824efa5f7befd976f690"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-groundcover.ts",
+      "bytes": 13561,
+      "sha256": "249c5ba15b0a68e4a4a7f8081e0d19ab10b9210aaca3b6759d5069604ec7480a"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-forest-floor.ts",
+      "bytes": 6620,
+      "sha256": "34f5e5c583811482c6ae409ff40d33bf85c21f83bc39ade9c63f5baf9d373f38"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/bank-edge-surface.ts",
+      "bytes": 6413,
+      "sha256": "a77c8b97d36de70c17579efdf1def232f87ee5edef15a436e5a4a2878c678491"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/natural-riparian-coverage.ts",
+      "bytes": 3039,
+      "sha256": "eb5227dbedf9e73bd39802d39f597154639057543aea47882d7f8e41282af851"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-forest-floor.ts",
+      "bytes": 4133,
+      "sha256": "de5f78393ab158fc1965d80d1951ea05008a8edde3fccee7906130f1d8f47853"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/woodland-ground.ts",
+      "bytes": 98901,
+      "sha256": "1c88bd24f28995d882c8524bc2babe28dcdb56cecdba359e158edc549b0e8e0c"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-idb.ts",
+      "bytes": 11169,
+      "sha256": "a60c864044d5cca7ae2982982f986dac83e6023492cc67257f3dd081cfb7b9b8"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-diagnostics.ts",
+      "bytes": 9025,
+      "sha256": "22b2cdb633e7cbea6ca2c5771eb77e8cf0a4c8471f50e699e6d35b79096f46da"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 30515,
+      "sha256": "19ca10cfaa660fa35878692820391c4937faf54d351ae3c824e8f86a949ab6f2"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/voxel-gi.ts",
+      "bytes": 16789,
+      "sha256": "e718fea84a40e2294b30a41a177f0ef324d9edfa342c97dc6aa4580747eeffcd"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/owned-vegetation-resources.ts",
+      "bytes": 978,
+      "sha256": "822ab43152f791262b8486e0992cd1225b03e4d6f576706e0ea8f71bf0444674"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/vegetation-cell-hlod.ts",
+      "bytes": 36576,
+      "sha256": "80546062ed70674fbdb484b119ac4ecb2303152ee130f1f2cb9b89611d29bfb4"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/world-resource-retirement.ts",
+      "bytes": 2119,
+      "sha256": "f0e1e95ad540899b26a5a836305dcb17f2079a75572af038fbfc3dcf516cef31"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-owner-retirement.ts",
+      "bytes": 5760,
+      "sha256": "c035d3e820ac8e5e2537cd65b63e4cd0d32574fdea2766f9617efaff7b87633e"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-geometry-readers.ts",
+      "bytes": 1109,
+      "sha256": "7e306655f90bc86c8fdf91c8a4d19739d3f8d5017efeedb51eb18568f8c8cd30"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-cache.ts",
+      "bytes": 9040,
+      "sha256": "f3e2180d916f9b303d348ce1f66266485401fedc855ed7a0002211433f627c76"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-forest.ts",
+      "bytes": 30638,
+      "sha256": "0b46de0f3a3a2e6e8ff04099bc351b6239a55879686a80d80c48b322c8946602"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-plants.ts",
+      "bytes": 5459,
+      "sha256": "77563d56bc1deb5ecd662f380ca6e810cb23e3ce73bb0c796a0d030ff515d5e2"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/natural-riparian-source.ts",
+      "bytes": 9295,
+      "sha256": "b1c654a9411a7b5a5149e4228da472722690c831ec5b7bd602e2f3d0844e19fc"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/forest01-density-source.ts",
+      "bytes": 2356,
+      "sha256": "ed143a3015b183fe649ca15d549b7b7355c3d034cd7ab01732fc639d5dd302f1"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/realistic-regional-trees.ts",
+      "bytes": 23176,
+      "sha256": "b3c8270f15f77eb9b6c41e799e547f284a067f2bcdf0f28452861a97882e72da"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/realistic-regional-woodland.ts",
+      "bytes": 8807,
+      "sha256": "1c79684ecd90d0919eb0e2b874ff0905fb5d2d5e8c3648843c46edd075daccdf"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/generated-foliage-normals.ts",
+      "bytes": 13087,
+      "sha256": "247f8548badb44d4ae8d409494ecf96d0f8a5b6cd7746b9cd2860b72ed1d57ed"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/far-surround.ts",
+      "bytes": 15602,
+      "sha256": "47da1c255be1c6e6904b2f36b3628e74e47803629f651040eeeb734b92976a3b"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/vegetation-hlod.ts",
+      "bytes": 19821,
+      "sha256": "e500d2b7e30460e697a6ec612ed53c4a0b71c227c18b0c86de3b3c31e4703fe5"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-world.worker.ts",
+      "bytes": 1276,
+      "sha256": "9733716306c6401ee8f0f4f8abadce30f61b810eb0dd1aec0b1d46f5ee657dd3"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/river-flow-shader.ts",
+      "bytes": 6134,
+      "sha256": "c62020584fe9e4b82b4b6f83732c2e4d17434138a6c51b1869cc39f4837c584a"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/river-broad-field.ts",
+      "bytes": 2899,
+      "sha256": "789e0f6ea60faa1f8f8e1cb04f024458a0613f76349ed4464b6ef14be10247e7"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-world-layout.ts",
+      "bytes": 19528,
+      "sha256": "1cb8a9a25d313eae34a209188bc4d7341b08f0d8b0722332dc1df71a602bbabc"
+    },
+    {
+      "file": "main game/src/App.tsx",
+      "bytes": 51876,
+      "sha256": "272c5303c65874c82c2f8607f67de3380a92af4a1006d18d4aee2741a9defab6"
+    },
+    {
+      "file": "main game/src/SettingsDetail.tsx",
+      "bytes": 22969,
+      "sha256": "96958c929b1b5f80158d19c649e8a0b93223270491dc7fe8b6a1e0d4f564e9c1"
+    },
+    {
+      "file": "main game/src/SettingsGrid.tsx",
+      "bytes": 3386,
+      "sha256": "33880a664ce08ed8999b4c144d94093fc2d067e3a0764f8058bfd48c5573ea0f"
+    },
+    {
+      "file": "main game/src/settings-types.ts",
+      "bytes": 5339,
+      "sha256": "f37cccb0ec0e298e3af8e2177323ce0b79f9d2a46de9f6a9631633192c0d0bb7"
+    },
+    {
+      "file": "main game/src/legacy/LegacyLayer.tsx",
+      "bytes": 6356,
+      "sha256": "1dc6d02c3635c77727bcf51fd9dbc78371a803c82a1290989474574f5b9df593"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/AethelgardPreview.tsx",
+      "bytes": 49851,
+      "sha256": "847e50ab6cdb96add7d657699d164b0dc20a845012264dac39d120e8f3aea238"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-world-policy.ts",
+      "bytes": 990,
+      "sha256": "e8c988902ff1390786100986a960d3be3a05e77deaf3a1dedd0ef2aaf3f60013"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-vegetation-profiles.ts",
+      "bytes": 557,
+      "sha256": "c461ee74ae92eeb73d4827d9166850bff9b87ee4036663ba9d0143f55be3e6ab"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-assets.ts",
+      "bytes": 2230,
+      "sha256": "831acb90972fbe84e77f0eb0f7f9c3a731d614ebd7324f14996e15668ab18cbf"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/natural-riparian-policy.ts",
+      "bytes": 4997,
+      "sha256": "d919fceb0815614046b9da792942cf15214409949981a59145845f2d8d311bf3"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/generated-foliage-normal.ts",
+      "bytes": 7612,
+      "sha256": "4a7c335e8f863baf0eec71d89ddbb4f85d35515f5f9210461564a269a0257928"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/scanned-shrub-policy.ts",
+      "bytes": 7647,
+      "sha256": "cb2105668f2ebc20dba68ecf227f337e5851dcdd2d547eca3f4f4590aac2a9dc"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/scanned-shrub-assets.ts",
+      "bytes": 3234,
+      "sha256": "0f08946a8d53df1a0a38c06f9bbc307114ce25deb04dbac25104bcda117884c8"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/realistic-tree-budget.ts",
+      "bytes": 3199,
+      "sha256": "21cb98c35db746f8fefbdb419f535bb526ba3871314091ea545ee13d7bfe4543"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/environment-change.ts",
+      "bytes": 473,
+      "sha256": "2732a34f35aaaaa1e5cefa631727e015b0f661bbb2dce355567b56cf4883596b"
+    },
+    {
+      "file": "main game/scripts/actual-world-canvas-readback.mjs",
+      "bytes": 7054,
+      "sha256": "8a2333725e87b09e9d21c7742bd12b96c28542c112077d3af729882f94868b0d"
+    },
+    {
+      "file": "main game/scripts/actual-world-capture-gates.mjs",
+      "bytes": 1688,
+      "sha256": "673f55dc23f38ac81eb634993f6bc1ba64c412a8db228746014295b8cfcb4cac"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-horizon.ts",
+      "bytes": 4902,
+      "sha256": "bf7978c9247c8e729c05275711385da50e1b4b572c8fcdb2934c403bfe902c0d"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/realistic-tree-walking.ts",
+      "bytes": 4711,
+      "sha256": "5dee88f6905b99f9be995a31e21a72327c2b45296a6e75987a7de96553848626"
+    },
+    {
+      "file": "docs/legacy/environment/REGIONAL_WORLD.md",
+      "bytes": 36651,
+      "sha256": "fb9c786bd7b3b0ad4c8750d997b1ade1bb8b6e55d9520ffe4283af6c49e04878"
+    }
+  ],
+  "guardMeasuredSourceFiles": [
+    {
+      "file": "scripts/characters/measure-guard-watch-addon.mts",
+      "bytes": 16221,
+      "sha256": "1a77d45aa37e740d0d32a3fa141ab880d3969a4ce368a62d531b0ac26ccf4262",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "shared/legacy/aethelgard/characters/guard-watch-dwell.ts",
+      "bytes": 8793,
+      "sha256": "137a5f82b691f30d3fe3671645e724394868ac17f8e5159ec3ecd820c68dc373",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "shared/legacy/aethelgard/characters/guard-watch-transition.ts",
+      "bytes": 807,
+      "sha256": "844b770bc8b9e22bf293609e37ff882ab6b2b0720dbdea9d6d5bad9225c936e2",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "shared/legacy/aethelgard/characters/guard-watch-ik.ts",
+      "bytes": 1393,
+      "sha256": "aa3423b1fee8e609d67dd951a1dbc6e60cbeba045c522614e7b1f18eb8ab9ad3",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/characters/crowd-residents.ts",
+      "bytes": 68680,
+      "sha256": "256ca0b38aeeba8737afb7f353868dc6c77524c3c6ebc7c05fdd0d05f0e01435",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts",
+      "bytes": 5481,
+      "sha256": "0d037895c582d8ce47bd4c2ef1cb26c6926c80fb0ef651548d8f9d914db35e8a",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/resident-actors.ts",
+      "bytes": 38754,
+      "sha256": "8273c66d5bf5099b1087d9cee61db4636b23b693efd47ad1e48e3a936c525f67",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/characters/crowd-residents.ts",
+      "bytes": 69659,
+      "sha256": "7ce33b29fb3fc0194e40579b1cd00bfb853356b0fac7bb41a303011f3800b713",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts",
+      "bytes": 5487,
+      "sha256": "9159a9715433b43458f1fef3c57d5e3b1b936adf84bf49237e720acbd3b48a20",
+      "matchesIndependent07": true
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/resident-actors.ts",
+      "bytes": 38760,
+      "sha256": "4f2b511dd8bb8761831bb310e966757d5eb64d4181215c3b4a81844ca19dcd1a",
+      "matchesIndependent07": true
+    }
+  ],
+  "high03": {
+    "status": "capture-active-unaccepted",
+    "manifestSha256": "fb51e89081ecf3531adc9512cb40a8d09adb9e3848aed641514fa8ab6c2e7f6d",
+    "notSuperseded": true,
+    "preparationManifestStatus": "prepared-not-run",
+    "rootLaunchDecisionSha256": "cc3999b1e3b0fd5eebae82277d77a4817b2008558e7f346403ff6ba73a69028f",
+    "scope": "Prepared helper/policy pins unchanged; actual High launch is a separate root action following explicit user request. No High progress/image read during staging."
+  }
+}

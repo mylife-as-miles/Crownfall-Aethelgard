@@ -1,0 +1,19 @@
+{
+  "scope": "Actual published asset geometry; direct rig and actual CrowdPresenter measured at the same clip times. No transforms or source meshes adjusted.",
+  "samples": [
+    {
+      "clipSeconds": 1.12,
+      "rightHandSurfaceGapMetres": 0.08162472347507219,
+      "leftHandSurfaceGapMetres": 0.07414677214782185,
+      "cpuVsPresenterHandPositionDeltaMetres": 0.0,
+      "cpuVsPresenterAxeRootDeltaMetres": 0.0
+    },
+    {
+      "clipSeconds": 4,
+      "rightHandSurfaceGapMetres": 0.08241359019542807,
+      "leftHandSurfaceGapMetres": 0.07217437934708745,
+      "cpuVsPresenterHandPositionDeltaMetres": 0.0,
+      "cpuVsPresenterAxeRootDeltaMetres": 0.0
+    }
+  ]
+}

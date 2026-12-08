@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9d464c1ba4a6c9a5ac51d681dda96f9a71d64630",
+  "status": "checked-code-high-capture-pending",
+  "members": [
+    {
+      "file": "README.md",
+      "bytes": 4446,
+      "sha256": "9c99000b2aa550ee7adcef7a0167ed2c906f253028729940fde67c21e4748e0a"
+    },
+    {
+      "file": "checks/actual-gpu-results.json",
+      "bytes": 11023,
+      "sha256": "80ed24d05480cd0fdc2cbfb056e57d652251a3d6803297596ff24798a44cfaad"
+    },
+    {
+      "file": "checks/bank-test-correction-control.json",
+      "bytes": 3350,
+      "sha256": "ca8f9282dac18154aacec46ffe8c341c13216f470744524f16e27638e8bf1a81"
+    },
+    {
+      "file": "checks/broad-run03-original-failed.json",
+      "bytes": 14337,
+      "sha256": "bc13735db3bbfae12d4990ba9aa3539a6f8a90957cb1e27b5816022c47bb53e7"
+    },
+    {
+      "file": "checks/corrected-bank-modules.log",
+      "bytes": 3690,
+      "sha256": "d8b925846f08ccc952536605c777cc0df17b8c3eb5f9317dcac9f87cd93633df"
+    },
+    {
+      "file": "checks/current-check-summary.json",
+      "bytes": 1678,
+      "sha256": "325fdb0f00666e71e3b616fa22e0fef4b476294268d613e39f80e2443848072b"
+    },
+    {
+      "file": "checks/final-continuation.json",
+      "bytes": 6399,
+      "sha256": "454a8cb45386fac436e1ee8e0f9999fe270e686e57f145a4258133bd1becd532"
+    },
+    {
+      "file": "checks/resident-scene-bridges.log",
+      "bytes": 21033,
+      "sha256": "5fa369f01f669c02747284502150b0cc3fca2e2c4ca16c2ca78c7168538da595"
+    },
+    {
+      "file": "checks/retained-type-failure02.json",
+      "bytes": 999,
+      "sha256": "9e6016c2b0031301a2853ff1add3e419c930921cee7928f71b44c4e92295bc2e"
+    },
+    {
+      "file": "checks/retained-type-failure02.log",
+      "bytes": 634,
+      "sha256": "6f1b1df2bc3e89f83bed12f55057e46379864012ecadb33ab269a000b240bf96"
+    },
+    {
+      "file": "prior-stage05/README.md",
+      "bytes": 2746,
+      "sha256": "c4c85a675d83027dc6f2765afb2f0eccd6cd0183cdf427271045c37d58687ba9"
+    },
+    {
+      "file": "prior-stage05/SHA256SUMS",
+      "bytes": 10479,
+      "sha256": "c3a7e5a77e5a904f3380941adfcbf396c57f70f91b4c148319a05f68f0e3e546"
+    },
+    {
+      "file": "prior-stage05/bank/source-readiness.json",
+      "bytes": 6357,
+      "sha256": "b0554108b012a993981651f34bac08a40c87d7b544aad2725a925ef1a8d41271"
+    },
+    {
+      "file": "prior-stage05/capture/high06-separate-normal-ui-recovery.json",
+      "bytes": 4062,
+      "sha256": "c6f3fb323a49ba9f75633dfca94a09f56d382b93d2efb51e4a94a009a22672d7"
+    },
+    {
+      "file": "prior-stage05/capture/high08-independent-review.json",
+      "bytes": 4234,
+      "sha256": "5acef0118bce25c4252409c106d9e64a29cc641e0e2e1f1eb082032784dcfebf"
+    },
+    {
+      "file": "prior-stage05/checks/first-combined-type-failure.json",
+      "bytes": 999,
+      "sha256": "90a09e7d5fde976e3190f9c5948e8160f7dbd95362d3d89c6e76c963cfa16ef1"
+    },
+    {
+      "file": "prior-stage05/checks/first-combined-type-failure.log",
+      "bytes": 340,
+      "sha256": "5ae889662d36424558d2c9c7749f3924693b51071af9bbb7c96e1d80735eaac9"
+    },
+    {
+      "file": "prior-stage05/colour/author-report.json",
+      "bytes": 3748,
+      "sha256": "e3a7468edf06090bf42d7a8b177b575cbf440def774f0a5ba2460db2f943d25b"
+    },
+    {
+      "file": "prior-stage05/colour/high06-liveness.json",
+      "bytes": 6154,
+      "sha256": "e88ad388104c60ca82acc192aa07123918d0d21318798c1847d196b96488c93e"
+    },
+    {
+      "file": "prior-stage05/colour/independent-review.json",
+      "bytes": 4943,
+      "sha256": "ac5ceeaff30187517d3943e223718c2b958b934882fcdec046d1f8c489898ab7"
+    },
+    {
+      "file": "prior-stage05/life/final-targeted-command.json",
+      "bytes": 1132,
+      "sha256": "22b4fa54f6e4190536b03ff6412fe7b0031d3b49667a909f9a600674ae0374d8"
+    },
+    {
+      "file": "prior-stage05/life/summary.json",
+      "bytes": 20960,
+      "sha256": "b73ccc9920ca200678883bc694f353629d6f3100e967c816dc1c8ee8ba635c67"
+    },
+    {
+      "file": "prior-stage05/manifest.json",
+      "bytes": 19918,
+      "sha256": "1ab240ee7a9a661b18780687949b5b567e035cae0b2989025a16b01dfd133cfe"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/README.md",
+      "bytes": 2466,
+      "sha256": "5df2df9988fd13566dcb9b254a8671caec4006b20fc683c205b2a75b11174d36"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/SHA256SUMS",
+      "bytes": 8319,
+      "sha256": "760c1e0941136037b9a188968237ccbd55140bb8035ed1add0cee13a2f5f68c3"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/captures/high05-failed-sanitized-summary.json",
+      "bytes": 1945,
+      "sha256": "af08901064e0e7d3eb03769a94feaa491fa13274097dfe95bfd53af6dce19328"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/captures/high06-failed-sanitized-summary.json",
+      "bytes": 1946,
+      "sha256": "bb9b5d0cc3f6441a44e887a1d12429c14f9168ea15d305ea3878736247e73793"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/manifest.json",
+      "bytes": 16687,
+      "sha256": "51503ddc3745d8bb931bc9b0621691b92cd2edc202fc14b121a4454648f786cb"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/README.md",
+      "bytes": 3566,
+      "sha256": "53c75d7ee245ea9f8ddfe0e6cee6fae9d7a2d0b747b551d2651e7bf2f30223d5"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/SHA256SUMS",
+      "bytes": 6339,
+      "sha256": "5813b576d422cf2df90534dbab799e5174d5bb9d9caea65af8f990e89592573e"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/capture-status-timeline.json",
+      "bytes": 1269,
+      "sha256": "457a0d906a83f57a15b1b0e1563cb5a422dce4718ef5df756fadb01bc928dd24"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/captures/high03-failed-sanitized-summary.json",
+      "bytes": 1567,
+      "sha256": "900bb4bc6c7719ddfb42891e2dce228a40d32b7adf833517ce505000b83ffb25"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/captures/high03-normal-ui-recovery-sanitized-summary.json",
+      "bytes": 2145,
+      "sha256": "67fb7206adff6f5ca4f97585b5eecf136a255b6fcbf71c896cb34c2d4431a201"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/captures/high04-failed-sanitized-summary.json",
+      "bytes": 1598,
+      "sha256": "24bce831a4cf8fd4930a6a2b3afd5fa964c775c5e3bb401d9e64faffac990eaf"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/captures/high04-unique-shader-errors.json",
+      "bytes": 8658,
+      "sha256": "593e9eb20f6627b356f3858e43f95e9764b90ea85816449d0100c54e72be1e04"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/captures/ui-action-timings.json",
+      "bytes": 10506,
+      "sha256": "aff8e705376e201acb03908e5aed9622f0da61d5a52805d9a822e4af47d22a82"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/manifest.json",
+      "bytes": 12833,
+      "sha256": "cbd99e68b4d796d2014aab99b73ae941257e281c6dc810ed0dcf3e14c23ae89e"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/README.md",
+      "bytes": 5677,
+      "sha256": "c647b8fa7c512742443c265b359d70d6cb279e82b78605eea93372d99539e009"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/SHA256SUMS",
+      "bytes": 4813,
+      "sha256": "705f6720e7134dc0ee38e655d27784a0fb9d91d898b22b58ec65eaee7491f3ff"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/delivery/current-2ef-small-files-check.json",
+      "bytes": 1871,
+      "sha256": "2d956f83a68113624b1366e5b29a26bdfd0457f2231b27fbb6f4afa0cf67d733"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/delivery/native-built-HTTP-assets.json",
+      "bytes": 1340,
+      "sha256": "1414ab4f590b3b8a052debd767cfc82f08fb42cfd3c0ff93fe5c5ae8c087a271"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/dense-07-before.json",
+      "bytes": 1837,
+      "sha256": "f095e2cd63b7f689a07acad607333ae1e01c094042f1f56c7c4a84d17574db59"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/dense-07-verification.json",
+      "bytes": 3562,
+      "sha256": "96d7efe4f4cf6026da9221127e959453f6c4c20978def2329d8980adbd04e3ba"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/dense-07.log",
+      "bytes": 1051,
+      "sha256": "9f1e40eb170885ae551b05755a225149d9bb6acd302990224eed598cdb19bb86"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/final-0f646-ingestion-07-review.json",
+      "bytes": 4354,
+      "sha256": "d5d8dc6e05b3815ddfdb9966b751adc8f19f0a1c0a270804013d9a2ef8d3fea5"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/independent-proof-07-ingestion.json",
+      "bytes": 1670,
+      "sha256": "8bfe61ef8d38b73e6ec9b191eda1cd25a7b3c067fac09a76091cde7c8ecdb1de"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/post-independent-07-ingestion-tests.log",
+      "bytes": 1641,
+      "sha256": "92250d0580fee44faf637cf37d2f512bc1625848809eae83b442551f138c8556"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/published-compact-SOURCES.md",
+      "bytes": 633,
+      "sha256": "c88215729985edf288e1e709b526bd68cb78e38fb94500237acd457bf992c584"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/published-compact-measurement-07.json",
+      "bytes": 9354,
+      "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/published-compact-provenance.json",
+      "bytes": 3934,
+      "sha256": "2fb2654feadd5ed0f8d9c3cedf0139e465bdc70e3151499cb8d8e69ac90fa331"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/guard/source-review-b771.json",
+      "bytes": 6958,
+      "sha256": "cde21afbef6ec92c9e6ec87f697004d11f6bf4ca7dcdefb7f59be7581f165d34"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/history/2495d5c-verification.json",
+      "bytes": 20666,
+      "sha256": "3beb13545167fb6bbf11bd514047431dbb3cbdbc9fb8badeda83e951ea60d94e"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/history/accepted-visual-baseline-5.1125.json",
+      "bytes": 4997,
+      "sha256": "e6ff8552145bc5691e8f65753794e4ba4fb9446eed1bfe72bca068873567054e"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/history/failed-low2ef-v2-retained-summary.json",
+      "bytes": 1401,
+      "sha256": "07bf27862728165e93ebe9feef51bc1acad270412648656810aaa5496ecbfd78"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/history/failed-low52-retained-summary.json",
+      "bytes": 1514,
+      "sha256": "0343dca0fa1dbf9879eeb2bf4b39c2fe9d6d7f8256ca2d4ff569d7b7b451095b"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/history/high03-root-launch-decision.json",
+      "bytes": 955,
+      "sha256": "cc3999b1e3b0fd5eebae82277d77a4817b2008558e7f346403ff6ba73a69028f"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/limits/disabled-route420-compatibility.json",
+      "bytes": 2740,
+      "sha256": "c2a894dea9a2103a000597d7862f50a19a2880bbfb1a0673a7d5b3d549794ddb"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/limits/resident-work-coverage-summary.json",
+      "bytes": 4054,
+      "sha256": "474e692b9a1dac141983626d46ca8e7f336d0b5cd10cba66ab9d87ae58f6fb0d"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/manifest.json",
+      "bytes": 27678,
+      "sha256": "47774b09a961318e9affe0e0b7763e3cd2fd34aa1a8fd0b77608fc0a1d46755e"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/a316-cache-watchdog-independent-review.json",
+      "bytes": 4086,
+      "sha256": "408107819605b5293aa15555f2ac5db33f161b070f9816f17717a302ce00fe7b"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/a316-final-native-IDB-probe.json",
+      "bytes": 14518,
+      "sha256": "79edbc52312d24305d9027c8171b64c8e3e91d0f60dcb5e4591e95ea5ddeb543"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/bank-source-independent-review.json",
+      "bytes": 8715,
+      "sha256": "845967e6d96e72058cc4e256131dec178ce74c776b8268c6efc8a2c289a6ee05"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/c25-preparation-progress-independent-review.json",
+      "bytes": 5053,
+      "sha256": "4bea108a868ef8d18f87bd6cac4dd89b62c86f5f0c0ff3608a6a7ee867532266"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/cache-phase-final-review.json",
+      "bytes": 4769,
+      "sha256": "6a574d8dd738eb15fb3c12b8ee9f659acda0d430de1263068cba657620aba826"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/cache-phase-functional-review.json",
+      "bytes": 4048,
+      "sha256": "1c3c29563be0004fab26022c9fd788902f026fbc92684708810c3782d378de98"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/reviews/cache-phase-hotread-negative-control.json",
+      "bytes": 2325,
+      "sha256": "94b21f671efe2feefb6b56d56706bd3cddb392bff62a26066c914eafbc089363"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/source/current-2ef-runtime-fingerprints.json",
+      "bytes": 13951,
+      "sha256": "0cd1e5db3b790af6a4667a01c224f480674231346ff17b5668224af72ebd707d"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/source/environment-input-identities.json",
+      "bytes": 3038,
+      "sha256": "68c01cdaa5b9751fb3af41d7fadeeab74b26f0663bcbea41f93eefec388fba1f"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/source/published-character-asset-identities.json",
+      "bytes": 78995,
+      "sha256": "a1960cbabf77fba364fe9b49404344fa2ba7835b90b64a4b5511ed8756fb8352"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/2efc0db-test-only-delta.patch",
+      "bytes": 3862,
+      "sha256": "80c83193b22c84513a1700789c2eb0ca2e50df3dda39cd0befdae50167a1f0e8"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/check-summary.json",
+      "bytes": 4407,
+      "sha256": "46f3b9095e91c3dcbae73e7f16b6026a7bbca450c7975b1cb1354771516fc553"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/final-2efc0db-continuation-verification.json",
+      "bytes": 22991,
+      "sha256": "80e71c14ac3f58b2e60e69dfbeeee923c234b9eb2549b64ebf50a394c9a7fef1"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/final-canvas-readback.log",
+      "bytes": 1499,
+      "sha256": "99da397805994d44971e6c00ffdf02fa477c09c8ba3b2f0d6f5610781095d2c7"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/final-draw-attribution.log",
+      "bytes": 1697,
+      "sha256": "b937dfa9dc74fe98aa22d9acb4c065f570c7e19308618fd1a08002d10307b8e0"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/final-guard-addon-assets.log",
+      "bytes": 1436,
+      "sha256": "1cb2f798581f705461a743ede3665aa3258771e81e1297e979d4afb5d0138efa"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-actual-browser-loader-intake.log",
+      "bytes": 166,
+      "sha256": "da8116b66f4c79a47f6732332563252fd79e52e4126cd19533f87a4f05912365"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-bank-full-pbr-gpu.log",
+      "bytes": 1316,
+      "sha256": "ee6ba5944994cdea6c5327f2d496d445e47a1c01f905896292f2b35717224172"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-fb437bc-verification.json",
+      "bytes": 21597,
+      "sha256": "1e0966ffa85fd34d20e3b07681c18d9059ca2302ab4dacf6062d4be9ac18b020"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-riparian-asset-integrity.log",
+      "bytes": 410,
+      "sha256": "f73046ccd07929d36878803ba81c88d22284cb23a2327af4006637a6760171ba"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-sync.log",
+      "bytes": 1690,
+      "sha256": "971e282b0bfe4c255364bcd2eec30e6b6485fedf16223dacbe531555e01cd9d3"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-typechecks.log",
+      "bytes": 87,
+      "sha256": "3553d873ea60cec392c38fbf82a09aa802d7551254f8deaf786b84135ab66511"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/full05-water-gpu-compile-and-scalars.log",
+      "bytes": 3659,
+      "sha256": "1b5b1c1ed180a7ce29080324a22827433df05336f8b860775b5dab8fcf2b7dd1"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/prior-stage03/prior-stage02/verification/retained-full05-patrol-assertion-failure.log",
+      "bytes": 2046,
+      "sha256": "e7e21d0c0d01a9705d8e453c8ff172f01c6c1b86f2a78f1dc6eb5329693299ad"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/rendering/shader-fix-author.json",
+      "bytes": 11937,
+      "sha256": "fc65958531e2c06ab5e105f1b043a10e086a9dfd17d5a3e4682fd9c79b58e549"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/rendering/shader-fix-independent-review.json",
+      "bytes": 7984,
+      "sha256": "9d61f37bdb8d56744cb61efc02ee65389a46da637e05464ae64e16986815922b"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/rendering/shadow-cohort-author.json",
+      "bytes": 4660,
+      "sha256": "d03671de37d33620042e22c38f5d60a55ce7b6ee6c2ea8b4ca2dbed303cc9d7b"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/reviews/high06-helper-independent.json",
+      "bytes": 4251,
+      "sha256": "c54e6078c5a3274405914cde634affb462795b5ed6845735d214e64e86c73e9d"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/reviews/stepper-native-hook-proof-summary.json",
+      "bytes": 3794,
+      "sha256": "7dd2fb8f1c212ab3d17a4d6b535e8e8f28a687df3024ad56dba0ce0d2f3aa7bf"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/verification/shader-fix-central-checks.json",
+      "bytes": 13606,
+      "sha256": "3988c308ae6094383b5305e640a9031dc5767366ea668015fa1583bf9972b169"
+    },
+    {
+      "file": "prior-stage05/prior-stage04/verification/shadow-cohort-central-checks.json",
+      "bytes": 13861,
+      "sha256": "882f662751ae23430242ba5231ea484e4c8e76d4f27f9356f12cc9683592b3b8"
+    }
+  ],
+  "provenance": [
+    {
+      "member": "checks/retained-type-failure02.json",
+      "source": {
+        "path": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-02/verification.json",
+        "bytes": 999,
+        "sha256": "9e6016c2b0031301a2853ff1add3e419c930921cee7928f71b44c4e92295bc2e"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    },
+    {
+      "member": "checks/retained-type-failure02.log",
+      "source": {
+        "path": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-02/typechecks.log",
+        "bytes": 634,
+        "sha256": "6f1b1df2bc3e89f83bed12f55057e46379864012ecadb33ab269a000b240bf96"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    },
+    {
+      "member": "checks/broad-run03-original-failed.json",
+      "source": {
+        "path": "/workspace/scratch/high-colour-bank-life-integration-checks-2026-11-12-03/verification.json",
+        "bytes": 14337,
+        "sha256": "bc13735db3bbfae12d4990ba9aa3539a6f8a90957cb1e27b5816022c47bb53e7"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    },
+    {
+      "member": "checks/final-continuation.json",
+      "source": {
+        "path": "/workspace/scratch/high-colour-bank-life-continuation-2026-11-12-01/verification.json",
+        "bytes": 6399,
+        "sha256": "454a8cb45386fac436e1ee8e0f9999fe270e686e57f145a4258133bd1becd532"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    },
+    {
+      "member": "checks/corrected-bank-modules.log",
+      "source": {
+        "path": "/workspace/scratch/high-colour-bank-life-continuation-2026-11-12-01/corrected-bank-modules.log",
+        "bytes": 3690,
+        "sha256": "d8b925846f08ccc952536605c777cc0df17b8c3eb5f9317dcac9f87cd93633df"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    },
+    {
+      "member": "checks/resident-scene-bridges.log",
+      "source": {
+        "path": "/workspace/scratch/high-colour-bank-life-continuation-2026-11-12-01/resident-scene-bridges.log",
+        "bytes": 21033,
+        "sha256": "5fa369f01f669c02747284502150b0cc3fca2e2c4ca16c2ca78c7168538da595"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    },
+    {
+      "member": "checks/bank-test-correction-control.json",
+      "source": {
+        "path": "/workspace/private-assets/crownfall/bank-authored-knot-test-corrections-2026-11-12-01/test-corrections.json",
+        "bytes": 3350,
+        "sha256": "ca8f9282dac18154aacec46ffe8c341c13216f470744524f16e27638e8bf1a81"
+      },
+      "method": "Exact metadata/compiler or test-log copy; no saved strings"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+PASS: glTF URL loads, replaces fallback, and renders 144619 pixels
+PASS: invalid glTF keeps the illustrated fallback visible
+PASS: actual compressed GLB loads with Idle selected under reduced motion
+PASS: actual Idle animates and OS reduced motion freezes its rendered pose
+PASS: motion/quality/render-scale/frame-limit changes retain the GLB; 50% scale halves its canvas; Low releases particles
+PASS: explicit illustration preview needs no character WebGL context

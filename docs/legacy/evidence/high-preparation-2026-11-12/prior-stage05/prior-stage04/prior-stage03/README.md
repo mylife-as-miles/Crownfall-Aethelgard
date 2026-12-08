@@ -1,0 +1,17 @@
+# High capture failures and recovery — metadata stage03
+
+This private stage preserves **all46 files of stage02 unchanged under `prior-stage02/`**, including its original README, manifest and checksum history. Those records describe their earlier timestamps; the capture timeline here is the current status. Root remains checked/frozen at **2efc0db5d42369f5d5abef02b766645485cb5531**. No source, configuration, asset, profile, saved world, helper or browser was changed by this staging operation.
+
+**High03 failed and its own cleanup did not preserve preferences.** Cancellation closed Chrome before its normal-UI restoration could run. The failed record retains Target Closed and No Live UI; it must never be labelled preserved. It also already contained49 `cfDirectionalWorld` redefinition messages,21 exact message identities, so the run was not only an input-wait issue. No PNG/readback was accepted.
+
+A **separate normal-UI recovery passed** at03:51:08 and closed its browser. It used visible menu quality steps, checked native range focus and a real Home key; all original stored strings and canonical bytes matched the preserved before-state. The original stored-string SHA is retained, not the raw strings. Recovery does not rewrite High03's failed cleanup status.
+
+**High04 reached the normal Riverside UI, then failed on actual shader errors.** It recorded53 `cfDirectionalWorld` redefinition messages,22 exact identities. `captures/high04-unique-shader-errors.json` keeps counts, full-message digests and bounded diagnostic lines instead of full shader/program dumps. Recorded final diagnostics show Riverside/frame6; no clean completed actual-canvas readback or PNG was accepted. Its normal UI restored Low50 and all canonical/preferences/blank-string checks passed before Chrome closed at03:58:10.
+
+`captures/ui-action-timings.json` preserves recorded completion times without inventing timestamps. High03 Intro→Views was163.590s; High04 Intro→Views was0.141s and Views→Riverside24.096s. These gaps include intervening scene work and different preparation/cache state. They are not an isolated RAF-cause result, controlled latency comparison, FPS or hardware benchmark. The semantic native-button path allowed ordinary UI navigation; all High source/readiness/frame/preservation gates stayed in force.
+
+The sun/moon shader lexical-scope fix remains isolated and under its author's reserved GPU check; it is not integrated or certified here. **No High05 preparation or retargeting has been performed.** Existing High03/04 source/tool pins are unchanged. No other browser, model parse, shader fixture, test or build ran for this metadata stage.
+
+There is still **no accepted new High/bank image** and the accepted visual baseline stays **5.1125 (~5.1/10)**. Prior limits remain: no rendered compact-guard proof, no Native avatar/XR/hardware proof (4192 paired app is Desktop),45 residents/15 workplaces unmapped, indoors/beds/contact held, and route420 disabled with zero current routine benefit. See the unchanged prior-stage evidence for verification, source/asset identities and independent reviews.
+
+Raw canonical saves, preferences/observer strings, original binaries, images, large logs and credentials are excluded. Original failed reports stay private and are referenced by exact size/SHA; the new summaries are explicitly sanitized. All current files are covered by `SHA256SUMS`; the inherited folder also retains its exact original checksum file. Root owns subsequent shader integration, browser coordination and actual image acceptance.

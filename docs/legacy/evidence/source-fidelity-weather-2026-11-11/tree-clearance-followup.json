@@ -1,0 +1,1733 @@
+{
+  "scope": "Subsequent read-only preserved-verifier-graph audit of source46 cohort. This identifies a guard regression; it is not a navigation certificate or proof about another live preparation.",
+  "sourceRuntimeCommit": "46dbfb734b904f2fba61f50720d39ecb50dc1636",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+  "placementSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+  "cohortIdsIdentical": true,
+  "method": "Transform the complete source and evaluate every nonfoliage part by actual actor matrix * normalization * component frame. For source triangles capable of extending outside the oldRootRadius*actorScale, clip exact triangle polygons to actual terrain triangle XZ footprint and the terrain-plane slab[ground,ground+3.5]. Recheck witnesses using the exact canonical highest support sampler, including village-priority rule. Record nonfoliage failures separately from non-solid foliage overhangs. No image decode or geometry edits.",
+  "limitation": "Reports verified witnesses, not a new navigation certificate. Discarded vertices on occluded/overlapping terrain are counted; no absence-of-violation proof is claimed from discarded candidates. Actual123 is the preserved verifier input graph, not a representation of a different live combined scene.",
+  "summary": {
+    "actors": 123,
+    "nonfoliageViolatingActors": 96,
+    "nonfoliageViolatingActorIds": [
+      8,
+      18,
+      118,
+      130,
+      132,
+      190,
+      282,
+      333,
+      334,
+      349,
+      368,
+      541,
+      561,
+      568,
+      576,
+      676,
+      756,
+      801,
+      805,
+      931,
+      967,
+      1020,
+      1061,
+      1134,
+      1189,
+      1292,
+      1339,
+      1357,
+      1418,
+      1466,
+      1537,
+      1615,
+      1701,
+      1707,
+      1777,
+      1952,
+      1961,
+      1962,
+      2028,
+      2161,
+      2245,
+      2273,
+      2458,
+      2500,
+      2503,
+      2569,
+      3236,
+      3296,
+      3545,
+      3752,
+      3768,
+      4019,
+      4178,
+      4233,
+      4432,
+      4785,
+      5465,
+      5552,
+      6175,
+      6748,
+      6959,
+      7254,
+      7696,
+      8089,
+      8111,
+      8995,
+      9127,
+      11781,
+      12091,
+      12417,
+      12525,
+      12798,
+      13386,
+      13663,
+      14500,
+      19483,
+      20128,
+      21903,
+      23857,
+      25118,
+      25875,
+      25899,
+      25937,
+      27071,
+      27833,
+      30009,
+      30057,
+      33831,
+      37801,
+      38465,
+      43992,
+      48591,
+      49558,
+      52338,
+      52734,
+      55212
+    ],
+    "foliageOverhangActors": null,
+    "maximumVerifiedNonfoliageMargin": 0.43889460901762023,
+    "maximumViolationActor": 1189,
+    "burialRange": [
+      0.0816705072927626,
+      0.5595571650484041
+    ],
+    "scaleRange": [
+      0.8507577180862427,
+      1.1493756771087646
+    ],
+    "sourceTriangleTests": 17980,
+    "pairTests": 27673,
+    "namedSamplerDisagreements": 0
+  },
+  "example": {
+    "actorId": 8,
+    "placement": {
+      "x": 7.1624298095703125,
+      "y": 1.1336759328842163,
+      "z": 94.71660614013672,
+      "yaw": 2.61574649810791,
+      "scale": 0.9694017171859741,
+      "variant": 2
+    },
+    "reservedRadius": 1.9558335805226934,
+    "burial": 0.08217577441396662,
+    "nonfoliageWitness": {
+      "sourcePart": 0,
+      "material": "MI_BlackAlder_Forest_05_Tileable_SM_BlackAlder_Forest_05_PP3",
+      "sourceTriangle": 220,
+      "point": [
+        7.467518674871667,
+        4.553606585093588,
+        97.02781400681775
+      ],
+      "ground": 1.2189674883336268,
+      "heightAboveActualGround": 3.334639096759961,
+      "radius": 2.331257390066388,
+      "reservedRadius": 1.9558335805226934,
+      "margin": 0.3754238095436946,
+      "support": {
+        "height": 1.2189674883336268,
+        "slope": 0.0014272577998181374,
+        "kind": "village",
+        "surface": 15,
+        "triangle": 1389,
+        "label": {
+          "mesh": "LandscapeComponent_59",
+          "positions": 4096,
+          "triangles": 7938
+        }
+      },
+      "clippingSurface": {
+        "kind": "village",
+        "surface": 15,
+        "triangle": 1389,
+        "planeHeight": 1.2189674883336268,
+        "label": {
+          "mesh": "LandscapeComponent_59",
+          "positions": 4096,
+          "triangles": 7938
+        }
+      }
+    }
+  },
+  "privateFullReportSha256": "d11d19c893def3551086787e2b276f3346a0e80843aca53d5160ac683549daf6",
+  "independentRawAccessorVerification": {
+    "method": "Independent raw originalGLB POSITION/index decoding, direct actor*normalization*part transform,3D triangle barycentric membership and highest original saved terrain support; no Three loader or scene generation.",
+    "sourceAuditSha256": "d11d19c893def3551086787e2b276f3346a0e80843aca53d5160ac683549daf6",
+    "producerSha256": "963a277bbe83237256897f4cffe73bf4687211c1bcf3eaa38059405305ecb002",
+    "summary": {
+      "verifiedWitnesses": 96,
+      "maximumSourceTriangleError": 2.864289338439558e-14,
+      "maximumGroundError": 0.0,
+      "minimumConfirmedRadialOverflow": 0.32947610661325344,
+      "maximumConfirmedRadialOverflow": 0.4388946090176207,
+      "originalSourceMesh": 130,
+      "originalSourcePart": 0,
+      "fullTextureOrImageDecode": false
+    },
+    "witnesses": [
+      {
+        "actorId": 8,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "village",
+          15,
+          1389
+        ],
+        "heightAboveGround": 3.334639096759961,
+        "radialOverflow": 0.37542380954369503
+      },
+      {
+        "actorId": 190,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "village",
+          14,
+          6592
+        ],
+        "heightAboveGround": 3.295595986050966,
+        "radialOverflow": 0.37079311238302215
+      },
+      {
+        "actorId": 282,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "village",
+          13,
+          6999
+        ],
+        "heightAboveGround": 3.493286555816955,
+        "radialOverflow": 0.39218529527346213
+      },
+      {
+        "actorId": 368,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          5461
+        ],
+        "heightAboveGround": 2.995952648128398,
+        "radialOverflow": 0.3376057492044018
+      },
+      {
+        "actorId": 1339,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          5950
+        ],
+        "heightAboveGround": 3.266240705095634,
+        "radialOverflow": 0.3957705030428831
+      },
+      {
+        "actorId": 334,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          5979
+        ],
+        "heightAboveGround": 3.283367110362654,
+        "radialOverflow": 0.4069879772682863
+      },
+      {
+        "actorId": 2161,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          5941
+        ],
+        "heightAboveGround": 3.286447827358417,
+        "radialOverflow": 0.38127275160661944
+      },
+      {
+        "actorId": 12091,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          5922
+        ],
+        "heightAboveGround": 3.15400790619951,
+        "radialOverflow": 0.3676114240000019
+      },
+      {
+        "actorId": 756,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          11882
+        ],
+        "heightAboveGround": 3.16684212710906,
+        "radialOverflow": 0.3768056227985581
+      },
+      {
+        "actorId": 2569,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          11878
+        ],
+        "heightAboveGround": 3.3200632836160255,
+        "radialOverflow": 0.3933782870318083
+      },
+      {
+        "actorId": 25899,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          887
+        ],
+        "heightAboveGround": 3.4244360295380454,
+        "radialOverflow": 0.38374111946573497
+      },
+      {
+        "actorId": 1962,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          6344
+        ],
+        "heightAboveGround": 2.9805445456546744,
+        "radialOverflow": 0.3343125453385387
+      },
+      {
+        "actorId": 561,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          11883
+        ],
+        "heightAboveGround": 3.1806126173921356,
+        "radialOverflow": 0.3720646566539214
+      },
+      {
+        "actorId": 132,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          11837
+        ],
+        "heightAboveGround": 2.914484996787876,
+        "radialOverflow": 0.34066715044580875
+      },
+      {
+        "actorId": 1466,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8699
+        ],
+        "heightAboveGround": 3.11088629925594,
+        "radialOverflow": 0.3473408361822463
+      },
+      {
+        "actorId": 30057,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          5045
+        ],
+        "heightAboveGround": 3.1555436454791925,
+        "radialOverflow": 0.38464095315491065
+      },
+      {
+        "actorId": 27833,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          11052
+        ],
+        "heightAboveGround": 2.894143100374226,
+        "radialOverflow": 0.33501871003555084
+      },
+      {
+        "actorId": 18,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8050
+        ],
+        "heightAboveGround": 2.822065858058077,
+        "radialOverflow": 0.332190819583732
+      },
+      {
+        "actorId": 349,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8176
+        ],
+        "heightAboveGround": 2.467596796612228,
+        "radialOverflow": 0.34210512540007376
+      },
+      {
+        "actorId": 333,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8032
+        ],
+        "heightAboveGround": 3.2713448025468375,
+        "radialOverflow": 0.36295545061209733
+      },
+      {
+        "actorId": 1537,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          809
+        ],
+        "heightAboveGround": 3.3970559034337793,
+        "radialOverflow": 0.3782456290843148
+      },
+      {
+        "actorId": 541,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          917
+        ],
+        "heightAboveGround": 2.802616818080118,
+        "radialOverflow": 0.34826825442989784
+      },
+      {
+        "actorId": 118,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8014
+        ],
+        "heightAboveGround": 3.40111400890075,
+        "radialOverflow": 0.42808806392193643
+      },
+      {
+        "actorId": 3768,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8158
+        ],
+        "heightAboveGround": 2.489646901975083,
+        "radialOverflow": 0.3472355301104679
+      },
+      {
+        "actorId": 805,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8069
+        ],
+        "heightAboveGround": 3.3542277803361746,
+        "radialOverflow": 0.36985597606079
+      },
+      {
+        "actorId": 6748,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          8891
+        ],
+        "heightAboveGround": 3.4392328517465742,
+        "radialOverflow": 0.38381865631253653
+      },
+      {
+        "actorId": 27071,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          9802
+        ],
+        "heightAboveGround": 3.476554542557232,
+        "radialOverflow": 0.40767175115215304
+      },
+      {
+        "actorId": 37801,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          0,
+          10008
+        ],
+        "heightAboveGround": 2.98417057366391,
+        "radialOverflow": 0.3688467274702205
+      },
+      {
+        "actorId": 130,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          2.3432620385170143e-14,
+          -9.73814360000185e-16
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          989
+        ],
+        "heightAboveGround": 3.307231293557482,
+        "radialOverflow": 0.3976988829718975
+      },
+      {
+        "actorId": 931,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          652
+        ],
+        "heightAboveGround": 2.9584494262970207,
+        "radialOverflow": 0.37356410246944427
+      },
+      {
+        "actorId": 19483,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          172
+        ],
+        "heightAboveGround": 3.2162449961521933,
+        "radialOverflow": 0.4304740474386297
+      },
+      {
+        "actorId": 30009,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          941
+        ],
+        "heightAboveGround": 3.103757730563734,
+        "radialOverflow": 0.34637895454898526
+      },
+      {
+        "actorId": 12417,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          665
+        ],
+        "heightAboveGround": 3.2256277423978865,
+        "radialOverflow": 0.3578449898837406
+      },
+      {
+        "actorId": 43992,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          339
+        ],
+        "heightAboveGround": 3.0593229860695477,
+        "radialOverflow": 0.3497640761653551
+      },
+      {
+        "actorId": 49558,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          368
+        ],
+        "heightAboveGround": 2.778268511013527,
+        "radialOverflow": 0.3332379709734905
+      },
+      {
+        "actorId": 52734,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          284
+        ],
+        "heightAboveGround": 3.1743484301477825,
+        "radialOverflow": 0.4104066620210882
+      },
+      {
+        "actorId": 8111,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          -1.414489836210375e-13,
+          1.690236085891393e-14
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          144
+        ],
+        "heightAboveGround": 3.1629663438682014,
+        "radialOverflow": 0.404244433240458
+      },
+      {
+        "actorId": 2503,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          772
+        ],
+        "heightAboveGround": 2.9084995677460377,
+        "radialOverflow": 0.335990194326828
+      },
+      {
+        "actorId": 21903,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          249
+        ],
+        "heightAboveGround": 2.9880704622035346,
+        "radialOverflow": 0.35154345331198833
+      },
+      {
+        "actorId": 1020,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          797
+        ],
+        "heightAboveGround": 3.3362775280709727,
+        "radialOverflow": 0.4057930003450676
+      },
+      {
+        "actorId": 2458,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          1,
+          221
+        ],
+        "heightAboveGround": 3.1605756864887935,
+        "radialOverflow": 0.388192620871211
+      },
+      {
+        "actorId": 23857,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          319
+        ],
+        "heightAboveGround": 3.084575678430369,
+        "radialOverflow": 0.3498157366187964
+      },
+      {
+        "actorId": 12798,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          700
+        ],
+        "heightAboveGround": 3.273763126801706,
+        "radialOverflow": 0.37759687258556407
+      },
+      {
+        "actorId": 3752,
+        "sourceTriangleError": 8.881784197001252e-15,
+        "barycentric": [
+          0.4180505617714528,
+          0.5819494382285342
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1108
+        ],
+        "heightAboveGround": 3.5000000000000018,
+        "radialOverflow": 0.3597649287042768
+      },
+      {
+        "actorId": 8995,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          893
+        ],
+        "heightAboveGround": 3.164787896222407,
+        "radialOverflow": 0.35267024212998876
+      },
+      {
+        "actorId": 7696,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1157
+        ],
+        "heightAboveGround": 2.954065923920819,
+        "radialOverflow": 0.35256685197313686
+      },
+      {
+        "actorId": 2028,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1132
+        ],
+        "heightAboveGround": 2.752991437693801,
+        "radialOverflow": 0.3463016947019324
+      },
+      {
+        "actorId": 1701,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          1,
+          262
+        ],
+        "heightAboveGround": 2.6136899244810268,
+        "radialOverflow": 0.39790741761734605
+      },
+      {
+        "actorId": 20128,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          640
+        ],
+        "heightAboveGround": 3.160651237672207,
+        "radialOverflow": 0.3519990948180767
+      },
+      {
+        "actorId": 4233,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          1.9968980497569392e-16,
+          6.125022203541708e-16
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          917
+        ],
+        "heightAboveGround": 3.138475877814553,
+        "radialOverflow": 0.3770943257884132
+      },
+      {
+        "actorId": 1707,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          297
+        ],
+        "heightAboveGround": 3.12661282312939,
+        "radialOverflow": 0.38500774699105644
+      },
+      {
+        "actorId": 3296,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          312
+        ],
+        "heightAboveGround": 3.0028643951832787,
+        "radialOverflow": 0.3917829069693979
+      },
+      {
+        "actorId": 1952,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          186
+        ],
+        "heightAboveGround": 2.824844542666648,
+        "radialOverflow": 0.37159128716379186
+      },
+      {
+        "actorId": 1292,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          845
+        ],
+        "heightAboveGround": 2.790817930961186,
+        "radialOverflow": 0.35497275638854475
+      },
+      {
+        "actorId": 1061,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          641
+        ],
+        "heightAboveGround": 3.372414412084394,
+        "radialOverflow": 0.41434989196790006
+      },
+      {
+        "actorId": 1134,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          297
+        ],
+        "heightAboveGround": 2.7569347893719574,
+        "radialOverflow": 0.3643573463488763
+      },
+      {
+        "actorId": 52338,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1024
+        ],
+        "heightAboveGround": 3.2619218243147152,
+        "radialOverflow": 0.37190194238385765
+      },
+      {
+        "actorId": 1777,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          150
+        ],
+        "heightAboveGround": 3.3901868002397997,
+        "radialOverflow": 0.41210901015379564
+      },
+      {
+        "actorId": 801,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          953
+        ],
+        "heightAboveGround": 3.079459141763925,
+        "radialOverflow": 0.34460751806186507
+      },
+      {
+        "actorId": 6959,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.8639419643312806,
+          0.1360580356687325
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1168
+        ],
+        "heightAboveGround": 3.4999999999999982,
+        "radialOverflow": 0.3673703962043797
+      },
+      {
+        "actorId": 2273,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          241
+        ],
+        "heightAboveGround": 2.7816009881134978,
+        "radialOverflow": 0.3359477441150802
+      },
+      {
+        "actorId": 9127,
+        "sourceTriangleError": 2.864289338439558e-14,
+        "barycentric": [
+          0.7287538259668535,
+          0.2712461740331348
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          171
+        ],
+        "heightAboveGround": 3.4999999999999982,
+        "radialOverflow": 0.34361264162405636
+      },
+      {
+        "actorId": 6175,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          206
+        ],
+        "heightAboveGround": 3.2945532708328322,
+        "radialOverflow": 0.3820321464223364
+      },
+      {
+        "actorId": 1418,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          276
+        ],
+        "heightAboveGround": 3.3031628982571704,
+        "radialOverflow": 0.3624240035076578
+      },
+      {
+        "actorId": 1357,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          332
+        ],
+        "heightAboveGround": 3.055130015692015,
+        "radialOverflow": 0.38478083802885443
+      },
+      {
+        "actorId": 4019,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          724
+        ],
+        "heightAboveGround": 3.4777191216381738,
+        "radialOverflow": 0.41903289591476245
+      },
+      {
+        "actorId": 4432,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          213
+        ],
+        "heightAboveGround": 2.9969800705430387,
+        "radialOverflow": 0.3324072256387225
+      },
+      {
+        "actorId": 2500,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          192
+        ],
+        "heightAboveGround": 3.2051127195775386,
+        "radialOverflow": 0.3649620598873118
+      },
+      {
+        "actorId": 967,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          856
+        ],
+        "heightAboveGround": 3.0255028731219333,
+        "radialOverflow": 0.37156197135687785
+      },
+      {
+        "actorId": 25937,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          150
+        ],
+        "heightAboveGround": 2.8501077490536044,
+        "radialOverflow": 0.37075183942020895
+      },
+      {
+        "actorId": 7254,
+        "sourceTriangleError": 7.105427357601002e-15,
+        "barycentric": [
+          9.465421865259882e-15,
+          -3.617915317161957e-14
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          325
+        ],
+        "heightAboveGround": 3.139627910288908,
+        "radialOverflow": 0.4172130075546585
+      },
+      {
+        "actorId": 4785,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          235
+        ],
+        "heightAboveGround": 2.6896985242271754,
+        "radialOverflow": 0.3371528776958128
+      },
+      {
+        "actorId": 676,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          262
+        ],
+        "heightAboveGround": 2.7679831042060723,
+        "radialOverflow": 0.37506717236505716
+      },
+      {
+        "actorId": 13663,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          367
+        ],
+        "heightAboveGround": 3.310030694987275,
+        "radialOverflow": 0.3597331586823391
+      },
+      {
+        "actorId": 3236,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          297
+        ],
+        "heightAboveGround": 2.965406690577982,
+        "radialOverflow": 0.3991304638485893
+      },
+      {
+        "actorId": 568,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1012
+        ],
+        "heightAboveGround": 3.36413781870235,
+        "radialOverflow": 0.368342841840928
+      },
+      {
+        "actorId": 576,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          902
+        ],
+        "heightAboveGround": 3.006388924425556,
+        "radialOverflow": 0.35234735275426243
+      },
+      {
+        "actorId": 14500,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          199
+        ],
+        "heightAboveGround": 2.7154774185319948,
+        "radialOverflow": 0.3471621713432316
+      },
+      {
+        "actorId": 13386,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          234
+        ],
+        "heightAboveGround": 2.936337506464538,
+        "radialOverflow": 0.37370301784426996
+      },
+      {
+        "actorId": 4178,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          2.2499175718725717e-14,
+          -1.821281168284134e-15
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          854
+        ],
+        "heightAboveGround": 3.2738017171653553,
+        "radialOverflow": 0.37764543987513144
+      },
+      {
+        "actorId": 1189,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          213
+        ],
+        "heightAboveGround": 3.277394245442432,
+        "radialOverflow": 0.4388946090176207
+      },
+      {
+        "actorId": 5465,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          311
+        ],
+        "heightAboveGround": 3.368572321417897,
+        "radialOverflow": 0.3731405236844598
+      },
+      {
+        "actorId": 5552,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          219
+        ],
+        "heightAboveGround": 3.0677325834394473,
+        "radialOverflow": 0.37827598364029336
+      },
+      {
+        "actorId": 1961,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          253
+        ],
+        "heightAboveGround": 3.0926871937478744,
+        "radialOverflow": 0.36227130739524505
+      },
+      {
+        "actorId": 1615,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          -1.0915311718802535e-14,
+          2.4555597738052907e-15
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          854
+        ],
+        "heightAboveGround": 3.2843295376959922,
+        "radialOverflow": 0.399425560916022
+      },
+      {
+        "actorId": 25875,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          510
+        ],
+        "heightAboveGround": 3.240889568618468,
+        "radialOverflow": 0.371531039718078
+      },
+      {
+        "actorId": 48591,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          505
+        ],
+        "heightAboveGround": 3.305416791122214,
+        "radialOverflow": 0.3702294871409082
+      },
+      {
+        "actorId": 8089,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          2.6707238304244906e-15,
+          1.1548329939096606e-15
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          926
+        ],
+        "heightAboveGround": 3.25470452793504,
+        "radialOverflow": 0.36596089790393727
+      },
+      {
+        "actorId": 25118,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          615
+        ],
+        "heightAboveGround": 3.3112184216604437,
+        "radialOverflow": 0.3698360782453969
+      },
+      {
+        "actorId": 38465,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          142
+        ],
+        "heightAboveGround": 2.8875039169625563,
+        "radialOverflow": 0.32947610661325344
+      },
+      {
+        "actorId": 3545,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          510
+        ],
+        "heightAboveGround": 3.1836991385235285,
+        "radialOverflow": 0.3586166188551172
+      },
+      {
+        "actorId": 33831,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          359
+        ],
+        "heightAboveGround": 3.3182296981946164,
+        "radialOverflow": 0.39572844524744966
+      },
+      {
+        "actorId": 11781,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          614
+        ],
+        "heightAboveGround": 2.8662584599435323,
+        "radialOverflow": 0.3301293874412654
+      },
+      {
+        "actorId": 2245,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          1190
+        ],
+        "heightAboveGround": 3.3499357097827236,
+        "radialOverflow": 0.40832713256159225
+      },
+      {
+        "actorId": 55212,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.0,
+          0.0
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          510
+        ],
+        "heightAboveGround": 2.9191601915850445,
+        "radialOverflow": 0.3397867529058043
+      },
+      {
+        "actorId": 12525,
+        "sourceTriangleError": 0.0,
+        "barycentric": [
+          0.8211425398842096,
+          0.17885746011578327
+        ],
+        "groundError": 0.0,
+        "authoritativeTerrain": [
+          "outer",
+          2,
+          317
+        ],
+        "heightAboveGround": 3.5000000000000018,
+        "radialOverflow": 0.3528036475800582
+      }
+    ]
+  },
+  "independentRawAccessorVerificationSha256": "1e222ca2e65d457b4598dde10577d1226b5857f57c4750473e6f7be4e2f1acbf",
+  "runtimeOrAssetsOrSavedStateModifiedByAudit": false
+}

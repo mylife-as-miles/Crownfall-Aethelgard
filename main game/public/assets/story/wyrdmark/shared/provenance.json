@@ -1,0 +1,298 @@
+{
+ "assets": {
+  "kloofendal_overcast_puresky": {
+   "authors": "Greg Zaal",
+   "changes": "none",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 4335717,
+     "path": "sky/kloofendal_overcast_puresky_2k.hdr",
+     "sha256": "312b1b04b7f10057a4f1418abc59d1166c8933cc93fc72051502edaf8d6b2fcd",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_overcast_puresky_2k.hdr"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+   "source": "Poly Haven",
+   "use": "overcast sky light, background and reflections"
+  },
+  "medieval_blocks_03": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven) Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3839924,
+     "path": "tex/medieval_blocks_03/diff.jpg",
+     "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_diff_2k.jpg"
+    },
+    {
+     "bytes": 5073770,
+     "path": "tex/medieval_blocks_03/nor.jpg",
+     "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2286192,
+     "path": "tex/medieval_blocks_03/arm.jpg",
+     "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_arm_2k.jpg"
+    },
+    {
+     "bytes": 12644,
+     "path": "tex/medieval_blocks_03/disp.jpg",
+     "sha256": "7c0ba13dd4695647e2ac6fd0dbceb457497ce853d879a1d1d860a6301832bf8f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/medieval_blocks_03",
+   "shipped": [
+    {
+     "bytes": 868182,
+     "madeFrom": "tex/medieval_blocks_03/diff.jpg",
+     "path": "tex/medieval_blocks_03/diff.ktx2",
+     "sha256": "943163f24191ea0374afca5847dd4a7c69a31bbb04ae2f33b33b512e5bbd2c21"
+    },
+    {
+     "bytes": 5161039,
+     "madeFrom": "tex/medieval_blocks_03/nor.jpg",
+     "path": "tex/medieval_blocks_03/nor.ktx2",
+     "sha256": "15f615b3aaa46af8e9db030a434df087329ad9d4c9f92f63a8b4be9011ddb71e"
+    },
+    {
+     "bytes": 164100,
+     "madeFrom": "tex/medieval_blocks_03/arm.jpg",
+     "path": "tex/medieval_blocks_03/arm.ktx2",
+     "sha256": "6f17f2fb9910e2b1976c515d50ce415642f0dfa70c3e7c2e961278b137508796"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "ashlar walls and piers"
+  },
+  "plastered_stone_wall": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven) Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2877659,
+     "path": "tex/plastered_stone_wall/diff.jpg",
+     "sha256": "8f20192144ce4725c7cfa7def9cbcd0d069bccc59ee8f2a2d80ed9647f717213",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_diff_2k.jpg"
+    },
+    {
+     "bytes": 3940544,
+     "path": "tex/plastered_stone_wall/nor.jpg",
+     "sha256": "25bed6b5b2d66bb3305ffa9a4308d105828fafa6cc37e806041b8b3d103139f1",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2788901,
+     "path": "tex/plastered_stone_wall/arm.jpg",
+     "sha256": "8c044e5a2738ea187d00d043505b854cd49753ec1a44e3cbe91190da1a5147d5",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_arm_2k.jpg"
+    },
+    {
+     "bytes": 332971,
+     "path": "tex/plastered_stone_wall/disp.jpg",
+     "sha256": "9da658ce251d91c4ef1a2e26e13e2a57e86fe117440e6d97e67431a8e7de7f96",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_stone_wall/plastered_stone_wall_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/plastered_stone_wall",
+   "shipped": [
+    {
+     "bytes": 762956,
+     "madeFrom": "tex/plastered_stone_wall/diff.jpg",
+     "path": "tex/plastered_stone_wall/diff.ktx2",
+     "sha256": "499fe8d9ee102d5efe8ebd8f4445611c1553524d5d4fe1c82b66bfe6227bdd56"
+    },
+    {
+     "bytes": 4899112,
+     "madeFrom": "tex/plastered_stone_wall/nor.jpg",
+     "path": "tex/plastered_stone_wall/nor.ktx2",
+     "sha256": "28168c9d46a6f3c1c720a9c7026ebc8d10ef1678c4582e9f041389a816229394"
+    },
+    {
+     "bytes": 199102,
+     "madeFrom": "tex/plastered_stone_wall/arm.jpg",
+     "path": "tex/plastered_stone_wall/arm.ktx2",
+     "sha256": "cc0d6de797de9d2d72fc191766198567f786292aebba44136320fffb0e8659a3"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "weathered monolithic stone: tombs, slabs, mouldings"
+  },
+  "rusty_metal_02": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven) Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 564932,
+     "path": "tex/rusty_metal_02/diff.jpg",
+     "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg"
+    },
+    {
+     "bytes": 403156,
+     "path": "tex/rusty_metal_02/nor.jpg",
+     "sha256": "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg"
+    },
+    {
+     "bytes": 153031,
+     "path": "tex/rusty_metal_02/arm.jpg",
+     "sha256": "2982943ffe3273a65bf788b77fc0c7a4fd8227824386d065d13a8c8c0e07db10",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_arm_1k.jpg"
+    },
+    {
+     "bytes": 197854,
+     "path": "tex/rusty_metal_02/disp.jpg",
+     "sha256": "1e3ea9b808de5c194d2858777936e5e54163468ad4c8510787a3daac12956ed9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rusty_metal_02",
+   "shipped": [
+    {
+     "bytes": 237027,
+     "madeFrom": "tex/rusty_metal_02/diff.jpg",
+     "path": "tex/rusty_metal_02/diff.ktx2",
+     "sha256": "d745f89b2c0a351d6bbb62db8393d040f84ea4a7fc37cddfebc819681799e211"
+    },
+    {
+     "bytes": 1089361,
+     "madeFrom": "tex/rusty_metal_02/nor.jpg",
+     "path": "tex/rusty_metal_02/nor.ktx2",
+     "sha256": "6f535e40fb9ec01a27cc0aac0c4e59eca0fbea94444cffd7ed87157124fbf473"
+    },
+    {
+     "bytes": 195027,
+     "madeFrom": "tex/rusty_metal_02/arm.jpg",
+     "path": "tex/rusty_metal_02/arm.ktx2",
+     "sha256": "edbfa8f6031a1489c1ea8e5169b774a840b6846532745b21dc8b0c6358454bd9"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "iron: railings, chandeliers, fences"
+  },
+  "stone_block_wall": {
+   "authors": "Amal Kumar",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven) Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2609095,
+     "path": "tex/stone_block_wall/diff.jpg",
+     "sha256": "cfe9eea5f081ef7e9a45c87ee867212b6e049e63c67db9ec7cca239b3ed9a304",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_block_wall/stone_block_wall_diff_2k.jpg"
+    },
+    {
+     "bytes": 4922651,
+     "path": "tex/stone_block_wall/nor.jpg",
+     "sha256": "b5fa3862163d1a4c54da4518059e9869f19ab4d3f0bff3e68bc7ed606e7892d8",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_block_wall/stone_block_wall_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2394757,
+     "path": "tex/stone_block_wall/arm.jpg",
+     "sha256": "ea776036738254041f299c18138e35fe004eacdf615d9d2713d8b93f653159b3",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_block_wall/stone_block_wall_arm_2k.jpg"
+    },
+    {
+     "bytes": 422756,
+     "path": "tex/stone_block_wall/disp.jpg",
+     "sha256": "435ebb27ef9fa9b1cc40ea18b9b4a534f228c6ddc6fca518d9e0ba4ba30f1787",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_block_wall/stone_block_wall_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/stone_block_wall",
+   "shipped": [
+    {
+     "bytes": 682310,
+     "madeFrom": "tex/stone_block_wall/diff.jpg",
+     "path": "tex/stone_block_wall/diff.ktx2",
+     "sha256": "db604bd4bb5e57e941bdb42d8a54ba48ec489f63bcc05eb9942f8f8f89ba3f83"
+    },
+    {
+     "bytes": 5016733,
+     "madeFrom": "tex/stone_block_wall/nor.jpg",
+     "path": "tex/stone_block_wall/nor.ktx2",
+     "sha256": "6c1c5d82396435b13f8bae5685277764bc23678b74708c854477b4967588be1f"
+    },
+    {
+     "bytes": 168575,
+     "madeFrom": "tex/stone_block_wall/arm.jpg",
+     "path": "tex/stone_block_wall/arm.ktx2",
+     "sha256": "adc2feaf8c42b7878c5d685e0bd4f7e10c0bf5c37ea30cd8db92fef96fcdb4cf"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "under-cathedral and retaining wall"
+  },
+  "wood_table_worn": {
+   "authors": "Dimitrios Savva, Rico Cilliers",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven) Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3108339,
+     "path": "tex/wood_table_worn/diff.jpg",
+     "sha256": "165cdba449d56ea8e9675116622b95d7af372b7d7c47b8a98a03fcc630f1d51c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_diff_2k.jpg"
+    },
+    {
+     "bytes": 3142587,
+     "path": "tex/wood_table_worn/nor.jpg",
+     "sha256": "a90aaa321194fb41d6e44776c6ee88134e4be416051357a3c9e323cc447c4cf0",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3298102,
+     "path": "tex/wood_table_worn/arm.jpg",
+     "sha256": "7f6bf892105ec6be35bcdf4fbd8cac9f804c98457ae1cf23f4660f3b35e7c5a2",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_arm_2k.jpg"
+    },
+    {
+     "bytes": 541626,
+     "path": "tex/wood_table_worn/disp.jpg",
+     "sha256": "bb182635bae4ec31957622e51713dd0bb2c9d671bfffc8a9ef99bb38e78a3c97",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/wood_table_worn",
+   "shipped": [
+    {
+     "bytes": 764867,
+     "madeFrom": "tex/wood_table_worn/diff.jpg",
+     "path": "tex/wood_table_worn/diff.ktx2",
+     "sha256": "46963534e157ad4d828de94b5fc8c05bec9475b3b37b3f2deb03629c64d76533"
+    },
+    {
+     "bytes": 4249344,
+     "madeFrom": "tex/wood_table_worn/nor.jpg",
+     "path": "tex/wood_table_worn/nor.ktx2",
+     "sha256": "bc2cf7cf206f6c857320c189314784491aea2c5e34ef8d27889f9e7c5dce39bb"
+    },
+    {
+     "bytes": 186378,
+     "madeFrom": "tex/wood_table_worn/arm.jpg",
+     "path": "tex/wood_table_worn/arm.ktx2",
+     "sha256": "24e615782fa37b64c9d189038be45fac2b32126b5349ae31d40ee671c87added"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "oak pews, doors"
+  }
+ },
+ "note": "Every file here is CC0. See SOURCES.md.",
+ "schema": 1
+}

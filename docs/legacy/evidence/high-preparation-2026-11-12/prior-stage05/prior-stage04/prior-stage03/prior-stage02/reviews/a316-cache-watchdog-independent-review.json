@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "a316d0f79fa86990614d5956a1e69a0c7bc33b80",
+  "baseCommit": "52cd224fb7c7d4b35ae548554fe8ee3a333494ae",
+  "verdict": "clear-source-pure-tests-and-final-production-native-IDB-probe",
+  "findings": [],
+  "checkedAt": "2026-11-12T02:43:23.540475+00:00",
+  "sourceClean": true,
+  "scope": "Independent read-only source audit,58 standard pure tests plus3 additional committing/cancellation adversarial tests; no browser/types/build/source edits.",
+  "verification": {
+    "standardTests": 58,
+    "additionalCommittingRetirementTests": 3,
+    "pass": 61,
+    "fail": 0,
+    "skip": 0,
+    "logs": [
+      {
+        "file": "focused.log",
+        "sha256": "74a0e66d4110f23aa55dade29afa02120a358a32631aa16add02d03410e19c3a"
+      },
+      {
+        "file": "committing-retirement.log",
+        "sha256": "51fb11881fa5d7977ce5274684bbb22ab4ea4b86259d4a3be909fda0c962cc9e"
+      }
+    ]
+  },
+  "reasoning": [
+    "The ordinary transaction watchdog remains3000ms. Only performance.now()-transactionStarted>=4000 permits the two fixed zero-delay tasks. Diagnostic clock never determines policy.",
+    "At most one grace timer is held. Completion, failure or retirement clears it; the second turn expires unfinished work without a retry/read/new transaction.",
+    "InvalidStateError after deadline still awaits the real native terminal event. Independent extra tests close committing operations at turns0/1 and after the post-grace terminal wait, with no terminal callback: each promise rejects, timers and shared aggregate counts reach0, later callbacks cannot settle twice.",
+    "Accepted aborts still reject; unexpected abort failures retain their cause. Native terminal errors during grace clear the scheduled abort and retain native cause.",
+    "Late successful get still performs exactly the two original reads and original metadata LRU touch. Cache keys/schema/digests/limits/accounting/failure latch are not edited. Existing concurrent late-valid-data tests preserve healthy/failed truth.",
+    "Diagnostics add only immutable event-turn metadata0..2, respecting existing8active/8recent cap and no persistent source/key/payload additions."
+  ],
+  "filePins": [
+    {
+      "file": "docs/legacy/environment/WORLD_BAKE_CACHE.md",
+      "bytes": 10511,
+      "sha256": "7ec7ec96947ab844688306563086790e2b2f20aa287daca91c955a36c2faf67e"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-diagnostics.test.ts",
+      "bytes": 9837,
+      "sha256": "70d815f037ac7adba50a4afe0462a84a3a04128298fc784f3c78d52fe70159d5"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-diagnostics.ts",
+      "bytes": 9025,
+      "sha256": "22b2cdb633e7cbea6ca2c5771eb77e8cf0a4c8471f50e699e6d35b79096f46da"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-idb.test.ts",
+      "bytes": 31249,
+      "sha256": "397e0417467fc91d2c6f12f5e3478634aef077c2d8939c4db7a98a0b9b3a56ee"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/world-bake-idb.ts",
+      "bytes": 11169,
+      "sha256": "a60c864044d5cca7ae2982982f986dac83e6023492cc67257f3dd081cfb7b9b8"
+    }
+  ],
+  "limits": [
+    "This does not establish that the actual scene cache warning or warm restoration is fixed.",
+    "Long subsequent main-thread tasks may still delay timer/event dispatch; this is a bound on task opportunities, not a hard wall-time guarantee.",
+    "No hardware/Quest/visual/performance claim."
+  ],
+  "nativeFinalProbe": {
+    "file": "/workspace/scratch/cache-late-watchdog-turn-final-2026-11-12/native-final-production-probe.json",
+    "sha256": "79edbc52312d24305d9027c8171b64c8e3e91d0f60dcb5e4591e95ea5ddeb543",
+    "bytes": 14518,
+    "sourceAndHashIndependentlyVerified": true,
+    "elapsedMilliseconds": 5384,
+    "scope": "Actual native browser IndexedDB on ephemeral blank task context; not Quest SDK or actual scene/warm-cache validation.",
+    "results": 3,
+    "graceEventTurns": 2,
+    "allRequestsAndLRUCompleted": true,
+    "timerAndRealmAndTaskDatabaseCountsAfterCleanup": 0
+  }
+}

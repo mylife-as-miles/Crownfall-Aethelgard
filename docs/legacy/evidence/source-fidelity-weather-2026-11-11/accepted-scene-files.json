@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "46dbfb734b904f2fba61f50720d39ecb50dc1636",
+  "files": [
+    {
+      "file": "riverside.png",
+      "bytes": 325546,
+      "sha256": "71763affff3ca95841360fdb16a5a7bf82a2b0f35e06fc32213379a7eb0bbfba"
+    },
+    {
+      "file": "riverside-verification.json",
+      "bytes": 431528,
+      "sha256": "367b27e02c43981624d6ec73653316e9b461ee3a234efdc77739f0d59e729ca9"
+    },
+    {
+      "file": "well-wide.png",
+      "bytes": 851790,
+      "sha256": "d68835179f269cd7c51d70ee18a1a163ea1e031b937a971182f98532da53db6a"
+    },
+    {
+      "file": "well-wide-verification.json",
+      "bytes": 796764,
+      "sha256": "dfa4dc513bab3d1d5118097ff849104157b4b43e15f43df3803ca31b680daf05"
+    }
+  ]
+}

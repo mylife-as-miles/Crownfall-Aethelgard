@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "scope": "Desktop metadata legibility assertion; reconstructed from recorded browser tool output because its canonical JSON had already been replaced.",
+  "failure": "Two archive metadata nodes were9px, below the required11px: Nov2 \u00b74plies and Nov2 \u00b796plies.",
+  "observedText": [
+    {
+      "text": "Nov 2 \u00b7 4 plies",
+      "size": 9
+    },
+    {
+      "text": "Nov 2 \u00b7 96 plies",
+      "size": 9
+    }
+  ],
+  "fix": "Added global .showcase-replay-row small minimum11px.",
+  "rawPriorJSONAvailable": false
+}

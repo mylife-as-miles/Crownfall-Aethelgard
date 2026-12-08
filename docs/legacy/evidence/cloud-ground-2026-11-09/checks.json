@@ -1,0 +1,13 @@
+{
+  "sourceRevision": "e58d1d81be0146714caadb6ac4fb780a0198b7a4",
+  "focusedTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "desktopBuildAndTypecheck": "pass",
+  "nativeBuildAndTypecheck": "pass",
+  "sync": "pass",
+  "shaderApi": "gpu-api.json",
+  "physicalQuest": "not tested",
+  "quadroT1000": "not tested"
+}

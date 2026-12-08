@@ -1,0 +1,95 @@
+{
+  "reviewedPins": [
+    "2a14e8533a20494931755bf6ee176c2c08a43ebd",
+    "f76dc2438cf73922cbfab85c3a6de0467629c498"
+  ],
+  "frozenHead": "f76dc2438cf73922cbfab85c3a6de0467629c498",
+  "scope": "Independent source and small pure lifecycle/identity/privacy verification only",
+  "result": "Clear: no remaining source P1/P2 in reviewed scope. The previous repeated-read allocation hold is resolved by f76.",
+  "independentTests": {
+    "pass": 44,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 1016.270096,
+    "originalPolicyPrivacyTestsRetained": 40
+  },
+  "originalProbe": {
+    "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/repeated-read-probe.json",
+    "sha256": "1f51e8232b921a90c7df8ec50284556693791c78f56f2f0075cf539316df5667",
+    "preserved": true
+  },
+  "correctedProbe": {
+    "pin": "f76dc2438cf73922cbfab85c3a6de0467629c498",
+    "active": {
+      "sameClock": 100,
+      "arraysReused": true,
+      "rowsReused": true,
+      "realmReused": true
+    },
+    "settled": {
+      "arraysReused": true,
+      "rowsReused": true,
+      "contextSnapshotsReused": true,
+      "activeEmptyArraysReused": true
+    },
+    "scope": "CPU identity only; no allocation profiler/device benchmark/browser/IDB or source mutations"
+  },
+  "sourceReview": [
+    "Unchanged active rows/arrays and same-realm snapshots are reused; current empty and settled getters require no clock sampling.",
+    "Active time-only refresh is bucketed at1000ms with no new timer; request/watchdog/terminal events still invalidate immediately and retain event-exact recorded timings.",
+    "Settled context/recent snapshots and nested frozen watchdog objects are reused; old immutable snapshots cannot be mutated by later events.",
+    "Event dirtiness discards the old active array reference; bounded8active/8recent detail and11 request-kind callback-pair reuse unchanged.",
+    "All new trace fields remain whitelist-only and free of keys/hashes/payload/metadata/error text/wall time; existing warning behavior unchanged.",
+    "Overlapping operations retain exact opaque-context failure attribution and prior failed-health latch; valid delayed native terminal results remain valid.",
+    "No IndexedDB source, schema, cache identity, storage requests, LRU/retry/fallback policy or3-second watchdog changed in f76."
+  ],
+  "limits": [
+    "No full application typecheck/build/sync performed during parent paused-NPC capture; central combined checks remain necessary.",
+    "CPU identity and source construction evidence do not establish heap byte savings, FPS or physical-device performance.",
+    "Absent request events cannot identify lock/backing-IO/main-thread causation; counters cover same-realm wrappers/connections, not native lock owners or other tabs/workers.",
+    "No browser/GPU/new image, source/app/world/save/profile changes or visual score claim."
+  ],
+  "worktreeClean": true,
+  "evidence": [
+    {
+      "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/hot-read-f76-focused.log",
+      "bytes": 5018,
+      "sha256": "97b541f180f28fb6a01b6ef396cad609216a2ec93c9e51bdbe459e61ef3efe18"
+    },
+    {
+      "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/repeated-read-probe-corrected-f76.mts",
+      "bytes": 1414,
+      "sha256": "dd3be49af4442d88791c442bbcc6cb4fc0069419d4472f4a8909b9316d24caac"
+    },
+    {
+      "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/repeated-read-probe-corrected-f76.json",
+      "bytes": 418,
+      "sha256": "e66d2d2d531a0dc1bfe7af383c32f7bdc1b25337ee78099133fa007824847fdd"
+    },
+    {
+      "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/repeated-read-probe.mts",
+      "bytes": 1400,
+      "sha256": "5e7a8f82f3c87a971affc32e846c1ca78801e9754dd9a3dd102a6031b332cc3f"
+    },
+    {
+      "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/repeated-read-probe.json",
+      "bytes": 424,
+      "sha256": "1f51e8232b921a90c7df8ec50284556693791c78f56f2f0075cf539316df5667"
+    },
+    {
+      "path": "/workspace/Crownfall-world-bake-phase-diagnostics/shared/legacy/aethelgard/environment/world-bake-diagnostics.ts",
+      "bytes": 8635,
+      "sha256": "031e4fa0a87f57e3512504202a4d90f59d940777765c206ff9c079a1b1910d4f"
+    },
+    {
+      "path": "/workspace/Crownfall-world-bake-phase-diagnostics/shared/legacy/aethelgard/environment/world-bake-idb.ts",
+      "bytes": 10158,
+      "sha256": "37b881dfd142f4cb1a0be54b752719b2291fc1200ffc044b0287f512d1e64189"
+    },
+    {
+      "path": "/workspace/Crownfall-world-bake-phase-diagnostics/shared/legacy/aethelgard/environment/world-bake-cache.ts",
+      "bytes": 9040,
+      "sha256": "f3e2180d916f9b303d348ce1f66266485401fedc855ed7a0002211433f627c76"
+    }
+  ]
+}

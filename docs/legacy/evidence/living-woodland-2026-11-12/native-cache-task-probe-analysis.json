@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "d1882cfcf36de5df931f96da27944329a5289912",
+  "probeScriptSha256": "b8ec0abd0fbf8e0505ed53bc2363615a2908c319f1d4c9b90c6d37745c8315fc",
+  "probeResultSha256": "11998687f60769ee9e960eefd66f7f1b029f7d6e884f96fdda65cfcb3e75f0c2",
+  "source": {
+    "ownerCommit": "d1882cfcf36de5df931f96da27944329a5289912",
+    "nativeSha256": "326b6c2380996c568d7a07f410dcb549f4ed3766512cd8cc446b947e17f616f1",
+    "ownerSha256": "fa4c879043c4cf6a4e4dc6837c7d9a17f47d3beba3180bd0b95ff02605a092f3",
+    "nativeJsSha256": "49d7aab4a6759d1307ef06769efc9218a4a60b5608060631708ff2c6aafdebfc",
+    "ownerJsSha256": "1790aeccd7f44271197afc91abaf0721da24064f11017dcc091c571919840dc0"
+  },
+  "acceptedProbe": true,
+  "browserClosed": true,
+  "realWorldOrProfileAccess": false,
+  "scope": "Controlled actual native wrapper in a new incognito context and task-only small databases. No visual, hardware, full-scene warm-restoration or exact16617-cause proof.",
+  "proven": [
+    "Owner available flag could become true after a different in-flight request latched storageFailed; current source fixes only that reporting race.",
+    "The actual three-second native wrapper times out get, usage and put while they wait behind a deliberately held overlapping readwrite lock. All three abort calls returned; original requests were still pending before success handlers.",
+    "A separate deliberately blocked main task yielded the same generic timeout; its last23 detailed events exceeded the128-event cap, so exact busy-case request ordering is not accepted evidence."
+  ],
+  "unproven": [
+    "Which operation caused actual Riverside16617 to fallback.",
+    "Whether lock queueing, software-renderer request-event delay or storage throughput caused that real operation to exceed its deadline.",
+    "Actual-scene warm cache restoration."
+  ],
+  "policyUnchanged": [
+    "Schema1 and content keys",
+    "Three-second open/transaction watchdog",
+    "Failure latch and explicit clear/new-owner retry policy",
+    "Storage/GPU budgets and time/sun-independent source identities"
+  ],
+  "nextEvidence": "Read lastFailure.operation/context/kind in a future ordinary scene. If necessary, add separately reviewed bounded native-event metadata before considering a policy change; do not enlarge the deadline based on the controlled probe.",
+  "tests": {
+    "focusedPass": 28,
+    "focusedSkip": 0,
+    "desktopTypes": "pass",
+    "nativeTypes": "pass",
+    "strictES2020NewTestTypes": "pass",
+    "negativeControlOldSourceFailures": 6
+  },
+  "attempt1": "Preserved as attempt1-probe.mjs/log/result.json; diagnostic Proxy receiver bug, stopped with browser cleanup. Not native defect evidence."
+}

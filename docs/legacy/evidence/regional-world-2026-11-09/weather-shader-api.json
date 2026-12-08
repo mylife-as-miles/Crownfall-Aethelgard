@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "result": {
+    "day": 111367,
+    "night": 2294,
+    "error": 0,
+    "queuedPublished": true,
+    "originalUnchanged": true,
+    "originalRestored": true
+  },
+  "scope": "WebGL2 shader API only; actual world and hardware validation remain separate."
+}

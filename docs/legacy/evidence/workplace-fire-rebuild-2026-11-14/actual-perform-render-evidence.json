@@ -1,0 +1,1477 @@
+{
+  "scope": "Separate normal Resume of genuine CPU-generated deterministic QA replay at actual perform654. No source actor/pose/receipt/resource/outcome mutation. Not a continuation of closed04 after656; it is an independently preserved saved phase of the same deterministic QA world. Original user profiles untouched.",
+  "sourceReplayFile": "/workspace/scratch/crownfall-normal-resume-actual-perform-2026-11-14.json",
+  "heldWorldMinute": 654,
+  "heldWork": {
+    "qualified": true,
+    "stationId": "ealdholt-community-wood-processing-v1",
+    "leaseId": "work-lease:0:ealdholt-master-mason",
+    "certificateSha256": "aa887cde72e0dd89c6e3db7878f8b20a8c4295d4263b2b4b032ea7d0db831ad6",
+    "source": {
+      "profile": "desktop",
+      "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site"
+    },
+    "phase": "perform",
+    "clip": "work_chop_wood",
+    "yawRadians": 0,
+    "elapsedSeconds": 4,
+    "body": {
+      "radius": 1.2995946346693779,
+      "height": 2.5067386833713874,
+      "margin": 0.005,
+      "lift": 0.02
+    },
+    "clipMeasurement": {
+      "radiusMetres": 1.2495946346693778,
+      "heightMetres": 2.4567386833713876,
+      "minimumBodyYMetres": 0,
+      "placedBelowGround": false
+    },
+    "clipMeasurements": {
+      "work_chop_wood": {
+        "radiusMetres": 1.2495946346693778,
+        "heightMetres": 2.4567386833713876,
+        "minimumBodyYMetres": 0,
+        "placedBelowGround": false
+      },
+      "work_chop_wood_enter": {
+        "radiusMetres": 1.2495946346693778,
+        "heightMetres": 1.7960745913040033,
+        "minimumBodyYMetres": 0,
+        "placedBelowGround": false
+      },
+      "work_chop_wood_exit": {
+        "radiusMetres": 1.2495946346693778,
+        "heightMetres": 1.7960861898445863,
+        "minimumBodyYMetres": 0,
+        "placedBelowGround": false
+      }
+    },
+    "files": {
+      "crowd-v1/residents/ealdholt-master-mason.json": "bd3f50556d424e80fa25ba834a17291fee72e769546d5d7b32d36187268ad9c3",
+      "crowd-v1/residents/ealdholt-master-mason.glb": "b2de2868af1228e003ed5794d86d5851663c4b2bc67e56e019ae33c5e0b855b5",
+      "crowd-v1/clips/crowd-clips-adult-male-v1.glb": "ecbb7f4646cb008ea06b02fa46029948e37ff826dd00bdcb6cac021a70d124e5",
+      "crowd-v1/residents/ealdholt-woodcutter.json": "44555fd2ab8f56bbf190bea32e80572020a1895f58af71dd043580fdf07672d2",
+      "crowd-v1/props/crowd-props-craft-v1.glb": "9295ac763d90a7622b90d32f7d7f6e590a627481984f5680e5cd4932b6895873",
+      "crowd-v1/props/crowd-props-workplace-v1.glb": "e0fba22ea8442981124d53973427a37849c638d015c2de16288c53fcad394548",
+      "crowd-v1/props/crowd-props-everyday-v1.glb": "7136c2a4f0e88504352021ef81444deccdd21c47431de2ebdcf207cdd63626bc"
+    }
+  },
+  "sourceStand": [
+    -1.7999999999999963,
+    1,
+    28.19999999999996
+  ],
+  "arrival": 650.7464236021377,
+  "capture": {
+    "frame": 13,
+    "selectedView": "overview",
+    "width": 960,
+    "height": 600,
+    "evidence": "actual-application-canvas-after-existing-render-without-ui",
+    "populationDrawn": 9,
+    "populationVisualRevision": 10,
+    "residentFollow": {
+      "version": "selected-resident-submission-v1",
+      "residentId": "ealdholt-master-mason",
+      "body": "qualified",
+      "reason": null,
+      "sourcePosition": [
+        -1.7999999999999963,
+        1,
+        28.19999999999996
+      ],
+      "bodyReady": true,
+      "rendererFrame": 61,
+      "canvasFrame": 13,
+      "availabilityFrame": 61,
+      "submittedResidentId": "ealdholt-master-mason",
+      "submittedFrame": 61,
+      "submissionCamera": "main"
+    },
+    "drawAttribution": {
+      "version": "main-pass-draws-v1",
+      "status": "ready",
+      "reason": "",
+      "scope": "exact main scene/camera and default framebuffer; submission counts only",
+      "frame": 61,
+      "pass": 13,
+      "counts": {
+        "calls": 1018,
+        "triangles": 16995400,
+        "lines": 0,
+        "points": 64
+      },
+      "excluded": {
+        "calls": 0,
+        "triangles": 0,
+        "lines": 0,
+        "points": 0
+      },
+      "renderer": {
+        "calls": 1018,
+        "triangles": 16995400,
+        "lines": 0,
+        "points": 64
+      },
+      "baseline": {
+        "calls": 0,
+        "triangles": 0,
+        "lines": 0,
+        "points": 0
+      },
+      "unattributed": {
+        "calls": 0,
+        "triangles": 0,
+        "lines": 0,
+        "points": 0
+      },
+      "reconciled": true,
+      "categories": [
+        {
+          "category": "authored-terrain",
+          "calls": 94,
+          "triangles": 261954,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "authored-architecture",
+          "calls": 141,
+          "triangles": 3613250,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "authored-vegetation",
+          "calls": 687,
+          "triangles": 7425709,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "authored-props",
+          "calls": 0,
+          "triangles": 0,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "authored-water",
+          "calls": 0,
+          "triangles": 0,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "residents",
+          "calls": 15,
+          "triangles": 31796,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-near-vegetation",
+          "calls": 16,
+          "triangles": 2066630,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-far-vegetation",
+          "calls": 30,
+          "triangles": 1470401,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-grass",
+          "calls": 3,
+          "triangles": 399972,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-rocks",
+          "calls": 6,
+          "triangles": 866218,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-landmarks",
+          "calls": 3,
+          "triangles": 103034,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-terrain",
+          "calls": 3,
+          "triangles": 52255,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "regional-water",
+          "calls": 4,
+          "triangles": 325,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "local-woodland",
+          "calls": 6,
+          "triangles": 653778,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "local-undergrowth",
+          "calls": 1,
+          "triangles": 49152,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "sky-clouds",
+          "calls": 1,
+          "triangles": 736,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "effects",
+          "calls": 5,
+          "triangles": 34,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "category": "unknown",
+          "calls": 3,
+          "triangles": 156,
+          "lines": 0,
+          "points": 64
+        }
+      ],
+      "topObjects": [
+        {
+          "name": "Mesh",
+          "owner": "Ealdholt regional woodland scenery",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "regional-far-vegetation",
+          "calls": 1,
+          "triangles": 726112,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "Regional detail 0,0",
+          "material": "birch bark",
+          "category": "regional-near-vegetation",
+          "calls": 1,
+          "triangles": 610856,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "House Ealdholt Borrowed River Woodland",
+          "material": "MI_BlackAlder_Forest_05_TwoSided_SM_BlackAlder_Forest_05_PP3_NeutralFill",
+          "category": "local-woodland",
+          "calls": 1,
+          "triangles": 473157,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "Regional detail 0,0",
+          "material": "birch bark",
+          "category": "regional-near-vegetation",
+          "calls": 1,
+          "triangles": 371450,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "Regional detail 0,0",
+          "material": "birch bark",
+          "category": "regional-near-vegetation",
+          "calls": 1,
+          "triangles": 354624,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "Ealdholt regional woodland scenery",
+          "material": "Elderbloom_material_36_NeutralFill",
+          "category": "regional-far-vegetation",
+          "calls": 1,
+          "triangles": 294640,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_1",
+          "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_1",
+          "material": "Elderbloom_material_14_NeutralFill",
+          "category": "authored-architecture",
+          "calls": 1,
+          "triangles": 279318,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_1",
+          "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_1",
+          "material": "Elderbloom_material_14_NeutralFill",
+          "category": "authored-architecture",
+          "calls": 1,
+          "triangles": 250670,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "Regional detail 0,0",
+          "material": "hazel bark",
+          "category": "regional-near-vegetation",
+          "calls": 1,
+          "triangles": 216720,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "SM_BlackAlder_Field_02_1",
+          "owner": "SM_BlackAlder_Field_02_1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 216568,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "House Ealdholt Complete Far Woodland",
+          "material": "MI_BlackAlder_Forest_05_TwoSided_SM_BlackAlder_Forest_05_PP3_NeutralFill",
+          "category": "regional-far-vegetation",
+          "calls": 1,
+          "triangles": 215826,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "Regional detail 0,0",
+          "material": "ash bark",
+          "category": "regional-near-vegetation",
+          "calls": 1,
+          "triangles": 215000,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_0",
+          "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_0",
+          "material": "Elderbloom_material_14_NeutralFill",
+          "category": "authored-architecture",
+          "calls": 1,
+          "triangles": 200536,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_0",
+          "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_0",
+          "material": "Elderbloom_material_14_NeutralFill",
+          "category": "authored-architecture",
+          "calls": 1,
+          "triangles": 200536,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "namaqualand_boulder_02:far",
+          "owner": "Namaqualand scanned woodland boulder clusters",
+          "material": "namaqualand_boulder_02 scanned PBR stone",
+          "category": "regional-rocks",
+          "calls": 1,
+          "triangles": 200028,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Clearing-edge grass 2",
+          "owner": "Ealdholt clearing-edge source grass",
+          "material": "Ealdholt regional grass Elderbloom_material_44_NeutralFill",
+          "category": "regional-grass",
+          "calls": 1,
+          "triangles": 194940,
+          "lines": 0,
+          "points": 0
+        },
+        {
+          "name": "Mesh",
+          "owner": "SM_BlackAlder_Field_02_cell_-1_-1",
+          "material": "Elderbloom_material_37_NeutralFill",
+          "category": "authored-vegetation",
+          "calls": 1,
+          "triangles": 181528,
+          "lines": 0,
+          "points": 0
+        }
+      ],
+      "unknownNames": [
+        "Mesh",
+        "prop_kindling_bundle",
+        "Ealdholt garden motes"
+      ],
+      "unknownObjects": 3,
+      "excludedReasons": {
+        "offscreen": 0,
+        "otherScene": 0,
+        "otherCamera": 0,
+        "foreignReceiver": 0
+      },
+      "classificationErrors": 0,
+      "hookRestored": false
+    },
+    "bankMaterial": {
+      "version": "submitted-bank-program-v1",
+      "status": "ready",
+      "reason": "actual-default-framebuffer-main-pass-program",
+      "frame": 61,
+      "drawCalls": 2,
+      "truncated": 0,
+      "materials": [
+        {
+          "material": "e8c83f57-01a5-469e-af26-97fc7e46b7e3",
+          "name": "Ealdholt proposed valley earth_NeutralFill",
+          "drawCalls": 2,
+          "frame": 61,
+          "linked": true,
+          "version": "grounded-bank-earth-grass-rock-v5-local-stage",
+          "versionMatches": true,
+          "bankMarker": true,
+          "stageKnots": 2,
+          "expectedStageKnots": 2,
+          "stageCountMatches": true,
+          "mapEnabled": true,
+          "stageUniformOwned": true,
+          "floorOwned": true,
+          "floorGuard": true,
+          "weather": false,
+          "bankAuthoredMarker": true,
+          "bankLookupVersion": ":authored-bank-knots-v1",
+          "bankLookupVersionMatches": true,
+          "bankSourceKnots": 56,
+          "expectedBankSourceKnots": 56,
+          "bankPackedVectors": 42,
+          "expectedBankPackedVectors": 42,
+          "bankPackedCountMatches": true,
+          "bankUniformOwned": true,
+          "bankUniformSignature": "f8df8c51",
+          "expectedBankUniformSignature": "f8df8c51"
+        }
+      ]
+    },
+    "regionalForest": {
+      "generatedFoliageNormals": {
+        "generator": "bvl-regional-normal-rgb-linear-alpha-v1",
+        "status": "ready",
+        "error": "",
+        "size": 256,
+        "maps": 6,
+        "materials": 7,
+        "textureBytes": 2097144,
+        "retainedBufferBytes": 4194288,
+        "maximumRetainedBufferBytes": 4194304,
+        "sourceDecodedBytes": 6291456,
+        "sourceTextureBytesEstimate": 8388600,
+        "sourcePixels": [
+          {
+            "map": "oak",
+            "png": "e5bc028617c40ed9f59230c2c532e58e34eba22267177889e95738e0e471bb51",
+            "canonical": "4f82183474f6c28103303389ef572931f917c0cb8eb42d27d88fdceb3eefbdeb",
+            "decoded": "3185cd57075069cb26f884a3d9c4d4bc7b41dbd6c4dd952ea41fda6ac0d00c17"
+          },
+          {
+            "map": "birch",
+            "png": "cf8a946858b62aa353ee45e2a23c65a4d56c6a54729e7f5e652e3015d7da2a57",
+            "canonical": "d9fed9451773f097f3ba2deaec6eca4deb7ecd5bca8eab2dfc171204fb3f9288",
+            "decoded": "76cd19b5987202e8fc49b26ffd3f05fc53ffa78edf8b8b6de0f740d60ba38e5b"
+          },
+          {
+            "map": "ash",
+            "png": "27a09e9ffca0b21c849d1898f8d2d48f3a939749f383d3aa8e255d6fdca80fb6",
+            "canonical": "2891adff4cd973c40bc02e70dc514636cb1278b7adfab598c56c67de3776b246",
+            "decoded": "23b85cd3f287b202db060bfabfe79cda2458e1a1093bf6fbffe281aae6b5cf56"
+          },
+          {
+            "map": "pine",
+            "png": "90979c7be101e9d9e8cad83899fd03e10758622dd926c83636cbc81733d91180",
+            "canonical": "7ac605406e194e705ec9e3ecc98f1a2c8e43ec1d325b0cd795e1cc297cddddc2",
+            "decoded": "79834110bf440a0fbb91feba78f0c9b426c37288b50fe995c7b6ef818be1b47a"
+          },
+          {
+            "map": "hazel",
+            "png": "5130e2e0ac83e1615edb53a21918ff12521cc65c8e04adcd87cc5dff3137372a",
+            "canonical": "833fb68e23e0b88b9825b5a003f791c901d1f471733c2a9ad0c07292c9b53cc3",
+            "decoded": "0076760b4ab5e0eb31f0d0dbf2d66211bd771d795f1ccd406fa896405b023ae7"
+          },
+          {
+            "map": "bramble",
+            "png": "ded37a1e216af75de22fde0f97563cfc267900146cf3edc9733203bd6c206719",
+            "canonical": "38357f2e0f0f7eee6ffa27763fd3bf84b66cd8c59129145d8abc484633821797",
+            "decoded": "31e97537b0a029e894ddabd2a7a1421d9b3eacc1a541b704b73724eb02408144"
+          }
+        ]
+      },
+      "scannedShrubs": {
+        "status": "ready",
+        "error": "",
+        "ownershipEpoch": 1,
+        "sourceTextureBytes": 16777212,
+        "sourceGeometryBytes": 178104,
+        "derivativeBudgetBytes": 8388608,
+        "detail": {
+          "sourceTextureBytes": 16777212,
+          "sourceGeometryBytes": 178104,
+          "softFoliage": true,
+          "navigationAuthority": false,
+          "gpuRetirement": {
+            "pending": 0,
+            "completed": 0,
+            "retries": 0,
+            "waitingForQueue": 0,
+            "waitingForGPU": 0,
+            "ownerScoped": 0
+          },
+          "status": "ready",
+          "sourceFamily": "PolyHaven_shrub_02_b",
+          "sourceSha256": "dac726332205f4712a36caa571ce22c1d845148514b8adb13978476f24916958",
+          "cohortVersion": "ealdholt-shrub02-b-bramble-source-v1",
+          "eligible": 256,
+          "examined": 581,
+          "rejectedRoots": 325,
+          "detailed": 0,
+          "preparing": 1,
+          "retiring": 0,
+          "visible": 85,
+          "far": 85,
+          "canopies": 85,
+          "error": "",
+          "levels": [
+            0,
+            0,
+            0,
+            85
+          ],
+          "detailLimit": 4,
+          "maximumSourceTriangles": 20968,
+          "maximumTransitionTriangles": 41936,
+          "memoryBudgetBytes": 8388608,
+          "sourceTrianglesPerShrub": 5242
+        }
+      },
+      "realisticTrees": {
+        "gpuRetirement": {
+          "pending": 0,
+          "completed": 0,
+          "retries": 0,
+          "waitingForQueue": 0,
+          "waitingForGPU": 0,
+          "ownerScoped": 0
+        },
+        "status": "ready",
+        "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "cohortVersion": "ealdholt-complete-alder-near-v1",
+        "eligible": 128,
+        "examined": 234,
+        "rejectedRoots": 10,
+        "rejectedWalking": 96,
+        "heldWalkingUncertain": 0,
+        "walkingGuardVersion": "terrain-walk-volume-v1",
+        "detailed": 0,
+        "preparing": 1,
+        "retiring": 2,
+        "visible": 85,
+        "far": 85,
+        "canopies": 85,
+        "error": "",
+        "ownerLifetime": {
+          "active": 1,
+          "draining": 1,
+          "fencing": 0,
+          "releasing": 0,
+          "retired": 0,
+          "held": 0,
+          "pendingReady": 2,
+          "acquired": 2
+        },
+        "fullActorIds": [],
+        "densityActorIds": [],
+        "densityEligible": 0,
+        "densityFailures": 0,
+        "densityError": "",
+        "densityProofSha256": "",
+        "densityProfileVersion": "",
+        "densityAllowedReadyMask": 0,
+        "densityRequiredReadyMask": 0,
+        "primarySettled": false,
+        "levels": [
+          0,
+          0,
+          0,
+          85
+        ],
+        "detailLimit": 4,
+        "maximumSourceTriangles": 112766,
+        "maximumTransitionTriangles": 225532,
+        "memoryBudgetBytes": 16777216,
+        "sourceTrianglesPerTree": 9883,
+        "pp3": {
+          "gpuRetirement": {
+            "pending": 0,
+            "completed": 0,
+            "retries": 0,
+            "waitingForQueue": 0,
+            "waitingForGPU": 0,
+            "ownerScoped": 0
+          },
+          "status": "ready",
+          "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+          "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "cohortVersion": "ealdholt-complete-alder-near-v1",
+          "eligible": 27,
+          "examined": 129,
+          "rejectedRoots": 6,
+          "rejectedWalking": 96,
+          "heldWalkingUncertain": 0,
+          "walkingGuardVersion": "terrain-walk-volume-v1",
+          "detailed": 0,
+          "preparing": 1,
+          "retiring": 1,
+          "visible": 18,
+          "far": 18,
+          "canopies": 18,
+          "error": "",
+          "ownerLifetime": {
+            "active": 1,
+            "draining": 1,
+            "fencing": 0,
+            "releasing": 0,
+            "retired": 0,
+            "held": 0,
+            "pendingReady": 2,
+            "acquired": 2
+          },
+          "fullActorIds": [],
+          "densityActorIds": [],
+          "densityEligible": 0,
+          "densityFailures": 0,
+          "densityError": "",
+          "densityProofSha256": "",
+          "densityProfileVersion": "",
+          "densityAllowedReadyMask": 0,
+          "densityRequiredReadyMask": 0,
+          "primarySettled": false,
+          "levels": [
+            0,
+            0,
+            0,
+            18
+          ],
+          "detailLimit": 2,
+          "maximumSourceTriangles": 19766,
+          "maximumTransitionTriangles": 39532,
+          "memoryBudgetBytes": 16777216,
+          "sourceTrianglesPerTree": 9883
+        },
+        "forest01": {
+          "gpuRetirement": {
+            "pending": 0,
+            "completed": 0,
+            "retries": 0,
+            "waitingForQueue": 0,
+            "waitingForGPU": 0,
+            "ownerScoped": 0
+          },
+          "status": "ready",
+          "sourceFamily": "SM_BlackAlder_Forest_01",
+          "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "cohortVersion": "ealdholt-complete-alder-near-v1",
+          "eligible": 101,
+          "examined": 105,
+          "rejectedRoots": 4,
+          "rejectedWalking": 0,
+          "heldWalkingUncertain": 0,
+          "walkingGuardVersion": "terrain-walk-volume-v1",
+          "detailed": 0,
+          "preparing": 0,
+          "retiring": 1,
+          "visible": 67,
+          "far": 67,
+          "canopies": 67,
+          "error": "",
+          "ownerLifetime": {
+            "active": 0,
+            "draining": 1,
+            "fencing": 0,
+            "releasing": 0,
+            "retired": 0,
+            "held": 0,
+            "pendingReady": 1,
+            "acquired": 1
+          },
+          "fullActorIds": [],
+          "densityActorIds": [],
+          "densityEligible": 101,
+          "densityFailures": 0,
+          "densityError": "",
+          "densityProofSha256": "0835bf8c3eba8f7bf70fbe8c2ef86befa64d04ad6b470c850bfe02bc6cd2f08d",
+          "densityProfileVersion": "forest01-whole-leaf-clusters-v1",
+          "densityAllowedReadyMask": 14,
+          "densityRequiredReadyMask": 14,
+          "primarySettled": false,
+          "levels": [
+            0,
+            0,
+            0,
+            67
+          ],
+          "detailLimit": 2,
+          "maximumSourceTriangles": 93000,
+          "maximumTransitionTriangles": 186000,
+          "memoryBudgetBytes": 16777216,
+          "sourceTrianglesPerTree": 58411
+        },
+        "budget": {
+          "maximumSourceTriangles": 112766,
+          "maximumTransitionTriangles": 225532,
+          "chargedSourceTriangles": 78177,
+          "leases": 3,
+          "retiring": 2,
+          "forest01": 1,
+          "pp3": 2,
+          "forest01Density": 0
+        },
+        "resourcePool": {
+          "entries": 8,
+          "bytes": 1398112,
+          "reservedBytes": 326792,
+          "hits": 1,
+          "builds": 8,
+          "evictions": 0,
+          "cancelled": 0,
+          "failed": 0,
+          "persistent": {
+            "available": true,
+            "hits": 4,
+            "misses": 0,
+            "writes": 0,
+            "invalid": 0,
+            "evicted": 0,
+            "bytes": 44970437,
+            "entries": 65,
+            "warning": "",
+            "lastFailure": null,
+            "lastFailureTiming": null,
+            "io": {
+              "version": 1,
+              "capacity": 8,
+              "activeSampleMilliseconds": 1000,
+              "started": 8,
+              "completed": 8,
+              "failed": 0,
+              "active": 0,
+              "droppedDetails": 0,
+              "sameRealm": {
+                "owners": 5,
+                "connections": 5,
+                "transactions": 0
+              },
+              "activeOperations": [],
+              "recent": [
+                {
+                  "operation": "get",
+                  "mode": "readwrite",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 45,
+                  "openMilliseconds": 7,
+                  "transactionMilliseconds": 7,
+                  "dispatchMilliseconds": 8,
+                  "firstRequestMilliseconds": 14,
+                  "lastRequestMilliseconds": 39,
+                  "valueReadyMilliseconds": 32,
+                  "requests": 3,
+                  "requestSuccesses": 3,
+                  "requestErrors": 0,
+                  "lastRequest": "lru-touch",
+                  "sameRealmTransactionsAtCreation": 1,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "get",
+                  "mode": "readwrite",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 69,
+                  "openMilliseconds": 8,
+                  "transactionMilliseconds": 8,
+                  "dispatchMilliseconds": 8,
+                  "firstRequestMilliseconds": 53,
+                  "lastRequestMilliseconds": 68,
+                  "valueReadyMilliseconds": 59,
+                  "requests": 3,
+                  "requestSuccesses": 3,
+                  "requestErrors": 0,
+                  "lastRequest": "lru-touch",
+                  "sameRealmTransactionsAtCreation": 2,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "usage",
+                  "mode": "readonly",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 36,
+                  "openMilliseconds": 0,
+                  "transactionMilliseconds": 0,
+                  "dispatchMilliseconds": 0,
+                  "firstRequestMilliseconds": 29,
+                  "lastRequestMilliseconds": 29,
+                  "valueReadyMilliseconds": 29,
+                  "requests": 1,
+                  "requestSuccesses": 1,
+                  "requestErrors": 0,
+                  "lastRequest": "metadata-scan",
+                  "sameRealmTransactionsAtCreation": 2,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "usage",
+                  "mode": "readonly",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 20,
+                  "openMilliseconds": 0,
+                  "transactionMilliseconds": 0,
+                  "dispatchMilliseconds": 0,
+                  "firstRequestMilliseconds": 6,
+                  "lastRequestMilliseconds": 6,
+                  "valueReadyMilliseconds": 6,
+                  "requests": 1,
+                  "requestSuccesses": 1,
+                  "requestErrors": 0,
+                  "lastRequest": "metadata-scan",
+                  "sameRealmTransactionsAtCreation": 2,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "get",
+                  "mode": "readwrite",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 36,
+                  "openMilliseconds": 0,
+                  "transactionMilliseconds": 0,
+                  "dispatchMilliseconds": 0,
+                  "firstRequestMilliseconds": 29,
+                  "lastRequestMilliseconds": 36,
+                  "valueReadyMilliseconds": 29,
+                  "requests": 3,
+                  "requestSuccesses": 3,
+                  "requestErrors": 0,
+                  "lastRequest": "lru-touch",
+                  "sameRealmTransactionsAtCreation": 1,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "usage",
+                  "mode": "readonly",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 13,
+                  "openMilliseconds": 0,
+                  "transactionMilliseconds": 0,
+                  "dispatchMilliseconds": 0,
+                  "firstRequestMilliseconds": 13,
+                  "lastRequestMilliseconds": 13,
+                  "valueReadyMilliseconds": 13,
+                  "requests": 1,
+                  "requestSuccesses": 1,
+                  "requestErrors": 0,
+                  "lastRequest": "metadata-scan",
+                  "sameRealmTransactionsAtCreation": 1,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "get",
+                  "mode": "readwrite",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 28,
+                  "openMilliseconds": 0,
+                  "transactionMilliseconds": 0,
+                  "dispatchMilliseconds": 0,
+                  "firstRequestMilliseconds": 20,
+                  "lastRequestMilliseconds": 28,
+                  "valueReadyMilliseconds": 21,
+                  "requests": 3,
+                  "requestSuccesses": 3,
+                  "requestErrors": 0,
+                  "lastRequest": "lru-touch",
+                  "sameRealmTransactionsAtCreation": 2,
+                  "outcome": "complete",
+                  "watchdog": null
+                },
+                {
+                  "operation": "usage",
+                  "mode": "readonly",
+                  "phase": "settled",
+                  "elapsedMilliseconds": 13,
+                  "openMilliseconds": 0,
+                  "transactionMilliseconds": 0,
+                  "dispatchMilliseconds": 0,
+                  "firstRequestMilliseconds": 7,
+                  "lastRequestMilliseconds": 7,
+                  "valueReadyMilliseconds": 7,
+                  "requests": 1,
+                  "requestSuccesses": 1,
+                  "requestErrors": 0,
+                  "lastRequest": "metadata-scan",
+                  "sameRealmTransactionsAtCreation": 1,
+                  "outcome": "complete",
+                  "watchdog": null
+                }
+              ]
+            }
+          }
+        },
+        "maximumCombinedCohort": 128,
+        "sourceTriangleCosts": {
+          "pp3": 9883,
+          "forest01": 58411,
+          "forest01Density": 34589
+        },
+        "gpuSharedRetirement": {
+          "pending": 0,
+          "completed": 0,
+          "retries": 0,
+          "waitingForQueue": 0,
+          "waitingForGPU": 0,
+          "ownerScoped": 0
+        }
+      },
+      "prototypeProfile": "desktop",
+      "prototypeSourceSha256": "c90f2e95c9c3a4c8404b0c92969d680300143653b85e9142173f3182bb4bc881",
+      "groundcover": {
+        "status": "ready",
+        "error": "",
+        "placed": 8192,
+        "visible": 3129,
+        "renderedGrass": 3129,
+        "triangles": 399972,
+        "triangleBudget": 400000,
+        "drawCalls": 3,
+        "submittedRendererFrame": 61,
+        "placementVersion": "riparian-source-height-clusters-v3",
+        "riparian": 219,
+        "riparianHeightQualified": 4,
+        "sourceFamilies": [
+          "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+          "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+          "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+        ],
+        "natural": {
+          "status": "ready",
+          "error": "",
+          "reservationBytes": 6291456,
+          "accountedBytes": 4528850,
+          "sourceSha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+          "uploadedTextures": 6,
+          "submitted": true,
+          "retiring": false,
+          "retired": false
+        },
+        "naturalEligible": 184,
+        "naturalVisible": 0,
+        "naturalTriangles": 0,
+        "naturalRendered": 0,
+        "naturalSelectedIds": [],
+        "naturalFallbackIds": [],
+        "naturalHeld": "",
+        "naturalSelectionPolicy": "source-qualified-bank-coverage-v1"
+      },
+      "rocks": {
+        "status": "ready",
+        "error": "",
+        "placed": 4096,
+        "visible": 887,
+        "near": 263,
+        "far": 624,
+        "renderedRocks": 887,
+        "submittedRendererFrame": 61,
+        "drawCalls": 6,
+        "triangles": 866218,
+        "lodPolicy": "resident-rock-screen-size-v1",
+        "screenSizeDemotions": 113,
+        "projectionFallbacks": 0,
+        "projectionViews": 1,
+        "lodStateBytes": 512,
+        "instanceBufferBytes": 524288
+      },
+      "forestFloor": {
+        "status": "ready",
+        "error": "",
+        "materials": 1,
+        "fieldBytes": 262144,
+        "textureBytes": 1048576,
+        "samplers": 1,
+        "coverageVersion": "canopy-area-v3",
+        "textureVersion": "litter-rgb-cover-alpha-v1"
+      },
+      "status": "ready",
+      "error": "",
+      "placementVersion": "ealdholt-solstice-woodland-v7-root-contact",
+      "detailFocus": [
+        -3.376624512567447,
+        2.4603551626205444,
+        28.76979552634322
+      ],
+      "villageFootprint": {
+        "minX": -21.427578718051578,
+        "maxX": 82.40871298897653,
+        "minZ": -19.969437122002,
+        "maxZ": 77.13642795293566
+      },
+      "treesWithin20mOfVillage": 100,
+      "actors": 56287,
+      "shrubs": 8192,
+      "totalInstances": 64479,
+      "cells": 733,
+      "visibleActors": 34650,
+      "visibleTrees": 32531,
+      "visibleShrubs": 2119,
+      "renderedFarTrees": 32073,
+      "renderedFarShrubs": 1085,
+      "submittedRendererFrame": 61,
+      "detailCells": 2,
+      "sourceFallbackCells": 2,
+      "detailRequestedCells": 12,
+      "detailReadyCells": 0,
+      "detailPendingCells": 12,
+      "detailHeldCells": 0,
+      "detailError": "",
+      "detailReady": false,
+      "readyPrototypes": 15,
+      "readyCanopies": 15,
+      "canopyPreparation": "ready",
+      "canopyError": "",
+      "renderedCanopies": 0,
+      "nearPreparing": 2,
+      "levels": [
+        229,
+        0,
+        0,
+        33328
+      ],
+      "placementsBytes": 1547496,
+      "impostorBytes": 10485840,
+      "drawCalls": 15,
+      "species": [
+        3280,
+        7752,
+        6706,
+        2716,
+        5404,
+        4921,
+        2736,
+        6307,
+        5487,
+        1828,
+        4844,
+        4306,
+        2814,
+        2583,
+        2795
+      ],
+      "landmarks": [
+        {
+          "id": "western-fort",
+          "x": 103.5607681274414,
+          "y": 13.759013742907932,
+          "z": -810.3999977,
+          "yaw": 3.141592653589793,
+          "radius": 140,
+          "foundationDepth": 2
+        },
+        {
+          "id": "temple-ruins",
+          "x": 1771.7839352344893,
+          "y": 100.9679877622064,
+          "z": -570.3999977,
+          "yaw": 0.18,
+          "radius": 55,
+          "foundationDepth": 13.328146352182301
+        }
+      ],
+      "residentLimit": 12
+    },
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 10,
+      "minute": 54,
+      "day": 0,
+      "weather": "clear",
+      "rain": 0,
+      "wetness": 0.00986963231313019,
+      "daylight": 1,
+      "celestialShader": "calendar-celestial-v2",
+      "moonPhase": 0.3903795334744662,
+      "moonIllumination": 0.8860155510988339,
+      "moonDirection": [
+        0.44066717264241495,
+        -0.8624913262013757,
+        -0.24883961738986055
+      ],
+      "nightVisibility": 0,
+      "milkyWayVisibility": 0,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudLayout": "density-occurrence-rg8-v3",
+      "cloudBytes": 196608,
+      "cloudSteps": 32,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 2616,
+      "cloudOffset": [
+        2140.241347883496,
+        2891.689456385242
+      ],
+      "windStrength": 0.5620905871409922,
+      "windDirection": [
+        0.9085530750286147,
+        0.41776944581437303
+      ],
+      "windProgramsReady": 9,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 11,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "colourMaterialsStaged": 9,
+      "colourReadyUnpublished": 9,
+      "colourPublicationBatches": 0,
+      "colourPublicationLimit": 32,
+      "activeWindMaterialSlots": 592,
+      "activeWindReadyMaterialSlots": 0,
+      "materials": 273,
+      "materialProgramsPending": 2,
+      "shadowMaterialProgramsPending": 0,
+      "surfaceWeather": "compiling",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 44970437,
+        "entries": 65,
+        "warning": "",
+        "lastFailure": null,
+        "lastFailureTiming": null,
+        "io": {
+          "version": 1,
+          "capacity": 8,
+          "activeSampleMilliseconds": 1000,
+          "started": 2,
+          "completed": 2,
+          "failed": 0,
+          "active": 0,
+          "droppedDetails": 0,
+          "sameRealm": {
+            "owners": 5,
+            "connections": 5,
+            "transactions": 0
+          },
+          "activeOperations": [],
+          "recent": [
+            {
+              "operation": "get",
+              "mode": "readwrite",
+              "phase": "settled",
+              "elapsedMilliseconds": 4243,
+              "openMilliseconds": 979,
+              "transactionMilliseconds": 979,
+              "dispatchMilliseconds": 979,
+              "firstRequestMilliseconds": 3166,
+              "lastRequestMilliseconds": 3930,
+              "valueReadyMilliseconds": 3168,
+              "requests": 3,
+              "requestSuccesses": 3,
+              "requestErrors": 0,
+              "lastRequest": "lru-touch",
+              "sameRealmTransactionsAtCreation": 1,
+              "outcome": "complete",
+              "watchdog": null
+            },
+            {
+              "operation": "usage",
+              "mode": "readonly",
+              "phase": "settled",
+              "elapsedMilliseconds": 1063,
+              "openMilliseconds": 0,
+              "transactionMilliseconds": 0,
+              "dispatchMilliseconds": 0,
+              "firstRequestMilliseconds": 934,
+              "lastRequestMilliseconds": 934,
+              "valueReadyMilliseconds": 934,
+              "requests": 1,
+              "requestSuccesses": 1,
+              "requestErrors": 0,
+              "lastRequest": "metadata-scan",
+              "sameRealmTransactionsAtCreation": 1,
+              "outcome": "complete",
+              "watchdog": null
+            }
+          ]
+        }
+      },
+      "materialGraphPending": true,
+      "notifications": {
+        "visual": 1,
+        "preparation": 9,
+        "ready": 0
+      }
+    },
+    "camera": {
+      "position": "[-6.658104311323022,3.4185073125780168,29.955729459383427]",
+      "target": "[-1.7999999999999963,1.9999999999999998,28.199999999999957]"
+    },
+    "gpu": {
+      "pending": true,
+      "submitted": 13,
+      "completed": 12,
+      "deferred": 7551,
+      "failures": 0,
+      "preparationPolls": 2800
+    },
+    "glDiagnostics": {
+      "version": "completed-world-frame-gl-errors-v1",
+      "pending": null,
+      "completed": {
+        "canvasFrame": 13,
+        "rendererFrame": 61,
+        "status": "clean",
+        "reason": null,
+        "errors": []
+      },
+      "errors": []
+    },
+    "bytes": 1466275,
+    "file": "/workspace/screenshots/crownfall-workplace-qa-perform-2026-11-14-05/high654-mason-genuine-chopping.png"
+  },
+  "captureSha256": "81e8d1a3dac2e66f464b91b38736282ca593e6e7462f9b10f8175161364ea647",
+  "quality": "{\"volume\":20,\"musicVolume\":35,\"sfxVolume\":70,\"music\":true,\"soundEffects\":true,\"locale\":\"en\",\"quality\":\"high\",\"automaticGraphics\":false,\"fullscreen\":true,\"motion\":true,\"showHints\":true,\"renderScale\":75,\"frameLimit\":0,\"bindings\":{\"left\":\"ArrowLeft\",\"right\":\"ArrowRight\",\"up\":\"ArrowUp\",\"down\":\"ArrowDown\",\"select\":\"Enter\",\"back\":\"Escape\",\"previousTab\":\"KeyQ\",\"nextTab\":\"KeyE\",\"first\":\"Home\",\"last\":\"End\"},\"subtitles\":true,\"subtitleSize\":\"medium\",\"violence\":\"cinematic\"}",
+  "driver": {
+    "gpu": {
+      "devices": [
+        {
+          "vendorId": 0,
+          "deviceId": 0,
+          "vendorString": "Google Inc. (Mesa)",
+          "deviceString": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+          "driverVendor": "Mesa",
+          "driverVersion": "25.0.7"
+        }
+      ],
+      "auxAttributes": {
+        "amdSwitchable": false,
+        "canSupportThreadedTextureMailbox": false,
+        "directRenderingVersion": "",
+        "displayType": "ANGLE_OPENGL_EGL",
+        "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_translated_shader_source GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clear_texture GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_shader_framebuffer_fetch GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shadow_samplers GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_sliced_3d GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_read_depth GL_NV_read_stencil GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_draw_buffers_indexed GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object ",
+        "glImplementationParts": "(gl=egl-angle,angle=opengl)",
+        "glRenderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+        "glResetNotificationStrategy": 33362,
+        "glVendor": "Google Inc. (Mesa)",
+        "glVersion": "OpenGL ES 3.0 (ANGLE 2.1 git hash: unknown hash)",
+        "glWsExtensions": "EGL_EXT_create_context_robustness EGL_KHR_create_context EGL_KHR_image_base EGL_KHR_gl_colorspace EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_texture_3D_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_fence_sync EGL_KHR_wait_sync EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_KHR_swap_buffers_with_damage EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_KHR_create_context_no_error EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_KHR_reusable_sync EGL_ANGLE_external_context_and_surface EGL_ANGLE_context_virtualization EGL_ANGLE_memory_usage_report EGL_ANGLE_create_context_passthrough_shaders ",
+        "glWsVendor": "Google Inc. (Mesa)",
+        "glWsVersion": "1.5 (ANGLE 2.1 git hash: unknown hash)",
+        "hardwareSupportsVulkan": false,
+        "inProcessGpu": false,
+        "initializationTime": 0.187258,
+        "isAsan": false,
+        "isClangCoverage": false,
+        "jpegDecodeAcceleratorSupported": false,
+        "maxMsaaSamples": "4",
+        "optimus": false,
+        "passthroughCmdDecoder": true,
+        "pixelShaderVersion": "3.00",
+        "processCrashCount": 0,
+        "sandboxed": false,
+        "skiaBackendType": "GaneshGL",
+        "subpixelFontRendering": true,
+        "targetCpuBits": 64,
+        "vertexShaderVersion": "3.00",
+        "visibilityCallbackCallCount": 0
+      },
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled_force",
+        "raw_draw": "disabled_off_ok",
+        "skia_graphite": "disabled_off",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "disabled_software",
+        "vulkan": "disabled_off",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webgpu_on_vk_via_gl_interop": "enabled",
+        "webnn": "disabled_off"
+      },
+      "driverBugWorkarounds": [
+        "enable_webgl_timer_query_extensions",
+        "exit_on_context_lost",
+        "disabled_extension_GL_KHR_blend_equation_advanced",
+        "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+      ],
+      "videoDecoding": [],
+      "videoEncoding": []
+    },
+    "modelName": "",
+    "modelVersion": "",
+    "commandLine": "/usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --enable-remote-extensions --load-extension --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --disable-software-rasterizer --disk-cache-size=8388608 --user-data-dir=/workspace/private-assets/crownfall/workplace-qa-perform-2026-11-14-05 --remote-debugging-pipe --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader about:blank"
+  },
+  "supply": {
+    "kind": "village-timber-supply",
+    "schemaVersion": 1,
+    "worldKey": "[\"house-ealdholt\",\"2026-11-14T00:00:00.420Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+    "generation": 115,
+    "createdAtMinute": 540,
+    "absoluteMinute": 654,
+    "sources": [
+      {
+        "id": "ealdholt-original-woodpile-batch-v1",
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:source-site",
+        "sourceActor": "S_Chopped_Wood_Pile_rlCaz_lod3_Var1_cell_-1_0",
+        "sourceInstance": "source-ordinal:0",
+        "transformSha256": "49c9df5bdd594fdc781f53304479bbb016123033f91d8309d43da8ca05d68ae8",
+        "certificateSha256": "aa887cde72e0dd89c6e3db7878f8b20a8c4295d4263b2b4b032ea7d0db831ad6",
+        "rawUnits": 1,
+        "timberPerUnit": 12,
+        "remainingUnits": 1,
+        "registeredAtMinute": 540
+      }
+    ],
+    "availableTimber": 0,
+    "producedTimber": 0,
+    "allocatedTimber": 0,
+    "workWatermarks": [],
+    "allocations": []
+  },
+  "orderCount": 0,
+  "ownedSavesFile": "/workspace/screenshots/crownfall-workplace-qa-perform-2026-11-14-05/owned-saves-1794678100337.json",
+  "limitations": [
+    "Held restored work pose proves skeleton/clip restoration, not smooth continuous animation or hardware performance.",
+    "Four-second sample is after an authored contact in the loop; perfect tool grip/contact is not visually established.",
+    "Compare standing651 and returning656 from owned04 for actual1x movement and earned stock; current05 uses separately generated actual savedperform replay, no rewind/seek of04."
+  ]
+}

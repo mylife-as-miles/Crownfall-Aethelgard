@@ -1,0 +1,995 @@
+{
+  "schema": "crownfall-actual-wind-verification-v1",
+  "sourceCommit": "ac69a300d8ed85f0244ed94d3ea646eb42033ebd",
+  "sourceRun": "environment-final-wind-recovered-2026-11-11",
+  "startedAt": "2026-11-11T04:25:16.178Z",
+  "finishedAt": "2026-11-11T04:38:17.661Z",
+  "sceneChecksPassed": true,
+  "passed": true,
+  "browserClosed": true,
+  "quality": "low",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "renderScale": 50,
+  "reducedMotion": "no-preference",
+  "limits": "Real Desktop application, normal-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "images": [
+    {
+      "file": "riverside.png",
+      "bytes": 322564,
+      "sha256": "1addeda734ec8d574c8eebea1d58fd0407f5d132558d56fc4995561d48ce3f56"
+    },
+    {
+      "file": "riverside-wind-motion.png",
+      "bytes": 321469,
+      "sha256": "d95d563985daa1cb88f8058a4fcae7e9b1583e665cef858f08d1c2c357daabf8"
+    }
+  ],
+  "views": [
+    {
+      "id": "riverside",
+      "registered": 100,
+      "drawn": 0,
+      "ready": 1,
+      "selected": 0,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 14,
+        "unmapped": 29,
+        "moving": 0,
+        "blocked": 58
+      },
+      "held": {
+        "destination-unmapped": 44,
+        "awaiting-decision-boundary": 5,
+        "life-resource-unavailable": 17,
+        "activity-indoors": 16,
+        "corridor-reserved": 5,
+        "destination-reserved": 4,
+        "locomotion-requires-moving-state": 2,
+        "workplace-orientation-unqualified": 6
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "afde62c9e90dcfba85d47074562dc5595e6a2ec138f9edb0edd449f72a49c6f2",
+      "renderFrames": "32",
+      "renderTriangles": 6090329,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 200,
+        "qualityActors": 100,
+        "visibleActors": 45,
+        "culledActors": 55,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 47,
+        "viewerHeldActors": 0,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 16,
+        "visibleActors": 1,
+        "culledActors": 15,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 2,
+        "viewerHeldActors": 0,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 9216
+      },
+      "treeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          11,
+          24,
+          16,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "farTreeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "sourceVegetationHlod": {
+        "cells": 1035,
+        "ready": 1035,
+        "errors": [],
+        "levels": [
+          0,
+          48,
+          1178,
+          1026
+        ]
+      },
+      "grassGroundField": {
+        "status": "ready",
+        "error": "",
+        "patches": 45935,
+        "texturesBytes": 3844780,
+        "materials": 4
+      },
+      "vegetationResources": {
+        "entries": 139,
+        "bytes": 42437612,
+        "reservedBytes": 0,
+        "hits": 10347,
+        "builds": 139,
+        "evictions": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "persistent": {
+          "available": true,
+          "hits": 26,
+          "misses": 0,
+          "writes": 0,
+          "invalid": 0,
+          "evicted": 0,
+          "bytes": 21799484,
+          "entries": 57,
+          "warning": ""
+        }
+      },
+      "worldPreparation": {
+        "pending": 11,
+        "completed": 1012,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 55104880,
+        "lastCpuMilliseconds": 0
+      },
+      "worldGpuFrame": {
+        "pending": true,
+        "submitted": 32,
+        "completed": 31,
+        "deferred": 15,
+        "failures": 0,
+        "preparationPolls": 15
+      },
+      "terrainStreaming": {
+        "status": "indexing",
+        "sources": 191,
+        "tiles": 17,
+        "protectedTiles": 4,
+        "protectedAreas": 1847,
+        "publishedSources": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "workerBytes": 4302520,
+        "activeTriangles": 0,
+        "errors": [],
+        "bytes": 0,
+        "reservedBytes": 0,
+        "pages": 0,
+        "pending": 0,
+        "cancelled": 0,
+        "stale": 0,
+        "evictions": 0,
+        "rejected": 0
+      },
+      "worldEnvironment": {
+        "status": "ready",
+        "error": "",
+        "clock": "existing-persisted-village-clock",
+        "hour": 8,
+        "minute": 52,
+        "day": 3,
+        "weather": "clear",
+        "rain": 0,
+        "wetness": 0.03925934668014345,
+        "daylight": 1,
+        "cloudVolume": [
+          64,
+          24,
+          64
+        ],
+        "cloudBytes": 98304,
+        "cloudSteps": 12,
+        "cloudBackend": "persistent-density",
+        "cloudFallbackReason": "",
+        "cloudDensityBuilds": 0,
+        "cloudDensityRestores": 1,
+        "cloudUploadRetries": 0,
+        "cloudMotionSeconds": 19408.902,
+        "cloudOffset": [
+          185.21449614984886,
+          3359.0384053215785
+        ],
+        "windStrength": 0.3316192060150206,
+        "windDirection": [
+          0.8855658642669536,
+          0.46451383192013074
+        ],
+        "windProgramsReady": 98,
+        "windShadowProgramsReady": 0,
+        "ownedColourMaterials": 98,
+        "ownedShadowMaterials": 0,
+        "colourBudgetHeld": false,
+        "activeWindMaterialSlots": 91,
+        "activeWindReadyMaterialSlots": 91,
+        "materials": 215,
+        "materialProgramsPending": 0,
+        "surfaceWeather": "wind-only-lighting-fallback",
+        "surfaceWeatherError": "",
+        "nativeAmbientFallback": false,
+        "cache": {
+          "available": true,
+          "hits": 1,
+          "misses": 0,
+          "writes": 0,
+          "invalid": 0,
+          "evicted": 0,
+          "bytes": 21799484,
+          "entries": 57,
+          "warning": ""
+        }
+      },
+      "worldRain": {
+        "drops": 2400,
+        "gpuAnimated": true,
+        "active": false,
+        "roofOcclusion": false,
+        "screenSheet": true,
+        "rainSeconds": 5.75
+      },
+      "regionalForest": {
+        "prototypeProfile": "quest",
+        "prototypeSourceSha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+        "groundcover": {
+          "status": "ready",
+          "error": "",
+          "placed": 8192,
+          "visible": 922,
+          "renderedGrass": 922,
+          "triangles": 119950,
+          "triangleBudget": 120000,
+          "drawCalls": 3,
+          "submittedRendererFrame": 80,
+          "sourceFamilies": [
+            "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+            "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+            "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+          ]
+        },
+        "rocks": {
+          "status": "ready",
+          "error": "",
+          "placed": 4096,
+          "visible": 801,
+          "near": 276,
+          "far": 525,
+          "renderedRocks": 801,
+          "submittedRendererFrame": 80,
+          "drawCalls": 6,
+          "triangles": 825804
+        },
+        "forestFloor": {
+          "status": "ready",
+          "error": "",
+          "materials": 1,
+          "fieldBytes": 262144
+        },
+        "status": "ready",
+        "error": "",
+        "placementVersion": "ealdholt-solstice-woodland-v7-root-contact",
+        "detailFocus": [
+          -25.3428435450042,
+          2.4603551626205444,
+          140.1629031122782
+        ],
+        "villageFootprint": {
+          "minX": -21.427578718051578,
+          "maxX": 82.40871298897653,
+          "minZ": -19.969437122002,
+          "maxZ": 77.13642795293566
+        },
+        "treesWithin20mOfVillage": 100,
+        "actors": 56287,
+        "shrubs": 8192,
+        "totalInstances": 64479,
+        "cells": 732,
+        "visibleActors": 3003,
+        "visibleTrees": 1440,
+        "visibleShrubs": 1563,
+        "renderedFarTrees": 1261,
+        "renderedFarShrubs": 1152,
+        "submittedRendererFrame": 80,
+        "detailCells": 2,
+        "sourceFallbackCells": 2,
+        "readyPrototypes": 15,
+        "readyCanopies": 15,
+        "canopyPreparation": "ready",
+        "canopyError": "",
+        "renderedCanopies": 210,
+        "nearPreparing": 2,
+        "levels": [
+          590,
+          0,
+          0,
+          2413
+        ],
+        "placementsBytes": 1547496,
+        "impostorBytes": 10485840,
+        "drawCalls": 24,
+        "species": [
+          3271,
+          7739,
+          6688,
+          2713,
+          5404,
+          4931,
+          2720,
+          6292,
+          5485,
+          1833,
+          4871,
+          4340,
+          2851,
+          2549,
+          2792
+        ],
+        "landmarks": [
+          {
+            "id": "western-fort",
+            "x": 103.5607681274414,
+            "y": 13.759013742907932,
+            "z": -810.3999977,
+            "yaw": 3.141592653589793,
+            "radius": 140,
+            "foundationDepth": 2
+          },
+          {
+            "id": "temple-ruins",
+            "x": 1931.7839352344893,
+            "y": 155.88363455891286,
+            "z": -690.3999977,
+            "yaw": 0.18,
+            "radius": 55,
+            "foundationDepth": 15.419561681606211
+          }
+        ],
+        "residentLimit": 3
+      },
+      "regionalLandmarks": {
+        "status": "ready",
+        "error": "",
+        "loaded": 2,
+        "rendered": [],
+        "submittedRendererFrame": -1,
+        "triangles": 115325,
+        "drawCalls": 15,
+        "lods": {
+          "far": 2,
+          "full": 0
+        },
+        "placements": [
+          {
+            "id": "western-fort",
+            "x": 103.5607681274414,
+            "y": 13.759013742907932,
+            "z": -810.3999977,
+            "yaw": 3.141592653589793,
+            "radius": 140,
+            "foundationDepth": 2
+          },
+          {
+            "id": "temple-ruins",
+            "x": 1931.7839352344893,
+            "y": 155.88363455891286,
+            "z": -690.3999977,
+            "yaw": 0.18,
+            "radius": 55,
+            "foundationDepth": 15.419561681606211
+          }
+        ]
+      },
+      "worldWebglErrors": [],
+      "voxelGI": {
+        "status": "low-ambient-fallback",
+        "error": "",
+        "sourceBytes": 27291300,
+        "sourceProxies": 122388,
+        "sourceTerrain": 192,
+        "staticBuilds": 0,
+        "relights": 0,
+        "obsolete": 0,
+        "gpuBytes": 0,
+        "materials": 0,
+        "materialProgramsPending": 0,
+        "materialBudgetFallbacks": 0,
+        "pending": false,
+        "sourceMaterialFallbacks": 2,
+        "nativeAmbientFallback": false,
+        "cache": null,
+        "restoredStaticVolumes": 0,
+        "lowAmbientFallback": true
+      },
+      "regionalWoodland": {
+        "sourceFamily": "SM_BlackAlder_Field_02_cell_4_4",
+        "canopyRadius": 7.8992784803053,
+        "placementVersion": "interlocking-canopies-v2",
+        "status": "ready",
+        "error": "",
+        "actors": 1024,
+        "activeActors": 0,
+        "counts": {
+          "low": 512,
+          "medium": 768,
+          "high": 1024
+        },
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readyMask": 15,
+        "geometryBytes": 73386564,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 224484,
+        "simplifiedTriangles": 184276,
+        "instanceBytes": 196608,
+        "groves": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "rejected": {
+          "water": 117,
+          "footprint": 49,
+          "crown": 634,
+          "support": 5
+        },
+        "bounds": {
+          "min": [
+            -38.41299385122669,
+            2.366322591234269,
+            -551.8676079650027
+          ],
+          "max": [
+            874.0994119079226,
+            30.764168334382394,
+            649.6003953776435
+          ]
+        },
+        "support": "actual-terrain-triangles",
+        "collision": "unchanged; scenery is not navigation authority"
+      },
+      "regionalHorizon": {
+        "status": "ready",
+        "error": "",
+        "triangles": 17152,
+        "bytes": 591924,
+        "drawCalls": 1,
+        "bounds": {
+          "min": [
+            1001.783935546875,
+            -0.6876552104949951,
+            -6474.30810546875
+          ],
+          "max": [
+            6301.78369140625,
+            1561.232421875,
+            5525.69189453125
+          ]
+        }
+      },
+      "camera": {
+        "position": [
+          89.60922059973018,
+          18.623721594503724,
+          164.5686170457435
+        ],
+        "target": [
+          -29.094247089171496,
+          1.9328717235942023,
+          139.36643475454036
+        ],
+        "yaw": 1.361591,
+        "pitch": 1.43411
+      }
+    }
+  ],
+  "daylightUi": {
+    "method": "visible observer speed buttons; no installed clock, weather or population state",
+    "attempts": [
+      {
+        "before": {
+          "status": "ready",
+          "error": "",
+          "clock": "existing-persisted-village-clock",
+          "hour": 8,
+          "minute": 42,
+          "day": 3,
+          "weather": "clear",
+          "rain": 0,
+          "wetness": 0.041502144616740316,
+          "daylight": 1,
+          "cloudVolume": [
+            64,
+            24,
+            64
+          ],
+          "cloudBytes": 98304,
+          "cloudSteps": 12,
+          "cloudBackend": "persistent-density",
+          "cloudFallbackReason": "",
+          "cloudDensityBuilds": 0,
+          "cloudDensityRestores": 1,
+          "cloudUploadRetries": 0,
+          "cloudMotionSeconds": 19368.902,
+          "cloudOffset": [
+            61.20479116259958,
+            3315.056874270638
+          ],
+          "windStrength": 0.3316192060150206,
+          "windDirection": [
+            0.8850779569501737,
+            0.46544281079516797
+          ],
+          "windProgramsReady": 98,
+          "windShadowProgramsReady": 0,
+          "ownedColourMaterials": 98,
+          "ownedShadowMaterials": 0,
+          "colourBudgetHeld": false,
+          "activeWindMaterialSlots": 91,
+          "activeWindReadyMaterialSlots": 91,
+          "materials": 215,
+          "materialProgramsPending": 0,
+          "surfaceWeather": "wind-only-lighting-fallback",
+          "surfaceWeatherError": "",
+          "nativeAmbientFallback": false,
+          "cache": {
+            "available": true,
+            "hits": 1,
+            "misses": 0,
+            "writes": 0,
+            "invalid": 0,
+            "evicted": 0,
+            "bytes": 21799484,
+            "entries": 57,
+            "warning": ""
+          }
+        },
+        "after": {
+          "status": "ready",
+          "error": "",
+          "clock": "existing-persisted-village-clock",
+          "hour": 8,
+          "minute": 50,
+          "day": 3,
+          "weather": "clear",
+          "rain": 0,
+          "wetness": 0.03969799406032219,
+          "daylight": 1,
+          "cloudVolume": [
+            64,
+            24,
+            64
+          ],
+          "cloudBytes": 98304,
+          "cloudSteps": 12,
+          "cloudBackend": "persistent-density",
+          "cloudFallbackReason": "",
+          "cloudDensityBuilds": 0,
+          "cloudDensityRestores": 1,
+          "cloudUploadRetries": 0,
+          "cloudMotionSeconds": 19400.902,
+          "cloudOffset": [
+            160.41255396082124,
+            3350.2421051454585
+          ],
+          "windStrength": 0.3316192060150206,
+          "windDirection": [
+            0.8854682233061363,
+            0.4646999306166016
+          ],
+          "windProgramsReady": 98,
+          "windShadowProgramsReady": 0,
+          "ownedColourMaterials": 98,
+          "ownedShadowMaterials": 0,
+          "colourBudgetHeld": false,
+          "activeWindMaterialSlots": 91,
+          "activeWindReadyMaterialSlots": 91,
+          "materials": 215,
+          "materialProgramsPending": 0,
+          "surfaceWeather": "wind-only-lighting-fallback",
+          "surfaceWeatherError": "",
+          "nativeAmbientFallback": false,
+          "cache": {
+            "available": true,
+            "hits": 1,
+            "misses": 0,
+            "writes": 0,
+            "invalid": 0,
+            "evicted": 0,
+            "bytes": 21799484,
+            "entries": 57,
+            "warning": ""
+          }
+        }
+      }
+    ],
+    "passed": true
+  },
+  "windFrames": {
+    "before": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 8,
+      "minute": 58,
+      "day": 3,
+      "weather": "clear",
+      "rain": 0,
+      "wetness": 0.03797227220343954,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudBytes": 98304,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 19432.902,
+      "cloudOffset": [
+        259.6203262296767,
+        3385.42728780214
+      ],
+      "windStrength": 0.3316192060150206,
+      "windDirection": [
+        0.8858589625233847,
+        0.46395462980445895
+      ],
+      "windProgramsReady": 98,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 98,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 91,
+      "activeWindReadyMaterialSlots": 91,
+      "materials": 215,
+      "materialProgramsPending": 0,
+      "surfaceWeather": "wind-only-lighting-fallback",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 21799484,
+        "entries": 57,
+        "warning": ""
+      }
+    },
+    "after": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 9,
+      "minute": 0,
+      "day": 3,
+      "weather": "clear",
+      "rain": 0,
+      "wetness": 0.03755269337796632,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudBytes": 98304,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 19440.902,
+      "cloudOffset": [
+        284.42227074759285,
+        3394.223575957767
+      ],
+      "windStrength": 0.3316192060150206,
+      "windDirection": [
+        0.8859567197506966,
+        0.46376792766273267
+      ],
+      "windProgramsReady": 98,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 98,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 91,
+      "activeWindReadyMaterialSlots": 91,
+      "materials": 215,
+      "materialProgramsPending": 0,
+      "surfaceWeather": "wind-only-lighting-fallback",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 21799484,
+        "entries": 57,
+        "warning": ""
+      }
+    },
+    "gpu": {
+      "pending": true,
+      "submitted": 38,
+      "completed": 37,
+      "deferred": 15,
+      "failures": 0,
+      "preparationPolls": 15
+    },
+    "cameraUnchanged": true,
+    "evidence": "Compiled material and completed-frame state; visible quality requires image review."
+  },
+  "imageReadbacks": [
+    {
+      "file": "riverside.png",
+      "frame": 35,
+      "width": 480,
+      "height": 300,
+      "selectedView": "riverside",
+      "populationDrawn": 0,
+      "environment": {
+        "status": "ready",
+        "error": "",
+        "clock": "existing-persisted-village-clock",
+        "hour": 8,
+        "minute": 56,
+        "day": 3,
+        "weather": "clear",
+        "rain": 0,
+        "wetness": 0.03839653901198267,
+        "daylight": 1,
+        "cloudVolume": [
+          64,
+          24,
+          64
+        ],
+        "cloudBytes": 98304,
+        "cloudSteps": 12,
+        "cloudBackend": "persistent-density",
+        "cloudFallbackReason": "",
+        "cloudDensityBuilds": 0,
+        "cloudDensityRestores": 1,
+        "cloudUploadRetries": 0,
+        "cloudMotionSeconds": 19424.902,
+        "cloudOffset": [
+          234.8203262296811,
+          3376.6272878021373
+        ],
+        "windStrength": 0.3316192060150206,
+        "windDirection": [
+          0.8857612340704374,
+          0.4641411813425047
+        ],
+        "windProgramsReady": 98,
+        "windShadowProgramsReady": 0,
+        "ownedColourMaterials": 98,
+        "ownedShadowMaterials": 0,
+        "colourBudgetHeld": false,
+        "activeWindMaterialSlots": 91,
+        "activeWindReadyMaterialSlots": 91,
+        "materials": 215,
+        "materialProgramsPending": 0,
+        "surfaceWeather": "wind-only-lighting-fallback",
+        "surfaceWeatherError": "",
+        "nativeAmbientFallback": false,
+        "cache": {
+          "available": true,
+          "hits": 1,
+          "misses": 0,
+          "writes": 0,
+          "invalid": 0,
+          "evicted": 0,
+          "bytes": 21799484,
+          "entries": 57,
+          "warning": ""
+        }
+      },
+      "camera": {
+        "position": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+        "target": "[-29.094247089171496,1.9328717235942023,139.36643475454036]"
+      },
+      "gpu": {
+        "pending": true,
+        "submitted": 35,
+        "completed": 34,
+        "deferred": 15,
+        "failures": 0,
+        "preparationPolls": 15
+      }
+    },
+    {
+      "file": "riverside-wind-motion.png",
+      "frame": 40,
+      "width": 480,
+      "height": 300,
+      "selectedView": "riverside",
+      "populationDrawn": 0,
+      "environment": {
+        "status": "ready",
+        "error": "",
+        "clock": "existing-persisted-village-clock",
+        "hour": 9,
+        "minute": 4,
+        "day": 3,
+        "weather": "clear",
+        "rain": 0,
+        "wetness": 0.03672739304705205,
+        "daylight": 1,
+        "cloudVolume": [
+          64,
+          24,
+          64
+        ],
+        "cloudBytes": 98304,
+        "cloudSteps": 12,
+        "cloudBackend": "persistent-density",
+        "cloudFallbackReason": "",
+        "cloudDensityBuilds": 0,
+        "cloudDensityRestores": 1,
+        "cloudUploadRetries": 0,
+        "cloudMotionSeconds": 19456.902,
+        "cloudOffset": [
+          334.0261614971387,
+          3411.8161432826855
+        ],
+        "windStrength": 0.3316192060150206,
+        "windDirection": [
+          0.8861523197492488,
+          0.4633940722571073
+        ],
+        "windProgramsReady": 98,
+        "windShadowProgramsReady": 0,
+        "ownedColourMaterials": 98,
+        "ownedShadowMaterials": 0,
+        "colourBudgetHeld": false,
+        "activeWindMaterialSlots": 91,
+        "activeWindReadyMaterialSlots": 91,
+        "materials": 215,
+        "materialProgramsPending": 0,
+        "surfaceWeather": "wind-only-lighting-fallback",
+        "surfaceWeatherError": "",
+        "nativeAmbientFallback": false,
+        "cache": {
+          "available": true,
+          "hits": 1,
+          "misses": 0,
+          "writes": 0,
+          "invalid": 0,
+          "evicted": 0,
+          "bytes": 21799484,
+          "entries": 57,
+          "warning": ""
+        }
+      },
+      "camera": {
+        "position": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+        "target": "[-29.094247089171496,1.9328717235942023,139.36643475454036]"
+      },
+      "gpu": {
+        "pending": true,
+        "submitted": 40,
+        "completed": 39,
+        "deferred": 15,
+        "failures": 0,
+        "preparationPolls": 15
+      }
+    }
+  ],
+  "decoderGpuPassed": true,
+  "errors": [],
+  "warnings": [],
+  "artReview": {
+    "acceptedAsAAA": false,
+    "score": null,
+    "reviewedImage": "riverside.png",
+    "findings": [
+      "Broad bare riverbanks remain below the requested woodland look.",
+      "Source review confirms existing woodland ground materials are not wired into the generated valley.",
+      "Clouds read as flattened repeated layers in this Low/software image."
+    ],
+    "followup": "Connect the prepared geometric meadow/bank material blend without changing authored geography; retain this capture as the pre-change baseline."
+  },
+  "noMegascansAcquisition": true,
+  "noPhysicalDevicePerformanceClaim": true
+}

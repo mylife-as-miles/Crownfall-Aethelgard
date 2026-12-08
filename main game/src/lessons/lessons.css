@@ -1,0 +1,57 @@
+/* The lessons' host over every screen: the dimmed and softly blurred world round the control taught, the gold frame
+   that rings it, the ornate arrow that points to it, the ghost pointer and the "?" on an area. The card itself is
+   card/card.css (LessonCard), in the Crownfall palette (gold, ivory, bronze) and the HUD's type. */
+.lessons-host {
+  --lessons-gold: var(--menu-accent, #bf791a);
+  --lessons-glow: #e0a948;
+  --lessons-condensed: var(--menu-font-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden;
+  font-family: var(--menu-font-primary, "Barlow"), system-ui, sans-serif;
+}
+.lessons-host .lc { z-index: 4; }
+
+/* The world round the control: dimmed and gently blurred, the control itself cut out and left sharp (strategy-game
+   grammar). Under reduced motion, dimmed only: no blur, no fade. */
+.lessons-dim { position: absolute; inset: 0; z-index: 1; background: #070503; opacity: 0; transition: opacity .45s ease; }
+.lessons-dim[data-on="true"] { opacity: .52; }
+@supports (backdrop-filter: blur(2px)) {
+  .lessons-dim { background: #0705038a; }
+  .lessons-dim[data-on="true"] { opacity: 1; backdrop-filter: blur(2.5px) saturate(.75); }
+}
+.lessons-host.is-reduced .lessons-dim { transition: none; backdrop-filter: none; background: #070503; }
+.lessons-host.is-reduced .lessons-dim[data-on="true"] { opacity: .5; }
+
+/* The "?" on an area: Show me again (its lesson's name on hover and for screen readers). */
+.lessons-help { position: absolute; width: 34px; height: 34px; margin: 3px; padding: 0; border: 0; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  background: #100d08cc; box-shadow: inset 0 0 0 1.5px #e0a94899, 0 2px 10px #0008; color: #e8c98c; font: 600 18px/34px var(--lessons-condensed); opacity: .78; transition: opacity .16s, box-shadow .16s; }
+.lessons-help:hover, .lessons-help:focus-visible { opacity: 1; outline: none; box-shadow: inset 0 0 0 2px var(--lessons-glow), 0 0 14px #e0a94866; color: #fff3da; }
+
+/* The spotlight: a light aura round the control, outside it, never over it, and gold corners that mark it out. */
+.lessons-spotlight { position: absolute; left: 0; top: 0; z-index: 2; box-sizing: border-box; border-radius: 6px; pointer-events: none;
+  box-shadow: 0 0 0 1.5px #f2c67a, 0 0 0 5px #e0a9481f, 0 0 22px 6px #e0a94855, 0 0 60px 14px #e0a94822; animation: lessons-glow 2.2s ease-in-out infinite; }
+.lessons-spotlight i { position: absolute; width: 14px; height: 14px; border: 2px solid #f8e2ab; filter: drop-shadow(0 0 3px #e0a948); }
+.lessons-spotlight i:nth-child(1) { left: -8px; top: -8px; border-right: 0; border-bottom: 0; }
+.lessons-spotlight i:nth-child(2) { right: -8px; top: -8px; border-left: 0; border-bottom: 0; }
+.lessons-spotlight i:nth-child(3) { left: -8px; bottom: -8px; border-right: 0; border-top: 0; }
+.lessons-spotlight i:nth-child(4) { right: -8px; bottom: -8px; border-left: 0; border-top: 0; }
+
+/* The ornate gold arrow (drawn in card/Ornaments.tsx), turned toward the control; it drifts gently along its heading. */
+.lessons-arrow { position: absolute; left: 0; top: 0; z-index: 3; transform-origin: 100% 50%; pointer-events: none; filter: drop-shadow(0 2px 3px #000c) drop-shadow(0 0 8px #e0a94866); }
+.lessons-arrow-drift { width: 100%; height: 100%; animation: lessons-drift 1.9s ease-in-out infinite; }
+.lessons-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* The ghost pointer: translucent ivory, gold edge, a ring where it presses. */
+.lessons-ghost { position: absolute; left: 0; top: 0; z-index: 3; width: 28px; height: 28px; margin: -3px 0 0 -4px; pointer-events: none; filter: drop-shadow(0 0 6px #e0a948aa) drop-shadow(0 2px 3px #000c); will-change: transform, opacity; }
+.lessons-ghost svg { display: block; transform-origin: 4px 2px; transition: transform .12s; }
+.lessons-ghost path { fill: #f4ead2cc; stroke: var(--lessons-glow); stroke-width: 1.4; stroke-linejoin: round; }
+.lessons-ghost[data-pressed="true"] svg { transform: scale(.82); }
+.lessons-ghost-ring { position: absolute; left: 4px; top: 2px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; box-shadow: 0 0 0 2px var(--lessons-glow), 0 0 14px var(--lessons-glow); opacity: 0; }
+.lessons-ghost[data-pulse="true"] .lessons-ghost-ring { animation: lessons-pulse .5s ease-out; }
+.lessons-ghost kbd { position: absolute; left: 26px; top: 22px; padding: 1px 7px; font: 600 13px/1.35 var(--lessons-condensed); letter-spacing: .06em; color: #fff3da; background: #100d08e6; box-shadow: inset 0 0 0 1px #e0a94880; }
+
+@keyframes lessons-glow { 50% { box-shadow: 0 0 0 1.5px #ffd98f, 0 0 0 7px #e0a94822, 0 0 30px 9px #e0a94877, 0 0 80px 20px #e0a9482e; } }
+@keyframes lessons-pulse { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.4); } }
+@keyframes lessons-drift { 0%, 100% { transform: translateX(-7px); } 50% { transform: translateX(0); } }
+/* Reduced motion: the spotlight holds still, the arrow stands, the ghost pointer is not shown (LessonHost). */
+.lessons-host.is-reduced .lessons-spotlight, .lessons-host.is-reduced .lessons-arrow-drift { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lessons-spotlight, .lessons-arrow-drift { animation: none; } .lessons-dim { transition: none; } }

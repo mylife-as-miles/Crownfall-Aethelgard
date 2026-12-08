@@ -1,0 +1,10 @@
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/target.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/ref1_e33-13.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/ref2_skycity-30.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/ref3_e33-28.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/X_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/Y_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/X_c1.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/Y_c1.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/X_c2.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g5-ab-2-ground3/Y_c2.jpg

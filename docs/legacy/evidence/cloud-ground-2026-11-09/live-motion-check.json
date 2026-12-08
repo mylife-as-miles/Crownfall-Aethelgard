@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "Read-only phase and completed-frame observations in actual Crownfall; not the full scripted UI capture workflow.",
+  "sourceRevision": "e58d1d8",
+  "before": {
+    "phase": 3470.083,
+    "offset": [
+      4766.769954044608,
+      3821.7434845725147
+    ],
+    "completedFrame": 14
+  },
+  "after": {
+    "phase": 4050.175,
+    "offset": [
+      576.083840513913,
+      4465.652761540703
+    ],
+    "completedFrame": 32,
+    "selectedView": "overview"
+  },
+  "densityBuilds": 0,
+  "densityRestores": 1,
+  "visibleDressing": {
+    "grass": 937,
+    "rocks": 313,
+    "farShrubs": 754
+  }
+}

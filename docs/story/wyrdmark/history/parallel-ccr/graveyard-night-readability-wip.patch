@@ -1,0 +1,204 @@
+From ae40b1732f6689f77b990e029a7e24249d1645ee Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 17 Nov 2026 06:16:36 +0000
+Subject: [PATCH] Wyrdmark graveyard: night readability through authored light
+ (code; bake follows)
+
+Cool sky fill raised from 0.2 to 0.3 and a low deep-blue afterglow lobe from behind the hero camera, baked apart with its own tint. Wax is lit by its own flame only at the top ring and dimly by its neighbours. Each candle cluster gets a finely divided ground patch so its contact pool is baked at 7 cm instead of on the 0.42 m terrain grid. A moon rim on stone, tombs, slabs, roofs, iron and bark, near the silhouette and only where the moon's shadow map says the moon reaches.
+
+Claude-Session: https://claude.ai/code/session_01Ufmw2qMNrWmF56TmiH1tYM
+---
+ .../src/story/wyrdmark/zones/graveyard.ts     | 29 ++++++++++++++++++-
+ shared/story/wyrdmark/zones/graveyard/plan.ts |  5 +++-
+ .../zones/graveyard/tools/bake-sky.ts         | 25 +++++++++++-----
+ shared/story/wyrdmark/zones/graveyard/yard.ts | 25 ++++++++++++++--
+ 4 files changed, 72 insertions(+), 12 deletions(-)
+
+diff --git a/main game/src/story/wyrdmark/zones/graveyard.ts b/main game/src/story/wyrdmark/zones/graveyard.ts
+index 8088bd40..bcdc3f79 100644
+--- a/main game/src/story/wyrdmark/zones/graveyard.ts	
++++ b/main game/src/story/wyrdmark/zones/graveyard.ts	
+@@ -11,6 +11,7 @@ import { FOOTPRINTS } from "../../../../../shared/story/wyrdmark/zones/graveyard
+ import { YARD } from "../../../../../shared/story/wyrdmark/layout";
+ import { BREACH_Z, at } from "../../../../../shared/story/wyrdmark/zones/graveyard/plan";
+ import { GI } from "../materials";
++import type { MaterialFactory } from "../materials";
+ import { FRONT_DEFAULT, GLASS_UV_STEP } from "../../../../../shared/story/wyrdmark/zones/graveyard/westfront";
+ import type { DesktopZone, ZonePass } from "../zone-hooks";
+ import type { WyrdmarkStage } from "../stage";
+@@ -209,6 +210,31 @@ const litGlass = { key: "gy-glass-leaded", onCompile(shader: THREE.WebGLProgramP
+ 	diffuseColor.rgb *= 1.0 - L * 0.5;
+ }`);
+ } };
++/** Moon rim: the moon stands behind the cathedral, so what it reaches is mostly seen edge-on. Near the silhouette of a
++ *  surface the moon can see (the stage key's shadow map decides), a cool rim of back-scattered moonlight: spire and
++ *  pinnacle arrises, tomb and slab edges, fence finials, the upper sides of branches. Nothing is added in the
++ *  cathedral's shadow. Added to the direct diffuse after the lights, so it goes through the same fog and grade. */
++type Extra = { key: string; onCompile(shader: THREE.WebGLProgramParametersWithUniforms): void };
++const RIM_K = 0.6 * NIGHT_LIGHT.moon * Math.PI;
++const rimUniforms = { uMoonRimDir: { value: moonDir }, uMoonRim: { value: new THREE.Color(NIGHT_LIGHT.moonTint[0] * RIM_K, NIGHT_LIGHT.moonTint[1] * RIM_K, NIGHT_LIGHT.moonTint[2] * RIM_K) } };
++function withRim(extra?: Extra): Extra | undefined {
++  if (!NIGHT) return extra;
++  return { key: `${extra?.key ?? "gy"}-rim`, onCompile(shader) {
++    extra?.onCompile(shader);
++    shader.uniforms.uMoonRimDir = rimUniforms.uMoonRimDir; shader.uniforms.uMoonRim = rimUniforms.uMoonRim;
++    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uMoonRimDir; uniform vec3 uMoonRim;").replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
++#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
++{
++	vec3 lm = normalize( ( viewMatrix * vec4( uMoonRimDir, 0.0 ) ).xyz );
++	float vis = receiveShadow ? getShadow( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, directionalLightShadows[ 0 ].shadowIntensity, directionalLightShadows[ 0 ].shadowBias, directionalLightShadows[ 0 ].shadowRadius, vDirectionalShadowCoord[ 0 ] ) : 1.0;
++	float nv = clamp( dot( normal, geometryViewDir ), 0.0, 1.0 ), nl = dot( normal, lm ), back = clamp( dot( -geometryViewDir, lm ), 0.0, 1.0 );
++	float rim = pow( 1.0 - nv, 3.0 ) * smoothstep( -0.4, 0.3, nl ) * ( 0.3 + 0.7 * back );
++	reflectedLight.directDiffuse += uMoonRim * rim * vis * ( diffuseColor.rgb * 0.8 + 0.035 );
++}
++#endif`);
++  } };
++}
++
+ function doorGlow(): THREE.ShaderMaterial {
+   // the far side of the church as seen through the open leaf: warm candle light low down, a few candle clusters, the dark
+   // shafts of piers in front of them, falling to dusk under the vault
+@@ -289,7 +315,8 @@ export const desktopZone: DesktopZone = {
+     "graveyard.water": (ctx) => { if (flag("ground2")) return waterMaterial(); const m = ctx.standard(ctx.spec, { key: "gy-water", onCompile(shader) { shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n roughnessFactor = 0.04 + 0.1 * texture2D( uNoise, vWy.xz * 0.9 ).g;"); } }); return m; },
+     "graveyard.glass": (ctx) => ctx.standard(ctx.spec, NIGHT ? litGlass : undefined),
+     "graveyard.doorGlow": () => doorGlow(),
+-    "graveyard.road": (ctx) => ctx.standard(ctx.spec, flag("ground2") ? wetPatch("gy-road-c", 0.78, 0.3, 0.55, 0.66, 0.07) : wetPatch("gy-road", 0.62, 0.16, 0.47, 0.58, 0.07)),
++    "graveyard.road": (ctx) => ctx.standard(ctx.spec, withRim(flag("ground2") ? wetPatch("gy-road-c", 0.78, 0.3, 0.55, 0.66, 0.07) : wetPatch("gy-road", 0.62, 0.16, 0.47, 0.58, 0.07))),
++    ...Object.fromEntries(["graveyard.ashlar", "graveyard.trim", "graveyard.statue", "graveyard.retain", "graveyard.wall", "graveyard.tomb", "graveyard.rock", "graveyard.floor", "graveyard.roof", "graveyard.iron", "graveyard.bark"].map((key) => [key, (ctx: Parameters<MaterialFactory>[0]) => ctx.standard(ctx.spec, withRim())])),
+   },
+   setup(stage) {
+     firstLight(stage);
+diff --git a/shared/story/wyrdmark/zones/graveyard/plan.ts b/shared/story/wyrdmark/zones/graveyard/plan.ts
+index 3fbd3b8f..7cf6ae3e 100644
+--- a/shared/story/wyrdmark/zones/graveyard/plan.ts
++++ b/shared/story/wyrdmark/zones/graveyard/plan.ts
+@@ -17,8 +17,11 @@ export const NIGHT = !flag("day");
+ export const MOON_DIR: readonly [number, number, number] = SKY.keyDir;
+ /** Scene-unit light levels of the night, shared by the bake tool and the desktop zone. `moon` is the irradiance / PI the
+  *  key delivers at normal incidence; `sky` the zenith radiance of the fill; candle and lantern are irradiance / PI at 1 m. */
+-export const NIGHT_LIGHT = { moon: 0.5, moonTint: [0.66, 0.8, 1.0] as const, sky: 0.2, skyTint: [0.6, 0.76, 1.0] as const, horizon: 0.75, glow: 2.2, candle: 0.2, candleTint: [1.0, 0.58, 0.24] as const, candleRadius: 9 };
++export const NIGHT_LIGHT = { moon: 0.5, moonTint: [0.66, 0.8, 1.0] as const, sky: 0.3, afterglow: 0.55, afterglowTint: [0.4, 0.58, 1.0] as const, skyTint: [0.6, 0.76, 1.0] as const, horizon: 0.75, glow: 2.2, candle: 0.2, candleTint: [1.0, 0.58, 0.24] as const, candleRadius: 9 };
+ 
++/** The last of the twilight, low in the south-west behind the hero camera (direction TO it): a faint deep-blue glow
++ *  that fills the faces turned towards the camera, so the foreground is not lit by the moon alone (creator's direction). */
++export function afterglowDir(): [number, number, number] { const x = -HERO.f[0], y = 0.14, z = -HERO.f[1], l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; }
+ /** ext_hero fit to targets/ext_hero.png: a three-quarter view from the south-west. The west portal bears 31 degrees
+  *  north of east from the eye at 131 m; the camera looks 38 degrees north of east, level, so the south flank and the
+  *  nave roof recede on the right. `f` is the view direction in (x, z), `r` its right vector. */
+diff --git a/shared/story/wyrdmark/zones/graveyard/tools/bake-sky.ts b/shared/story/wyrdmark/zones/graveyard/tools/bake-sky.ts
+index d4d2323f..21aceed8 100644
+--- a/shared/story/wyrdmark/zones/graveyard/tools/bake-sky.ts
++++ b/shared/story/wyrdmark/zones/graveyard/tools/bake-sky.ts
+@@ -18,7 +18,7 @@ import { dirname } from "node:path";
+ import * as THREE from "three";
+ import { MeshBVH } from "three-mesh-bvh";
+ import { SKY, buildWyrdmark, wyrdmarkSurfaces } from "../../../index";
+-import { MOON_DIR, NIGHT, NIGHT_LIGHT } from "../plan";
++import { MOON_DIR, NIGHT, NIGHT_LIGHT, afterglowDir } from "../plan";
+ 
+ const args = process.argv.slice(2), opt: Record<string, string> = { out: "gi.bin", rays: "48", procs: "3", part: "" };
+ for (let i = 0; i < args.length; i += 2) opt[args[i].replace(/^--/, "")] = args[i + 1];
+@@ -102,6 +102,10 @@ if (!opt.part) {
+   const bvh = new MeshBVH(soup, { maxLeafTris: 6 });
+   const key = NIGHT ? new THREE.Vector3(MOON_DIR[0], MOON_DIR[1], MOON_DIR[2]).normalize() : new THREE.Vector3(SKY.keyDir[0], SKY.keyDir[1], SKY.keyDir[2]).normalize();
+   const NL = NIGHT_LIGHT;
++  const AG = new THREE.Vector3(...afterglowDir());
++  /** The afterglow's radiance in direction d (kept apart from the sky because it is a deeper blue): strongest at the
++   *  horizon behind the hero camera, gone by 30 degrees up. */
++  const after = (d: THREE.Vector3): number => (NIGHT && d.y > -0.02 ? NL.afterglow * Math.max(0, d.dot(AG)) ** 2 * (1 - THREE.MathUtils.smoothstep(d.y, 0.0, 0.5)) : 0);
+   const sky = (d: THREE.Vector3): number => NIGHT
+     ? (d.y >= 0 ? NL.sky * (NL.horizon + (1 - NL.horizon) * d.y) * (1 + NL.glow * Math.max(0, d.dot(key)) ** 3) : NL.sky * 0.12)
+     : (d.y >= 0 ? (SKY.horizon + (1 - SKY.horizon) * d.y) * (1 + SKY.glow * Math.max(0, d.dot(key)) ** 2) : 0.07);
+@@ -127,7 +131,8 @@ if (!opt.part) {
+       t2.crossVectors(n, t1);
+       let h = Math.imul((p.x * 8191) | 0, 374761393) ^ Math.imul((p.y * 8191) | 0, 668265263) ^ Math.imul((p.z * 8191) | 0, 1274126177); h = (h ^ (h >>> 13)) >>> 0;
+       const rot = (h / 4294967296) * Math.PI * 2, jit = ((h >>> 8) & 255) / 255;
+-      let e = 0, buried = 0; acc.set(0, 0, 0);
++      let e = 0, ea = 0, buried = 0; acc.set(0, 0, 0);
++      const wax = t.mesh.userData.matKey === "wax";
+       ray.origin.copy(p).addScaledVector(n, 0.035);
+       for (let a = 0; a < S; a += 1) for (let b = 0; b < S; b += 1) {
+         const u1 = (a + 0.25 + 0.5 * jit) / S, u2 = (b + 0.5) / S, r = Math.sqrt(u1), phi = u2 * Math.PI * 2 + rot, z = Math.sqrt(1 - u1);
+@@ -135,7 +140,7 @@ if (!opt.part) {
+         ray.direction.copy(d);
+         const hit = bvh.raycastFirst(ray, THREE.DoubleSide);
+         let L: number;
+-        if (!hit) L = sky(d);
++        if (!hit) { L = sky(d); const a = after(d); ea += a; acc.addScaledVector(d, a); }
+         else {
+           const fn = hit.face!.normal, back = fn.dot(d) > 0, ny = back ? -fn.y : fn.y; if (back && hit.distance < 2.5) buried += 1;
+           L = open(ny);
+@@ -152,19 +157,23 @@ if (!opt.part) {
+       for (let q = 0; q < lamps.length; q += 7) {
+         toL.set(lamps[q] - p.x, lamps[q + 1] - p.y, lamps[q + 2] - p.z); const d2 = toL.lengthSq(), R = lamps[q + 6];
+         if (d2 > R * R) continue;
+-        const dist = Math.sqrt(d2); toL.multiplyScalar(1 / dist); const mu = n.dot(toL);
++        const dist = Math.sqrt(d2); toL.multiplyScalar(1 / dist);
++        // wax is not lit through by its own flame: only the rim at the top of its own candle glows (light through the
++        // thin wall by the wick); the stick below stays dark and neighbouring flames light it at a fraction
++        let k = 1, mu = n.dot(toL);
++        if (wax) { const own = Math.hypot(lamps[q] - p.x, lamps[q + 2] - p.z) < 0.06; if (own) { if (p.y < lamps[q + 1] - 0.075) continue; mu = 1; k = 0.35; } else k = 0.15; }
+         if (mu <= 0) continue;
+         shadowRay.origin.copy(ray.origin); shadowRay.direction.copy(toL);
+         const h2 = bvh.raycastFirst(shadowRay, THREE.DoubleSide);
+         if (h2 && h2.distance < dist - 0.06) continue;
+-        const win = (1 - (d2 / (R * R)) ** 2) ** 2, f = (mu * win) / (d2 + 0.03);
++        const win = (1 - (d2 / (R * R)) ** 2) ** 2, f = (k * mu * win) / (d2 + 0.03);
+         warm.x += lamps[q + 3] * f; warm.y += lamps[q + 4] * f; warm.z += lamps[q + 5] * f;
+         acc.addScaledVector(toL, (lamps[q + 3] + lamps[q + 4] + lamps[q + 5]) * f * (K / 3));
+       }
+-      e /= K;
+-      const o = 2 + (t.first + i - from) * 6, len = acc.length() || 1, dir = Math.min(1, acc.length() / ((e + (warm.x + warm.y + warm.z) / 3) * K + 1e-6));
++      e /= K; ea /= K;
++      const o = 2 + (t.first + i - from) * 6, len = acc.length() || 1, dir = Math.min(1, acc.length() / ((e + ea + (warm.x + warm.y + warm.z) / 3) * K + 1e-6));
+       if (buried > K * 0.3) { out[o] = -1; continue; }             // inside a solid: the parent fills it from its neighbours
+-      if (NIGHT) { out[o] = e * NL.skyTint[0] + warm.x; out[o + 1] = e * NL.skyTint[1] + warm.y; out[o + 2] = e * NL.skyTint[2] + warm.z; }
++      if (NIGHT) { const at = NL.afterglowTint; out[o] = e * NL.skyTint[0] + ea * at[0] + warm.x; out[o + 1] = e * NL.skyTint[1] + ea * at[1] + warm.y; out[o + 2] = e * NL.skyTint[2] + ea * at[2] + warm.z; }
+       else { out[o] = e * 0.97; out[o + 1] = e * 0.99; out[o + 2] = e * 1.04; }
+       out[o + 3] = (acc.x / len) * dir; out[o + 4] = (acc.y / len) * dir; out[o + 5] = (acc.z / len) * dir;
+     }
+diff --git a/shared/story/wyrdmark/zones/graveyard/yard.ts b/shared/story/wyrdmark/zones/graveyard/yard.ts
+index a37a3740..b14b73c6 100644
+--- a/shared/story/wyrdmark/zones/graveyard/yard.ts
++++ b/shared/story/wyrdmark/zones/graveyard/yard.ts
+@@ -363,14 +363,35 @@ function lantern(kit: Kit, x: number, z: number, post: number, power: number, y0
+   kit.lights.push({ position: [x, y + 0.14, z], color: [c[0] * k, c[1] * k * 1.06, c[2] * k * 1.25], sector, radius: 18 });
+ }
+ 
++/** A finely divided patch of ground lying 1 cm over the terrain round (x, z): the terrain's light is baked on a 0.42 m
++ *  grid, too coarse for the small pool a candle cluster throws on the mud, so each cluster gets its own fine patch
++ *  (rings every 7 cm near the middle) that the bake lights per vertex. Same material and world uv as the terrain. */
++function contactPatch(x: number, z: number, r: number): Geo {
++  const rings = 11, segs = 28, pos: number[] = [], nor: number[] = [], uv: number[] = [];
++  const P = (rr: number, a: number) => { const px = x + Math.cos(a) * rr, pz = z + Math.sin(a) * rr, h = 0.05, gx = (yardHeight(px + h, pz) - yardHeight(px - h, pz)) / (2 * h), gz = (yardHeight(px, pz + h) - yardHeight(px, pz - h)) / (2 * h), l = Math.hypot(gx, 1, gz); pos.push(px, yardHeight(px, pz) + 0.011, pz); nor.push(-gx / l, 1 / l, -gz / l); uv.push(px, pz); };
++  const R = (i: number) => r * (i / rings) ** 1.35;
++  for (let i = 0; i < rings; i += 1) for (let j = 0; j < segs; j += 1) {
++    const a0 = (j / segs) * Math.PI * 2, a1 = ((j + 1) / segs) * Math.PI * 2;
++    if (i === 0) { P(0, 0); P(R(1), a1); P(R(1), a0); continue; }
++    P(R(i), a0); P(R(i), a1); P(R(i + 1), a0); P(R(i + 1), a0); P(R(i), a1); P(R(i + 1), a1);
++  }
++  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
++  return g;
++}
++
+ /** The night's warm practicals (grave candles, lanterns) and the layered mist that catches the moon. */
+ function practicals(kit: Kit): void {
+-  const rng = new Rng(4471);
+-  const cluster = (d: number, s: number, n: number, spread: number) => { for (let i = 0; i < n; i += 1) { const [x, z] = at(d + rng.range(-spread, spread), s + rng.range(-spread, spread)); kit.candle(x, yardHeight(x, z) - 0.02, z, rng.range(0.1, 0.3), rng.range(0.028, 0.04), rng.range(0.7, 1.2)); } };
++  const rng = new Rng(4471), pools: Geo[] = [];
++  const cluster = (d: number, s: number, n: number, spread: number) => {
++    let cx = 0, cz = 0;
++    for (let i = 0; i < n; i += 1) { const [x, z] = at(d + rng.range(-spread, spread), s + rng.range(-spread, spread)); kit.candle(x, yardHeight(x, z) - 0.02, z, rng.range(0.1, 0.3), rng.range(0.028, 0.04), rng.range(0.7, 1.2)); cx += x / n; cz += z / n; }
++    if (!PUDDLES.some((p) => ((cx - p.x) / p.rx) ** 2 + ((cz - p.z) / p.rz) ** 2 < 1.6)) pools.push(contactPatch(cx, cz, 0.9 + spread * 1.5));
++  };
+   // the nearest tomb (K1), the mound, the marker row (C3), the foreground monuments, then graves down the road
+   cluster(10.9, -3.6, 5, 0.32); cluster(12.9, -3.9, 3, 0.22); cluster(7.4, -3.9, 3, 0.25); cluster(9.9, 4.2, 4, 0.3); cluster(15.4, 3.6, 3, 0.3); cluster(8.6, -5.0, 2, 0.2);
+   for (let i = 0; i < 7; i += 1) cluster(22 + i * 2.7, -3.8, i % 2 ? 2 : 3, 0.24);
+   for (const [d, s] of [[17, 3.9], [19, 7.2], [25.5, 9.6], [31, 5.2], [36, -6.4], [42, 4.6], [48, -5.2], [54, 5.8], [57, -4.2], [66, 4.4], [73, -5.6], [84, 4.8], [26.4, -9.6]] as const) cluster(d, s, 2 + (rng.next() > 0.5 ? 1 : 0), 0.26);
++  kit.add("graveyard.ground", pools, { uv: "keep", tess: 0, name: "graveyard.candlePools" });
+   // lanterns: one left on the ground at the nearest tomb, the gate, the mausoleum door, posts along the road, the west door
+   { const [x, z] = at(10.2, -3.2); lantern(kit, x, z, 0, 2.2); }
+   { const [x, z] = at(11.6, 5.9); lantern(kit, x, z, 2.3, 5); }
+-- 
+2.43.0
+

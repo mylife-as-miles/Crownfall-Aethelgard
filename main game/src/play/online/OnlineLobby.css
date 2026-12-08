@@ -1,0 +1,112 @@
+/* Online Duel's lobby, in the match setup's look (MatchSetup.css): the menu's bronze wash, condensed uppercase titles,
+   the orange of what is chosen, quiet greys for the rest. Sizes that matter in the headset are shares of the screen's
+   width (cqw), so the code and the keypad are as large on the Quest panel as keypad.ts promises. */
+.play-route .online-lobby {
+  --ol-accent: var(--menu-accent, #bf791a);
+  --ol-active: var(--menu-active-tab, #f87b00);
+  --ol-focus: var(--menu-focus, #df8a26);
+  --ol-text: var(--menu-text, #cdc6b8);
+  --ol-heading: var(--menu-inactive-heading, #b5b2ac);
+  --ol-quiet: #98958e;
+  --ol-panel: #100d08b8;
+  --ol-line: #ffffff17;
+  --ol-ivory: #efe6cf;
+  --ol-condensed: var(--menu-font-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  color: var(--ol-text);
+  background:
+    linear-gradient(90deg, #0000007d, transparent 62%),
+    radial-gradient(ellipse at 78% 30%, #8b7853 0%, #756242 20%, #605034 39%, #41331f 61%, #110d09 96%);
+}
+.online-lobby .online-frame { display: flex; flex-direction: column; gap: clamp(12px, 2.2cqw, 28px); max-width: 1320px; min-height: 100%; margin: 0 auto; padding: clamp(18px, 3.2cqw, 44px) clamp(20px, 5cqw, 90px); }
+.online-lobby .online-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.online-lobby .online-eyebrow { margin: 0 0 6px; color: var(--ol-heading); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+.online-lobby h1 { margin: 0; font-family: var(--ol-condensed); font-size: clamp(34px, 4.6cqw, 66px); font-weight: 600; line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: var(--ol-text); outline: none; text-shadow: 0 2px 18px #0009; }
+.online-lobby h1::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 12px; background: var(--ol-active); box-shadow: 0 0 12px #f87b0066; }
+.online-lobby .online-quiet { margin: 0; color: var(--ol-quiet); font-size: clamp(13px, 1.25cqw, 17px); }
+.online-lobby .online-hint { max-width: 60ch; }
+.online-lobby .online-identity { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.online-lobby button { font: inherit; color: inherit; cursor: pointer; }
+.online-lobby button:disabled { cursor: default; }
+.online-lobby button:focus-visible { outline: 2px solid var(--ol-focus); outline-offset: 3px; }
+.online-lobby .online-name { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; border: 0; background: var(--ol-panel); box-shadow: inset 0 0 0 1px var(--ol-line); }
+.online-lobby .online-name strong { font-family: var(--ol-condensed); font-size: 22px; font-weight: 600; letter-spacing: .05em; color: var(--ol-ivory); }
+.online-lobby .online-name span { color: var(--ol-active); font-size: 18px; }
+.online-lobby .online-name:disabled span { opacity: .3; }
+.online-lobby .online-badge, .online-lobby .online-transport button { min-height: 36px; padding: 6px 12px; border: 0; background: #ffffff0d; box-shadow: inset 0 0 0 1px var(--ol-line); color: var(--ol-heading); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.online-lobby .online-transport { display: inline-flex; }
+.online-lobby .online-transport button[aria-checked="true"] { color: var(--ol-ivory); box-shadow: inset 0 0 0 1px var(--ol-active), inset 0 -3px 0 var(--ol-active); }
+.online-lobby .online-notice { margin: 0; padding: 12px 16px; background: #3b1a0ccc; box-shadow: inset 3px 0 0 var(--ol-active); color: #f3dcc5; font-size: 16px; }
+
+/* Home: two large cards. */
+.online-lobby .online-home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2cqw, 24px); align-content: center; flex: 1; }
+.online-lobby .online-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: clamp(160px, 22cqw, 300px); padding: clamp(18px, 2.6cqw, 36px); border: 0; text-align: left; background: linear-gradient(160deg, #2a2116e6, #120e09e6); box-shadow: inset 0 0 0 1px var(--ol-line), 0 24px 60px #0007; transition: box-shadow .18s, transform .18s; }
+.online-lobby .online-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--ol-active), #f87b0033 60%, transparent); }
+.online-lobby .online-card:hover, .online-lobby .online-card:focus-visible { box-shadow: inset 0 0 0 1px var(--ol-active), 0 0 28px #f87b0033, 0 24px 60px #0007; transform: translateY(-2px); }
+.online-lobby .online-card strong { font-family: var(--ol-condensed); font-size: clamp(30px, 3.6cqw, 52px); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--ol-ivory); }
+.online-lobby .online-card span:not(.online-card-mark) { color: var(--ol-quiet); font-size: clamp(14px, 1.4cqw, 19px); max-width: 30ch; }
+.online-lobby .online-card-mark { color: var(--ol-active); font-size: clamp(22px, 2.4cqw, 34px); }
+.online-lobby .online-home .online-hint { grid-column: 1 / -1; }
+
+/* Create: the terms. */
+.online-lobby .online-create { display: flex; flex-direction: column; gap: clamp(10px, 1.6cqw, 20px); }
+.online-lobby .online-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2cqw, 28px); }
+.online-lobby .online-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.online-lobby .online-group legend { margin: 0 0 8px; padding: 0; color: var(--ol-heading); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.online-lobby .online-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.online-lobby .online-choices button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-width: clamp(96px, 11cqw, 170px); min-height: clamp(52px, 5.2cqw, 72px); padding: 8px 14px; border: 0; background: var(--ol-panel); box-shadow: inset 0 0 0 1px var(--ol-line); text-align: left; transition: box-shadow .16s, color .16s; }
+.online-lobby .online-choices button strong { font-family: var(--ol-condensed); font-size: clamp(18px, 1.8cqw, 24px); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.online-lobby .online-choices button small { color: var(--ol-quiet); font-size: 13px; }
+.online-lobby .online-choices button[aria-pressed="true"] { color: var(--ol-ivory); box-shadow: inset 0 0 0 1px var(--ol-active), inset 0 -3px 0 var(--ol-active); background: #2a1c0ee6; }
+.online-lobby .online-choices button:disabled { opacity: .35; }
+.online-lobby .online-armies button { flex-direction: row; align-items: center; gap: 10px; }
+.online-lobby .online-armies .setup-sigil { width: 30px; height: 30px; flex: 0 0 auto; }
+.online-lobby .online-armies button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--army-tint), inset 0 -3px 0 var(--army-tint); }
+
+.online-lobby .online-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; padding-top: 8px; }
+.online-lobby .online-quiet-button { min-height: 52px; padding: 10px 22px; border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--ol-line); color: var(--ol-heading); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.online-lobby .online-quiet-button:hover { color: var(--ol-ivory); }
+.online-lobby .online-cta { display: inline-flex; align-items: center; gap: 14px; min-height: clamp(56px, 5.4cqw, 76px); padding: 10px clamp(22px, 2.6cqw, 40px); border: 0; background: linear-gradient(180deg, #f88a1a, #c96200); color: #1a0f04; font-family: var(--ol-condensed); font-size: clamp(20px, 2cqw, 28px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 24px #f87b0055; }
+.online-lobby .online-cta:disabled { background: #4a3a28; color: #8f8576; box-shadow: none; }
+
+/* Join: the code and the keypad, sized by the screen's width (keypad.ts: a key is 6.8% of it, the gap 0.8%). */
+.online-lobby .online-join { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.8cqw, 24px); flex: 1; }
+.online-lobby .online-code-slots { display: flex; gap: 1.2cqw; }
+.online-lobby .online-code-slots span { display: grid; place-items: center; width: 7cqw; height: 7.6cqw; background: #0b0906d9; box-shadow: inset 0 0 0 1px var(--ol-line); font-family: var(--ol-condensed); font-size: 5cqw; font-weight: 600; color: var(--ol-ivory); }
+.online-lobby .online-code-slots span[data-next] { box-shadow: inset 0 0 0 1px var(--ol-active), inset 0 -4px 0 var(--ol-active); }
+.online-lobby .online-keypad { display: flex; flex-direction: column; align-items: center; gap: .8cqw; }
+.online-lobby .online-keypad-row { display: flex; gap: .8cqw; }
+.online-lobby .online-keypad button { width: 6.8cqw; height: 6.8cqw; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: linear-gradient(180deg, #2b2218, #15100b); box-shadow: inset 0 0 0 1px #ffffff24, 0 4px 14px #0008; font-family: var(--ol-condensed); font-size: 3.4cqw; font-weight: 600; color: var(--ol-ivory); transition: box-shadow .12s, transform .12s; }
+.online-lobby .online-keypad button:hover:not(:disabled), .online-lobby .online-keypad button:focus-visible { box-shadow: inset 0 0 0 2px var(--ol-active), 0 0 18px #f87b0044; }
+.online-lobby .online-keypad button:active:not(:disabled) { transform: translateY(2px); }
+.online-lobby .online-keypad button:disabled { opacity: .35; }
+.online-lobby .online-keypad button.online-key-edit { font-size: 2.2cqw; letter-spacing: .06em; text-transform: uppercase; color: var(--ol-heading); }
+.online-lobby .online-join .online-actions { align-self: stretch; }
+
+/* The room: the code large, the two players. */
+.online-lobby .online-room { display: flex; flex-direction: column; gap: clamp(12px, 1.8cqw, 22px); flex: 1; }
+.online-lobby .online-code-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: clamp(16px, 2.4cqw, 32px); background: var(--ol-panel); box-shadow: inset 0 0 0 1px var(--ol-line); }
+.online-lobby .online-code { display: flex; gap: 1.4cqw; margin: 0; }
+.online-lobby .online-code span { display: grid; place-items: center; width: 9cqw; height: 10.5cqw; background: #0b0906; box-shadow: inset 0 0 0 1px #f87b0055, 0 0 24px #f87b0022; font-family: var(--ol-condensed); font-size: 7.6cqw; font-weight: 600; color: var(--ol-ivory); text-shadow: 0 0 18px #f8b25a55; }
+.online-lobby .online-code-panel.is-small .online-code span { width: 5cqw; height: 6cqw; font-size: 4cqw; }
+.online-lobby .online-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.online-lobby .online-players li { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; background: var(--ol-panel); box-shadow: inset 3px 0 0 var(--army-tint, #ffffff22), inset 0 0 0 1px var(--ol-line); }
+.online-lobby .online-players .setup-sigil { width: 40px; height: 40px; flex: 0 0 auto; }
+.online-lobby .online-sigil-empty { width: 40px; height: 40px; border: 1px dashed #ffffff33; transform: rotate(45deg) scale(.7); }
+.online-lobby .online-player-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.online-lobby .online-player-id strong { font-family: var(--ol-condensed); font-size: 24px; font-weight: 600; letter-spacing: .05em; color: var(--ol-ivory); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.online-lobby .online-player-id small { color: var(--ol-quiet); font-size: 14px; }
+.online-lobby .online-presence { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ol-quiet); }
+.online-lobby .online-presence[data-state="here"] { color: #8fdcb8; }
+.online-lobby .online-presence[data-state="here"]::before { content: "● "; }
+.online-lobby .online-presence[data-state="away"] { color: #f0a64a; }
+.online-lobby .online-terms { margin: 0; color: var(--ol-heading); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.online-lobby.is-reduced-motion * { transition: none !important; }
+
+@container (max-width: 700px) {
+  .online-lobby .online-home, .online-lobby .online-row, .online-lobby .online-players { grid-template-columns: 1fr; }
+}

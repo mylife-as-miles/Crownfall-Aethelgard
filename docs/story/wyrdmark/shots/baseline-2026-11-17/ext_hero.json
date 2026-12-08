@@ -1,0 +1,13 @@
+{
+ "camera": "ext_hero",
+ "width": 1920,
+ "height": 1080,
+ "quality": "high",
+ "zones": "all",
+ "triangles": 1577698,
+ "calls": 101,
+ "textures": 97,
+ "geometries": 194,
+ "textureBytes": 650117840,
+ "bake": "applied 132, missing 54; applied 45, missing 141"
+}

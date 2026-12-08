@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "outcome": "cleared",
+  "findings": [],
+  "reviewedProducerCommit": "17e95dfef79247c7d9fd0a8075d468aaff24b775",
+  "reviewedConsumerGateCommit": "736e44d902467769e37086ec2ce5acc3ce20256b",
+  "baseCommit": "9f4faa5f353d712d9e43aec8dc932d7e8112eda4",
+  "worktreeClean": true,
+  "method": "Read-only independent review plus immutable-input replay and raw-source witness/payload checks; no new world build, image decode, browser, source/model/config/navigation/save edits or remote actions.",
+  "canonicalInputs": {
+    "auditSha256": "d11d19c893def3551086787e2b276f3346a0e80843aca53d5160ac683549daf6",
+    "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "placementSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+    "actorsPreserved": 64479,
+    "oldAuditedCohort": 123,
+    "accepted": 27,
+    "knownUnsafeRejected": 96,
+    "rootFailuresUnchanged": 6,
+    "uncertain": 0,
+    "acceptedIds": [
+      466,
+      1432,
+      1756,
+      11,
+      53604,
+      43193,
+      26061,
+      37027,
+      11644,
+      77,
+      891,
+      3415,
+      2214,
+      5297,
+      7403,
+      26704,
+      12680,
+      10374,
+      5843,
+      2621,
+      22978,
+      51042,
+      2391,
+      30495,
+      4132,
+      10976,
+      2531
+    ]
+  },
+  "proofChecks": {
+    "all123ProductionVerdictsMatchIndependentFullTriangleAudit": true,
+    "all96RawWitnessTrianglesPresentInUnclippedGuardPayload": true,
+    "maximumWitnessGroundErrorMetres": 0,
+    "guardUsesExactTerrainTriangleXZAndGroundSlabClipping": true,
+    "actorScaleBurialYawAndNormalizationIncluded": true,
+    "overlappingUncertainSupportRetainsFallback": true,
+    "pointSamplerAndOriginalSupportBodyByteIdentical": true,
+    "radialNumericalToleranceMetres": 1e-07,
+    "verticalWitnessToleranceMetres": 2e-06,
+    "workerPayloadTriangles": 445,
+    "workerPayloadBytes": 32040,
+    "workerPayloadOwnsCompactBuffer": true,
+    "borrowedSourceGeometryMaterialsFramesUnchanged": true,
+    "bothPresentersRequireExactWalkingGuardVersionBeforeOwnershipOrAtlas": true,
+    "missingOldFutureProofsGetNoAtlasOrOwnershipOrLatePromotion": true,
+    "PbrCaptureCacheKeysBudgetsCancellationAndGpuRetirementUnchanged": true,
+    "allOriginalFallbackFamiliesAndHeldActorOrdinalsPreserved": true
+  },
+  "checks": {
+    "bothAppTypechecksPassedAtProducerAndConsumerStages": true,
+    "producerFocusedTests": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consumerFocusedTests": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "finalPreservedInputReplayExitCode": 0,
+    "independentRawWitnessPayloadCheckExitCode": 0,
+    "gitDiffCheckPassed": true
+  },
+  "limits": [
+    "Results concern the preserved123 verifier graph, not a different live combined-scene buffer.",
+    "No visual or physical Quest acceptance, new navigation certificate or relabelling of foliage as solid geometry.",
+    "The presenter proof-version field is an internal producer/consumer compatibility gate, not a licence or external approval record."
+  ],
+  "finalSourceFiles": [
+    {
+      "file": "docs/legacy/realistic-near-woodland.md",
+      "bytes": 9184,
+      "sha256": "1fb2fbebfc9999d4ed8f072044d77487c5f5dc9a4ed5ba47cd63b8c14fe36678"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/realistic-regional-trees.ts",
+      "bytes": 14957,
+      "sha256": "029350dbb83f524f0c3a39d8b5a1a58830b9a6eb374f143d7d52903a7ef098eb"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/realistic-tree-source.test.ts",
+      "bytes": 14407,
+      "sha256": "a47c0a03dc1751e687a6c45e0f1741ee1356cdcca5e7d30dfb864b1aea8955ac"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/realistic-tree-source.ts",
+      "bytes": 7822,
+      "sha256": "46cded44dd4dec33deecfa0db80c962713a152d25a1cb55887bc9e15f427e99b"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/regional-forest.ts",
+      "bytes": 25870,
+      "sha256": "5f4b6573feb00a6a794c904fb3dc7f90e8896004532237c71e5cb0451ae604f2"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/realistic-regional-trees.ts",
+      "bytes": 14963,
+      "sha256": "d25aacf5a538f216419b98109f3533f671918e1ca3b94c46da925ec6215c0bf9"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/realistic-tree-source.test.ts",
+      "bytes": 14413,
+      "sha256": "508fce49c524c5be4e53ca80c3a8ca4510b8e4b764c469fb33e6494b4ae15e66"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/realistic-tree-source.ts",
+      "bytes": 7828,
+      "sha256": "de5477c45fc139f4ddb28e8553d9019dd42bbda62bdf2e5e988d922f6527ee69"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/regional-forest.ts",
+      "bytes": 25876,
+      "sha256": "b74ac32a2dd054616d43bfd071266c4468118adb4fa07cacdbeaa4acfc7bb4d6"
+    },
+    {
+      "file": "scripts/environment/verify-realistic-tree-source.mts",
+      "bytes": 9034,
+      "sha256": "3dd2a937ad245acf1c45499be3f8092b7586e4f3dd71397846d9ed338380cefd"
+    },
+    {
+      "file": "scripts/environment/verify-realistic-tree-walking.mts",
+      "bytes": 7009,
+      "sha256": "6f05d173c1512e72cc8fe623146c09a9fdc28c9c5a6d065d5b5f7fe808a8d12f"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/far-woodland.ts",
+      "bytes": 15166,
+      "sha256": "39c7c714056f7684b44ced2d019240981ca2924eb90d223d8f4b80eb53991616"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/realistic-tree-cohort.test.ts",
+      "bytes": 4660,
+      "sha256": "e484b7b4e996c92e97af4b144599123ed5fd377a7dd1778c5bbf721e05f61454"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/realistic-tree-cohort.ts",
+      "bytes": 4977,
+      "sha256": "c5dc09c27738784a0dc9b514bc6c7d2316c3d8a81f7db7b50bd6b5c66d9438ea"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/realistic-tree-walking.test.ts",
+      "bytes": 4034,
+      "sha256": "4b7cbdfcf09fe030140f1bb552d9098153645c12ae7c701394f482385fbed3d2"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/realistic-tree-walking.ts",
+      "bytes": 4711,
+      "sha256": "5dee88f6905b99f9be995a31e21a72327c2b45296a6e75987a7de96553848626"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/regional-world-layout.ts",
+      "bytes": 17557,
+      "sha256": "5e19ace3219db669551d342e4d0be5d438b4c4e945d85db2569f33b3711d81b6"
+    }
+  ]
+}

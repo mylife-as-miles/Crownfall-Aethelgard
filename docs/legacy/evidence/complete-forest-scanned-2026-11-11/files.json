@@ -1,0 +1,102 @@
+{
+  "runtimeCommit": "60fa6dab657bb8e77a39d9ddb93c30cd6ca80f2e",
+  "files": [
+    {
+      "file": "combined-checks.json",
+      "bytes": 14933,
+      "sha256": "63b002c1a00b53faf60f799704f243fd3e915e0b2de68a54e8c731bd1b2e3773"
+    },
+    {
+      "file": "guard-capture-not-accepted.json",
+      "bytes": 10582,
+      "sha256": "76a1598c59f34819df0f05d1cfe0fa6924786fad620742a9a476147c1b95fe36"
+    },
+    {
+      "file": "merged-shrub-checks.log",
+      "bytes": 3973,
+      "sha256": "a7569fb5dd69fb2c306f6d55c25fff03b8085ebbe1be0bb311730530a6b02931"
+    },
+    {
+      "file": "paired-allocation-review.json",
+      "bytes": 5068,
+      "sha256": "257765af3efa63d77d8e48424fe51380bf7a782b7c26f002dd625a7f73293ccd"
+    },
+    {
+      "file": "paired-old-world-recheck.json",
+      "bytes": 1982,
+      "sha256": "534e94ec4c0dd4e9706e72bd39b4ec46fdc53457926892f3f97ddb8717d6e1ee"
+    },
+    {
+      "file": "riverside-verification.json",
+      "bytes": 388791,
+      "sha256": "696d38f65e478f38ffa5b991f1a929fc40dc76a0372a8f2388741f78c2728de4"
+    },
+    {
+      "file": "riverside.png",
+      "bytes": 339661,
+      "sha256": "5f9228392cb6bcd23b126a555a09aafce1c06f5b0dce52dd05349968104d8ccc"
+    },
+    {
+      "file": "served-source-preflight.json",
+      "bytes": 619,
+      "sha256": "5a9112300e7419de73112cc21b0484279c38ac103a0d6af97f7348313915ba8a"
+    },
+    {
+      "file": "visual-comparison.json",
+      "bytes": 10269,
+      "sha256": "d641eeb5f126df12553afd487691d26f0468bbd961fe97ee0fcbd202bb8afe12"
+    },
+    {
+      "file": "watch-integration-review.json",
+      "bytes": 7387,
+      "sha256": "a4d06f0b70884d53d5c40bfc4492392b2fba46701679c58cca335fb68ede3365"
+    },
+    {
+      "file": "cache-served-source-followup-tests.log",
+      "bytes": 3221,
+      "sha256": "c600891e0ca8fb15c1e7f830803ae714c118bdcc0b3a80b02efa95c13f7f500f"
+    },
+    {
+      "file": "bank-desktop-source-audit.json",
+      "bytes": 190620,
+      "sha256": "79586fc81c5b6be890fd7c5cf4563ca6b11e7f453bf9512bc4b2d92f8ceabfbe"
+    },
+    {
+      "file": "bank-native-source-audit.json",
+      "bytes": 1247757,
+      "sha256": "fda6a08ec30d86cbb3cebadbe2b1eb248a8c8d51dd0d778d990f81e8835a7f5b"
+    },
+    {
+      "file": "normal-independent-tests.log",
+      "bytes": 10090,
+      "sha256": "4b81e5bda3668b6f9d2c55ae1fdd0ccf761694b15e7ba86d9d747ec37aebfc02"
+    },
+    {
+      "file": "normal-source-intake-cpu.json",
+      "bytes": 16647,
+      "sha256": "23cd7802b5e02e8fc35df8aa536ac8da1f0c98dc8fd1b2794736762eb54a7cf8"
+    },
+    {
+      "file": "observer-pump-independent-tests.log",
+      "bytes": 4463,
+      "sha256": "ca1765915a0ec0d1f9b403f25694a889e6b933c8036c18b946b1f7ca3743752d"
+    },
+    {
+      "file": "per-actor-independent-review.json",
+      "bytes": 5970,
+      "sha256": "51df1b95db365f8a48babb930c78932b39d6997280dd4dab7b66891fbf0d5f70"
+    },
+    {
+      "file": "refinement-checks.json",
+      "bytes": 16918,
+      "sha256": "6e9b84f816aa16fa1c80d39351c8c8e24ee76a9b02e2e3cb59d9f6c0fd0e3a74"
+    },
+    {
+      "file": "water-first-order-independent-tests.log",
+      "bytes": 5469,
+      "sha256": "8aff95e186e4067df8e5724c3b1f0852065e62da7f96707a2570473475b823ce"
+    }
+  ],
+  "followupTestRuntime": "b00a8d9",
+  "refinementRuntime": "5d7917466f290fa65a00b1e9f17ee28c8d6a28ac"
+}

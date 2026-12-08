@@ -1,0 +1,18 @@
+{
+  "codeRevision": "7f2618494fcd6a8e96c977e286842b3b6529f927",
+  "checks": {
+    "desktopBuildAndTypecheck": "pass",
+    "nativeBuildAndTypecheck": "pass",
+    "sync": "pass",
+    "focusedTests": {
+      "pass": 8,
+      "fail": 0
+    }
+  },
+  "focusedCommand": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test 'main game/src/legacy/aethelgard/regional-village-source.test.ts' 'main game/src/legacy/aethelgard/vegetation-cell-hlod.test.ts' shared/legacy/tests/regional-world.test.ts",
+  "limits": [
+    "No new physical Quest or Quadro T1000 validation.",
+    "No fresh run of the historical 995-test suite for this bounded checkpoint.",
+    "The actual source audit uses the Low/quest regional horizon resolution, not a Quest headset."
+  ]
+}

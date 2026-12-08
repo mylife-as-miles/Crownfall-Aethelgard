@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "data": {
+    "workspaceRoot": "/workspace/Crownfall/main-game-vr",
+    "operation": "ui.render-preview",
+    "result": {
+      "assetId": "crownfall-menu",
+      "background": "#202226",
+      "height": 600,
+      "mimeType": "image/png",
+      "width": 800
+    },
+    "screenshotPath": "artifacts/settings-functional/panel-preview.png"
+  }
+}

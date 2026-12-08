@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-11T18:30:05.114447+00:00",
+  "scope": "Independent visual comparison of exactly two actual Crownfall Riverside stills, against the supplied realistic Elderbloom look and a9/10AAA art target. No authorship credit for the water/bank/tree code changes.",
+  "inputs": [
+    {
+      "label": "prior",
+      "sourcePath": "/workspace/private-assets/crownfall/evidence-combined-source-forest-2026-11-11-03/riverside-combined.png",
+      "sourceSha256": "71763affff3ca95841360fdb16a5a7bf82a2b0f35e06fc32213379a7eb0bbfba",
+      "sourceDimensions": [
+        480,
+        300
+      ],
+      "temporaryPreview": "/workspace/private-assets/crownfall/art-review-riverside-guarded-bank-water-2026-11-11-01/TEMP-prior-q70.jpg",
+      "previewSha256": "0c5b2e723a85289dd41c10cc1dece93fd2dd59327e13ae72552f5d9139ccbb74",
+      "previewSize": [
+        480,
+        300
+      ],
+      "conversion": "JPEG quality70, RGB, maximum600px, no upscale/crop/retouch",
+      "sourceCommit": "46dbfb734b904f2fba61f50720d39ecb50dc1636",
+      "temporaryPreviewDeletedAfterSingleView": true,
+      "captureMetadata": {
+        "path": "/workspace/private-assets/crownfall/evidence-combined-source-forest-2026-11-11-03/preview-verification.json",
+        "sha256": "367b27e02c43981624d6ec73653316e9b461ee3a234efdc77739f0d59e729ca9",
+        "passed": true,
+        "frame": 54,
+        "width": 480,
+        "height": 300,
+        "hour": 9,
+        "minute": 0,
+        "camera": {
+          "selectedView": "riverside",
+          "cameraFov": "64.000",
+          "cameraYaw": "1.361591",
+          "cameraPitch": "1.434110",
+          "cameraDistance": "122.491827",
+          "cameraPosition": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+          "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+          "foliageQuality": "low"
+        }
+      }
+    },
+    {
+      "label": "current",
+      "sourcePath": "/workspace/private-assets/crownfall/evidence-guarded-bank-water-2026-11-11-01/riverside-combined.png",
+      "sourceSha256": "ac7ab5403d34b08715f9e0e877882b2999473b7835aeca5a5527b660be0cdfc6",
+      "sourceDimensions": [
+        480,
+        300
+      ],
+      "temporaryPreview": "/workspace/private-assets/crownfall/art-review-riverside-guarded-bank-water-2026-11-11-01/TEMP-current-q70.jpg",
+      "previewSha256": "c342a1b12e4e82aeb62f201716290e5907b83a5e98254cc55efa66d5e0f54778",
+      "previewSize": [
+        480,
+        300
+      ],
+      "conversion": "JPEG quality70, RGB, maximum600px, no upscale/crop/retouch",
+      "sourceCommit": "cefa1fca8cabcc50caec2c9a4de150c6903873ce",
+      "temporaryPreviewDeletedAfterSingleView": true,
+      "captureMetadata": {
+        "path": "/workspace/private-assets/crownfall/evidence-guarded-bank-water-2026-11-11-01/preview-verification.json",
+        "sha256": "0504484e02c1313cd64623c542589b3abdcd808d7164c71d883362fa90cb7f8a",
+        "passed": true,
+        "frame": 54,
+        "width": 480,
+        "height": 300,
+        "hour": 9,
+        "minute": 0,
+        "camera": {
+          "selectedView": "riverside",
+          "cameraFov": "64.000",
+          "cameraYaw": "1.361591",
+          "cameraPitch": "1.434110",
+          "cameraDistance": "122.491827",
+          "cameraPosition": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+          "cameraTarget": "[-29.094247089171496,1.9328717235942023,139.36643475454036]",
+          "foliageQuality": "low"
+        }
+      }
+    }
+  ],
+  "viewingMethod": "Each original was decoded once solely to a temporary RGB JPEG quality70,480x300; max600px,no upscale,crop,retouch or enhancement. Each temporary JPEG was viewed once and deleted. Originals/hash retained; no additional image viewed.",
+  "sharedCaptureConditions": {
+    "camera": "Same authored Riverside camera; actual capture metadata before/after agrees for both inputs",
+    "fovDegrees": 64,
+    "preset": "Low",
+    "renderDimensions": [
+      480,
+      300
+    ],
+    "worldTime": "09:00",
+    "reduceMotion": true,
+    "rendering": "Software rendering per supplied capture scope; no hardware conclusion"
+  },
+  "rubric": [
+    {
+      "criterion": "foliage silhouette",
+      "weight": 0.3,
+      "priorScore": 3.5,
+      "currentScore": 4.0,
+      "visibleReason": "Slightly fuller/brighter intermediate canopy on the left gives a small continuity improvement. Large flat angular foreground leaf shapes still dominate the frame and disagree with the finer trees behind them."
+    },
+    {
+      "criterion": "bank / ground",
+      "weight": 0.25,
+      "priorScore": 3.5,
+      "currentScore": 3.5,
+      "visibleReason": "Broad brown soil faces remain exposed beside the narrow visible river. Additional dressing is not clearly readable enough at this size to award a bank-quality increase."
+    },
+    {
+      "criterion": "water integration",
+      "weight": 0.2,
+      "priorScore": 4.0,
+      "currentScore": 4.0,
+      "visibleReason": "The visible water remains a thin blue strip with a pronounced soil edge. A convincing wet shoreline or water-depth transition cannot be established from either thumbnail; no confident visible improvement is claimed."
+    },
+    {
+      "criterion": "depth / atmosphere",
+      "weight": 0.15,
+      "priorScore": 5.0,
+      "currentScore": 5.0,
+      "visibleReason": "Foreground, wooded middle distance and a pale horizon create some depth. A distant row of similar small cloud puffs and a compressed dark tree line limit a natural layered atmosphere."
+    },
+    {
+      "criterion": "coherence",
+      "weight": 0.1,
+      "priorScore": 4.0,
+      "currentScore": 4.0,
+      "visibleReason": "The green woodland/soil/sky palette is broadly consistent, but coarse near foliage and finer trees occupy visibly different detail/shape scales. The riverbank still reads as a separate strip."
+    }
+  ],
+  "weightedScore": {
+    "prior": 3.875,
+    "current": 4.025,
+    "currentRoundedOneDecimal": 4.0,
+    "formula": "sum(categoryScore * weight)",
+    "interpretation": "Roughly4/10 for this limited Riverside view. The small numeric difference represents a modest canopy change, not a reliable broad-quality improvement. Scores are subjective rubric judgments, not performance or objective measurements.",
+    "aaa9ClaimSupported": false
+  },
+  "visibleImprovements": [
+    "A few intermediate left/centre canopy areas read as fuller/brighter, reducing some broad dark gaps. The forest remains continuous through the middle distance."
+  ],
+  "visibleRegressions": [],
+  "regressionQualification": "No confident new art regression is resolved in this pair. Persistent foreground card scale, bare-bank and cloud repetition defects remain in both.",
+  "remainingTop3": [
+    {
+      "rank": 1,
+      "action": "Fix near-foliage silhouettes and source scale",
+      "purpose": "Use complete branch/leaf volume and correctly sized cutout leaves so the foreground no longer reads as giant flat shapes. Validate natural source variants and live lighting in the actual view. The prepared Shrub02 source can address a bounded understory subset; it does not fix all existing tree canopies."
+    },
+    {
+      "rank": 2,
+      "action": "Compose a continuous qualified soil-to-water margin",
+      "purpose": "Make ground/grass/low-shrub patches, local bank irregularity and a narrow wet transition visibly connect the channel to its banks. Keep the placement/ground/path guards. Judge the final pixels rather than increasing counts; the present broad bare soil dominates."
+    },
+    {
+      "rank": 3,
+      "action": "Improve layered canopy light and cloud structure",
+      "purpose": "Break the row of similar cloud puffs, strengthen natural cloud-layer scale variation and tune haze/canopy contrast so distant trees recede without forming a flat dark wall. Preserve the established geography; this view is not evidence that new mountains are needed."
+    }
+  ],
+  "contextNotScoredAsVisibleEvidence": {
+    "reportedByParent": {
+      "currentRetainedGuardEligibleTrees": 27,
+      "initialEligibleTrees": 123,
+      "detailedTreesBothFrames": 8,
+      "currentBankClumps": 227,
+      "priorBankClumps": 96
+    },
+    "preparedScannedShrubAndForest01Integrated": false,
+    "meaning": "Counts/guard results and later source preparation are not visual-quality points."
+  },
+  "confidence": "Moderate for the coarse silhouette/composition defects; low for subtle shoreline or fine-material differences at480x300JPEG70.",
+  "limitations": [
+    "Low resolution and JPEG70 obscure leaf microstructure, detailed normal/roughness response and narrow shoreline changes.",
+    "Large flat foreground silhouettes, broad bare soil and repeated cloud puffs remain visible at this size; these are not established as mere missing pixel detail.",
+    "No animation, wind, flowing-water behaviour, weather transition, day/night transition, GI/cache restoration, streaming, camera motion or resource stability was evaluated.",
+    "No NPC presence,100resident lives, full village/game/map completeness, VR interaction, GPU time, FPS or physical hardware/Quest quality was scored.",
+    "No scanned Shrub02 or Forest01 source was integrated in either reviewed frame.",
+    "No source, app, root checkout, configuration, save, asset, browser, server, build, commit, push, merge or agent spawn was performed."
+  ]
+}

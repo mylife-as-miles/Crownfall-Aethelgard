@@ -1,0 +1,877 @@
+{
+  "assetId": "crownfall-showcase-preview",
+  "background": "#202226",
+  "diagnostics": {
+    "bounds": {
+      "max": [
+        1.399999976158142,
+        0.7229999899864197,
+        0.6000000238418579
+      ],
+      "min": [
+        -1.399999976158142,
+        -0.0430000014603138,
+        -1.5
+      ]
+    },
+    "framingBounds": {
+      "max": [
+        0.5239999890327454,
+        0.43700000643730164,
+        0.5600000023841858
+      ],
+      "min": [
+        -0.5239999890327454,
+        -0.019999999552965164,
+        -0.5799999833106995
+      ]
+    },
+    "geometryCount": 21,
+    "materialCount": 6,
+    "meshCount": 41,
+    "namedPartCount": 56,
+    "namedParts": [
+      {
+        "bounds": {
+          "max": [
+            1.399999976158142,
+            0.7229999899864197,
+            0.6000000238418579
+          ],
+          "min": [
+            -1.399999976158142,
+            -0.0430000014603138,
+            -1.5
+          ]
+        },
+        "name": "Crownfall Original Exhibition Stage",
+        "path": "Crownfall Original Exhibition Stage",
+        "type": "Group"
+      },
+      {
+        "bounds": {
+          "max": [
+            1.399999976158142,
+            0.7229999899864197,
+            0.6000000238418579
+          ],
+          "min": [
+            -1.399999976158142,
+            -0.0430000014603138,
+            -1.5
+          ]
+        },
+        "name": "Quiet receding arena surround",
+        "path": "Crownfall Original Exhibition Stage/Quiet receding arena surround",
+        "type": "Group"
+      },
+      {
+        "bounds": {
+          "max": [
+            1.399999976158142,
+            -0.02250000089406967,
+            0.6000000238418579
+          ],
+          "min": [
+            -1.399999976158142,
+            -0.0430000014603138,
+            -1.5
+          ]
+        },
+        "name": "receding-stone-floor",
+        "path": "Crownfall Original Exhibition Stage/Quiet receding arena surround/receding-stone-floor",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            1.274999976158142,
+            0.7229999899864197,
+            -0.4099999964237213
+          ],
+          "min": [
+            -1.274999976158142,
+            -0.019999999552965164,
+            -1.2549999952316284
+          ]
+        },
+        "name": "arena-0-distant-silhouette",
+        "path": "Crownfall Original Exhibition Stage/Quiet receding arena surround/arena-0-distant-silhouette",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "arena-1-distant-silhouette",
+        "path": "Crownfall Original Exhibition Stage/Quiet receding arena surround/arena-1-distant-silhouette",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "arena-2-distant-silhouette",
+        "path": "Crownfall Original Exhibition Stage/Quiet receding arena surround/arena-2-distant-silhouette",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "arena-3-distant-silhouette",
+        "path": "Crownfall Original Exhibition Stage/Quiet receding arena surround/arena-3-distant-silhouette",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.5199999809265137,
+            0.05999999865889549,
+            0.5600000023841858
+          ],
+          "min": [
+            -0.5199999809265137,
+            -0.019999999552965164,
+            -0.5799999833106995
+          ]
+        },
+        "name": "stepped-stone-plinth",
+        "path": "Crownfall Original Exhibition Stage/stepped-stone-plinth",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.5074999928474426,
+            0.0754999965429306,
+            0.5074999928474426
+          ],
+          "min": [
+            -0.5074999928474426,
+            0.05050000175833702,
+            -0.5074999928474426
+          ]
+        },
+        "name": "recessed-border-panels",
+        "path": "Crownfall Original Exhibition Stage/recessed-border-panels",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.5019999742507935,
+            0.07800000160932541,
+            0.5019999742507935
+          ],
+          "min": [
+            -0.5019999742507935,
+            0.07599999755620956,
+            -0.5019999742507935
+          ]
+        },
+        "name": "brass-hairline-inlay",
+        "path": "Crownfall Original Exhibition Stage/brass-hairline-inlay",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.3995000123977661,
+            0.07500000298023224,
+            0.3995000123977661
+          ],
+          "min": [
+            -0.3995000123977661,
+            0.05700000002980232,
+            -0.3995000123977661
+          ]
+        },
+        "name": "board-squares",
+        "path": "Crownfall Original Exhibition Stage/board-squares",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.43650001287460327,
+            0.07800000160932541,
+            0.43650001287460327
+          ],
+          "min": [
+            -0.43650001287460327,
+            0.07599999755620956,
+            -0.43650001287460327
+          ]
+        },
+        "name": "notation-inlay",
+        "path": "Crownfall Original Exhibition Stage/notation-inlay",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.5224999785423279,
+            0.43700000643730164,
+            -0.2800000011920929
+          ],
+          "min": [
+            -0.5224999785423279,
+            0.05000000074505806,
+            -0.5774999856948853
+          ]
+        },
+        "name": "arcade-stone",
+        "path": "Crownfall Original Exhibition Stage/arcade-stone",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.5239999890327454,
+            0.33799999952316284,
+            -0.27000001072883606
+          ],
+          "min": [
+            -0.5239999890327454,
+            0.19200000166893005,
+            -0.512499988079071
+          ]
+        },
+        "name": "arcade-capitals",
+        "path": "Crownfall Original Exhibition Stage/arcade-capitals",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "gateway-monoliths",
+        "path": "Crownfall Original Exhibition Stage/gateway-monoliths",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "gateway-ring",
+        "path": "Crownfall Original Exhibition Stage/gateway-ring",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "timber-gallery",
+        "path": "Crownfall Original Exhibition Stage/timber-gallery",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "hearth-vessels",
+        "path": "Crownfall Original Exhibition Stage/hearth-vessels",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "crystal-spires",
+        "path": "Crownfall Original Exhibition Stage/crystal-spires",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "crystal-setting",
+        "path": "Crownfall Original Exhibition Stage/crystal-setting",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "Last move 0",
+        "path": "Crownfall Original Exhibition Stage/Last move 0",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "Last move 1",
+        "path": "Crownfall Original Exhibition Stage/Last move 1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": null,
+        "name": "King in check",
+        "path": "Crownfall Original Exhibition Stage/King in check",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.3140000015497208,
+            0.23900000452995301,
+            0.38599999845027927
+          ],
+          "min": [
+            -0.38599999845027927,
+            0.075,
+            0.3140000015497208
+          ]
+        },
+        "name": "Chess preview-a1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-a1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.3140000015497208,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            -0.38599999845027927,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-a2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-a2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.21400000154972076,
+            0.28300000429153443,
+            0.38599999845027927
+          ],
+          "min": [
+            -0.28599999845027924,
+            0.075,
+            0.3100000008940697
+          ]
+        },
+        "name": "Chess preview-b1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-b1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.21400000154972076,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            -0.28599999845027924,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-b2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-b2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.11400000154972079,
+            0.2810000002384186,
+            0.38599999845027927
+          ],
+          "min": [
+            -0.18599999845027926,
+            0.075,
+            0.3140000015497208
+          ]
+        },
+        "name": "Chess preview-c1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-c1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.11400000154972079,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            -0.18599999845027926,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-c2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-c2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.014000001549720767,
+            0.285999995470047,
+            0.38599999845027927
+          ],
+          "min": [
+            -0.08599999845027924,
+            0.075,
+            0.3140000015497208
+          ]
+        },
+        "name": "Chess preview-d1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-d1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.014000001549720767,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            -0.08599999845027924,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-d2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-d2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.08599999845027924,
+            0.3079999953508377,
+            0.38599999845027927
+          ],
+          "min": [
+            0.014000001549720767,
+            0.075,
+            0.3140000015497208
+          ]
+        },
+        "name": "Chess preview-e1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-e1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.08599999845027924,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            0.014000001549720767,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-e2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-e2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.18599999845027926,
+            0.2810000002384186,
+            0.38599999845027927
+          ],
+          "min": [
+            0.11400000154972079,
+            0.075,
+            0.3140000015497208
+          ]
+        },
+        "name": "Chess preview-f1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-f1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.18599999845027926,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            0.11400000154972079,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-f2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-f2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.28599999845027924,
+            0.28300000429153443,
+            0.38599999845027927
+          ],
+          "min": [
+            0.21400000154972076,
+            0.075,
+            0.3100000008940697
+          ]
+        },
+        "name": "Chess preview-g1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-g1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.28599999845027924,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            0.21400000154972076,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-g2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-g2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.38599999845027927,
+            0.23900000452995301,
+            0.38599999845027927
+          ],
+          "min": [
+            0.3140000015497208,
+            0.075,
+            0.3140000015497208
+          ]
+        },
+        "name": "Chess preview-h1",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-h1",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.38599999845027927,
+            0.22899999916553498,
+            0.28599999845027924
+          ],
+          "min": [
+            0.3140000015497208,
+            0.075,
+            0.21400000154972076
+          ]
+        },
+        "name": "Chess preview-h2",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-h2",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.3140000015497208,
+            0.23900000452995301,
+            -0.3140000015497208
+          ],
+          "min": [
+            -0.38599999845027927,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-a8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-a8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.3140000015497208,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            -0.38599999845027927,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-a7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-a7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.21400000154972076,
+            0.28300000429153443,
+            -0.3100000008940697
+          ],
+          "min": [
+            -0.28599999845027924,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-b8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-b8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.21400000154972076,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            -0.28599999845027924,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-b7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-b7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.11400000154972079,
+            0.2810000002384186,
+            -0.3140000015497208
+          ],
+          "min": [
+            -0.18599999845027926,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-c8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-c8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.11400000154972079,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            -0.18599999845027926,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-c7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-c7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.014000001549720767,
+            0.285999995470047,
+            -0.3140000015497208
+          ],
+          "min": [
+            -0.08599999845027924,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-d8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-d8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            -0.014000001549720767,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            -0.08599999845027924,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-d7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-d7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.08599999845027924,
+            0.3079999953508377,
+            -0.3140000015497208
+          ],
+          "min": [
+            0.014000001549720767,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-e8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-e8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.08599999845027924,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            0.014000001549720767,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-e7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-e7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.18599999845027926,
+            0.2810000002384186,
+            -0.3140000015497208
+          ],
+          "min": [
+            0.11400000154972079,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-f8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-f8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.18599999845027926,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            0.11400000154972079,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-f7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-f7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.28599999845027924,
+            0.28300000429153443,
+            -0.3100000008940697
+          ],
+          "min": [
+            0.21400000154972076,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-g8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-g8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.28599999845027924,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            0.21400000154972076,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-g7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-g7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.38599999845027927,
+            0.23900000452995301,
+            -0.3140000015497208
+          ],
+          "min": [
+            0.3140000015497208,
+            0.075,
+            -0.38599999845027927
+          ]
+        },
+        "name": "Chess preview-h8",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-h8",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.38599999845027927,
+            0.22899999916553498,
+            -0.21400000154972076
+          ],
+          "min": [
+            0.3140000015497208,
+            0.075,
+            -0.28599999845027924
+          ]
+        },
+        "name": "Chess preview-h7",
+        "path": "Crownfall Original Exhibition Stage/Chess preview-h7",
+        "type": "Mesh"
+      },
+      {
+        "bounds": {
+          "max": [
+            0.4889810085296631,
+            0.4924752414226532,
+            -0.30217820405960083
+          ],
+          "min": [
+            -0.489911288022995,
+            0.11999999731779099,
+            -0.5199999809265137
+          ]
+        },
+        "name": "Restrained exhibition motes",
+        "path": "Crownfall Original Exhibition Stage/Restrained exhibition motes",
+        "type": "Points"
+      }
+    ],
+    "namedPartsTruncated": false,
+    "objectCount": 49,
+    "renderedTriangles": 34636,
+    "warnings": [
+      {
+        "code": "effects_excluded_from_framing",
+        "message": "Transparent, additive, or explicitly excluded geometry was omitted from preview framing."
+      }
+    ],
+    "focusBounds": null
+  },
+  "height": 480,
+  "mimeType": "image/png",
+  "mode": "material",
+  "views": [
+    "front",
+    "back",
+    "right",
+    "top",
+    "quarter"
+  ],
+  "width": 640
+}

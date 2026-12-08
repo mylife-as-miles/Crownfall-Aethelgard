@@ -1,0 +1,68 @@
+{
+  "source": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "profile": "quest",
+  "version": "ealdholt-solstice-woodland-v2",
+  "sourceEnvelope": {
+    "minX": -50.3999977,
+    "maxX": 101.7839352344893,
+    "minZ": -50.3999977,
+    "maxZ": 101.7839352344893
+  },
+  "trees": 56287,
+  "shrubs": 8192,
+  "cells": 736,
+  "bands": [
+    {
+      "radius": 250,
+      "trees": 360,
+      "shrubs": 49
+    },
+    {
+      "radius": 500,
+      "trees": 2166,
+      "shrubs": 353
+    },
+    {
+      "radius": 1000,
+      "trees": 7567,
+      "shrubs": 1222
+    },
+    {
+      "radius": 2000,
+      "trees": 29553,
+      "shrubs": 4598
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "western-fort",
+      "x": 103.5607681274414,
+      "y": 13.759013742907932,
+      "z": -810.3999977,
+      "yaw": 3.141592653589793,
+      "radius": 140,
+      "foundationDepth": 2
+    },
+    {
+      "id": "temple-ruins",
+      "x": 1931.7839352344893,
+      "y": 155.88363455891286,
+      "z": -690.3999977,
+      "yaw": 0.18,
+      "radius": 55,
+      "foundationDepth": 15.419561681606211
+    }
+  ],
+  "attempts": 584640,
+  "rejected": {
+    "natural-clearing": 385397,
+    "authored-settlement": 1030,
+    "unsupported-or-alpine": 51853,
+    "water": 52929,
+    "landmark-clearing": 2259,
+    "trunk-spacing": 34567,
+    "shore-canopy": 318
+  },
+  "placementsSha256": "28e43e241f064baf7d4cf9e71bf0b1391e1340c33230d4996cf771fb0353dac7"
+}

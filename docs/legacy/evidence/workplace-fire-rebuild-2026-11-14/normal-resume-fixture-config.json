@@ -1,0 +1,15 @@
+{
+  "scope": "Isolated normal-session-compatible QA configuration. Public inherited store and public deterministic raid only; no actors, outcomes, materials, poses or user saves mutated.",
+  "worldKey": "[\"house-ealdholt\",\"2026-11-14T00:00:00.420Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+  "contentRevision": "ealdholt-population-2026-11-07-v1",
+  "createdAt": 1794614400420,
+  "initialDayMinute": 540,
+  "millisecondsPerWorldMinute": 4000,
+  "walkingSpeedMetresPerSecond": 1,
+  "entryStorage": {
+    "name": "crownfall.legacy.aethelgard.inherited-session",
+    "value": "{\"kind\":\"inherited-aethelgard\",\"schemaVersion\":1,\"house\":{\"id\":\"house-ealdholt\",\"name\":\"House Ealdholt\",\"nationId\":\"aethelgard\",\"origin\":\"inherited\"},\"banner\":{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}},\"entry\":{\"type\":\"inherited-entry\",\"at\":\"2026-11-14T00:00:00.420Z\"},\"updatedAt\":\"2026-11-14T00:00:00.420Z\",\"cast\":[{\"id\":\"ealdholt-house-steward\",\"relationshipFacts\":[{\"id\":\"private-hearing-selected\",\"value\":false},{\"id\":\"open-discussion-selected\",\"value\":false}]},{\"id\":\"ealdholt-village-smith\",\"relationshipFacts\":[{\"id\":\"shared-correction-selected\",\"value\":false},{\"id\":\"explanation-first-selected\",\"value\":false}]},{\"id\":\"ealdholt-house-messenger\",\"relationshipFacts\":[{\"id\":\"relay-uncertainty-selected\",\"value\":false},{\"id\":\"clarification-first-selected\",\"value\":false}]}],\"storyFacts\":[{\"id\":\"household-hearings-direction-selected\",\"value\":false},{\"id\":\"smith-admitted-error-direction-selected\",\"value\":false},{\"id\":\"messenger-conflicting-accounts-direction-selected\",\"value\":false}],\"choices\":[]}"
+  },
+  "populationStorageKey": "crownfall.ealdholt.population.v1:%5B%22house-ealdholt%22%2C%222026-11-14T00%3A00%3A00.420Z%22%2C%7B%22confirmed%22%3Atrue%2C%22heraldry%22%3A%7B%22division%22%3A%22per-fess%22%2C%22field%22%3A%5B%22sanguine%22%2C%22sable%22%5D%2C%22ordinary%22%3A%22none%22%2C%22ordinaryTincture%22%3A%22or%22%2C%22charge%22%3A%22tree%22%2C%22chargeTincture%22%3A%22or%22%7D%7D%5D",
+  "observerStorageKey": "crownfall.ealdholt.observer.v1:[\"house-ealdholt\",\"2026-11-14T00:00:00.420Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]"
+}

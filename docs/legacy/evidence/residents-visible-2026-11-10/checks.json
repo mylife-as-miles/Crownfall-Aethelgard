@@ -1,0 +1,32 @@
+{
+  "runtimeSource": "bf88870",
+  "focusedTests": {
+    "pass": 42,
+    "fail": 0
+  },
+  "desktopBuildAndTypecheck": "pass",
+  "nativeBuildAndTypecheck": "pass",
+  "sync": "pass",
+  "actualWellCapture": "pass",
+  "residentModelsReady": 11,
+  "residentActorsDrawn": 2,
+  "residentTrianglesSubmitted": 6740,
+  "residentDrawCalls": 2,
+  "residentAssetLoads": 15,
+  "residentAssetsResolved": 15,
+  "residentAssetFailures": 0,
+  "firstPreparationStatus": "ready",
+  "wellSha256": "90607b7855af39a1dc9696af17e7c26980b429710740512fd2294d189e4be48e",
+  "limits": [
+    "One foreground resident is clearly visible at the compact preview size; submitted actors are not a pixel-visibility count.",
+    "Not a completed 100-person home/work/navigation simulation.",
+    "Software rendering; no physical Quest or T1000 performance result."
+  ],
+  "widerOverview": {
+    "counterGate": "pass: 11 drawn and 11 ready before readback",
+    "visualAcceptance": "not accepted as resident proof",
+    "recordedTime": "09:52",
+    "screenshotHudTime": "10:00",
+    "limitation": "Resident counts sampled before screenshot readback cannot certify the later image."
+  }
+}

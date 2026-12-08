@@ -1,0 +1,3086 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-02T02:56:21.601Z",
+  "physicalHeadset": false,
+  "input": "Active IWER Quest 3 hand rays and pinches; both controllers disconnected",
+  "softwareAccommodations": {
+    "viewport": "640x480",
+    "framebufferScale": 0.25,
+    "mono": true,
+    "menuPinchHeadPitch": 88
+  },
+  "checks": [
+    "A legal local exhibition prepares and plays from hands; reduced motion preserves logical playback",
+    "Timeline seek, first/previous/next/end, speed and four original arena choices respond to hands",
+    "Real playback advances; global Pause freezes its position and Resume requires explicit Play",
+    "Save writes an actual local archive, its replay opens, Back returns to it and Cancel preserves it",
+    "Exit VR ends the immersive session and halts the exhibition clock before asynchronous acknowledgement",
+    "Replay archive survives a fresh document, pages cleanly, and confirmed deletion updates its real stored entries",
+    "125% and 150% text, medium/high stage quality, standing posture and near distance preserve named targets and real controls",
+    "Real module Workers respond and terminate, and their actual requested dev URLs return 200"
+  ],
+  "interactions": [
+    {
+      "id": "Btn_Resume",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "home"
+    },
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_battles",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Play",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Seek_2",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Previous",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Next",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Speed",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Speed",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Speed",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Speed",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Last",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_First",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Arena_1",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Arena_2",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Arena_3",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Arena_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Play",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Btn_Pause",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "pause"
+    },
+    {
+      "id": "Btn_Resume",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Save",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Archive",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Replay_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Btn_Back",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Delete_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_DeleteCancel",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Btn_Back",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_arenas",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Arena_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Arena_1",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Arena_2",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Arena_3",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Btn_Back",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_battles",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Generate",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Play",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Save",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Generate",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Play",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Save",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Generate",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Play",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Save",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Btn_Resume",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "home"
+    },
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_replays",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Reload",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_PageNext",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_PagePrevious",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Delete_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_DeleteConfirm",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Nav_Settings",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Settings_video",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_1",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Btn_Back",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_replays",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Replay_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Last",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_First",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Next",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Previous",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Nav_Settings",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Settings_video",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_1",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_2",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_2",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_4",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Btn_Back",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_replays",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Replay_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Last",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_First",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Next",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Previous",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    }
+  ],
+  "cliRetries": [],
+  "captures": [
+    {
+      "file": "../artifacts/showcase/native-corrected-final/quest-arenas.png",
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_arenas",
+        "screen": "arenas",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 3,
+        "showcasePlaying": false,
+        "showcasePly": 0,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "",
+        "showcaseView": "arena",
+        "showcaseSaved": false,
+        "showcaseReplays": 1,
+        "showcaseRecord": "replay-879720d0-b90d-45a5-a4cf-770f4fa51f5b",
+        "showcaseArena": 3,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 96,
+        "quality": "low",
+        "textScale": 100,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": false,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 0,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "metadata": {
+        "generation": 2,
+        "id": "tab-mvyo3abm-x40u5j",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      }
+    },
+    {
+      "file": "../artifacts/showcase/native-corrected-final/quest-player.png",
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_Save",
+        "screen": "library",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 3,
+        "showcasePlaying": false,
+        "showcasePly": 2,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "Saved on this device.",
+        "showcaseView": "player",
+        "showcaseSaved": true,
+        "showcaseReplays": 4,
+        "showcaseRecord": "replay-1759483f-3e8d-4f4f-9e48-64f95d5a6952",
+        "showcaseArena": 3,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 96,
+        "quality": "low",
+        "textScale": 100,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": false,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 0,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "metadata": {
+        "generation": 2,
+        "id": "tab-mvyo3abm-x40u5j",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      }
+    },
+    {
+      "file": "../artifacts/showcase/native-corrected-final/quest-archive.png",
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_replays",
+        "screen": "library",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 0,
+        "showcasePlaying": false,
+        "showcasePly": 0,
+        "showcaseLoad": "idle",
+        "showcaseNotice": "",
+        "showcaseView": "archive",
+        "showcaseSaved": false,
+        "showcaseReplays": 4,
+        "showcaseRecord": "",
+        "showcaseArena": 0,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 0,
+        "showcaseLength": 0,
+        "quality": "low",
+        "textScale": 100,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": false,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 0,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "metadata": {
+        "generation": 3,
+        "id": "tab-mvyo3abm-x40u5j",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      }
+    },
+    {
+      "file": "../artifacts/showcase/native-corrected-final/quest-comfort125.png",
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_Last",
+        "screen": "library",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 0,
+        "showcasePlaying": false,
+        "showcasePly": 49,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "",
+        "showcaseView": "player",
+        "showcaseSaved": true,
+        "showcaseReplays": 3,
+        "showcaseRecord": "replay-6c6b12ed-4bb6-402b-90f1-a477565773dd",
+        "showcaseArena": 3,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 49,
+        "quality": "medium",
+        "textScale": 125,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": false,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 0,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "metadata": {
+        "generation": 3,
+        "id": "tab-mvyo3abm-x40u5j",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      },
+      "captureFovDegrees": 90
+    },
+    {
+      "file": "../artifacts/showcase/native-corrected-final/quest-comfort150.png",
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_Last",
+        "screen": "library",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 0,
+        "showcasePlaying": false,
+        "showcasePly": 49,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "",
+        "showcaseView": "player",
+        "showcaseSaved": true,
+        "showcaseReplays": 3,
+        "showcaseRecord": "replay-6c6b12ed-4bb6-402b-90f1-a477565773dd",
+        "showcaseArena": 3,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 49,
+        "quality": "high",
+        "textScale": 150,
+        "panelDistance": 1.2000000476837158,
+        "panelHeight": "middle",
+        "posture": "standing",
+        "motion": false,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 0,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "metadata": {
+        "generation": 3,
+        "id": "tab-mvyo3abm-x40u5j",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      },
+      "captureFovDegrees": 90
+    }
+  ],
+  "initial": {
+    "selectedControl": "Showcase_Play",
+    "screen": "library",
+    "modal": "",
+    "category": "",
+    "entered": true,
+    "paused": false,
+    "pauseReason": "",
+    "visitStep": 0,
+    "chapterIndex": 0,
+    "arenaIndex": 0,
+    "showcasePlaying": false,
+    "showcasePly": 2,
+    "showcaseLoad": "ready",
+    "showcaseNotice": "",
+    "showcaseView": "player",
+    "showcaseSaved": false,
+    "showcaseReplays": 0,
+    "showcaseRecord": "replay-879720d0-b90d-45a5-a4cf-770f4fa51f5b",
+    "showcaseArena": 0,
+    "showcaseSpeed": 1,
+    "showcaseProgress": 1,
+    "showcaseLength": 96,
+    "quality": "low",
+    "textScale": 100,
+    "panelDistance": 1.5,
+    "panelHeight": "middle",
+    "posture": "seated",
+    "motion": false,
+    "showHints": true,
+    "contrast": "standard",
+    "volume": 65,
+    "musicVolume": 35,
+    "sfxVolume": 70,
+    "music": true,
+    "soundEffects": true,
+    "audioState": "running",
+    "audioPlaying": true,
+    "visitComplete": false,
+    "handsTracked": true,
+    "leftTracked": true,
+    "rightTracked": true,
+    "modelReady": true,
+    "animationTime": 0,
+    "legacyLoad": "",
+    "legacyActive": false,
+    "legacyView": "",
+    "legacySession": "",
+    "legacyPersistent": false,
+    "legacySaved": false,
+    "legacySave": "",
+    "legacyLabel": "",
+    "legacyPreview": "",
+    "legacyFounded": false,
+    "legacyBanner": "",
+    "legacyNation": "",
+    "legacyDraftName": "",
+    "legacyMotto": "",
+    "legacyHeraldry": "",
+    "legacyRepresentative": "",
+    "legacyFile": "",
+    "legacyMemberChoice": "",
+    "legacyFileChoice": "",
+    "legacyLandmark": "",
+    "legacyHover": "",
+    "legacySelectSource": "",
+    "legacyNotice": "",
+    "legacyChallenge": "",
+    "legacyRecordTab": "",
+    "legacyChronicle": 0,
+    "legacyUnread": 0,
+    "legacyAftermath": 0,
+    "legacyMirrorBack": "",
+    "legacyMirrorPrimary": "",
+    "legacyEnvironment": "",
+    "legacyEnvironmentReady": false,
+    "legacyRecenters": 0,
+    "legacyMessage": "",
+    "legacyPanelTopDegrees": 0,
+    "legacyPanelBottomDegrees": 0,
+    "legacyPanelDistance": 0,
+    "legacyTrayDistance": 0,
+    "legacyTrayElevationDegrees": 0,
+    "legacyTrayTouch": false,
+    "legacyTrayTouchGateDegrees": 0,
+    "settingsSaved": true,
+    "settingsStatus": "Saved on this device"
+  },
+  "stage": {
+    "stage": {
+      "draws": 43,
+      "triangles": 20836,
+      "pieces": 32,
+      "arena": 0,
+      "quality": "low",
+      "scope": "exhibition-stage",
+      "particles": 0,
+      "placement": {
+        "x": -0.3700000047683716,
+        "y": -0.17000000178813934,
+        "z": -1.75,
+        "scale": 0.8999999761581421,
+        "tilt": 0.48
+      },
+      "visible": true,
+      "paused": false
+    },
+    "suspended": false,
+    "active": true,
+    "entered": true,
+    "page": 0,
+    "deletePending": false
+  },
+  "endpointControl": {
+    "id": "Showcase_Next",
+    "classes": [
+      "showcase-action"
+    ],
+    "componentType": "_Container",
+    "uuid": "b400c2de-dd0b-406a-a822-cb61402d8cd4",
+    "text": ">",
+    "state": {
+      "active": false,
+      "clipped": false,
+      "disabled": false,
+      "displayed": true,
+      "hovered": false,
+      "visible": true
+    },
+    "layout": {
+      "relativeCenter": [
+        544,
+        -163
+      ],
+      "size": [
+        74,
+        50
+      ]
+    },
+    "properties": {
+      "visibility": "visible",
+      "pointerEvents": "none"
+    }
+  },
+  "arenas": {
+    "stage": {
+      "draws": 41,
+      "triangles": 19632,
+      "pieces": 32,
+      "arena": 3,
+      "quality": "low",
+      "scope": "exhibition-stage",
+      "particles": 0,
+      "placement": {
+        "x": -0.3700000047683716,
+        "y": -0.17000000178813934,
+        "z": -1.75,
+        "scale": 0.8999999761581421,
+        "tilt": 0.48
+      },
+      "visible": true,
+      "paused": false
+    },
+    "suspended": true,
+    "active": true,
+    "entered": true,
+    "page": 0,
+    "deletePending": false
+  },
+  "exitAcknowledgement": "Error: {\"code\":\"runtime_command_failed\",\"message\":\"The XR session ended.\",\"details\":{\"browser\":{\"lifecycle\":{\"state\":\"running\",\"policy\":\"eager\",\"sessionId\":\"7256c668-3b44-4f9f-ad40-bd881eef7bc3\",\"browserEpoch\":1,\"revision\":11,\"stateEnteredAt\":\"2026-11-02T02:56:14.016Z\",\"lastObservedAt\":\"2026-11-02T02:56:46.459Z\",\"failures\":0,\"cleanupConfirmed\":true,\"attemptLimit\":3,\"historyTruncated\":false,\"retryEligible\":false,\"nextAction\":\"Use runtime_list_targets to inspect endpoint readiness.\",\"history\":[{\"revision\":1,\"state\":\"launching\",\"at\":\"2026-11-02T02:56:13.052Z\",\"reason\":\"launch\"},{\"revision\":2,\"state\":\"launching\",\"at\":\"2026-11-02T02:56:13.053Z\",\"reason\":\"prepared\"},{\"revision\":3,\"state\":\"running\",\"at\":\"2026-11-02T02:56:14.016Z\",\"reason\":\"running\"}],\"attemptId\":\"039f2c25-3acb-4d1c-a1ba-fd7f786a4b09\"},\"status\":\"connected\",\"clients\":[{\"commandReady\":true,\"sessionId\":\"7256c668-3b44-4f9f-ad40-bd881eef7bc3\",\"browserEpoch\":1,\"deviceClass\":\"managed\",\"pageId\":\"tab-mvyo3abm-x40u5j\",\"role\":\"app\",\"tabGeneration\":2},{\"commandReady\":true,\"sessionId\":\"7256c668-3b44-4f9f-ad40-bd881eef7bc3\",\"browserEpoch\":1,\"deviceClass\":\"managed\",\"pageId\":\"tab-mvyo38s1-r86inj\",\"role\":\"editor\",\"sceneSessionId\":\"scene-nuvl35ks2ni\",\"tabGeneration\":1}],\"lastBridgeConnectedAt\":\"2026-11-02T02:56:45.737Z\",\"lastCommandReadyAt\":\"2026-11-02T02:56:46.459Z\",\"connected\":true,\"commandReady\":true,\"connectedClientCount\":2,\"lastTransitionAt\":\"2026-11-02T02:56:14.016Z\",\"audioMuted\":false}}}",
+  "firstRunWorkers": {
+    "records": [
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 26,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "generate"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "archive"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "open"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 26,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "generate"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 14,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "generate"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 26,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "generate"
+      }
+    ],
+    "requests": [
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "status": 200,
+        "contentType": "text/javascript"
+      }
+    ]
+  },
+  "comfort125": {
+    "state": {
+      "selectedControl": "Showcase_Last",
+      "screen": "library",
+      "modal": "",
+      "category": "",
+      "entered": true,
+      "paused": false,
+      "pauseReason": "",
+      "visitStep": 0,
+      "chapterIndex": 0,
+      "arenaIndex": 0,
+      "showcasePlaying": false,
+      "showcasePly": 49,
+      "showcaseLoad": "ready",
+      "showcaseNotice": "",
+      "showcaseView": "player",
+      "showcaseSaved": true,
+      "showcaseReplays": 3,
+      "showcaseRecord": "replay-6c6b12ed-4bb6-402b-90f1-a477565773dd",
+      "showcaseArena": 3,
+      "showcaseSpeed": 1,
+      "showcaseProgress": 1,
+      "showcaseLength": 49,
+      "quality": "medium",
+      "textScale": 125,
+      "panelDistance": 1.5,
+      "panelHeight": "middle",
+      "posture": "seated",
+      "motion": false,
+      "showHints": true,
+      "contrast": "standard",
+      "volume": 65,
+      "musicVolume": 35,
+      "sfxVolume": 70,
+      "music": true,
+      "soundEffects": true,
+      "audioState": "running",
+      "audioPlaying": true,
+      "visitComplete": false,
+      "handsTracked": true,
+      "leftTracked": true,
+      "rightTracked": true,
+      "modelReady": true,
+      "animationTime": 0,
+      "legacyLoad": "",
+      "legacyActive": false,
+      "legacyView": "",
+      "legacySession": "",
+      "legacyPersistent": false,
+      "legacySaved": false,
+      "legacySave": "",
+      "legacyLabel": "",
+      "legacyPreview": "",
+      "legacyFounded": false,
+      "legacyBanner": "",
+      "legacyNation": "",
+      "legacyDraftName": "",
+      "legacyMotto": "",
+      "legacyHeraldry": "",
+      "legacyRepresentative": "",
+      "legacyFile": "",
+      "legacyMemberChoice": "",
+      "legacyFileChoice": "",
+      "legacyLandmark": "",
+      "legacyHover": "",
+      "legacySelectSource": "",
+      "legacyNotice": "",
+      "legacyChallenge": "",
+      "legacyRecordTab": "",
+      "legacyChronicle": 0,
+      "legacyUnread": 0,
+      "legacyAftermath": 0,
+      "legacyMirrorBack": "",
+      "legacyMirrorPrimary": "",
+      "legacyEnvironment": "",
+      "legacyEnvironmentReady": false,
+      "legacyRecenters": 0,
+      "legacyMessage": "",
+      "legacyPanelTopDegrees": 0,
+      "legacyPanelBottomDegrees": 0,
+      "legacyPanelDistance": 0,
+      "legacyTrayDistance": 0,
+      "legacyTrayElevationDegrees": 0,
+      "legacyTrayTouch": false,
+      "legacyTrayTouchGateDegrees": 0,
+      "settingsSaved": true,
+      "settingsStatus": "Saved on this device"
+    },
+    "diagnostics": {
+      "stage": {
+        "draws": 39,
+        "triangles": 23356,
+        "pieces": 27,
+        "arena": 3,
+        "quality": "medium",
+        "scope": "exhibition-stage",
+        "particles": 0,
+        "placement": {
+          "x": -0.4625000059604645,
+          "y": -0.17000000178813934,
+          "z": -1.75,
+          "scale": 1.125,
+          "tilt": 0.48
+        },
+        "visible": true,
+        "paused": false
+      },
+      "suspended": false,
+      "active": true,
+      "entered": true,
+      "page": 0,
+      "deletePending": false
+    },
+    "archiveMetrics": [
+      {
+        "id": "Showcase_ReplayTitle_0",
+        "text": "Exhibition 107",
+        "width": 228,
+        "height": 29,
+        "size": 16,
+        "weight": 600,
+        "layout": {
+          "relativeCenter": [
+            1,
+            10.5
+          ],
+          "size": [
+            228,
+            29
+          ]
+        },
+        "measuredWidth": 96.94416809082031,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_ReplayDetail_0",
+        "text": "02/11/2026 / 49 plies",
+        "width": 228,
+        "height": 22,
+        "size": 13,
+        "weight": 400,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -18
+          ],
+          "size": [
+            228,
+            22
+          ]
+        },
+        "measuredWidth": 115.31011962890625,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Reload_Label",
+        "text": "Reload archive",
+        "width": 244,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            244,
+            23
+          ]
+        },
+        "measuredWidth": 102.60820007324219,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      }
+    ],
+    "playerMetrics": [
+      {
+        "id": "Showcase_Move",
+        "text": "Qg5+",
+        "width": 292,
+        "height": 37,
+        "size": 28,
+        "weight": 600,
+        "layout": {
+          "relativeCenter": [
+            1011,
+            99.5
+          ],
+          "size": [
+            292,
+            37
+          ]
+        },
+        "measuredWidth": 60.144256591796875,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Turn",
+        "text": "Black to move / Check",
+        "width": 292,
+        "height": 26,
+        "size": 15,
+        "weight": 400,
+        "layout": {
+          "relativeCenter": [
+            1011,
+            59
+          ],
+          "size": [
+            292,
+            26
+          ]
+        },
+        "measuredWidth": 142.6809539794922,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Result",
+        "text": "Exhibition complete / 1/2-1/2",
+        "width": 292,
+        "height": 24,
+        "size": 15,
+        "weight": 400,
+        "layout": {
+          "relativeCenter": [
+            1011,
+            -2
+          ],
+          "size": [
+            292,
+            24
+          ]
+        },
+        "measuredWidth": 186.37628173828125,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Play_Label",
+        "text": "Play",
+        "width": 230,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            230,
+            23
+          ]
+        },
+        "measuredWidth": 28.9920654296875,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Save_Label",
+        "text": "Saved on this device",
+        "width": 290,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            290,
+            23
+          ]
+        },
+        "measuredWidth": 142.0003204345703,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Speed_Label",
+        "text": "1x speed",
+        "width": 152,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            152,
+            23
+          ]
+        },
+        "measuredWidth": 59.440155029296875,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Seek_4_Label",
+        "text": "100%",
+        "width": 134,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            2,
+            -3.5
+          ],
+          "size": [
+            134,
+            23
+          ]
+        },
+        "measuredWidth": 37.16807556152344,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      }
+    ],
+    "controls": [
+      {
+        "id": "Showcase_Play",
+        "layout": {
+          "relativeCenter": [
+            383,
+            -163
+          ],
+          "size": [
+            236,
+            50
+          ]
+        },
+        "target": {
+          "name": "Showcase_Play",
+          "position": {
+            "x": -0.48187500000000005,
+            "y": 1.174375026524067,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.44249999999999995,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Showcase_Save",
+        "layout": {
+          "relativeCenter": [
+            1011,
+            -51
+          ],
+          "size": [
+            296,
+            50
+          ]
+        },
+        "target": {
+          "name": "Showcase_Save",
+          "position": {
+            "x": 0.6956249999999998,
+            "y": 1.3843750265240669,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.5549999999999999,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Showcase_Seek_4",
+        "layout": {
+          "relativeCenter": [
+            755,
+            -215
+          ],
+          "size": [
+            140,
+            50
+          ]
+        },
+        "target": {
+          "name": "Showcase_Seek_4",
+          "position": {
+            "x": 0.2156249999999999,
+            "y": 1.076875026524067,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.26250000000000007,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Back",
+        "layout": {
+          "relativeCenter": [
+            -490,
+            -275
+          ],
+          "size": [
+            90,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Back",
+          "position": {
+            "x": -0.9187500000000001,
+            "y": 0.9643750265240669,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.16874999999999996,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Pause",
+        "layout": {
+          "relativeCenter": [
+            -25,
+            -275
+          ],
+          "size": [
+            70,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Pause",
+          "position": {
+            "x": -0.046875,
+            "y": 0.9643750265240669,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.13125,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Recenter",
+        "layout": {
+          "relativeCenter": [
+            73,
+            -275
+          ],
+          "size": [
+            90,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Recenter",
+          "position": {
+            "x": 0.136875,
+            "y": 0.9643750265240669,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.16875,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Exit",
+        "layout": {
+          "relativeCenter": [
+            171,
+            -275
+          ],
+          "size": [
+            70,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Exit",
+          "position": {
+            "x": 0.320625,
+            "y": 0.9643750265240669,
+            "z": -1.5
+          },
+          "size": {
+            "x": 0.13124999999999998,
+            "y": 0.09375,
+            "z": 0
+          }
+        }
+      }
+    ]
+  },
+  "comfort150": {
+    "state": {
+      "selectedControl": "Showcase_Last",
+      "screen": "library",
+      "modal": "",
+      "category": "",
+      "entered": true,
+      "paused": false,
+      "pauseReason": "",
+      "visitStep": 0,
+      "chapterIndex": 0,
+      "arenaIndex": 0,
+      "showcasePlaying": false,
+      "showcasePly": 49,
+      "showcaseLoad": "ready",
+      "showcaseNotice": "",
+      "showcaseView": "player",
+      "showcaseSaved": true,
+      "showcaseReplays": 3,
+      "showcaseRecord": "replay-6c6b12ed-4bb6-402b-90f1-a477565773dd",
+      "showcaseArena": 3,
+      "showcaseSpeed": 1,
+      "showcaseProgress": 1,
+      "showcaseLength": 49,
+      "quality": "high",
+      "textScale": 150,
+      "panelDistance": 1.2000000476837158,
+      "panelHeight": "middle",
+      "posture": "standing",
+      "motion": false,
+      "showHints": true,
+      "contrast": "standard",
+      "volume": 65,
+      "musicVolume": 35,
+      "sfxVolume": 70,
+      "music": true,
+      "soundEffects": true,
+      "audioState": "running",
+      "audioPlaying": true,
+      "visitComplete": false,
+      "handsTracked": true,
+      "leftTracked": true,
+      "rightTracked": true,
+      "modelReady": true,
+      "animationTime": 0,
+      "legacyLoad": "",
+      "legacyActive": false,
+      "legacyView": "",
+      "legacySession": "",
+      "legacyPersistent": false,
+      "legacySaved": false,
+      "legacySave": "",
+      "legacyLabel": "",
+      "legacyPreview": "",
+      "legacyFounded": false,
+      "legacyBanner": "",
+      "legacyNation": "",
+      "legacyDraftName": "",
+      "legacyMotto": "",
+      "legacyHeraldry": "",
+      "legacyRepresentative": "",
+      "legacyFile": "",
+      "legacyMemberChoice": "",
+      "legacyFileChoice": "",
+      "legacyLandmark": "",
+      "legacyHover": "",
+      "legacySelectSource": "",
+      "legacyNotice": "",
+      "legacyChallenge": "",
+      "legacyRecordTab": "",
+      "legacyChronicle": 0,
+      "legacyUnread": 0,
+      "legacyAftermath": 0,
+      "legacyMirrorBack": "",
+      "legacyMirrorPrimary": "",
+      "legacyEnvironment": "",
+      "legacyEnvironmentReady": false,
+      "legacyRecenters": 0,
+      "legacyMessage": "",
+      "legacyPanelTopDegrees": 0,
+      "legacyPanelBottomDegrees": 0,
+      "legacyPanelDistance": 0,
+      "legacyTrayDistance": 0,
+      "legacyTrayElevationDegrees": 0,
+      "legacyTrayTouch": false,
+      "legacyTrayTouchGateDegrees": 0,
+      "settingsSaved": true,
+      "settingsStatus": "Saved on this device"
+    },
+    "diagnostics": {
+      "stage": {
+        "draws": 39,
+        "triangles": 29260,
+        "pieces": 27,
+        "arena": 3,
+        "quality": "high",
+        "scope": "exhibition-stage",
+        "particles": 0,
+        "placement": {
+          "x": -0.48100000619888306,
+          "y": -0.25,
+          "z": -1.4500000476837158,
+          "scale": 1.1699999570846558,
+          "tilt": 0.48
+        },
+        "visible": true,
+        "paused": false
+      },
+      "suspended": false,
+      "active": true,
+      "entered": true,
+      "page": 0,
+      "deletePending": false
+    },
+    "archiveMetrics": [
+      {
+        "id": "Showcase_ReplayTitle_0",
+        "text": "Exhibition 107",
+        "width": 228,
+        "height": 29,
+        "size": 16,
+        "weight": 600,
+        "layout": {
+          "relativeCenter": [
+            1,
+            10.5
+          ],
+          "size": [
+            228,
+            29
+          ]
+        },
+        "measuredWidth": 96.94416809082031,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_ReplayDetail_0",
+        "text": "02/11/2026 / 49 plies",
+        "width": 228,
+        "height": 22,
+        "size": 13,
+        "weight": 400,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -18
+          ],
+          "size": [
+            228,
+            22
+          ]
+        },
+        "measuredWidth": 115.31011962890625,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Reload_Label",
+        "text": "Reload archive",
+        "width": 244,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            244,
+            23
+          ]
+        },
+        "measuredWidth": 102.60820007324219,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      }
+    ],
+    "playerMetrics": [
+      {
+        "id": "Showcase_Move",
+        "text": "Qg5+",
+        "width": 292,
+        "height": 37,
+        "size": 28,
+        "weight": 600,
+        "layout": {
+          "relativeCenter": [
+            1011,
+            99.5
+          ],
+          "size": [
+            292,
+            37
+          ]
+        },
+        "measuredWidth": 60.144256591796875,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Turn",
+        "text": "Black to move / Check",
+        "width": 292,
+        "height": 26,
+        "size": 15,
+        "weight": 400,
+        "layout": {
+          "relativeCenter": [
+            1011,
+            59
+          ],
+          "size": [
+            292,
+            26
+          ]
+        },
+        "measuredWidth": 142.6809539794922,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Result",
+        "text": "Exhibition complete / 1/2-1/2",
+        "width": 292,
+        "height": 24,
+        "size": 15,
+        "weight": 400,
+        "layout": {
+          "relativeCenter": [
+            1011,
+            -2
+          ],
+          "size": [
+            292,
+            24
+          ]
+        },
+        "measuredWidth": 186.37628173828125,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Play_Label",
+        "text": "Play",
+        "width": 230,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            230,
+            23
+          ]
+        },
+        "measuredWidth": 28.9920654296875,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Save_Label",
+        "text": "Saved on this device",
+        "width": 290,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            290,
+            23
+          ]
+        },
+        "measuredWidth": 142.0003204345703,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Speed_Label",
+        "text": "1x speed",
+        "width": 152,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            1,
+            -2.5
+          ],
+          "size": [
+            152,
+            23
+          ]
+        },
+        "measuredWidth": 59.440155029296875,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      },
+      {
+        "id": "Showcase_Seek_4_Label",
+        "text": "100%",
+        "width": 134,
+        "height": 23,
+        "size": 16,
+        "weight": 500,
+        "layout": {
+          "relativeCenter": [
+            2,
+            -3.5
+          ],
+          "size": [
+            134,
+            23
+          ]
+        },
+        "measuredWidth": 37.16807556152344,
+        "fitsWidth": true,
+        "source": "Independent Canvas glyph measurement of the same bundled TTF; live native bounds supplied separately"
+      }
+    ],
+    "controls": [
+      {
+        "id": "Showcase_Play",
+        "layout": {
+          "relativeCenter": [
+            383,
+            -163
+          ],
+          "size": [
+            236,
+            50
+          ]
+        },
+        "target": {
+          "name": "Showcase_Play",
+          "position": {
+            "x": -0.5782499846816064,
+            "y": 1.0332500305771828,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.5309999859333037,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Showcase_Save",
+        "layout": {
+          "relativeCenter": [
+            1011,
+            -51
+          ],
+          "size": [
+            296,
+            50
+          ]
+        },
+        "target": {
+          "name": "Showcase_Save",
+          "position": {
+            "x": 0.8347499778866766,
+            "y": 1.2852500239014626,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.6659999823570251,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Showcase_Seek_4",
+        "layout": {
+          "relativeCenter": [
+            755,
+            -215
+          ],
+          "size": [
+            140,
+            50
+          ]
+        },
+        "target": {
+          "name": "Showcase_Seek_4",
+          "position": {
+            "x": 0.2587499931454657,
+            "y": 0.9162500336766244,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.31499999165534975,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Back",
+        "layout": {
+          "relativeCenter": [
+            -490,
+            -275
+          ],
+          "size": [
+            90,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Back",
+          "position": {
+            "x": -1.1024999707937242,
+            "y": 0.781250037252903,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.20249999463558188,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Pause",
+        "layout": {
+          "relativeCenter": [
+            -25,
+            -275
+          ],
+          "size": [
+            70,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Pause",
+          "position": {
+            "x": -0.05624999850988388,
+            "y": 0.781250037252903,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.15749999582767488,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Recenter",
+        "layout": {
+          "relativeCenter": [
+            73,
+            -275
+          ],
+          "size": [
+            90,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Recenter",
+          "position": {
+            "x": 0.16424999564886092,
+            "y": 0.781250037252903,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.20249999463558194,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "Btn_Exit",
+        "layout": {
+          "relativeCenter": [
+            171,
+            -275
+          ],
+          "size": [
+            70,
+            50
+          ]
+        },
+        "target": {
+          "name": "Btn_Exit",
+          "position": {
+            "x": 0.3847499898076057,
+            "y": 0.781250037252903,
+            "z": -1.2000000476837158
+          },
+          "size": {
+            "x": 0.15749999582767493,
+            "y": 0.11249999701976776,
+            "z": 0
+          }
+        }
+      }
+    ]
+  },
+  "final": {
+    "selectedControl": "Showcase_Previous",
+    "screen": "library",
+    "modal": "",
+    "category": "",
+    "entered": true,
+    "paused": false,
+    "pauseReason": "",
+    "visitStep": 0,
+    "chapterIndex": 0,
+    "arenaIndex": 0,
+    "showcasePlaying": false,
+    "showcasePly": 0,
+    "showcaseLoad": "ready",
+    "showcaseNotice": "",
+    "showcaseView": "player",
+    "showcaseSaved": true,
+    "showcaseReplays": 3,
+    "showcaseRecord": "replay-6c6b12ed-4bb6-402b-90f1-a477565773dd",
+    "showcaseArena": 3,
+    "showcaseSpeed": 1,
+    "showcaseProgress": 1,
+    "showcaseLength": 49,
+    "quality": "high",
+    "textScale": 150,
+    "panelDistance": 1.2000000476837158,
+    "panelHeight": "middle",
+    "posture": "standing",
+    "motion": false,
+    "showHints": true,
+    "contrast": "standard",
+    "volume": 65,
+    "musicVolume": 35,
+    "sfxVolume": 70,
+    "music": true,
+    "soundEffects": true,
+    "audioState": "running",
+    "audioPlaying": true,
+    "visitComplete": false,
+    "handsTracked": true,
+    "leftTracked": true,
+    "rightTracked": true,
+    "modelReady": true,
+    "animationTime": 0,
+    "legacyLoad": "",
+    "legacyActive": false,
+    "legacyView": "",
+    "legacySession": "",
+    "legacyPersistent": false,
+    "legacySaved": false,
+    "legacySave": "",
+    "legacyLabel": "",
+    "legacyPreview": "",
+    "legacyFounded": false,
+    "legacyBanner": "",
+    "legacyNation": "",
+    "legacyDraftName": "",
+    "legacyMotto": "",
+    "legacyHeraldry": "",
+    "legacyRepresentative": "",
+    "legacyFile": "",
+    "legacyMemberChoice": "",
+    "legacyFileChoice": "",
+    "legacyLandmark": "",
+    "legacyHover": "",
+    "legacySelectSource": "",
+    "legacyNotice": "",
+    "legacyChallenge": "",
+    "legacyRecordTab": "",
+    "legacyChronicle": 0,
+    "legacyUnread": 0,
+    "legacyAftermath": 0,
+    "legacyMirrorBack": "",
+    "legacyMirrorPrimary": "",
+    "legacyEnvironment": "",
+    "legacyEnvironmentReady": false,
+    "legacyRecenters": 0,
+    "legacyMessage": "",
+    "legacyPanelTopDegrees": 0,
+    "legacyPanelBottomDegrees": 0,
+    "legacyPanelDistance": 0,
+    "legacyTrayDistance": 0,
+    "legacyTrayElevationDegrees": 0,
+    "legacyTrayTouch": false,
+    "legacyTrayTouchGateDegrees": 0,
+    "settingsSaved": true,
+    "settingsStatus": "Saved on this device"
+  },
+  "device": {
+    "headset": {
+      "position": {
+        "x": 0,
+        "y": 1.600000023841858,
+        "z": 0
+      },
+      "orientation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      }
+    },
+    "inputMode": "hand",
+    "controllers": {
+      "left": {
+        "connected": false,
+        "position": {
+          "x": -0.25,
+          "y": 1.5,
+          "z": -0.4000000059604645
+        },
+        "orientation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      },
+      "right": {
+        "connected": false,
+        "position": {
+          "x": 0.25,
+          "y": 1.5,
+          "z": -0.4000000059604645
+        },
+        "orientation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    "hands": {
+      "left": {
+        "connected": true,
+        "position": {
+          "x": -0.30000001192092896,
+          "y": 0.949999988079071,
+          "z": -0.30000001192092896
+        },
+        "orientation": {
+          "x": -0.6882736086845398,
+          "y": 0,
+          "z": 0,
+          "w": 0.7254511713981628
+        },
+        "poseId": "default",
+        "pinchValue": 0
+      },
+      "right": {
+        "connected": true,
+        "position": {
+          "x": 0.25,
+          "y": 1.2999999523162842,
+          "z": -0.3499999940395355
+        },
+        "orientation": {
+          "x": -0.08007840067148209,
+          "y": 0.45580989122390747,
+          "z": 0.041219837963581085,
+          "w": 0.8855087161064148
+        },
+        "poseId": "default",
+        "pinchValue": 0
+      }
+    },
+    "stereoEnabled": false,
+    "fov": 59.99999999999999
+  },
+  "secondRunWorkers": {
+    "records": [
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 0,
+        "completed": false,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "canceled-before-result",
+        "job": "archive"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "archive"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "archive"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "archive"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "open"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "archive"
+      },
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "type": "module",
+        "messages": 1,
+        "completed": true,
+        "jobErrors": 0,
+        "errors": 0,
+        "terminated": true,
+        "end": "completed",
+        "job": "open"
+      }
+    ],
+    "requests": [
+      {
+        "url": "https://localhost:8081/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+        "status": 200,
+        "contentType": "text/javascript"
+      }
+    ]
+  },
+  "console": [
+    {
+      "timestamp": 1793588173625,
+      "level": "info",
+      "message": "Frame navigated: https://localhost:8081/?__iwsdkManagedWorkspace=[redacted]",
+      "args": [
+        "Frame navigated: https://localhost:8081/?__iwsdkManagedWorkspace=[redacted]"
+      ],
+      "frameUrl": "https://localhost:8081/?__iwsdkManagedWorkspace=[redacted]",
+      "kind": "navigation",
+      "url": "https://localhost:8081/?__iwsdkManagedWorkspace=[redacted]"
+    },
+    {
+      "timestamp": 1793588173686,
+      "level": "info",
+      "message": "Frame navigated: https://localhost:8081/",
+      "args": [
+        "Frame navigated: https://localhost:8081/"
+      ],
+      "frameUrl": "https://localhost:8081/",
+      "kind": "navigation",
+      "url": "https://localhost:8081/"
+    },
+    {
+      "timestamp": 1793588174629,
+      "level": "log",
+      "message": "[IWSDK Dev] Configuration: {device: metaQuest3, activation: localhost, verbose: false, sem: null, ai: null}",
+      "args": [
+        "\"[IWSDK Dev] Configuration:\"",
+        "{\"device\":\"metaQuest3\",\"activation\":\"localhost\",\"verbose\":false,\"sem\":null,\"ai\":null,\"workspace\":{\"enabled\":true,\"open\":true,\"headless\":true,\"devUI\":true,\"browserAutomation\":true,\"viewport\":null,\"screenshotSize\":{\"width\":800,\"height\":800}},\"userAgentException\":\"/OculusBrowser/\",\"iwer\":true,\"nativeXRControl\":false}"
+      ],
+      "columnNumber": 1084215,
+      "frameUrl": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js",
+      "kind": "console",
+      "lineNumber": 983,
+      "url": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js"
+    },
+    {
+      "timestamp": 1793588176058,
+      "level": "log",
+      "message": "                                                 \n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \n===============================================\nImmersive Web SDK v1.1.0-rc.2\nThree.js r185\nEliCS v3.4.2",
+      "args": [
+        "\"                                                 \\n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \\n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \\n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \\n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \\n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \\n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \\n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \\n===============================================\\nImmersive Web SDK v1.1.0-rc.2\\nThree.js r185\\nEliCS v3.4.2\""
+      ],
+      "columnNumber": 8,
+      "frameUrl": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 122,
+      "url": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588176078,
+      "level": "info",
+      "message": "Frame navigated: about:blank",
+      "args": [
+        "Frame navigated: about:blank"
+      ],
+      "frameUrl": "about:blank",
+      "kind": "navigation",
+      "url": "about:blank",
+      "repeatCount": 2
+    },
+    {
+      "timestamp": 1793588176140,
+      "level": "info",
+      "message": "Frame navigated: https://localhost:8081/",
+      "args": [
+        "Frame navigated: https://localhost:8081/"
+      ],
+      "frameUrl": "https://localhost:8081/",
+      "kind": "navigation",
+      "url": "https://localhost:8081/"
+    },
+    {
+      "timestamp": 1793588176676,
+      "level": "log",
+      "message": "[IWSDK Dev] Configuration: {device: metaQuest3, activation: localhost, verbose: false, sem: null, ai: null}",
+      "args": [
+        "\"[IWSDK Dev] Configuration:\"",
+        "{\"device\":\"metaQuest3\",\"activation\":\"localhost\",\"verbose\":false,\"sem\":null,\"ai\":null,\"workspace\":{\"enabled\":true,\"open\":true,\"headless\":true,\"devUI\":true,\"browserAutomation\":true,\"viewport\":null,\"screenshotSize\":{\"width\":800,\"height\":800}},\"userAgentException\":\"/OculusBrowser/\",\"iwer\":true,\"nativeXRControl\":false}"
+      ],
+      "columnNumber": 1084215,
+      "frameUrl": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js",
+      "kind": "console",
+      "lineNumber": 983,
+      "url": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js"
+    },
+    {
+      "timestamp": 1793588176795,
+      "level": "warn",
+      "message": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "args": [
+        "\"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588177546,
+      "level": "log",
+      "message": "                                                 \n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \n===============================================\nImmersive Web SDK v1.1.0-rc.2\nThree.js r185\nEliCS v3.4.2",
+      "args": [
+        "\"                                                 \\n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \\n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \\n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \\n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \\n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \\n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \\n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \\n===============================================\\nImmersive Web SDK v1.1.0-rc.2\\nThree.js r185\\nEliCS v3.4.2\""
+      ],
+      "columnNumber": 8,
+      "frameUrl": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 122,
+      "url": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588182451,
+      "level": "warn",
+      "message": "THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.",
+      "args": [
+        "\"THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588182451,
+      "level": "warn",
+      "message": "THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.",
+      "args": [
+        "\"THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588185442,
+      "level": "warn",
+      "message": "THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.",
+      "args": [
+        "\"THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588185443,
+      "level": "warn",
+      "message": "THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.",
+      "args": [
+        "\"THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588205259,
+      "level": "info",
+      "message": "Frame navigated: https://localhost:8081/",
+      "args": [
+        "Frame navigated: https://localhost:8081/"
+      ],
+      "frameUrl": "https://localhost:8081/",
+      "kind": "navigation",
+      "url": "https://localhost:8081/"
+    },
+    {
+      "timestamp": 1793588205641,
+      "level": "log",
+      "message": "[IWSDK Dev] Configuration: {device: metaQuest3, activation: localhost, verbose: false, sem: null, ai: null}",
+      "args": [
+        "\"[IWSDK Dev] Configuration:\"",
+        "{\"device\":\"metaQuest3\",\"activation\":\"localhost\",\"verbose\":false,\"sem\":null,\"ai\":null,\"workspace\":{\"enabled\":true,\"open\":true,\"headless\":true,\"devUI\":true,\"browserAutomation\":true,\"viewport\":null,\"screenshotSize\":{\"width\":800,\"height\":800}},\"userAgentException\":\"/OculusBrowser/\",\"iwer\":true,\"nativeXRControl\":false}"
+      ],
+      "columnNumber": 1084215,
+      "frameUrl": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js",
+      "kind": "console",
+      "lineNumber": 983,
+      "url": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js"
+    },
+    {
+      "timestamp": 1793588206409,
+      "level": "log",
+      "message": "                                                 \n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \n===============================================\nImmersive Web SDK v1.1.0-rc.2\nThree.js r185\nEliCS v3.4.2",
+      "args": [
+        "\"                                                 \\n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \\n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \\n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \\n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \\n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \\n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \\n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \\n===============================================\\nImmersive Web SDK v1.1.0-rc.2\\nThree.js r185\\nEliCS v3.4.2\""
+      ],
+      "columnNumber": 8,
+      "frameUrl": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 122,
+      "url": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588210987,
+      "level": "warn",
+      "message": "THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.",
+      "args": [
+        "\"THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588210988,
+      "level": "warn",
+      "message": "THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.",
+      "args": [
+        "\"THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588427246,
+      "level": "warn",
+      "message": "THREE.WebGLRenderer: Can't change size while VR device is presenting.",
+      "args": [
+        "\"THREE.WebGLRenderer: Can't change size while VR device is presenting.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588432726,
+      "level": "info",
+      "message": "Frame navigated: https://localhost:8081/",
+      "args": [
+        "Frame navigated: https://localhost:8081/"
+      ],
+      "frameUrl": "https://localhost:8081/",
+      "kind": "navigation",
+      "url": "https://localhost:8081/"
+    },
+    {
+      "timestamp": 1793588433496,
+      "level": "log",
+      "message": "[IWSDK Dev] Configuration: {device: metaQuest3, activation: localhost, verbose: false, sem: null, ai: null}",
+      "args": [
+        "\"[IWSDK Dev] Configuration:\"",
+        "{\"device\":\"metaQuest3\",\"activation\":\"localhost\",\"verbose\":false,\"sem\":null,\"ai\":null,\"workspace\":{\"enabled\":true,\"open\":true,\"headless\":true,\"devUI\":true,\"browserAutomation\":true,\"viewport\":null,\"screenshotSize\":{\"width\":800,\"height\":800}},\"userAgentException\":\"/OculusBrowser/\",\"iwer\":true,\"nativeXRControl\":false}"
+      ],
+      "columnNumber": 1084215,
+      "frameUrl": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js",
+      "kind": "console",
+      "lineNumber": 983,
+      "url": "https://localhost:8081/@id/__x00__virtual:iwsdk-dev-runtime/chunks/injection-template-0HSd4CcE.js"
+    },
+    {
+      "timestamp": 1793588434023,
+      "level": "log",
+      "message": "                                                 \n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \n===============================================\nImmersive Web SDK v1.1.0-rc.2\nThree.js r185\nEliCS v3.4.2",
+      "args": [
+        "\"                                                 \\n▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ \\n▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  \\n  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    \\n  ██     ██ ██ ██   ▀████▄   ██    ██  █████    \\n  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  \\n▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ \\n▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                \\n===============================================\\nImmersive Web SDK v1.1.0-rc.2\\nThree.js r185\\nEliCS v3.4.2\""
+      ],
+      "columnNumber": 8,
+      "frameUrl": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 122,
+      "url": "https://localhost:8081/node_modules/@iwsdk/core/dist/index.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588438408,
+      "level": "warn",
+      "message": "THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.",
+      "args": [
+        "\"THREE.Matrix3: .translate() is deprecated. Use .makeTranslation() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    },
+    {
+      "timestamp": 1793588438408,
+      "level": "warn",
+      "message": "THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.",
+      "args": [
+        "\"THREE.Matrix3: .scale() is deprecated. Use .makeScale() instead.\""
+      ],
+      "columnNumber": 14,
+      "frameUrl": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166",
+      "kind": "console",
+      "lineNumber": 296,
+      "url": "https://localhost:8081/node_modules/.vite/deps/chunk-WNIOHBZ6.js?v=387c0166"
+    }
+  ],
+  "originalStorageRestored": true,
+  "finishedAt": "2026-11-02T03:05:29.384Z"
+}

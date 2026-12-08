@@ -1,0 +1,11 @@
+{"sourcePin":"fb437bcefb521541462b1fda1c9d113e6426a432","sourceSha256":"1c88bd24f28995d882c8524bc2babe28dcdb56cecdba359e158edc549b0e8e0c","scope":"Actual Desktop r185 PBR compile/link and source-stage uniform transport only; no source geometry, world, pixels or Native SDK/device claim.","rows":[{"name":"bank-affine-floor0-weather0","linked":true,"stageKnots":2,"expectedStageKnots":2,"stageValuesMatchSource":true,"uniformReadLengths":[2,2],"samplers":8},{"name":"bank-affine-floor1-weather1","linked":true,"stageKnots":2,"expectedStageKnots":2,"stageValuesMatchSource":true,"uniformReadLengths":[2,2],"samplers":10},{"name":"bank-changing-floor1-weather1","linked":true,"stageKnots":4,"expectedStageKnots":4,"stageValuesMatchSource":true,"uniformReadLengths":[2,2,2,2],"samplers":10},{"name":"bank-changing-floor1-weather1-weather-before-floor","linked":true,"stageKnots":4,"expectedStageKnots":4,"stageValuesMatchSource":true,"uniformReadLengths":[2,2,2,2],"samplers":10}],"error":0,"maximumSamplers":32,"renderCalls":0,"worldActivated":false,"screenshotTaken":false}
+Bank PBR GPU browser CLOSED.
+✔ actual bank PBR programs link with local stages, late forest floor and weather (1085.241578ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2010.092047

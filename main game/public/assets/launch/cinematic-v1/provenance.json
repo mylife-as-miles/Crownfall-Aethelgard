@@ -1,0 +1,18 @@
+{
+  "title": "Crownfall: Aethelgard cinematic launch v1",
+  "created": "2026-11-09",
+  "method": "Built-in image_gen image generation using the existing Herald scene as visual reference",
+  "reference": "main game/public/assets/home/herald-board.webp",
+  "referenceSha256": "8d8492b3336e5a97cee62fa57e6b99ce7be6a650e774df18394b22ea1b8b6d70",
+  "originalGeneratedFile": "exec-f07aa16a-8308-446b-a005-3dbed6d51b9d.png",
+  "originalSha256": "ed96a31e7c3727baa125bd23625c8189b4d1611607c32661f702b2ae224aa733",
+  "prompt": "prompt.txt",
+  "texture": "splash.webp",
+  "textureSha256": "22c29198ab6f8c224ab3aa6a605814e7cbd416b7d35779723f6d4d454f787859",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "bytes": 248858,
+  "preparation": "WebP conversion only; preserved original composition, lettering and aspect ratio."
+}

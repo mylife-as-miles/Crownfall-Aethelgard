@@ -1,0 +1,83 @@
+{
+  "reviewer": "/root/environment_fix_review",
+  "timestampUtc": "2026-11-12T06:48:12.901560+00:00",
+  "status": "CLEAR",
+  "commit": "ea783afc0b9bde1656e93298c4a45f33e4ab9e1d",
+  "base": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "worktree": "/workspace/Crownfall-colour-publication-batching",
+  "clean": true,
+  "findings": [],
+  "independentChecks": {
+    "command": "nice -n 10 node main-game-vr/node_modules/tsx/dist/cli.mjs --test --test-concurrency=1 'main game/src/legacy/aethelgard/world-environment-colour-progress.test.ts' main-game-vr/src/legacy/aethelgard/world-environment-colour-progress.test.ts shared/legacy/aethelgard/environment/world-geometry-readers.test.ts",
+    "exitCode": 0,
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "milliseconds": 5108.940417,
+    "log": {
+      "path": "/workspace/scratch/colour-publication-independent-review-2026-11-12/focused.log",
+      "bytes": 4879,
+      "sha256": "bc8b27d2a6fb94c046bf72158d52cbd65a89ce0e47e81fdfcf0ac072ca3ed673"
+    },
+    "diffCheckExitCode": 0
+  },
+  "sourcePins": [
+    {
+      "path": "/workspace/Crownfall-colour-publication-batching/main game/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 36112,
+      "sha256": "dfe211723c16668d3ab03a7d7cee9c87d6e729703c7584bad5d1015e0dfa9359"
+    },
+    {
+      "path": "/workspace/Crownfall-colour-publication-batching/main-game-vr/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 35766,
+      "sha256": "5032883309ea204fc41f6ec8af1360d0f5b95b0440bc4c05ba1cabd88ff70fb1"
+    },
+    {
+      "path": "/workspace/Crownfall-colour-publication-batching/shared/legacy/aethelgard/environment/world-geometry-readers.ts",
+      "bytes": 1417,
+      "sha256": "7fa4b0ac99c784e5881805f3b008df3fef724ee77a4410f637234865885e4995"
+    },
+    {
+      "path": "/workspace/Crownfall-colour-publication-batching/main game/src/legacy/aethelgard/world-environment-colour-progress.test.ts",
+      "bytes": 19553,
+      "sha256": "677346653a3a94d0897de20fe2ebd94ddb1e366ce7c3b32ad65b2e38297b7845"
+    },
+    {
+      "path": "/workspace/Crownfall-colour-publication-batching/main-game-vr/src/legacy/aethelgard/world-environment-colour-progress.test.ts",
+      "bytes": 19558,
+      "sha256": "147e24c0988fbab23aa6712ad4a2aa7802ba2907e1af2fa402464567a34206c6"
+    },
+    {
+      "path": "/workspace/Crownfall-colour-publication-batching/docs/legacy/environment/PREPARATION_NOTIFICATIONS.md",
+      "bytes": 6529,
+      "sha256": "404700eab68e5ac5d1c236a0f3093bcd9300caa2f4dd0be7b3f872b9115167bb"
+    }
+  ],
+  "reviewConclusions": [
+    "At most32 unique target colour materials stage with admitted colour work counted; existing2-job and384/128 owner caps remain unchanged.",
+    "Current-scan bindings preserve old valid materials while private clones compile; actual assigned materials feed coverage and records.",
+    "Cached-ready overflow and dormant cohorts invalidate the scan throttle only for a genuine continuation.",
+    "Pressure-skipped eligible rows plus an actual partial publication buy one next turn; refusal without new ready progress produces no self-wake loop.",
+    "Unadmitted colour rows, terminal errors, shadow pending work and unrelated global queue work cannot hold a ready colour cohort indefinitely.",
+    "Private geometry publication/lookup/admission rejects every nonactive ownership phase; existing acquire-before-clone and teardown barriers remain.",
+    "Current source geometry, root membership and material identity are checked before publication; source replacement/removal and disposal tests pass.",
+    "New Desktop records use cached latest IBL without a clock read; Native fallback and separate Three import remain intact.",
+    "Existing shadow batching, GPU gates, actual draw predicate, camera/input/clock scheduling and all shader/static cache identities are untouched."
+  ],
+  "negativeControl": {
+    "authorLog": {
+      "path": "/tmp/crownfall-colour-publication-e1f-negative.log",
+      "bytes": 2841,
+      "sha256": "fbefb5a027b5a83f0da47f1b2ec976c79a034e215f93c7d3c9f3e2b773d17426"
+    },
+    "observed": "Both old e1f adapters fail at first premature material assignment. This early red control is not a measured total35 old-frame count.",
+    "newObserved": "Paired actual-adapter mock renderer tests observe32/32/6 assignments and3 visual/ready wakes for70 visible variants."
+  },
+  "limits": [
+    "Wholly refused zero-ready admission keeps the existing five-second scan policy and requires a later real wake; automatic recovery of that old limitation is not claimed.",
+    "No browser, GPU, full application typecheck/build, root checkout/profile/world or source asset was touched by this review.",
+    "Source/mock tests do not establish actual High scene duration, screenshot acceptance, FPS, physical hardware or9/10 art quality.",
+    "Root owns central application checks and the next source-pinned actual High capture."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "kind": "independent-direct-original-accessor-comparison",
+  "sourceCommit": "934a6db0e5ea1d3fcb2805c35df866126d00f845",
+  "allPass": true,
+  "rows": [
+    {
+      "profile": "desktop",
+      "variant": "grass_medium_02_e",
+      "originalGltfSha256": "7037f8d2dfc6aeec0bf72f4eeb96cfa3f6b3a5e6c6f0bc5de537c055b2fd5d04",
+      "originalBinSha256": "aa8493bc1544a89e08bf440c7ba361042bfe6ea48b1fefc7e4af2dfff42fdf4a",
+      "exactOriginalAccessorValues": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "indices": true
+      },
+      "originalCatalogueTranslationOmitted": [
+        1.1127846240997314,
+        0,
+        0
+      ],
+      "sourceMinimumY": -0.0034316747914999723,
+      "sourceMaximumY": 0.3998044431209564,
+      "sourceRadius": 0.26480686859726554
+    },
+    {
+      "profile": "desktop",
+      "variant": "shrub_03_b",
+      "originalGltfSha256": "b76d7c14bc027e834e82d3f984c32b5d060e62908aa90ff9420a637ca253a8ea",
+      "originalBinSha256": "bf4df21e6d2a2bc5f00b4c9142f776171fe7da00cf960001825748067af542b6",
+      "exactOriginalAccessorValues": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "indices": true
+      },
+      "originalCatalogueTranslationOmitted": [
+        0.45767831802368164,
+        0,
+        0
+      ],
+      "sourceMinimumY": -0.0008460530661977828,
+      "sourceMaximumY": 0.35165777802467346,
+      "sourceRadius": 0.09448103680844121
+    },
+    {
+      "profile": "native",
+      "variant": "grass_medium_02_e",
+      "originalGltfSha256": "7037f8d2dfc6aeec0bf72f4eeb96cfa3f6b3a5e6c6f0bc5de537c055b2fd5d04",
+      "originalBinSha256": "aa8493bc1544a89e08bf440c7ba361042bfe6ea48b1fefc7e4af2dfff42fdf4a",
+      "exactOriginalAccessorValues": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "indices": true
+      },
+      "originalCatalogueTranslationOmitted": [
+        1.1127846240997314,
+        0,
+        0
+      ],
+      "sourceMinimumY": -0.0034316747914999723,
+      "sourceMaximumY": 0.3998044431209564,
+      "sourceRadius": 0.26480686859726554
+    },
+    {
+      "profile": "native",
+      "variant": "shrub_03_b",
+      "originalGltfSha256": "b76d7c14bc027e834e82d3f984c32b5d060e62908aa90ff9420a637ca253a8ea",
+      "originalBinSha256": "bf4df21e6d2a2bc5f00b4c9142f776171fe7da00cf960001825748067af542b6",
+      "exactOriginalAccessorValues": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "indices": true
+      },
+      "originalCatalogueTranslationOmitted": [
+        0.45767831802368164,
+        0,
+        0
+      ],
+      "sourceMinimumY": -0.0008460530661977828,
+      "sourceMaximumY": 0.35165777802467346,
+      "sourceRadius": 0.09448103680844121
+    }
+  ],
+  "method": "Python raw accessor reads from pinned original glTF/bin and both canonical GLBs; no converter import, image decode, renderer or source mutation."
+}

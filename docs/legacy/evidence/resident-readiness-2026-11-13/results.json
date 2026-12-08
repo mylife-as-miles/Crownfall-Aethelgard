@@ -1,0 +1,217 @@
+{
+  "scope": "Actual original Crownfall High75 Desktop, fresh owned context; no original user profile opened, save reset, source rebind, world setters or synthetic scene. Existing UI button activations controlled camera, time and sky. Movement was held through the actual Hold control. Source fixes required normal page reload/reentry. This is not completed100-resident acceptance.",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "siteSha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+  "beforeColdPlacementFix": {
+    "firstPreparedFrame": {
+      "frame": 11,
+      "populationDrawn": 1,
+      "residentFollow": {
+        "version": "selected-resident-submission-v1",
+        "residentId": null,
+        "body": null,
+        "reason": null,
+        "sourcePosition": null,
+        "bodyReady": false,
+        "rendererFrame": 797,
+        "canvasFrame": 11,
+        "availabilityFrame": null,
+        "submittedResidentId": null,
+        "submittedFrame": null,
+        "submissionCamera": null
+      },
+      "camera": {
+        "position": "[22.327999999999996,1.9500000000000002,29.231]",
+        "target": "[15.654999999999996,1.9499999999999997,31.682]"
+      },
+      "glDiagnostics": {
+        "version": "completed-world-frame-gl-errors-v1",
+        "pending": null,
+        "completed": {
+          "canvasFrame": 11,
+          "rendererFrame": 797,
+          "status": "clean",
+          "reason": null,
+          "errors": []
+        },
+        "errors": []
+      }
+    },
+    "guardQualifiedButUnsubmitted": {
+      "frame": 25,
+      "populationDrawn": 0,
+      "residentFollow": {
+        "version": "selected-resident-submission-v1",
+        "residentId": "ealdholt-guard-serjeant",
+        "body": "qualified",
+        "reason": null,
+        "sourcePosition": [
+          13.657634005628655,
+          1,
+          37.70388993126954
+        ],
+        "bodyReady": true,
+        "rendererFrame": 811,
+        "canvasFrame": 25,
+        "availabilityFrame": 811,
+        "submittedResidentId": null,
+        "submittedFrame": null,
+        "submissionCamera": null
+      },
+      "camera": {
+        "position": "[20.330634005628653,2.0000000000000004,35.25288993126956]",
+        "target": "[13.657634005628656,2,37.70388993126955]"
+      },
+      "glDiagnostics": {
+        "version": "completed-world-frame-gl-errors-v1",
+        "pending": null,
+        "completed": {
+          "canvasFrame": 25,
+          "rendererFrame": 811,
+          "status": "clean",
+          "reason": null,
+          "errors": []
+        },
+        "errors": []
+      }
+    }
+  },
+  "afterColdPlacementFix": {
+    "firstObservedStartupSubmission": {
+      "at": 1794559208418,
+      "modelReady": "true",
+      "owners": {
+        "generated": {
+          "near": {
+            "readyMask": 15,
+            "status": "ready",
+            "error": ""
+          },
+          "far": {
+            "readyMask": 15,
+            "status": "ready",
+            "error": ""
+          }
+        },
+        "authoredTrees": {
+          "total": 100,
+          "ready": 100,
+          "pending": 0,
+          "failed": 0,
+          "details": []
+        },
+        "regional": {
+          "loading": false,
+          "woodland": {
+            "ready": true,
+            "status": "awaiting-hlod",
+            "reportedReadyMask": 0,
+            "error": ""
+          },
+          "forest": {
+            "ready": true,
+            "status": "ready",
+            "readyPrototypes": 15,
+            "readyCanopies": 15,
+            "canopyPreparation": "ready",
+            "error": "",
+            "canopyError": ""
+          }
+        },
+        "queue": {
+          "pending": 2,
+          "running": false,
+          "completed": 1029,
+          "failed": 0
+        }
+      },
+      "prep": {
+        "pending": 4,
+        "completed": 1029,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 80336824,
+        "lastCpuMilliseconds": 6.5
+      },
+      "frames": "3",
+      "triangles": "18439223",
+      "time": {
+        "absoluteWorldMinute": 934,
+        "dayIndex": 0,
+        "dayMinute": 934,
+        "fractionalMinute": 0.699,
+        "elapsedWorldMinutes": 394.699,
+        "deferredMilliseconds": 0
+      },
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 9,
+        "unmapped": 35,
+        "moving": 0,
+        "blocked": 59
+      },
+      "drawn": "5",
+      "crowd": {
+        "ready": 5,
+        "drawn": 5,
+        "animated": 0
+      },
+      "gpu": {
+        "pending": true,
+        "submitted": 3,
+        "completed": 2,
+        "deferred": 31,
+        "failures": 0,
+        "preparationPolls": 4
+      }
+    },
+    "limitation": "Startup count5 is a submitted-body observation, not unoccluded closeup proof or stable full-village schedule acceptance. Canonical/observer offset rebinding changed the sampled time after reentry; the exact large jump was not attributed. No clock or savedworld correction was made.",
+    "finalCloseupFailure": {
+      "exceptionId": 6,
+      "text": "Uncaught (in promise) Error: cdpSession.send: Target page, context or browser has been closed",
+      "lineNumber": 0,
+      "columnNumber": 0,
+      "exception": {
+        "type": "object",
+        "subtype": "error",
+        "className": "TargetClosedError2",
+        "description": "TargetClosedError2: cdpSession.send: Target page, context or browser has been closed\n    at captureActualWorldCanvas (/workspace/Crownfall-resident-lives/main game/scripts/actual-world-canvas-readback.mjs:89:15)\n    at Object.shot (/workspace/scratch/resident-live-control-2026-11-13-03.mjs:16:151)\n    at <anonymous>:1:16",
+        "objectId": "7876851521667803295.1.1"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "file": "/workspace/scratch/resident-live-2026-11-13-03/report.json",
+      "bytes": 595029,
+      "sha256": "3b39385efd0bc126e206a277f50ece9500cd6990b3841c25e20165d12be58716"
+    },
+    {
+      "file": "/workspace/scratch/resident-live-2026-11-13-03/well-resident-before-walk.png",
+      "bytes": 1457235,
+      "sha256": "8e9def4b9480d1ccea4946b906dd003042a1b6bcd0f346a8009fc533715fe279"
+    },
+    {
+      "file": "/workspace/scratch/resident-live-2026-11-13-03/guard-homeward-held-a.png",
+      "bytes": 1408615,
+      "sha256": "410026af9d2902fdb7e54624be466d8e7e1eb3d5ac0293f3d3916d103a0e6266"
+    }
+  ],
+  "checks": {
+    "focusedCombined": {
+      "pass": 119,
+      "skip": 1,
+      "fail": 0,
+      "skipReason": "Private source-qualified v3 site artifact absent; current fc60 artifact was exercised separately."
+    },
+    "desktopBuild": "pass",
+    "nativeBuild": "pass",
+    "typechecks": "pass",
+    "sync": "pass",
+    "physicalQuest": "not tested",
+    "continuousNormalSpeedVisibleJourney": "not verified"
+  }
+}

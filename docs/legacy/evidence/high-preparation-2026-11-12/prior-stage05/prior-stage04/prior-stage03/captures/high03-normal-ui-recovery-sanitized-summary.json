@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "passed": true,
+  "startedAt": "2026-11-12T03:50:51.808Z",
+  "finishedAt": "2026-11-12T03:51:08.783Z",
+  "browserClosed": true,
+  "sourceStableAcrossRun": true,
+  "cleanupPreservation": {
+    "savedVillageByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "allOriginalStoredStringsByteIdentical": true,
+    "blankStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0
+  },
+  "originalStorageSha256": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+  "actions": [
+    {
+      "at": "2026-11-12T03:51:06.203Z",
+      "selector": ".main-nav [role=\"tab\"][aria-label=\"Settings\"]",
+      "method": "visible enabled non-inert semantic button.click"
+    },
+    {
+      "at": "2026-11-12T03:51:06.250Z",
+      "selector": ".settings-grid button[aria-label=\"Video\"]",
+      "method": "visible enabled non-inert semantic button.click"
+    },
+    {
+      "at": "2026-11-12T03:51:06.346Z",
+      "selector": ".settings-detail--video button[aria-label=\"Decrease Overall Quality\"]",
+      "method": "visible enabled non-inert semantic button.click"
+    },
+    {
+      "at": "2026-11-12T03:51:07.223Z",
+      "selector": ".settings-detail--video button[aria-label=\"Decrease Overall Quality\"]",
+      "method": "visible enabled non-inert semantic button.click"
+    },
+    {
+      "at": "2026-11-12T03:51:08.404Z",
+      "method": "visible enabled range focus then ordinary native Home key"
+    }
+  ],
+  "before": {
+    "quality": "high",
+    "renderScale": 100,
+    "canonicalByteIdentical": true,
+    "onlyVideoPreferencesDiffer": true
+  },
+  "originalPrivateReport": {
+    "path": "/workspace/private-assets/crownfall/high03-normal-ui-recovery-2026-11-12-01/verification.json",
+    "bytes": 1747,
+    "sha256": "0969cbfdca7b2617c17495a42c8dedf34b039742316ac1efdab029d80d804518"
+  },
+  "scope": "Separate normal-UI recovery after High03 failed cleanup. Read original hashes, native menu/quality steps/range-focus/Home, blank preservation only. No raw preference/canonical/observer values copied.",
+  "high03OwnCleanupRetroactivelyPassed": false
+}

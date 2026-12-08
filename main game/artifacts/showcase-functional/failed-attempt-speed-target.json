@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "scope": "Desktop target-size assertion; preserved from recorded browser tool output after its canonical JSON was replaced by the next attempt.",
+  "failure": "Expected all interactive targets >=23.9px in both dimensions. speed-1 measured width21.921875px and height24.34375px.",
+  "observedTargets": [
+    {
+      "key": "speed-1",
+      "width": 21.921875,
+      "height": 24.34375
+    }
+  ],
+  "fix": "Added min-width:24px to .showcase-speed button.",
+  "rawPriorJSONAvailable": false
+}

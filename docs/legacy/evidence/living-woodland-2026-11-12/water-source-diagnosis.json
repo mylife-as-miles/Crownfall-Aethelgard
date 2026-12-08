@@ -1,0 +1,68 @@
+{
+  "scope": "Source-arithmetic diagnosis at767496b, no scene/image/GPU/device measurement; synthetic coordinates sample only the current mathematical shader field.",
+  "sourceSha256": "e8386bdac97a21e69fd8d9bc458730c0a3ae6cf22bac9f267dd47fc5b9bb9c70",
+  "sampleDomain": {
+    "xMetres": [
+      -128,
+      128
+    ],
+    "acrossMetres": [
+      -8,
+      8
+    ],
+    "samples": [
+      4096,
+      65
+    ],
+    "timeSeconds": 0,
+    "halfWidthAtLeastMetres": 12,
+    "speedSourceXMetresPerSecond": 1.15
+  },
+  "reduceMotionPhase": {
+    "time": 0,
+    "phase": 0,
+    "other": 0.5,
+    "blend": 0,
+    "effectiveLayerCount": 1
+  },
+  "broadPhaseDerivativeXBounds": [
+    1.1264999999999998,
+    1.7735
+  ],
+  "broadCrestSpacingBoundsMetres": [
+    3.5428166378232793,
+    5.577616784003184
+  ],
+  "broadSlopeRMS": {
+    "x": 0.015493131828466289,
+    "across": 0.003516371269898521,
+    "longitudinalEnergyFraction": 0.9510112167477351
+  },
+  "fineSlopeRMS": {
+    "x": 0.008380636069668126,
+    "across": 0.0026341459212131726
+  },
+  "broadSpectrum": {
+    "powerWithinCarrierPlusMinus006CyclesPerMetre": 0.9680570548083135,
+    "largestEightBinPowerFraction": 0.8031668174058493,
+    "peakCyclesPerMetre": 0.23046875
+  },
+  "combinedSpectrum": {
+    "powerWithinCarrierPlusMinus006CyclesPerMetre": 0.7486939119396276,
+    "largestEightBinPowerFraction": 0.7144852570812126,
+    "peakCyclesPerMetre": 0.23046875
+  },
+  "baselineBankGeometry": {
+    "nearShoreHeightBelowWaterMetres": 0.06,
+    "bankHeightAboveWaterMetres": 0.45,
+    "shoreToBankMetres": 1.8,
+    "waterLevelIntersectionOutsideCurrentStripMetres": 0.21176470588235294,
+    "limits": "Baseline generated section arithmetic; near-contact contours are protected by later bank/continuity guards, but this is not a remeasurement of every final triangle."
+  },
+  "reference": {
+    "revision": "22f3dc468c951707ef46e07113758336e98257d5",
+    "riverKernelsSha256": "652e15f9eb5798b63bcb450134682a382afe37f9ee3881ac557d8e37e245a529",
+    "riverJsSha256": "1ffc5e24d9031173caa57728a7200beda7d06b40dea6371c27466ed5a30b56e5",
+    "observedSource": "Broad/fine surface slopes derive from a256px baked2D multiscale heightfield; no monotone single longitudinal carrier."
+  }
+}

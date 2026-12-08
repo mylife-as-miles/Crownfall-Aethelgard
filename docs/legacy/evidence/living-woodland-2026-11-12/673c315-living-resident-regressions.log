@@ -1,0 +1,655 @@
+✔ published crowd residents bind to their archetype libraries; envelopes contain every sampled skinned pose (9402.880988ms)
+✔ Codex's actor owner accepts the shared-library template unchanged and its measured box lies inside the envelope (1131.628214ms)
+✔ binding refuses morphs, face-joint or root tracks, unknown nodes and a different skeleton (6.855823ms)
+✔ asset cache: one load per file, shared references, release while loading, full disposal (2.358075ms)
+✔ presenter: lazy loads, setup spread over frames, presence modes as owner cadence, hidden residents skipped (41.447881ms)
+✔ presenter: role loops, unpresentable work never idles, swaps and unloading release everything (7.425211ms)
+✔ presenter with Codex's owner and published files: a Quest view of up to 15 residents (24750.549451ms)
+✔ presenter props: rest props, grips under their bones while their clip plays, placed props, kits released (13.32667ms)
+✔ presenter set-up budget: drawn residents first, at least one a frame; prefetch only when the measured cost fits (17.173133ms)
+✔ presenter: unpresentable work is held even for guaranteed residents; sync reports it (7.870159ms)
+✔ published files with Codex's owner: props under the right bones, publisher envelopes, the cost estimate holds (479.336009ms)
+✔ disposeCrowdGltf releases geometry, material, texture and skeleton (0.679919ms)
+✔ verified bytes and JSON reject mismatches before parsing, and external GLB resources cannot bypass verification (59.108461ms)
+✔ verified asset cache binds one identity, rejects unsupported verification, aborts pending work and releases a late result once (1.127711ms)
+✔ publisher boxes are trusted only after resident, library and metadata verify against the supplied registry (16.286343ms)
+✔ complete prop bounds cover held reach through scale/translation keys, placed equipment and source-frame placement (141.905283ms)
+✔ presenter global abort cancels verified metadata and creates no actor set (2.127425ms)
+✔ desktop verified loader parses its hashed bytes directly without a second URL load (8.480731ms)
+✔ near guaranteed resident holds missing role after valid work, then resumes only the matching role (12.888023ms)
+✔ ordinary non-role missing motion keeps the near visibility fallback (3.211043ms)
+✔ ready residents prepare in bounded batches without evaluating animation or waiting for a world frame (9.532837ms)
+✔ four actual household identities load lazily and spend at most one actor setup per update (22.310754ms)
+✔ only verified versions enable offline envelopes; mismatched body identity fails before setup (4.546817ms)
+✔ role props follow hands while the workstation stays at its first work anchor (3.619194ms)
+✔ hidden retained residents keep identity and current placement without evaluating their pose (1.655303ms)
+✔ a prefetched hidden body initializes its independent workstation at the supplied source anchor (2.24769ms)
+✔ unload aborts pending verified body requests and late responses cannot bind or leak (6.06972ms)
+✔ LOD replacement holds the visible actor until its replacement is ready and retains the work anchor (3.558984ms)
+✔ an unsupported occupation is reported and never silently shown as the household work clip (1.334174ms)
+✔ published desktop and Quest household bodies, tools, mechanisms and envelope versions bind to the actual owner (1413.434593ms)
+✔ joint-only residents close lids, open the jaw and turn the eyes through local axes (6.145997ms)
+✔ morph residents drive blink, jaw and visemes through morph targets and keep joints for gaze (3.330676ms)
+✔ residents without face joints or morphs bind as tier none and duplicated names are rejected (1.589457ms)
+✔ a talking resident opens the jaw joint from the shared babble on joint-only levels; dispose releases the rig (14.329757ms)
+✔ Reduce Motion follows a real qualified location in one update and preserves observer offset/distance/orientation (1.899617ms)
+✔ ordinary Follow depends on elapsed time instead of submitted frame count (0.392702ms)
+✔ unknown, pending and held source selections leave the camera unchanged even when a numeric point is known (0.275787ms)
+✔ the selected resident trace identifies a matching real camera submission in the completed canvas frame (2.003763ms)
+✔ known placement, a loaded body, a different resident or an earlier frame cannot claim a current submitted figure (0.314332ms)
+✔ loading never repeatedly repaints the environment; prepared actors paint once (0.975087ms)
+✔ routine milestones and disappearing residents invalidate an otherwise unchanged actor set (0.228388ms)
+✔ first residents can prepare between completed world submissions without an unbounded loading gate (2.37752ms)
+✔ a ready body releases the world immediately and a new confirmed entry gets its own bounded opportunity (0.22959ms)
+✔ role loops and transitions from the library, with precomputed envelopes checked rather than re-measured (45.937894ms)
+✔ one clips-only library binds by node name to residents with their own heads; unused clips are ignored (35.213796ms)
+✔ presence modes ride on the per-actor cadence: animated 0, low-rate an interval, posed null, hidden not updated (32.473701ms)
+✔ morph padding grows the envelope only where the morphing vertices are (17.641689ms)
+✔ work entry and exit are one-shots that clamp on their last frame (4.865543ms)
+✔ a precomputed envelope is checked at a few times instead of re-measured, and a short one is refused (3.255339ms)
+✔ relative face morph targets are accepted and pad the qualified envelope (12.219552ms)
+✔ overlapping morph targets pad the envelope by their summed deltas (1.975571ms)
+✔ one-shot transitions play once, hold their last frame and resume from an explicit earlier time (14.940285ms)
+✔ a crossfade weights the outgoing motion down over fadeSeconds inside conservative bounds (3.691487ms)
+✔ a fade into a one-shot ends on its last frame; a change mid-fade fades from the motion fading in (2.53886ms)
+✔ reduced motion cuts a requested or running crossfade (3.171274ms)
+✔ invalid fades reject the frame and missing transitions fall back to idle (1.985994ms)
+✔ trusted envelopes are used as given: no set-up sampling, the same bounds, the same playback (33.846831ms)
+✔ a qualified work clip plays as the work motion; without one, work falls back to idle (28.010694ms)
+✔ residents remap independent bones/skeletons while sharing immutable geometry, materials, clips and intra-actor rig (17.581095ms)
+✔ inner root tracks cannot overwrite outer explicit placement; complete animated bounds include every actor/support (5.887774ms)
+✔ updates reuse envelopes without vertex bounds scans or borrowed geometry bounds mutation (4.524045ms)
+✔ missing walking/sitting remains explicit unsupported neutral fallback, never talking as work (5.722796ms)
+✔ pause preserves pose/placement; reduced motion freezes mixer and resume consumes no elapsed-clock catch-up (3.039646ms)
+✔ owned bone textures and mixer caches release once; source and foreign materials/skeleton survive (6.555703ms)
+✔ invalid/partial/duplicate frame states fail before any placement or pose mutation (2.97858ms)
+✔ unregistered, material, ambiguous and UUID track targets cannot mutate borrowed data (0.826575ms)
+✔ missing external bones, nonfinite vertices and invalid skin weights reject cleanly without source disposal (1.816112ms)
+✔ callbacks remain intact and analytic interpolation padding contains actual intermediate deformed support (2.033797ms)
+✔ empty placements create no anonymous residents and malformed clips/transforms stay unsupported (2.514828ms)
+✔ explicit clip phase follows caller distance timing independently of frame delta or placement phase (1.543114ms)
+✔ unsupported motions ignore their phase and invalid later-actor phase rejects the whole frame (1.552301ms)
+✔ animated common-parent transforms use renderer skin bind inverses in cached bounds (1.347059ms)
+✔ mixed resident cadences skip mixer work while preserving identities, transforms and pose agreement (4.453272ms)
+✔ suspension retains the latest explicit phase and omission resumes delta time from it (1.734547ms)
+✔ explicit phases received at positive cadence override pending delta exactly once (3.751042ms)
+✔ deferred motion changes retain the actually rendered envelope until evaluation (2.118836ms)
+✔ a motion changed away and back during suspension restarts its logical phase (1.385179ms)
+✔ pause and reduced motion discard their delta and phase without losing earlier cadence time (1.232654ms)
+✔ invalid later-actor cadence rejects before latent time or other actors mutate (2.110518ms)
+✔ long suspension and interval promotion preserve looping phase without a mixer catch-up burst (1.817972ms)
+✔ interval remainder avoids repeated evaluations at floating boundaries or zero-delta frames (1.703736ms)
+✔ only a cloned skinned-body submission records a drawn frame; selection and pose updates do not (2.123795ms)
+✔ one explicit neutral actor retains placement and full idle envelope; reduced motion freezes its pose (14.77965ms)
+✔ owned clone rig releases before borrowed template resources, exactly once (3.152316ms)
+✔ proof-envelope or idle-clip mismatch rejects and releases its privately owned template (5.956411ms)
+✔ source root must remain unit and complete actor envelope must lie inside original world bounds (0.954055ms)
+✔ observer pause freezes actual presenter clocks and fast time scales the existing animation frame (15.313894ms)
+✔ hidden presentation polls saved lives without inventing an arrival or loading actors, and disposal cancels polling (6.565443ms)
+✔ legacy endpoint admission remains available only for schedule projections (4.395927ms)
+✔ life diagnostics expose each real household, job and simulated event without granting physical work evidence (0.592976ms)
+✔ read-only presentation labels a coherent queue as waiting while retaining the canonical work intention (3.97718ms)
+✔ read-only patrol diagnostics keep physical phase separate from the canonical goal and simulated duty counters (3.761988ms)
+✔ a standing endpoint authorizes household work only at its validated station and orientation (0.689183ms)
+✔ a life interruption invalidates reduced-motion presentation even inside the same schedule slot (1.755375ms)
+✔ life summary caching follows immutable time and resident-fact changes and clears on teardown (3.18574ms)
+✔ diagnostic serialization caches large resident records while clock and changed intent stay current (5.420038ms)
+✔ a changed life lease invalidates reduced-motion presentation without changing the activity or schedule slot (1.794768ms)
+✔ pre-cull availability covers all100 identities while a known thatcher point stays held and life/navigation facts stay read-only (5.329659ms)
+✔ a genuinely motion-qualified row remains qualified before camera selection without claiming a loaded or drawn figure (8.579064ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ binding refuses morphs, face-joint or root tracks, unknown nodes and a different skeleton (16.497181ms)
+✔ asset cache: one load per file, shared references, release while loading, full disposal (3.832103ms)
+✔ presenter: lazy loads, setup spread over frames, presence modes as owner cadence, hidden residents skipped (49.132873ms)
+✔ presenter: role loops, unpresentable work never idles, swaps and unloading release everything (11.373935ms)
+✔ presenter props: rest props, grips under their bones while their clip plays, placed props, kits released (11.31287ms)
+✔ presenter set-up budget: drawn residents first, at least one a frame; prefetch only when the measured cost fits (16.165447ms)
+✔ presenter: unpresentable work is held even for guaranteed residents; sync reports it (10.37118ms)
+✔ disposeCrowdGltf releases geometry, material, texture and skeleton (1.569669ms)
+✔ synthetic resident: the envelope holds every sampled skinned pose and Codex's Quest owner accepts the template (16.208969ms)
+✔ Quest default loader: one IWSDK transaction per file, rolled back when released (0.712144ms)
+✔ verified bytes and JSON reject mismatches before parsing, and external GLB resources cannot bypass verification (27.318185ms)
+✔ verified asset cache binds one identity, rejects unsupported verification, aborts pending work and releases a late result once (0.919223ms)
+✔ publisher boxes are trusted only after resident, library and metadata verify against the supplied registry (18.937162ms)
+✔ complete prop bounds cover held reach through scale/translation keys, placed equipment and source-frame placement (12.692728ms)
+✔ presenter global abort cancels verified metadata and creates no actor set (1.8236ms)
+✔ Quest verified loader stages the exact hashed Blob and releases its transaction without detaching borrowed templates (10.498189ms)
+✔ near guaranteed resident holds missing role after valid work, then resumes only the matching role (19.973707ms)
+✔ ordinary non-role missing motion keeps the near visibility fallback (3.079264ms)
+✔ ready residents prepare in bounded batches without evaluating animation or waiting for a world frame (6.931101ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ four actual household identities load lazily and spend at most one actor setup per update (29.28623ms)
+✔ only verified versions enable offline envelopes; mismatched body identity fails before setup (5.76282ms)
+✔ role props follow hands while the workstation stays at its first work anchor (4.142988ms)
+✔ hidden retained residents keep identity and current placement without evaluating their pose (1.976848ms)
+✔ a prefetched hidden body initializes its independent workstation at the supplied source anchor (3.478978ms)
+✔ unload aborts pending verified body requests and late responses cannot bind or leak (13.213373ms)
+✔ LOD replacement holds the visible actor until its replacement is ready and retains the work anchor (7.160529ms)
+✔ an unsupported occupation is reported and never silently shown as the household work clip (3.43566ms)
+✔ published desktop and Quest household bodies, tools, mechanisms and envelope versions bind to the actual owner (1651.799626ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ joint-only residents close lids, open the jaw and turn the eyes through local axes (3.023334ms)
+✔ morph residents drive blink, jaw and visemes through morph targets and keep joints for gaze (1.863932ms)
+✔ residents without face joints or morphs bind as tier none and duplicated names are rejected (0.877764ms)
+✔ a talking resident opens the jaw joint from the shared babble on joint-only levels; dispose releases the rig (3.947734ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ role loops and transitions from the library, with precomputed envelopes checked rather than re-measured (42.491848ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ one clips-only library binds by node name to residents with their own heads; unused clips are ignored (33.294408ms)
+✔ presence modes ride on the per-actor cadence: animated 0, low-rate an interval, posed null, hidden not updated (19.003606ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ morph padding grows the envelope only where the morphing vertices are (143.141949ms)
+✔ work entry and exit are one-shots that clamp on their last frame (8.199855ms)
+✔ a precomputed envelope is checked at a few times instead of re-measured, and a short one is refused (6.074669ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ relative face morph targets are accepted and pad the qualified envelope (14.415869ms)
+✔ overlapping morph targets pad the envelope by their summed deltas (2.340626ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ one-shot transitions play once, hold their last frame and resume from an explicit earlier time (12.148069ms)
+✔ a crossfade weights the outgoing motion down over fadeSeconds inside conservative bounds (5.722903ms)
+✔ a fade into a one-shot ends on its last frame; a change mid-fade fades from the motion fading in (3.341597ms)
+✔ reduced motion cuts a requested or running crossfade (2.624984ms)
+✔ invalid fades reject the frame and missing transitions fall back to idle (3.105113ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ trusted envelopes are used as given: no set-up sampling, the same bounds, the same playback (54.776715ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ a qualified work clip plays as the work motion; without one, work falls back to idle (13.360706ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ residents remap independent bones/skeletons while sharing immutable geometry, materials, clips and intra-actor rig (17.733088ms)
+✔ inner root tracks cannot overwrite outer explicit placement; complete animated bounds include every actor/support (4.858471ms)
+✔ updates reuse envelopes without vertex bounds scans or borrowed geometry bounds mutation (3.711662ms)
+✔ missing walking/sitting remains explicit unsupported neutral fallback, never talking as work (3.231685ms)
+✔ pause preserves pose/placement; reduced motion freezes mixer and resume consumes no elapsed-clock catch-up (2.807168ms)
+✔ owned bone textures and mixer caches release once; source and foreign materials/skeleton survive (1.884265ms)
+✔ invalid/partial/duplicate frame states fail before any placement or pose mutation (2.062528ms)
+✔ unregistered, material, ambiguous and UUID track targets cannot mutate borrowed data (0.954377ms)
+✔ missing external bones, nonfinite vertices and invalid skin weights reject cleanly without source disposal (2.076151ms)
+✔ callbacks remain intact and analytic interpolation padding contains actual intermediate deformed support (2.249009ms)
+✔ empty placements create no anonymous residents and malformed clips/transforms stay unsupported (1.325066ms)
+✔ explicit clip phase follows caller distance timing independently of frame delta or placement phase (22.85882ms)
+✔ unsupported motions ignore their phase and invalid later-actor phase rejects the whole frame (5.090688ms)
+✔ animated common-parent transforms use renderer skin bind inverses in cached bounds (3.043704ms)
+✔ mixed resident cadences skip mixer work while preserving identities, transforms and pose agreement (5.20434ms)
+✔ suspension retains the latest explicit phase and omission resumes delta time from it (1.953354ms)
+✔ explicit phases received at positive cadence override pending delta exactly once (1.631733ms)
+✔ deferred motion changes retain the actually rendered envelope until evaluation (1.783374ms)
+✔ a motion changed away and back during suspension restarts its logical phase (1.782175ms)
+✔ pause and reduced motion discard their delta and phase without losing earlier cadence time (1.34794ms)
+✔ invalid later-actor cadence rejects before latent time or other actors mutate (2.527842ms)
+✔ long suspension and interval promotion preserve looping phase without a mixer catch-up burst (2.272462ms)
+✔ interval remainder avoids repeated evaluations at floating boundaries or zero-delta frames (1.437013ms)
+✔ only a cloned skinned-body submission records a drawn frame; selection and pose updates do not (1.929791ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ one world/content lease shares one exact-source parse; SDK template remains borrowed (2.976101ms)
+✔ a cancelled observer cannot cancel another borrower or roll back the SDK cache (1.291032ms)
+✔ unverified preloaded slots and changed content refuse without a duplicate transfer (0.600288ms)
+✔ a changed SDK world or replaced template cannot be attested by an old lease (0.936725ms)
+✔ manual nonidentity root matrices reject without overwriting borrowed matrix or world frame (0.884317ms)
+✔ unit roots produce the same finite bounds with automatic or manual identity matrices (1.512684ms)
+✔ nonunit TRS or a nonunit world frame rejects before any matrix overwrite (0.771168ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Native miniature culls with the real head camera after source scale, centre, pivot and zoom exactly once (3.665654ms)
+✔ Native eye frusta union and complete prop bounds are used without mutating the supplied envelope (1.058809ms)
+✔ XR eye world matrices preserve the player origin instead of being rebuilt from local eye TRS (0.477505ms)
+✔ hidden presentation polls saved lives without inventing an arrival or loading actors, and disposal cancels polling (16.550511ms)
+✔ legacy endpoint admission remains available only for schedule projections (5.87698ms)
+✔ life diagnostics expose each real household, job and simulated event without granting physical work evidence (0.592259ms)
+✔ read-only presentation labels a coherent queue as waiting while retaining the canonical work intention (3.210833ms)
+✔ read-only patrol diagnostics keep physical phase separate from the canonical goal and simulated duty counters (2.638621ms)
+✔ a standing endpoint authorizes household work only at its validated station and orientation (0.746305ms)
+✔ life summary caching follows immutable time and resident-fact changes and clears on teardown (2.443817ms)
+✔ pre-cull availability covers all100 identities while a known thatcher point stays held and life/navigation facts stay read-only (5.423094ms)
+✔ a genuinely motion-qualified row remains qualified before camera selection without claiming a loaded or drawn figure (8.399114ms)
+✔ action phases follow authoritative time, including dropped frames (3.2442ms)
+✔ failed action is atomic: cannot cancel an attack, spend or reset its timers (0.257563ms)
+✔ cooldown permission is checked before a new action mutates state (0.265401ms)
+✔ stamina regeneration is identical for bulk and subdivided time (5.681706ms)
+✔ contacts require an authored window and deduplicate target per swing (1.732914ms)
+✔ stagger cancels pending attack contacts and a spent cost stays spent (2.472699ms)
+✔ facing guard rejects rear and degenerate strikes (0.242279ms)
+✔ invalid windows/times are rejected without mutation and cannot grow unbounded (2.281471ms)
+✔ every published resident manifest parses, belongs to the population and names its archetype library (46.843231ms)
+✔ manifest parsing refuses what the adapters cannot trust (1.33187ms)
+✔ every crowd resident's every role clip is presentable with the patched owner, and never by idle or talk (7.064421ms)
+✔ with the owner as it is, work is reported unpresentable rather than replaced; plans are stable keys (0.696347ms)
+✔ every archetype library is published and holds every clip its residents use (69.030956ms)
+✔ libraries are clips only: 64 joints, no mesh, body rotations and the hips translation, no face joints (29.074851ms)
+✔ manifest durations and loop flags match the files and the clip catalogue (3.500554ms)
+✔ measured quality: planted feet never below the ground, hands reach their props, loops close (0.789361ms)
+✔ provenance hashes the published files and attributes 100STYLE (18.347794ms)
+✔ joint names match the exported face rig and are unique (2.467287ms)
+✔ morph channels are unique and every viseme except silence has a channel (0.522704ms)
+✔ hashing and seeds are deterministic and spread (2.260745ms)
+✔ blink profile validation guards overlap and duration (0.93383ms)
+✔ blinks are deterministic, fully close, and keep realistic intervals (26.860722ms)
+✔ a blink closes quickly and opens more slowly (0.95105ms)
+✔ blinks differ between residents (1.214553ms)
+✔ gaze clamps elliptically and converts head directions (0.652234ms)
+✔ gaze drift is small, piecewise constant and deterministic (10.69801ms)
+✔ influence glances are undirected and more frequent for persistent sensitivity (29.430821ms)
+✔ viseme tracks crossfade and validate (0.696496ms)
+✔ composite pose fills a reused DTO without allocating new arrays (0.570149ms)
+✔ blink drives lid joints and morphs; reduced motion stops animated blinks only (3.487864ms)
+✔ lids follow downward gaze and expressions cannot hold eyes open during a blink (0.209102ms)
+✔ the same inputs always give the same pose (0.272953ms)
+✔ babble: deterministic phrases of syllables with pauses, consonant onsets and vowel nuclei (3.874343ms)
+✔ talking drives the jaw joint and the viseme morphs when no cue track is given; explicit visemes win (2.390607ms)
+✔ face cues give clip-synchronised expressions with eased edges (0.399193ms)
+✔ every level of every set carries the lookup clips, 64 joints, its morph tier and fits its budget (203.603048ms)
+✔ body clips never key face joints and face clips key only face joints (2.312092ms)
+✔ props files hold every attached node and every mechanism clip on both platforms (8.726603ms)
+✔ manifests agree with the lookup on motions, props, calibration, events and face cues (5.455534ms)
+✔ every level closes its eyes completely on the morph path and on the joints-only path (6645.971711ms)
+✔ every documented clip join meets within a degree at every body joint (desktop LOD0 and Quest) (84.690419ms)
+✔ every spinning props-clip node turns about its own geometry's axis (round 2: the fibre roll whirled in a cone) (11.079727ms)
+✔ published household art sets validate against the casting (2.565043ms)
+✔ every household member has exactly one set and the smith keeps its compatibility ID (1.032507ms)
+✔ file and folder names follow the published layout (0.379975ms)
+✔ roles read through distinct work clips at registered workplaces (1.598823ms)
+✔ talking or idle clips cannot stand in for work or walking (1.070941ms)
+✔ work places must be in the resident routine and props must be prop nodes (0.773669ms)
+✔ missing, duplicated and miscalibrated sets are rejected (0.703006ms)
+✔ level selection fills levels by conversation and distance up to the budgeted counts (0.785792ms)
+✔ no resident inside the last built level's enter distance is ever dropped, at any crowd size (0.636261ms)
+✔ level selection keeps a level until its exit distance (hysteresis) and is deterministic (0.362228ms)
+✔ every routine slot of every resident is presented honestly: work, a genuine clip, indoors or unpresentable (0.603691ms)
+✔ idle, talk or a seat cannot stand in for routine work, and every slot needs a presentation (0.973443ms)
+✔ work entry and exit hand every changing prop over exactly once each way, with a resting copy (1.11402ms)
+✔ casting validates, stays frozen and is marked working-placeholder (44.502173ms)
+✔ registry is accepted by the people-life kernel and routines project the planned day (3.267004ms)
+✔ the proposed event model is accepted without recording any occurrence (1.97587ms)
+✔ one connected household with reciprocal family and social ties (0.692565ms)
+✔ the smith keeps its compatibility ID and existing inherited decisions still read (10.985748ms)
+✔ residents are individual: faces, hair, silhouettes, layered clothing and role items differ (17.61351ms)
+✔ motion plans use real walk, idle and work loops; talking or idle never substitutes (15.721417ms)
+✔ every source is verified at asset level; conditional sources need a fallback; forbidden sources fail (18.143331ms)
+✔ unseen-player and chess-only standing invariants hold (8.567113ms)
+✔ resident-facing text uses role labels only (10.211924ms)
+✔ one household is proven before expansion (5.04868ms)
+✔ lasting consequences are tied to proposed facts and visible changes (11.573191ms)
+✔ LOD plans stay within budgets for close-up, normal distance and Quest (9.943732ms)
+✔ external relationships stay unregistered proposals to the existing cast (4.497399ms)
+✔ module source stays pure, deterministic and renderer free (1.756201ms)
+✔ every profile's makehuman block matches its build recipe (no casting/recipe drift) (5.988096ms)
+✔ a never-presented resident can initially occupy a measured endpoint without claiming arrival (4.777206ms)
+✔ visible resident keeps a continuous endpoint but cannot jump to a different destination (0.857725ms)
+✔ previously visible resident waits two whole seconds offscreen before a new abstract endpoint (2.933676ms)
+✔ reappearing visibility resets the offscreen interval and presentation time cannot rewind (1.694551ms)
+✔ clearing a disposed world drops its presentation history (0.487233ms)
+✔ an explicit resource wait measures only its genuine idle, with the same source and floor gates (27.168527ms)
+✔ evidence is owned and deeply frozen; source mutation cannot change a qualified plan (3.354124ms)
+✔ needs-generated travel still requires the exact source, clip transitions and measured envelope (65.401389ms)
+✔ all six pinned actual libraries include their transition/support clip proofs without inferred names (11.976343ms)
+✔ parser rejects method drift, getters, unknown data, invalid bounds and mismatched raw-byte identities (16.960542ms)
+✔ missing or unparsed evidence, missing residents and incomplete source identities are held (26.052527ms)
+✔ resolved work needs its exact loop, and forged idle cannot replace unavailable work (6.774235ms)
+✔ carry uses the actual prop-bearing clip rather than a safe generic walk (6.103629ms)
+✔ reachable work entry and exit, walk start/stop and seated transitions must each fit (19.935137ms)
+✔ body floor tolerance, placed-prop floor and vertical/radial proxy budgets are independent gates (7.907312ms)
+✔ Desktop household gates both actual LODs; Quest independently gates its body and props files (12.236462ms)
+✔ unrelated oversized work/station clips do not suppress a safe household walk, but actual work remains held (4.96901ms)
+✔ site/profile mismatches and held locations remain unavailable without fallback (2.81986ms)
+✔ Desktop characters on the compact source require its exact identity and Desktop motion evidence (6.707902ms)
+✔ reported kin threat interrupts duty with a safe family intent, retaining duty for recovery (6.146262ms)
+✔ unaware residents do not react and distant named people grant no omniscience (0.540902ms)
+✔ guard watches last-known place while a child seeks shelter, with identical factual input (0.636155ms)
+✔ explicit all-clear resumes interrupted intent once without creating deaths or changing role (3.195181ms)
+✔ reports expire, future reports are unknown, and clears cannot resolve another incident (0.784627ms)
+✔ replanning is bounded and shelters never route into a known fire or closed building (0.841253ms)
+✔ safety saves round-trip with no live targets and rejects accessors, nonfinite positions and foreign residents (1.282681ms)
+✔ minutely safety replay and save/reload reproduce uninterrupted results (1.375493ms)
+✔ signal intake owns frozen finite plain snapshots and same-minute all-clear supersedes its incident (0.8215ms)
+✔ a qualified resource queue explicitly waits; active work and completed travel never become idle substitutes (13.503711ms)
+✔ current display labels distinguish a genuine work wait while preserving ordinary, raid and away wording and canonical intent (1.096259ms)
+✔ physical lane patrol wording describes the actual phase without changing intention or authorizing idle, work or overrides (0.736757ms)
+✔ all 1,164 routine slots have an explicit authored binding or an explicit held reason (10.53927ms)
+✔ all 100 residents travel with a published walk; carries are explicit owned role plans (15.220281ms)
+✔ an actual needs-generated rest intent keeps its ordinary gait while the measured journey is still travelling (25.379283ms)
+✔ generated shelter/care/visit travel selects no action substitute and needs coherent source-journey fields (0.73259ms)
+✔ actual family-meal and reported household-protection journeys walk without inventing their destination performance (9.582207ms)
+✔ incident-watch travel uses ordinary gait but an authored armed patrol never receives that fallback (3.876497ms)
+✔ held diagnostics distinguish location/activity constraints from genuine motion evidence failures (0.533746ms)
+✔ household work uses each existing set’s exact authored work and published embedded clip (36.346598ms)
+✔ missing or borrowed crowd role loops stay held rather than falling back to idle/talk (0.459709ms)
+✔ guard variants remain authentic loops; the one-shot challenge is not repeated as hours of work (0.305626ms)
+✔ the three shared doorstep activities use explicit role-specific seated work (0.193421ms)
+✔ unmapped locations, invalid positions and unknown English labels cannot select work (0.228486ms)
+✔ an abstract endpoint never qualifies equipment work by supplying a neutral facing (5.749034ms)
+✔ route waiting retains only its own real exterior arrival despite an indoor future intent (16.416898ms)
+✔ route-wait proof rejects indoor bodies, initial/stale/foreign points and any actual active journey (3.969091ms)
+✔ hidden outside peers, overlapping different anchors and whole reserved corridors still block a route-wait body (2.667924ms)
+✔ corrected indoor decisions release their own stale doorway, never another resident's lease (2.854755ms)
+✔ an exclusive wait stand requires a current person-bound exterior anchor and no other body or corridor owner (5.233905ms)
+✔ first measured threshold is initial placement, never witnessed arrival or indoor furniture evidence (4.466368ms)
+✔ saved arc-length progress follows the measured corner and reaches a source threshold (8.335872ms)
+✔ weather/family interruptions reverse existing progress without teleporting to an intent target (13.289742ms)
+✔ a changed target nearer the current destination finishes that leg before rerouting (7.150055ms)
+✔ inaccessible targets retain the previous physical threshold with explicit waiting (1.185492ms)
+✔ initial endpoint reservations use stable resident priority and permit logical shared interiors (3.18686ms)
+✔ crossing whole-body corridors reserve shared ground before the second traveller departs (1.687424ms)
+✔ stationary residents block swept routes without invented avoidance offsets (1.736344ms)
+✔ off-screen no-site progression, midnight and JSON reload preserve the same pinned journey (2.258684ms)
+✔ source change and changed same-hash binding never move saved coordinates or admit stale poses (3.5158ms)
+✔ copied model SHA cannot make forged route, reverse flag or anchor coordinates presentable (7.085011ms)
+✔ strict save shape, hostile getters, incomplete identities and time rollback reject without mutation (2.512669ms)
+✔ a reached threshold retains the actual certified arrival tangent after save/reload (7.858737ms)
+✔ quarter-minute observation does not give queued departures an advantage over boundary catch-up (3.474269ms)
+✔ no-op navigation at an identical clock and semantic intents reuses the immutable cursor (1.122814ms)
+✔ a fresh life profile starts at its measured family home and follows a real commute (1.28084ms)
+✔ a missing initial home never bootstraps someone at a known job instead (0.928824ms)
+✔ shared household bootstrap remains logically indoors and reserves outside-door capacity before exposure (0.825454ms)
+✔ home indoor wording is not a doorway substring and explicit exterior words remain exterior (297.122862ms)
+✔ a restored legacy exterior rest corrects at its next normal decision without reset or invented history (153.738674ms)
+✔ the unchanged authored roster classifies every home Rests indoors slot as an abstract interior (36.857159ms)
+✔ all100 retain their authored home, role workplace, household and relationship identities without fabricated history (3.955911ms)
+✔ recurring lives complete work, meals, household gatherings and sleep across repeated full days (1842.864159ms)
+✔ bulk, sliced and restored offline catchup have identical decisions, leases, needs and event histories (2674.045968ms)
+✔ rain interrupts an outdoor duty, holds its progress, and resumes it without resetting the resident (18.446911ms)
+✔ weather blocking the next routine suspends that new duty rather than the finished home slot (2.924743ms)
+✔ only explicitly informed residents interrupt for danger and protect kin, then resume across save and catchup (44.820089ms)
+✔ report boundaries reject unbound places, invented people, future knowledge and expired facts (2.817146ms)
+✔ full-village reports keep bounded personal knowledge and a complete population save below two MiB (205.802155ms)
+✔ authored family relationships change decisions and sustained care updates both perspectives (67.596174ms)
+✔ shared simulated resources never have two holders and waiting residents cannot count queued work (4.560697ms)
+✔ explicit unavailable places suspend activity completion without erasing identities or inventing navigation (16.896368ms)
+✔ strict restores reject incompatible worlds, corrupt counters, duplicate identities and getters without invoking them (72.494464ms)
+✔ observer forward time advances lives and journey cursors together without changing canonical save bytes (2254.648882ms)
+✔ ordinary lived observation adopts fresh canonical facts and safety without turning the actual save read-only (122.157228ms)
+✔ large saved observer offsets have a bounded catchup cursor used by both NPCs and lighting (208.435208ms)
+✔ holding observed time holds the same lives while the canonical town keeps progressing (150.133727ms)
+✔ unavailable earlier history remains a labelled analytic schedule with no journal or arrival proof (275.490171ms)
+✔ the observer sky interrupts projected outdoor duties at the same minute without changing canonical weather/lives (111.489031ms)
+✔ only the authored raid bell reports danger to projected resident lives; sighting alone grants no omniscience (254.537905ms)
+✔ both exact legacy Desktop exports reject first-use paired Quest for sixty ordinary minutes without migration or schedule fallback (1263.630782ms)
+✔ a paired patrol world cannot downgrade through first use of the other legacy profile (2773.047491ms)
+✔ both already-bound legacy profiles block paired allocation in either active direction (1372.346086ms)
+✔ legacy first-profile switching remains supported, and the exact paired profiles can switch in both directions (8630.051586ms)
+✔ foreign generations and changed pair members cannot bootstrap a new profile, even with a copied generation label (2086.156287ms)
+✔ mixed or missing prior allocations hold every source cursor and all presentation instead of selecting a preferred profile (3722.027059ms)
+✔ unpaired source-authoring candidates remain readable offline but cannot bind even a fresh world (315.242015ms)
+✔ the real blocked garrison may enter a clear authored lane without moving children or inventing work/circuit credit (14652.733855ms)
+✔ three continuous ordinary decisions may select a clear authored entry; only real arrival starts the circuit and earns no leg (19.442957ms)
+✔ occupied authored turns, hidden exterior bodies and whole peer corridors remain real holds (28.361604ms)
+✔ a blocked first authored turn may use the next already-authored clear turn in stable plan order (2.754533ms)
+✔ a newly free ordinary target wins; source gaps and duty interruptions restart a continuous wait (4.449081ms)
+✔ weather, family and safety cancel entry after departure without teleporting or awarding circuit progress (4.759277ms)
+✔ minutely, fractional, paused, saved/reloaded and hidden entry progress agree without extra source placement (31.373773ms)
+✔ entry saves retain strict fields; malformed or foreign cursors cannot become physical permission (4.452457ms)
+✔ real desktop source patrols repeat certified lane legs, qualify genuine walking and preserve abstract lives and restoration (12508.564206ms)
+✔ real quest source patrols repeat certified lane legs, qualify genuine walking and preserve abstract lives and restoration (10163.264137ms)
+✔ both exact existing task saves remain byte-identical and never adopt a new patrol allocation (485.345278ms)
+✔ patrol authoring rejects aliases, absent person bindings, zero/noncertified circuits and mismatched source revisions (15.612023ms)
+✔ only actual certified arrival activates a declared patrol; repeat legs and dwell use the same world clock (5.297705ms)
+✔ minutely, fractional observation, saved/reloaded and offscreen simulation agree on repeated patrol progress (27.557054ms)
+✔ occupied turns and crossing corridors keep their existing owners and cannot create patrol arrivals (5.209137ms)
+✔ weather and safety interruptions preserve the exact physical leg and never repeat a home commute as patrol (4.459097ms)
+✔ old source allocations and changed candidate identities do not adopt or rewrite existing patrol cursors (16.282196ms)
+✔ unpaired offline candidates and explicit world allocation holds cannot bind or move any source cursor (9.585799ms)
+✔ the registry covers the 100 residents exactly as the population casts them (4.364302ms)
+✔ every file the registry names exists with its size and SHA-256 (190.578475ms)
+✔ crowd files hold the budget the registry records and no clips or morphs (55.981007ms)
+✔ every crowd resident plays its archetype library: same skeleton, every named clip present (134.920362ms)
+✔ household sets keep their own clips; every prop node exists in its kit file (9.304974ms)
+✔ measured totals are the files and stay under the committed size cap (2.75583ms)
+✔ validatePopulationArt rejects a registry that drifts from the population (1.090041ms)
+✔ deferred owner drains existing two-minute slices with no render, canonical write or changed life decisions (300.445229ms)
+✔ inactivity pauses queued work, late cancelled callbacks cannot commit, and resuming keeps the existing branch (139.353642ms)
+✔ clear and disposal invalidate even callbacks whose scheduler fails to remove them (111.674512ms)
+✔ a queued callback reads the current owner and never publishes the old visit under a new world (219.247412ms)
+✔ a queued slice uses the live speed target, weather and safety callbacks instead of captured commands (150.529375ms)
+✔ reentrant clear from a live command callback cannot publish or schedule the abandoned result (134.231186ms)
+✔ an inline scheduler is rejected without a recursive catch-up loop or dangling task (108.328893ms)
+✔ default CPU task scheduling completes a read-only backlog without any renderer or frame callbacks (216.8286ms)
+✔ actual paired source drains to genuine patrols with no render; changing source holds the existing branch without a reset (4241.009189ms)
+✔ legacy projection never inherits a durable work-pose qualification (1.914776ms)
+✔ only strict route-unmapped rows at certified current destinations receive neutral abstract candidates (1.256214ms)
+✔ fresh endpoint admission requires explicit eligibility and current visibility vetoes it (1.320779ms)
+✔ unchanged visible abstract endpoint remains continuous, but a changed visible target never teleports (0.670925ms)
+✔ strict route samples take precedence; overlapping abstract endpoint is held without displacement (0.354785ms)
+✔ different anchor IDs do not permit stacking; all conflicting abstract endpoints are held (0.323527ms)
+✔ missing site or endpoint cannot fabricate coordinates, and caller data is not changed (0.314961ms)
+✔ source changes and clock rewind cannot reuse prior visible admission as endpoint proof (0.215311ms)
+✔ forged projection and unowned previous admission are rejected (0.645773ms)
+✔ a queued resource can present an explicit exclusive exterior wait without counting work or changing saves (392.745919ms)
+✔ waiting presentation rejects unavailable life, source holds, changed person bindings and duplicate exterior owners (893.623139ms)
+✔ all 100 identities, 25 households, kin/social links and explicit per-resident facts survive round-trip (343.10155ms)
+✔ the persistent epoch advances without presentation, wraps days and reuses frozen content (899.219698ms)
+✔ large away time uses bounded life catch-up and preserves every deferred millisecond (305.22199ms)
+✔ continuous observation and bounded elapsed jump agree on time, lives and all resident activities (275.406867ms)
+✔ mapped movement follows bent measured polylines and stops at an endpoint without creating events (92.683145ms)
+✔ missing places, disconnected routes and impossible slot duration remain explicit instead of idle/teleport (151.792084ms)
+✔ fixed personal stands prevent shared-anchor stacking; conflicts are not hidden as idle (64.116809ms)
+✔ different measured anchor IDs cannot disguise overlapping stationary proxy footprints (67.898845ms)
+✔ coalesced same-place blocks remain continuous over midnight and source bindings reject unknown roster IDs (101.790036ms)
+✔ wrong world/revision/generation, rollback, malformed clock/facts and mirror mismatches refuse without mutation (433.758168ms)
+✔ save budgets, expected identity and hostile getters/hooks are checked without execution (282.319089ms)
+✔ v1 migration preserves every identity, epoch, fact and deferred millisecond without inventing prior lives (262.404299ms)
+✔ 100 off-screen lives recur, save and resume identically across bounded catch-up slices (839.806921ms)
+✔ invalid life, journey and safety cursors cannot overwrite a coherent world (735.004283ms)
+✔ shared night lighting conditions change an outdoor duty into a durable shelter intent (136.579949ms)
+✔ attached source journeys retain physical progress across restore and platform switches (546.153752ms)
+✔ explicit safety evidence persists interruption, deduplicates and expires on the same world clock (277.936387ms)
+✔ incomplete legacy homes retain labelled schedule presentation without physical bootstrap (62.313432ms)
+﹣ installed actual v3 source preserves viable legacy projections while100 lives persist (0.077613ms) # Requires the private source-qualified v3 site artifact.
+✔ persistent epoch and all 100 identities, kin, roles and personal facts survive reopening without ticks (2121.520324ms)
+✔ normal presentation pause/away time cannot freeze or reset the independent createdAt clock (316.63885ms)
+✔ frame-rate observation does not write the full roster before the 15-second flush cadence (113.717507ms)
+✔ corrupt, future, incompatible and foreign-world saves are held without replacement (496.452384ms)
+✔ quota, unavailable storage and dropped writes remain honest memory state without advancing a saved baseline (366.693251ms)
+✔ an uncertain committed write is not called ready and reopening recovers its same epoch (180.08444ms)
+✔ best-effort stale-baseline conflict detection refuses an already changed save without claiming atomic CAS (189.930538ms)
+✔ rollback errors preserve current state and prior stored bytes (182.071973ms)
+✔ default catch-up preserves debt and advances all 100 lives in small camera-independent slices (286.683565ms)
+✔ old schema bytes are held until an explicit migration flush and retain their epoch and facts (222.87976ms)
+✔ persisted incident reports survive reload and an already stale writer cannot overwrite them (338.660322ms)
+✔ failed incident readback retains memory evidence without retrying or replacing the saved baseline (96.785839ms)
+✔ cooperative debt drain yields one world-minute per task and shares the normal polling clock (106.993512ms)
+✔ disposing or a stale-writer conflict cancels queued catch-up and stale callbacks remain inert (290.999307ms)
+✔ scheduler failure holds a valid save and normal polling can resume the same debt (191.106351ms)
+✔ population validates, is frozen, deterministic and marked working-placeholder (139.788617ms)
+✔ exactly the creator's groups: 100 residents in 25 households (1.196299ms)
+✔ fidelity tiers follow the performance model (0.382794ms)
+✔ the built smithy household keeps its IDs, routines and art sets; compatibility IDs are kept (0.523677ms)
+✔ the registry passes the people-life kernel; family and social ties are reciprocal; the village is connected (22.269219ms)
+✔ routines cover the day, use registered places and agree on shared meals (27.839937ms)
+✔ places: casting places reused, everything else is a marked proposed placeholder (0.639248ms)
+✔ ids and labels are unique role labels; no proper names (41.054885ms)
+✔ archetypes: one skeleton and clip library each, covering every resident with measured residuals (1.545657ms)
+✔ families look related: children inherit the family mix of their in-village parents (0.907246ms)
+✔ nobody is a clone: unique visible signatures, varied households, varied gaits (2.193484ms)
+✔ kits, palettes and props are valid for every crowd resident (0.931884ms)
+✔ motion: libraries carry every clip their residents use, and the creator's motion list is covered (1.989897ms)
+✔ the validator rejects broken proposals (148.101574ms)
+✔ nothing reads or writes house standing, currencies, loot, experience or health (11.607975ms)
+✔ crowd level budget fits the Quest budget and the repository target (0.5751ms)
+✔ motion: no single role loop or role-clip set dominates a group (2.088241ms)
+✔ caps are consistent and Quest stays inside the creator's 8 to 15 visible residents (1.970236ms)
+✔ explicit miniature focus keeps a hard draw and animation cap even for a packed engaged near ring (2.919897ms)
+✔ miniature source-focus priority never lets offscreen or indoor residents consume visible slots (1.028332ms)
+✔ Quest with the whole village around the viewer draws at most the cap, nearest in front first (1.125557ms)
+✔ a nearby resident in front is never silently hidden, even when the cap is full of major characters (0.52804ms)
+✔ priority: engagement, then major tier and view direction, then distance (0.278867ms)
+✔ hysteresis: distance, view cone, cap membership and full-rate size (1.304871ms)
+✔ full-rate slots are limited; travelling residents are never posed; indoor residents are hidden (0.961259ms)
+✔ desktop isometric: the overview shows many small low-rate or posed residents, the well view animates the near ones (1.30416ms)
+✔ deterministic and independent of request order; update phases spread out (0.899571ms)
+✔ estimated statures follow the archetypes and the measured MakeHuman statures (0.45525ms)
+✔ applying a decision: owner cadence, phase-staggered low-rate frames and the simulation proposal (0.913922ms)
+✔ the whole village maps onto the creator's simulation model: 20 deep, 80 scheduled or far (0.639151ms)
+✔ levels: crowd residents use their one crowd file, the smithy four their household levels, hidden ones nothing (0.875257ms)
+✔ budgeted cost of a full Quest view and of the desktop isometric cap (0.530242ms)
+✔ desktop overview: every presentable resident in the frustum is drawn (cap 100) (0.712635ms)
+✔ Quest near ring is omnidirectional; a head turn calls for a fresh decision (0.564104ms)
+✔ the real routines never gather more residents at an outdoor place than Quest draws: presence from each busy place, every hour (31.764412ms)
+✔ ordinary spearmen, steward, smith and messenger use the same real qualification contract on both platforms (114.900599ms)
+✔ a thatcher point, indoor intention and mismatched source never promise a qualified figure (0.607502ms)
+✔ pending, unknown, qualified and current-frame submissions remain separate facts (40.185873ms)
+✔ availability leaves raid/away wording and canonical activity untouched (2.350275ms)
+✔ final Desktop v4 stands safely show real queued residents waiting, with unchanged life/source/observer evidence (986.533673ms)
+✔ the exact existing saved v4 village restores unchanged and corrects exterior rest only on its next normal decision (331.228398ms)
+✔ the actual outside guard may visibly wait at his reached stand while his future home intent remains indoors (457.423157ms)
+✔ actual invisible physical peers still prevent stacking, and the genuinely indoor garrison stays indoors (411.459979ms)
+✔ the route-wait flag grants neither at-target work/seat nor motion with missing or unsafe idle evidence (519.860925ms)
+✔ source profile/hash/capsule and complete source certificate gate physical site binding (13.85563ms)
+✔ a measured 3.5 metre envelope requires matching certificate and rigid-source height, with a hard upper bound (5.626202ms)
+✔ route lookup preserves measured corners and exact reversed graph legs (3.107658ms)
+✔ fixed per-resident stands and explicit unmapped overrides never become invented offsets (1.374109ms)
+✔ binding copies and freezes private evidence without invoking getters (1.654228ms)
+✔ tampered path, mismatched endpoints and duplicate place claims fail (4.99597ms)
+✔ source seam closure is explicit, measured and limited to twenty micrometres (2.029048ms)
+✔ workplace orientation must match the exact certified arrival tangent (2.162475ms)
+✔ rigid-source floor-band proof covers exact loaded source IDs and retains failed clearances (1.896916ms)
+✔ failed source legs and standing anchors cannot reappear through route lookup or fallback (2.49923ms)
+✔ indexed lookup preserves explicit overrides and isolates each filtered source layout (1.18053ms)
+✔ indexed certificate matching still rejects duplicate endpoint proofs (1.854694ms)
+ℹ tests 491
+ℹ suites 0
+ℹ pass 490
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 94071.447476

@@ -1,0 +1,3177 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-12T01:07:13.486Z",
+  "finishedAt": "2026-11-12T01:27:28.698Z",
+  "sourceCommit": "5fff39a7aa42e16cb7e6d55b4784541fe75321ae",
+  "acceptance": "paused-presence",
+  "quality": "low",
+  "renderScale": 50,
+  "reducedMotion": "OS reduce",
+  "sourcePins": {
+    "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "desktopSite": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "questSite": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+    "manifest": "0f2f6a6d8227011cf8af6167d916fdf7cdcdd44113faf65d78d360cc050446ee",
+    "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+    "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+    "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+  },
+  "servedSourceBefore": {
+    "commit": "5fff39a7aa42e16cb7e6d55b4784541fe75321ae",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "ef5afc25c416b62fdfd5ca24e7e45296dbe81de78fda7b19789b57f5c32f5a83",
+        "transformedBytesSha256": "70f68f22e782b031cb53feec2df5837f779819920e5d552a61499c5107437245",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "30fd5a863586c1561ded34152086c94ba3f4b777227082cfe58b89ea64c74bbd",
+        "transformedBytesSha256": "33057c4aa91fd71f3a6cec57c0c353113e53aa7e3396a37a06c04e1c65f903e7",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "originalSourceSha256": "c66d3d46edb5c9f10abbb52f9abb03d015cd513ec87c8efb0f55d7e1126dd2b3",
+        "transformedBytesSha256": "34f230fe799e4b2a902624036926ee146354222983102a279eea6b6c7c4ade85",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "originalSourceSha256": "37494287be87765409ff12c852e8ad4bd8159cb38f3a78322c68b27aabc02925",
+        "transformedBytesSha256": "1f932f5c1d2f2c6de153614b5d134ecf82a9d3337826034d24d4a72dd97a8c05",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "originalSourceSha256": "4009d98ef21203bdfda37d0c11c6e64bcbbd5edbd72f30cf9431f60d9366564f",
+        "transformedBytesSha256": "5031dd5e37d8f59cf8c9e5c0aa52602a5d5f7517454ec907a4df0b32f9889966",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "main game/src/legacy/aethelgard/village-population-view.ts",
+        "route": "/src/legacy/aethelgard/village-population-view.ts",
+        "originalSourceSha256": "0bca11d21ccc3ccbe28520b4a4845b90b0a51b70380b8e8c669bdfa491f5b0ec",
+        "transformedBytesSha256": "49377599ce7393aae5e78ac518e9393c1076abd15686c5cf0d9e74f2a76d0ca9",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "sourceIdentity": {
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "modelProfile": "desktop"
+  },
+  "normalSpeedRestored": true,
+  "watch": [
+    {
+      "id": "ealdholt-village-smith",
+      "label": "Village smith"
+    },
+    {
+      "id": "ealdholt-smithy-spinner",
+      "label": "Spinner and dyer"
+    },
+    {
+      "id": "ealdholt-smithy-child",
+      "label": "Household child"
+    },
+    {
+      "id": "ealdholt-smithy-elder",
+      "label": "Household elder"
+    },
+    {
+      "id": "ealdholt-house-steward",
+      "label": "House steward"
+    },
+    {
+      "id": "ealdholt-hall-cook",
+      "label": "Hall cook"
+    },
+    {
+      "id": "ealdholt-hall-page",
+      "label": "Hall page"
+    },
+    {
+      "id": "ealdholt-hall-elder",
+      "label": "Elder of the hall"
+    },
+    {
+      "id": "ealdholt-hall-groom",
+      "label": "Hall groom"
+    },
+    {
+      "id": "ealdholt-house-messenger",
+      "label": "House messenger"
+    },
+    {
+      "id": "ealdholt-village-reeve",
+      "label": "Village reeve"
+    },
+    {
+      "id": "ealdholt-dairy-keeper",
+      "label": "Dairy keeper"
+    },
+    {
+      "id": "ealdholt-reeve-elder-son",
+      "label": "Reeve's elder son"
+    },
+    {
+      "id": "ealdholt-reeve-daughter",
+      "label": "Reeve's daughter"
+    },
+    {
+      "id": "ealdholt-reeve-younger-son",
+      "label": "Reeve's younger son"
+    },
+    {
+      "id": "ealdholt-parish-priest",
+      "label": "Parish priest"
+    },
+    {
+      "id": "ealdholt-church-keeper",
+      "label": "Church-house keeper"
+    },
+    {
+      "id": "ealdholt-church-ward",
+      "label": "Church ward"
+    },
+    {
+      "id": "ealdholt-parish-clerk",
+      "label": "Parish clerk"
+    },
+    {
+      "id": "ealdholt-clerk-weaver",
+      "label": "Weaver of the clerk's house"
+    },
+    {
+      "id": "ealdholt-clerk-daughter",
+      "label": "Clerk's daughter"
+    },
+    {
+      "id": "ealdholt-healer",
+      "label": "Healer and herbalist"
+    },
+    {
+      "id": "ealdholt-thatcher",
+      "label": "Thatcher"
+    },
+    {
+      "id": "ealdholt-healer-apprentice",
+      "label": "Healer's apprentice"
+    },
+    {
+      "id": "ealdholt-midwife",
+      "label": "Midwife"
+    },
+    {
+      "id": "ealdholt-cobbler",
+      "label": "Cobbler"
+    },
+    {
+      "id": "ealdholt-cobbler-apprentice",
+      "label": "Cobbler's apprentice"
+    },
+    {
+      "id": "ealdholt-midwife-mother",
+      "label": "Midwife's mother"
+    },
+    {
+      "id": "ealdholt-master-mason",
+      "label": "Master mason"
+    },
+    {
+      "id": "ealdholt-baker",
+      "label": "Baker"
+    },
+    {
+      "id": "ealdholt-mason-apprentice",
+      "label": "Mason's apprentice"
+    },
+    {
+      "id": "ealdholt-guard-captain",
+      "label": "Guard captain"
+    },
+    {
+      "id": "ealdholt-brewster",
+      "label": "Brewster and alewife"
+    },
+    {
+      "id": "ealdholt-captain-daughter",
+      "label": "Captain's daughter"
+    },
+    {
+      "id": "ealdholt-retired-guard",
+      "label": "Retired guard"
+    },
+    {
+      "id": "ealdholt-guard-serjeant",
+      "label": "Guard serjeant"
+    },
+    {
+      "id": "ealdholt-potter",
+      "label": "Potter"
+    },
+    {
+      "id": "ealdholt-serjeant-son",
+      "label": "Serjeant's son"
+    },
+    {
+      "id": "ealdholt-gate-ward",
+      "label": "Gate-ward"
+    },
+    {
+      "id": "ealdholt-poultry-seller",
+      "label": "Poultry and egg seller"
+    },
+    {
+      "id": "ealdholt-gate-ward-son",
+      "label": "Gate-ward's son"
+    },
+    {
+      "id": "ealdholt-gate-ward-daughter",
+      "label": "Gate-ward's daughter"
+    },
+    {
+      "id": "ealdholt-spearman-husband",
+      "label": "Spearman of the watch"
+    },
+    {
+      "id": "ealdholt-field-worker",
+      "label": "Field worker"
+    },
+    {
+      "id": "ealdholt-spearman-son",
+      "label": "Spearman's son"
+    },
+    {
+      "id": "ealdholt-spearman-mother",
+      "label": "Spearman's mother"
+    },
+    {
+      "id": "ealdholt-archer",
+      "label": "Lookout and archer"
+    },
+    {
+      "id": "ealdholt-netmaker",
+      "label": "Rope and net maker"
+    },
+    {
+      "id": "ealdholt-archer-daughter",
+      "label": "Archer's daughter"
+    },
+    {
+      "id": "ealdholt-fletcher",
+      "label": "Fletcher"
+    },
+    {
+      "id": "ealdholt-reeve-guard-son",
+      "label": "Reeve's guard son"
+    },
+    {
+      "id": "ealdholt-garrison-spearman",
+      "label": "Spearman from the garrison town"
+    },
+    {
+      "id": "ealdholt-widower-spearman",
+      "label": "Widowed spearman"
+    },
+    {
+      "id": "ealdholt-lookout",
+      "label": "Lookout of the watch"
+    },
+    {
+      "id": "ealdholt-miller",
+      "label": "Miller"
+    },
+    {
+      "id": "ealdholt-flour-seller",
+      "label": "Flour and meal seller"
+    },
+    {
+      "id": "ealdholt-miller-apprentice",
+      "label": "Miller's apprentice"
+    },
+    {
+      "id": "ealdholt-miller-son",
+      "label": "Miller's son"
+    },
+    {
+      "id": "ealdholt-miller-mother",
+      "label": "Miller's mother"
+    },
+    {
+      "id": "ealdholt-carpenter",
+      "label": "Carpenter"
+    },
+    {
+      "id": "ealdholt-basket-weaver",
+      "label": "Basket weaver"
+    },
+    {
+      "id": "ealdholt-carpenter-apprentice",
+      "label": "Carpenter's apprentice"
+    },
+    {
+      "id": "ealdholt-lame-craftsman",
+      "label": "Carpenter's lame brother"
+    },
+    {
+      "id": "ealdholt-master-weaver",
+      "label": "Master weaver"
+    },
+    {
+      "id": "ealdholt-fuller",
+      "label": "Fuller"
+    },
+    {
+      "id": "ealdholt-weaver-apprentice",
+      "label": "Weaver's apprentice"
+    },
+    {
+      "id": "ealdholt-weaver-mother",
+      "label": "Master weaver's mother"
+    },
+    {
+      "id": "ealdholt-tanner",
+      "label": "Tanner"
+    },
+    {
+      "id": "ealdholt-saddler",
+      "label": "Saddler and leatherworker"
+    },
+    {
+      "id": "ealdholt-tanner-son",
+      "label": "Tanner's son"
+    },
+    {
+      "id": "ealdholt-guard-recruit",
+      "label": "Guard recruit"
+    },
+    {
+      "id": "ealdholt-cooper",
+      "label": "Cooper"
+    },
+    {
+      "id": "ealdholt-pedlar",
+      "label": "Pedlar and market trader"
+    },
+    {
+      "id": "ealdholt-candle-maker",
+      "label": "Candle maker"
+    },
+    {
+      "id": "ealdholt-cooper-son",
+      "label": "Cooper's son"
+    },
+    {
+      "id": "ealdholt-east-farmer",
+      "label": "East farm farmer"
+    },
+    {
+      "id": "ealdholt-east-farmer-partner",
+      "label": "East farm farmer's partner"
+    },
+    {
+      "id": "ealdholt-east-farmhand",
+      "label": "East farm farmhand"
+    },
+    {
+      "id": "ealdholt-east-daughter",
+      "label": "East farm daughter"
+    },
+    {
+      "id": "ealdholt-east-grandmother",
+      "label": "East farm grandmother"
+    },
+    {
+      "id": "ealdholt-shepherd",
+      "label": "Shepherd"
+    },
+    {
+      "id": "ealdholt-shepherd-partner",
+      "label": "Shepherd's partner, a dairy keeper"
+    },
+    {
+      "id": "ealdholt-shepherd-son",
+      "label": "Shepherd's son"
+    },
+    {
+      "id": "ealdholt-shepherd-aunt",
+      "label": "Shepherd's aunt"
+    },
+    {
+      "id": "ealdholt-shepherd-brother",
+      "label": "Shepherd's brother"
+    },
+    {
+      "id": "ealdholt-west-farmer",
+      "label": "West farm farmer"
+    },
+    {
+      "id": "ealdholt-west-farmer-partner",
+      "label": "West farm farmer's partner"
+    },
+    {
+      "id": "ealdholt-west-ox-driver",
+      "label": "West farm ox driver"
+    },
+    {
+      "id": "ealdholt-west-son",
+      "label": "West farm son"
+    },
+    {
+      "id": "ealdholt-orchard-keeper",
+      "label": "Orchard keeper and beekeeper"
+    },
+    {
+      "id": "ealdholt-gardener",
+      "label": "Vegetable gardener"
+    },
+    {
+      "id": "ealdholt-convalescent",
+      "label": "Convalescent daughter"
+    },
+    {
+      "id": "ealdholt-orchard-son",
+      "label": "Orchard son"
+    },
+    {
+      "id": "ealdholt-butcher",
+      "label": "Butcher"
+    },
+    {
+      "id": "ealdholt-sausage-seller",
+      "label": "Sausage maker and market seller"
+    },
+    {
+      "id": "ealdholt-swineherd",
+      "label": "Swineherd"
+    },
+    {
+      "id": "ealdholt-milkmaid",
+      "label": "Milkmaid"
+    },
+    {
+      "id": "ealdholt-elder-herdsman",
+      "label": "Old herdsman"
+    },
+    {
+      "id": "ealdholt-woodcutter",
+      "label": "Woodcutter"
+    },
+    {
+      "id": "ealdholt-laundress",
+      "label": "Laundress"
+    }
+  ],
+  "pausedNavigation": {
+    "requestedMilliseconds": 30324345,
+    "residentId": "ealdholt-house-steward",
+    "presentation": {
+      "activity": "Waits to leave.",
+      "patrol": null,
+      "status": "waiting",
+      "reason": "destination-unmapped",
+      "position": [
+        45.115270885146536,
+        1.0874034993557586,
+        13.86617801414403
+      ],
+      "arrivalEvidence": "certified-route-arrival",
+      "arrivedAtAbsoluteMinute": 7983.792940908003,
+      "sourcePlacePresentable": true
+    },
+    "intent": {
+      "residentId": "ealdholt-house-steward",
+      "activityKey": "work",
+      "targetPlaceId": "proposed-mill",
+      "activity": "Inspects the mill and the stored grain.",
+      "priority": 40,
+      "issuedAbsoluteMinute": 8115,
+      "indoor": false,
+      "companionIds": [],
+      "reason": "routine"
+    },
+    "lifeStatus": "queued"
+  },
+  "pausedPresence": {
+    "kind": "actual-paused-source-qualified-route-wait",
+    "label": "PAUSED WAITING RESIDENT",
+    "observerSpeed": 0,
+    "movementClaim": false,
+    "normalSpeedClaim": false,
+    "residentId": "ealdholt-house-steward",
+    "sourcePoint": [
+      45.115270885146536,
+      1.0874034993557586,
+      13.86617801414403
+    ],
+    "anchorIds": [
+      "candidate-v1-well-1-720-11"
+    ],
+    "pausedRequestedMilliseconds": 30324345,
+    "firstCanvasFrame": 80,
+    "secondCanvasFrame": 82,
+    "firstRendererFrame": 284,
+    "secondRendererFrame": 288
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "kind": "paused-presence-only",
+      "first": {
+        "frame": 80,
+        "selectedView": "well",
+        "width": 480,
+        "height": 300,
+        "evidence": "actual-application-canvas-after-existing-render-without-ui",
+        "populationDrawn": 2,
+        "populationVisualRevision": 209,
+        "residentFollow": {
+          "version": "selected-resident-submission-v1",
+          "residentId": "ealdholt-house-steward",
+          "body": "qualified",
+          "reason": null,
+          "sourcePosition": [
+            45.115270885146536,
+            1.0874034993557586,
+            13.86617801414403
+          ],
+          "bodyReady": true,
+          "rendererFrame": 284,
+          "canvasFrame": 80,
+          "availabilityFrame": 284,
+          "submittedResidentId": "ealdholt-house-steward",
+          "submittedFrame": 284,
+          "submissionCamera": "main"
+        },
+        "drawAttribution": {
+          "version": "main-pass-draws-v1",
+          "status": "ready",
+          "reason": "",
+          "scope": "exact main scene/camera and default framebuffer; submission counts only",
+          "frame": 284,
+          "pass": 80,
+          "counts": {
+            "calls": 410,
+            "triangles": 6348608,
+            "lines": 0,
+            "points": 0
+          },
+          "excluded": {
+            "calls": 0,
+            "triangles": 0,
+            "lines": 0,
+            "points": 0
+          },
+          "renderer": {
+            "calls": 410,
+            "triangles": 6348608,
+            "lines": 0,
+            "points": 0
+          },
+          "baseline": {
+            "calls": 0,
+            "triangles": 0,
+            "lines": 0,
+            "points": 0
+          },
+          "unattributed": {
+            "calls": 0,
+            "triangles": 0,
+            "lines": 0,
+            "points": 0
+          },
+          "reconciled": true,
+          "categories": [
+            {
+              "category": "authored-terrain",
+              "calls": 90,
+              "triangles": 254016,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-architecture",
+              "calls": 133,
+              "triangles": 3848236,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-vegetation",
+              "calls": 82,
+              "triangles": 891495,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-props",
+              "calls": 0,
+              "triangles": 0,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-water",
+              "calls": 0,
+              "triangles": 0,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "residents",
+              "calls": 4,
+              "triangles": 7357,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-near-vegetation",
+              "calls": 46,
+              "triangles": 767674,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-far-vegetation",
+              "calls": 17,
+              "triangles": 2914,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-grass",
+              "calls": 5,
+              "triangles": 119915,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-rocks",
+              "calls": 6,
+              "triangles": 286016,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-landmarks",
+              "calls": 0,
+              "triangles": 0,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-terrain",
+              "calls": 4,
+              "triangles": 31715,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-water",
+              "calls": 5,
+              "triangles": 461,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "local-woodland",
+              "calls": 6,
+              "triangles": 126131,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "local-undergrowth",
+              "calls": 1,
+              "triangles": 12288,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "sky-clouds",
+              "calls": 1,
+              "triangles": 360,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "effects",
+              "calls": 9,
+              "triangles": 18,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "unknown",
+              "calls": 1,
+              "triangles": 12,
+              "lines": 0,
+              "points": 0
+            }
+          ],
+          "topObjects": [
+            {
+              "name": "duvar_cell_0_2",
+              "owner": "duvar_cell_0_2",
+              "material": "Elderbloom_material_63_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 284496,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "duvar_cell_-1_0",
+              "owner": "duvar_cell_-1_0",
+              "material": "Elderbloom_material_63_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 284496,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 279318,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 250670,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "SM_BlackAlder_Field_02_1",
+              "owner": "SM_BlackAlder_Field_02_1",
+              "material": "Elderbloom_material_37_NeutralFill",
+              "category": "authored-vegetation",
+              "calls": 1,
+              "triangles": 216568,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "SM_BlackAlder_Field_02_1",
+              "owner": "SM_BlackAlder_Field_02_1",
+              "material": "Elderbloom_material_37_NeutralFill",
+              "category": "authored-vegetation",
+              "calls": 1,
+              "triangles": 216568,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_0",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_0",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 200536,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_0",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_0",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 200536,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Worn_Wooden_Beam_tgmsdc0fa_lod3_cell_1_0",
+              "owner": "S_Worn_Wooden_Beam_tgmsdc0fa_lod3_cell_1_0",
+              "material": "Elderbloom_material_13_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 147768,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_0",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_0",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 136078,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "namaqualand_boulder_02:far",
+              "owner": "Namaqualand scanned woodland boulder clusters",
+              "material": "namaqualand_boulder_02 scanned PBR stone",
+              "category": "regional-rocks",
+              "calls": 1,
+              "triangles": 134616,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Wooden_Bollard_tlttae1fa_lod3_cell_1_1",
+              "owner": "S_Wooden_Bollard_tlttae1fa_lod3_cell_1_1",
+              "material": "Elderbloom_material_11_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 122010,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "House Ealdholt Borrowed River Woodland",
+              "material": "MI_BlackAlder_Forest_05_TwoSided_SM_BlackAlder_Forest_05_PP3_NeutralFill",
+              "category": "local-woodland",
+              "calls": 1,
+              "triangles": 116214,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Medieval_Modular_Corner_uewhehjdw_lod3_Var1_cell_1_1",
+              "owner": "S_Medieval_Modular_Corner_uewhehjdw_lod3_Var1_cell_1_1",
+              "material": "Elderbloom_material_21_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 100000,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "ash bark",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 98356,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "ash foliage",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 80400,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Old_Gravestone_wjuvdfeqx_lod3_Var1_cell_1_1",
+              "owner": "S_Old_Gravestone_wjuvdfeqx_lod3_Var1_cell_1_1",
+              "material": "Elderbloom_material_47_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 79130,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "namaqualand_boulder_04:far",
+              "owner": "Namaqualand scanned woodland boulder clusters",
+              "material": "namaqualand_boulder_04 scanned PBR stone",
+              "category": "regional-rocks",
+              "calls": 1,
+              "triangles": 79040,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "hazel bark",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 75852,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_-1_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_-1_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 71620,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "birch foliage",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 68856,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Modular_Fence_ufflaitdw_lod3_Var2_cell_1_2",
+              "owner": "S_Modular_Fence_ufflaitdw_lod3_Var2_cell_1_2",
+              "material": "Elderbloom_material_28_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 68450,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Modular_Fence_ufflaitdw_lod3_Var1_cell_1_2",
+              "owner": "S_Modular_Fence_ufflaitdw_lod3_Var1_cell_1_2",
+              "material": "Elderbloom_material_28_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 65000,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 64458,
+              "lines": 0,
+              "points": 0
+            }
+          ],
+          "unknownNames": [
+            "Mesh"
+          ],
+          "unknownObjects": 1,
+          "excludedReasons": {
+            "offscreen": 0,
+            "otherScene": 0,
+            "otherCamera": 0,
+            "foreignReceiver": 0
+          },
+          "classificationErrors": 0,
+          "hookRestored": false
+        },
+        "regionalForest": {
+          "generatedFoliageNormals": {
+            "generator": "bvl-regional-normal-rgb-linear-alpha-v1",
+            "status": "ready",
+            "error": "",
+            "size": 256,
+            "maps": 6,
+            "materials": 7,
+            "textureBytes": 2097144,
+            "retainedBufferBytes": 4194288,
+            "maximumRetainedBufferBytes": 4194304,
+            "sourceDecodedBytes": 6291456,
+            "sourceTextureBytesEstimate": 8388600,
+            "sourcePixels": [
+              {
+                "map": "oak",
+                "png": "e5bc028617c40ed9f59230c2c532e58e34eba22267177889e95738e0e471bb51",
+                "canonical": "4f82183474f6c28103303389ef572931f917c0cb8eb42d27d88fdceb3eefbdeb",
+                "decoded": "3185cd57075069cb26f884a3d9c4d4bc7b41dbd6c4dd952ea41fda6ac0d00c17"
+              },
+              {
+                "map": "birch",
+                "png": "cf8a946858b62aa353ee45e2a23c65a4d56c6a54729e7f5e652e3015d7da2a57",
+                "canonical": "d9fed9451773f097f3ba2deaec6eca4deb7ecd5bca8eab2dfc171204fb3f9288",
+                "decoded": "76cd19b5987202e8fc49b26ffd3f05fc53ffa78edf8b8b6de0f740d60ba38e5b"
+              },
+              {
+                "map": "ash",
+                "png": "27a09e9ffca0b21c849d1898f8d2d48f3a939749f383d3aa8e255d6fdca80fb6",
+                "canonical": "2891adff4cd973c40bc02e70dc514636cb1278b7adfab598c56c67de3776b246",
+                "decoded": "23b85cd3f287b202db060bfabfe79cda2458e1a1093bf6fbffe281aae6b5cf56"
+              },
+              {
+                "map": "pine",
+                "png": "90979c7be101e9d9e8cad83899fd03e10758622dd926c83636cbc81733d91180",
+                "canonical": "7ac605406e194e705ec9e3ecc98f1a2c8e43ec1d325b0cd795e1cc297cddddc2",
+                "decoded": "79834110bf440a0fbb91feba78f0c9b426c37288b50fe995c7b6ef818be1b47a"
+              },
+              {
+                "map": "hazel",
+                "png": "5130e2e0ac83e1615edb53a21918ff12521cc65c8e04adcd87cc5dff3137372a",
+                "canonical": "833fb68e23e0b88b9825b5a003f791c901d1f471733c2a9ad0c07292c9b53cc3",
+                "decoded": "0076760b4ab5e0eb31f0d0dbf2d66211bd771d795f1ccd406fa896405b023ae7"
+              },
+              {
+                "map": "bramble",
+                "png": "ded37a1e216af75de22fde0f97563cfc267900146cf3edc9733203bd6c206719",
+                "canonical": "38357f2e0f0f7eee6ffa27763fd3bf84b66cd8c59129145d8abc484633821797",
+                "decoded": "31e97537b0a029e894ddabd2a7a1421d9b3eacc1a541b704b73724eb02408144"
+              }
+            ]
+          },
+          "scannedShrubs": {
+            "status": "ready",
+            "error": "",
+            "ownershipEpoch": 1,
+            "sourceTextureBytes": 16777212,
+            "sourceGeometryBytes": 178104,
+            "derivativeBudgetBytes": 8388608,
+            "detail": {
+              "sourceTextureBytes": 16777212,
+              "sourceGeometryBytes": 178104,
+              "softFoliage": true,
+              "navigationAuthority": false,
+              "gpuRetirement": {
+                "pending": 4,
+                "completed": 0,
+                "retries": 0,
+                "waitingForQueue": 4,
+                "waitingForGPU": 0,
+                "ownerScoped": 0
+              },
+              "status": "ready",
+              "sourceFamily": "PolyHaven_shrub_02_b",
+              "sourceSha256": "dac726332205f4712a36caa571ce22c1d845148514b8adb13978476f24916958",
+              "cohortVersion": "ealdholt-shrub02-b-bramble-source-v1",
+              "eligible": 250,
+              "examined": 592,
+              "rejectedRoots": 342,
+              "detailed": 0,
+              "preparing": 0,
+              "retiring": 2,
+              "visible": 58,
+              "far": 58,
+              "canopies": 58,
+              "error": "",
+              "levels": [
+                0,
+                0,
+                0,
+                58
+              ],
+              "detailLimit": 4,
+              "maximumSourceTriangles": 20968,
+              "maximumTransitionTriangles": 41936,
+              "memoryBudgetBytes": 8388608,
+              "sourceTrianglesPerShrub": 5242
+            }
+          },
+          "realisticTrees": {
+            "gpuRetirement": {
+              "pending": 0,
+              "completed": 0,
+              "retries": 0,
+              "waitingForQueue": 0,
+              "waitingForGPU": 0,
+              "ownerScoped": 0
+            },
+            "status": "ready",
+            "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+            "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+            "cohortVersion": "ealdholt-complete-alder-near-v1",
+            "eligible": 128,
+            "examined": 234,
+            "rejectedRoots": 10,
+            "rejectedWalking": 96,
+            "heldWalkingUncertain": 0,
+            "walkingGuardVersion": "terrain-walk-volume-v1",
+            "detailed": 0,
+            "preparing": 3,
+            "retiring": 0,
+            "visible": 70,
+            "far": 70,
+            "canopies": 70,
+            "error": "",
+            "ownerLifetime": {
+              "active": 2,
+              "draining": 0,
+              "fencing": 0,
+              "releasing": 0,
+              "retired": 0,
+              "held": 0,
+              "pendingReady": 2,
+              "acquired": 26
+            },
+            "fullActorIds": [],
+            "densityActorIds": [],
+            "densityEligible": 0,
+            "densityFailures": 0,
+            "densityError": "",
+            "densityProofSha256": "",
+            "densityProfileVersion": "",
+            "densityAllowedReadyMask": 0,
+            "densityRequiredReadyMask": 0,
+            "primarySettled": false,
+            "levels": [
+              0,
+              0,
+              0,
+              70
+            ],
+            "detailLimit": 4,
+            "maximumSourceTriangles": 112766,
+            "maximumTransitionTriangles": 225532,
+            "memoryBudgetBytes": 16777216,
+            "sourceTrianglesPerTree": 9883,
+            "pp3": {
+              "gpuRetirement": {
+                "pending": 0,
+                "completed": 0,
+                "retries": 0,
+                "waitingForQueue": 0,
+                "waitingForGPU": 0,
+                "ownerScoped": 0
+              },
+              "status": "ready",
+              "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+              "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+              "cohortVersion": "ealdholt-complete-alder-near-v1",
+              "eligible": 27,
+              "examined": 129,
+              "rejectedRoots": 6,
+              "rejectedWalking": 96,
+              "heldWalkingUncertain": 0,
+              "walkingGuardVersion": "terrain-walk-volume-v1",
+              "detailed": 0,
+              "preparing": 2,
+              "retiring": 0,
+              "visible": 11,
+              "far": 11,
+              "canopies": 11,
+              "error": "",
+              "ownerLifetime": {
+                "active": 2,
+                "draining": 0,
+                "fencing": 0,
+                "releasing": 0,
+                "retired": 0,
+                "held": 0,
+                "pendingReady": 2,
+                "acquired": 26
+              },
+              "fullActorIds": [],
+              "densityActorIds": [],
+              "densityEligible": 0,
+              "densityFailures": 0,
+              "densityError": "",
+              "densityProofSha256": "",
+              "densityProfileVersion": "",
+              "densityAllowedReadyMask": 0,
+              "densityRequiredReadyMask": 0,
+              "primarySettled": false,
+              "levels": [
+                0,
+                0,
+                0,
+                11
+              ],
+              "detailLimit": 2,
+              "maximumSourceTriangles": 19766,
+              "maximumTransitionTriangles": 39532,
+              "memoryBudgetBytes": 16777216,
+              "sourceTrianglesPerTree": 9883
+            },
+            "forest01": {
+              "gpuRetirement": {
+                "pending": 0,
+                "completed": 0,
+                "retries": 0,
+                "waitingForQueue": 0,
+                "waitingForGPU": 0,
+                "ownerScoped": 0
+              },
+              "status": "ready",
+              "sourceFamily": "SM_BlackAlder_Forest_01",
+              "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+              "cohortVersion": "ealdholt-complete-alder-near-v1",
+              "eligible": 101,
+              "examined": 105,
+              "rejectedRoots": 4,
+              "rejectedWalking": 0,
+              "heldWalkingUncertain": 0,
+              "walkingGuardVersion": "terrain-walk-volume-v1",
+              "detailed": 0,
+              "preparing": 1,
+              "retiring": 0,
+              "visible": 59,
+              "far": 59,
+              "canopies": 59,
+              "error": "",
+              "ownerLifetime": {
+                "active": 1,
+                "draining": 0,
+                "fencing": 0,
+                "releasing": 0,
+                "retired": 0,
+                "held": 0,
+                "pendingReady": 1,
+                "acquired": 14
+              },
+              "fullActorIds": [],
+              "densityActorIds": [],
+              "densityEligible": 101,
+              "densityFailures": 0,
+              "densityError": "",
+              "densityProofSha256": "0835bf8c3eba8f7bf70fbe8c2ef86befa64d04ad6b470c850bfe02bc6cd2f08d",
+              "densityProfileVersion": "forest01-whole-leaf-clusters-v1",
+              "densityAllowedReadyMask": 14,
+              "densityRequiredReadyMask": 14,
+              "primarySettled": false,
+              "levels": [
+                0,
+                0,
+                0,
+                59
+              ],
+              "detailLimit": 2,
+              "maximumSourceTriangles": 93000,
+              "maximumTransitionTriangles": 186000,
+              "memoryBudgetBytes": 16777216,
+              "sourceTrianglesPerTree": 58411
+            },
+            "budget": {
+              "maximumSourceTriangles": 112766,
+              "maximumTransitionTriangles": 225532,
+              "chargedSourceTriangles": 78177,
+              "leases": 3,
+              "retiring": 0,
+              "forest01": 1,
+              "pp3": 2,
+              "forest01Density": 0
+            },
+            "resourcePool": {
+              "entries": 24,
+              "bytes": 7713976,
+              "reservedBytes": 1398096,
+              "hits": 19,
+              "builds": 24,
+              "evictions": 0,
+              "cancelled": 0,
+              "failed": 0,
+              "persistent": {
+                "available": true,
+                "hits": 4,
+                "misses": 2,
+                "writes": 0,
+                "invalid": 0,
+                "evicted": 0,
+                "bytes": 34499507,
+                "entries": 93,
+                "warning": "",
+                "lastFailure": null
+              }
+            },
+            "maximumCombinedCohort": 128,
+            "sourceTriangleCosts": {
+              "pp3": 9883,
+              "forest01": 58411,
+              "forest01Density": 34589
+            },
+            "gpuSharedRetirement": {
+              "pending": 0,
+              "completed": 1,
+              "retries": 0,
+              "waitingForQueue": 0,
+              "waitingForGPU": 0,
+              "ownerScoped": 1
+            }
+          },
+          "prototypeProfile": "quest",
+          "prototypeSourceSha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+          "groundcover": {
+            "status": "ready",
+            "error": "",
+            "placed": 8192,
+            "visible": 591,
+            "renderedGrass": 591,
+            "triangles": 119915,
+            "triangleBudget": 120000,
+            "drawCalls": 5,
+            "submittedRendererFrame": 284,
+            "placementVersion": "riparian-source-height-clusters-v3",
+            "riparian": 227,
+            "riparianHeightQualified": 7,
+            "sourceFamilies": [
+              "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+              "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+              "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+            ],
+            "natural": {
+              "status": "ready",
+              "error": "",
+              "reservationBytes": 6291456,
+              "accountedBytes": 4528850,
+              "sourceSha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+              "uploadedTextures": 6,
+              "submitted": true,
+              "retiring": false,
+              "retired": false
+            },
+            "naturalEligible": 201,
+            "naturalVisible": 24,
+            "naturalTriangles": 48396,
+            "naturalRendered": 24,
+            "naturalSelectedIds": [
+              8134,
+              8133,
+              8015,
+              8132,
+              8117,
+              8143,
+              8016,
+              8105,
+              8154,
+              8086,
+              8080,
+              8104,
+              8088,
+              8087,
+              8155,
+              8171,
+              8153,
+              8012,
+              8111,
+              8024,
+              7973,
+              8139,
+              8013,
+              8179
+            ],
+            "naturalFallbackIds": [],
+            "naturalHeld": ""
+          },
+          "rocks": {
+            "status": "ready",
+            "error": "",
+            "placed": 4096,
+            "visible": 451,
+            "near": 5,
+            "far": 446,
+            "renderedRocks": 451,
+            "submittedRendererFrame": 284,
+            "drawCalls": 6,
+            "triangles": 286016,
+            "lodPolicy": "resident-rock-screen-size-v1",
+            "screenSizeDemotions": 86,
+            "projectionFallbacks": 0,
+            "projectionViews": 1,
+            "lodStateBytes": 512,
+            "instanceBufferBytes": 524288
+          },
+          "forestFloor": {
+            "status": "ready",
+            "error": "",
+            "materials": 1,
+            "fieldBytes": 262144,
+            "textureBytes": 1048576,
+            "samplers": 1,
+            "coverageVersion": "canopy-area-v3",
+            "textureVersion": "litter-rgb-cover-alpha-v1"
+          },
+          "status": "ready",
+          "error": "",
+          "placementVersion": "ealdholt-solstice-woodland-v7-root-contact",
+          "detailFocus": [
+            47.38139182777521,
+            2.0874034993557586,
+            13.033829380788285
+          ],
+          "villageFootprint": {
+            "minX": -21.427578718051578,
+            "maxX": 82.40871298897653,
+            "minZ": -19.969437122002,
+            "maxZ": 77.13642795293566
+          },
+          "treesWithin20mOfVillage": 100,
+          "actors": 56287,
+          "shrubs": 8192,
+          "totalInstances": 64479,
+          "cells": 732,
+          "visibleActors": 2771,
+          "visibleTrees": 1221,
+          "visibleShrubs": 1550,
+          "renderedFarTrees": 780,
+          "renderedFarShrubs": 561,
+          "submittedRendererFrame": 284,
+          "detailCells": 2,
+          "sourceFallbackCells": 2,
+          "detailRequestedCells": 3,
+          "detailReadyCells": 0,
+          "detailPendingCells": 3,
+          "detailHeldCells": 0,
+          "detailError": "",
+          "detailReady": false,
+          "readyPrototypes": 15,
+          "readyCanopies": 15,
+          "canopyPreparation": "ready",
+          "canopyError": "",
+          "renderedCanopies": 0,
+          "nearPreparing": 2,
+          "levels": [
+            0,
+            531,
+            0,
+            1469
+          ],
+          "placementsBytes": 1547496,
+          "impostorBytes": 10485840,
+          "drawCalls": 15,
+          "species": [
+            3271,
+            7739,
+            6688,
+            2713,
+            5404,
+            4931,
+            2720,
+            6292,
+            5485,
+            1833,
+            4871,
+            4340,
+            2851,
+            2549,
+            2792
+          ],
+          "landmarks": [
+            {
+              "id": "western-fort",
+              "x": 103.5607681274414,
+              "y": 13.759013742907932,
+              "z": -810.3999977,
+              "yaw": 3.141592653589793,
+              "radius": 140,
+              "foundationDepth": 2
+            },
+            {
+              "id": "temple-ruins",
+              "x": 1931.7839352344893,
+              "y": 155.88363455891286,
+              "z": -690.3999977,
+              "yaw": 0.18,
+              "radius": 55,
+              "foundationDepth": 15.419561681606211
+            }
+          ],
+          "residentLimit": 3
+        },
+        "environment": {
+          "status": "ready",
+          "error": "",
+          "clock": "existing-persisted-village-clock",
+          "hour": 15,
+          "minute": 21,
+          "day": 5,
+          "weather": "clear",
+          "rain": 0,
+          "wetness": 0.007285961109065518,
+          "daylight": 1,
+          "cloudVolume": [
+            64,
+            24,
+            64
+          ],
+          "cloudLayout": "density-occurrence-rg8-v3",
+          "cloudBytes": 196608,
+          "cloudSteps": 12,
+          "cloudBackend": "persistent-density",
+          "cloudFallbackReason": "",
+          "cloudDensityBuilds": 0,
+          "cloudDensityRestores": 1,
+          "cloudUploadRetries": 0,
+          "cloudMotionSeconds": 0,
+          "cloudOffset": [
+            0,
+            0
+          ],
+          "windStrength": 0,
+          "windDirection": [
+            0.9912123516171804,
+            0.13228028576299355
+          ],
+          "windProgramsReady": 122,
+          "windShadowProgramsReady": 0,
+          "ownedColourMaterials": 122,
+          "ownedShadowMaterials": 0,
+          "colourBudgetHeld": false,
+          "activeWindMaterialSlots": 91,
+          "activeWindReadyMaterialSlots": 91,
+          "materials": 232,
+          "materialProgramsPending": 0,
+          "surfaceWeather": "wind-only-lighting-fallback",
+          "surfaceWeatherError": "",
+          "nativeAmbientFallback": false,
+          "cache": {
+            "available": true,
+            "hits": 1,
+            "misses": 0,
+            "writes": 0,
+            "invalid": 0,
+            "evicted": 0,
+            "bytes": 34499507,
+            "entries": 93,
+            "warning": "",
+            "lastFailure": null
+          }
+        },
+        "camera": {
+          "position": "[47.38139182777521,2.0874034993557586,13.033829380788285]",
+          "target": "[45.115270885146536,2.0874034993557586,13.86617801414403]"
+        },
+        "gpu": {
+          "pending": true,
+          "submitted": 80,
+          "completed": 79,
+          "deferred": 8,
+          "failures": 0,
+          "preparationPolls": 7
+        },
+        "glDiagnostics": {
+          "version": "completed-world-frame-gl-errors-v1",
+          "pending": null,
+          "completed": {
+            "canvasFrame": 80,
+            "rendererFrame": 284,
+            "status": "clean",
+            "reason": null,
+            "errors": []
+          },
+          "errors": []
+        },
+        "presence": {
+          "version": "source-qualified-presence-frame-v1",
+          "canvasFrame": 80,
+          "residentId": "ealdholt-house-steward",
+          "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+          "profile": "desktop",
+          "navigationAuthority": "resident-life",
+          "counterProvenance": "simulated-routine",
+          "sampleTime": {
+            "absoluteWorldMinute": 8121,
+            "dayIndex": 5,
+            "dayMinute": 921,
+            "fractionalMinute": 0.08625,
+            "elapsedWorldMinutes": 7581.08625,
+            "deferredMilliseconds": 0
+          },
+          "observation": {
+            "mode": "forward-projection",
+            "requestedMilliseconds": 30324345,
+            "completedMilliseconds": 30324345,
+            "pendingMilliseconds": 0,
+            "millisecondsPerWorldMinute": 4000
+          },
+          "observerSpeed": {
+            "key": "crownfall.ealdholt.observer.v1:[\"house-ealdholt\",\"2026-11-11T19:40:29.162Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+            "version": 1,
+            "speed": 0,
+            "visibleSpeed": "0"
+          },
+          "resident": {
+            "residentId": "ealdholt-house-steward",
+            "label": "House steward",
+            "householdId": "ealdholt-hall-household",
+            "householdMemberIds": [
+              "ealdholt-house-steward",
+              "ealdholt-hall-cook",
+              "ealdholt-hall-page",
+              "ealdholt-hall-elder",
+              "ealdholt-hall-groom",
+              "ealdholt-house-messenger"
+            ],
+            "family": {
+              "kind": "local-kin",
+              "ties": [
+                {
+                  "residentId": "ealdholt-hall-cook",
+                  "kind": "partner",
+                  "description": "Partner, the hall cook; they share the household and its decisions."
+                },
+                {
+                  "residentId": "ealdholt-hall-page",
+                  "kind": "child",
+                  "description": "Their child, the hall page."
+                },
+                {
+                  "residentId": "ealdholt-hall-elder",
+                  "kind": "parent",
+                  "description": "Parent, the elder of the hall."
+                },
+                {
+                  "residentId": "ealdholt-hall-groom",
+                  "kind": "other",
+                  "description": "In-law, the hall groom."
+                }
+              ]
+            },
+            "roleId": "house-steward",
+            "roleLabel": "House steward",
+            "homePlaceId": "proposed-house-hall",
+            "workPlaceId": "proposed-house-hall",
+            "simulatedPlaceId": "proposed-house-hall",
+            "intent": {
+              "residentId": "ealdholt-house-steward",
+              "activityKey": "work",
+              "targetPlaceId": "proposed-mill",
+              "activity": "Inspects the mill and the stored grain.",
+              "priority": 40,
+              "issuedAbsoluteMinute": 8115,
+              "indoor": false,
+              "companionIds": [],
+              "reason": "routine"
+            },
+            "status": "queued",
+            "needs": {
+              "hunger": 142,
+              "fatigue": 717,
+              "social": 911
+            },
+            "counters": {
+              "dutyMinutes": 1033,
+              "completedDuties": 34,
+              "mealCount": 16,
+              "sleepMinutes": 2550,
+              "careMinutes": 0,
+              "visits": 6,
+              "protectMinutes": 0,
+              "shelterMinutes": 217
+            },
+            "relationships": [
+              {
+                "residentId": "ealdholt-guard-captain",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-hall-cook",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-hall-elder",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 6
+              },
+              {
+                "residentId": "ealdholt-hall-groom",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-hall-page",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-house-messenger",
+                "sharedMeals": 10,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-parish-priest",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-village-reeve",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-village-smith",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              }
+            ],
+            "latestEvent": {
+              "sequence": 7700,
+              "atMinute": 8114,
+              "kind": "visit",
+              "actorIds": [
+                "ealdholt-hall-elder",
+                "ealdholt-house-steward"
+              ],
+              "placeId": "proposed-house-hall",
+              "provenance": "simulated-routine"
+            },
+            "presentation": {
+              "activity": "Waits to leave.",
+              "patrol": null,
+              "status": "waiting",
+              "reason": "destination-unmapped",
+              "position": [
+                45.115270885146536,
+                1.0874034993557586,
+                13.86617801414403
+              ],
+              "arrivalEvidence": "certified-route-arrival",
+              "arrivedAtAbsoluteMinute": 7983.792940908003,
+              "sourcePlacePresentable": true
+            }
+          },
+          "follow": {
+            "version": "selected-resident-submission-v1",
+            "residentId": "ealdholt-house-steward",
+            "body": "qualified",
+            "reason": null,
+            "sourcePosition": [
+              45.115270885146536,
+              1.0874034993557586,
+              13.86617801414403
+            ],
+            "bodyReady": true,
+            "rendererFrame": 284,
+            "canvasFrame": 80,
+            "availabilityFrame": 284,
+            "submittedResidentId": "ealdholt-house-steward",
+            "submittedFrame": 284,
+            "submissionCamera": "main"
+          }
+        },
+        "bytes": 361416,
+        "file": "/workspace/private-assets/crownfall/capture-paired-paused-presence-20261112-01/attempt-1-PAUSED-waiting-frame-a.png",
+        "sha256": "18665a69d2e0007b00bc592f8be12e905b9d3268799894052a329371ba00846e"
+      },
+      "second": {
+        "frame": 82,
+        "selectedView": "well",
+        "width": 480,
+        "height": 300,
+        "evidence": "actual-application-canvas-after-existing-render-without-ui",
+        "populationDrawn": 2,
+        "populationVisualRevision": 209,
+        "residentFollow": {
+          "version": "selected-resident-submission-v1",
+          "residentId": "ealdholt-house-steward",
+          "body": "qualified",
+          "reason": null,
+          "sourcePosition": [
+            45.115270885146536,
+            1.0874034993557586,
+            13.86617801414403
+          ],
+          "bodyReady": true,
+          "rendererFrame": 288,
+          "canvasFrame": 82,
+          "availabilityFrame": 288,
+          "submittedResidentId": "ealdholt-house-steward",
+          "submittedFrame": 288,
+          "submissionCamera": "main"
+        },
+        "drawAttribution": {
+          "version": "main-pass-draws-v1",
+          "status": "ready",
+          "reason": "",
+          "scope": "exact main scene/camera and default framebuffer; submission counts only",
+          "frame": 288,
+          "pass": 82,
+          "counts": {
+            "calls": 410,
+            "triangles": 6348608,
+            "lines": 0,
+            "points": 0
+          },
+          "excluded": {
+            "calls": 0,
+            "triangles": 0,
+            "lines": 0,
+            "points": 0
+          },
+          "renderer": {
+            "calls": 410,
+            "triangles": 6348608,
+            "lines": 0,
+            "points": 0
+          },
+          "baseline": {
+            "calls": 0,
+            "triangles": 0,
+            "lines": 0,
+            "points": 0
+          },
+          "unattributed": {
+            "calls": 0,
+            "triangles": 0,
+            "lines": 0,
+            "points": 0
+          },
+          "reconciled": true,
+          "categories": [
+            {
+              "category": "authored-terrain",
+              "calls": 90,
+              "triangles": 254016,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-architecture",
+              "calls": 133,
+              "triangles": 3848236,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-vegetation",
+              "calls": 82,
+              "triangles": 891495,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-props",
+              "calls": 0,
+              "triangles": 0,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "authored-water",
+              "calls": 0,
+              "triangles": 0,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "residents",
+              "calls": 4,
+              "triangles": 7357,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-near-vegetation",
+              "calls": 46,
+              "triangles": 767674,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-far-vegetation",
+              "calls": 17,
+              "triangles": 2914,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-grass",
+              "calls": 5,
+              "triangles": 119915,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-rocks",
+              "calls": 6,
+              "triangles": 286016,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-landmarks",
+              "calls": 0,
+              "triangles": 0,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-terrain",
+              "calls": 4,
+              "triangles": 31715,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "regional-water",
+              "calls": 5,
+              "triangles": 461,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "local-woodland",
+              "calls": 6,
+              "triangles": 126131,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "local-undergrowth",
+              "calls": 1,
+              "triangles": 12288,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "sky-clouds",
+              "calls": 1,
+              "triangles": 360,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "effects",
+              "calls": 9,
+              "triangles": 18,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "category": "unknown",
+              "calls": 1,
+              "triangles": 12,
+              "lines": 0,
+              "points": 0
+            }
+          ],
+          "topObjects": [
+            {
+              "name": "duvar_cell_0_2",
+              "owner": "duvar_cell_0_2",
+              "material": "Elderbloom_material_63_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 284496,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "duvar_cell_-1_0",
+              "owner": "duvar_cell_-1_0",
+              "material": "Elderbloom_material_63_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 284496,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 279318,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 250670,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "SM_BlackAlder_Field_02_1",
+              "owner": "SM_BlackAlder_Field_02_1",
+              "material": "Elderbloom_material_37_NeutralFill",
+              "category": "authored-vegetation",
+              "calls": 1,
+              "triangles": 216568,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "SM_BlackAlder_Field_02_1",
+              "owner": "SM_BlackAlder_Field_02_1",
+              "material": "Elderbloom_material_37_NeutralFill",
+              "category": "authored-vegetation",
+              "calls": 1,
+              "triangles": 216568,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_0",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_2_0",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 200536,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_0",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_0",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 200536,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Worn_Wooden_Beam_tgmsdc0fa_lod3_cell_1_0",
+              "owner": "S_Worn_Wooden_Beam_tgmsdc0fa_lod3_cell_1_0",
+              "material": "Elderbloom_material_13_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 147768,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_0",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_0_0",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 136078,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "namaqualand_boulder_02:far",
+              "owner": "Namaqualand scanned woodland boulder clusters",
+              "material": "namaqualand_boulder_02 scanned PBR stone",
+              "category": "regional-rocks",
+              "calls": 1,
+              "triangles": 134616,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Wooden_Bollard_tlttae1fa_lod3_cell_1_1",
+              "owner": "S_Wooden_Bollard_tlttae1fa_lod3_cell_1_1",
+              "material": "Elderbloom_material_11_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 122010,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "House Ealdholt Borrowed River Woodland",
+              "material": "MI_BlackAlder_Forest_05_TwoSided_SM_BlackAlder_Forest_05_PP3_NeutralFill",
+              "category": "local-woodland",
+              "calls": 1,
+              "triangles": 116214,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Medieval_Modular_Corner_uewhehjdw_lod3_Var1_cell_1_1",
+              "owner": "S_Medieval_Modular_Corner_uewhehjdw_lod3_Var1_cell_1_1",
+              "material": "Elderbloom_material_21_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 100000,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "ash bark",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 98356,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "ash foliage",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 80400,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Old_Gravestone_wjuvdfeqx_lod3_Var1_cell_1_1",
+              "owner": "S_Old_Gravestone_wjuvdfeqx_lod3_Var1_cell_1_1",
+              "material": "Elderbloom_material_47_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 79130,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "namaqualand_boulder_04:far",
+              "owner": "Namaqualand scanned woodland boulder clusters",
+              "material": "namaqualand_boulder_04 scanned PBR stone",
+              "category": "regional-rocks",
+              "calls": 1,
+              "triangles": 79040,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "hazel bark",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 75852,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_-1_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_-1_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 71620,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "Mesh",
+              "owner": "Regional detail -1,0",
+              "material": "birch foliage",
+              "category": "regional-near-vegetation",
+              "calls": 1,
+              "triangles": 68856,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Modular_Fence_ufflaitdw_lod3_Var2_cell_1_2",
+              "owner": "S_Modular_Fence_ufflaitdw_lod3_Var2_cell_1_2",
+              "material": "Elderbloom_material_28_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 68450,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Modular_Fence_ufflaitdw_lod3_Var1_cell_1_2",
+              "owner": "S_Modular_Fence_ufflaitdw_lod3_Var1_cell_1_2",
+              "material": "Elderbloom_material_28_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 65000,
+              "lines": 0,
+              "points": 0
+            },
+            {
+              "name": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_1",
+              "owner": "S_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1_cell_1_1",
+              "material": "Elderbloom_material_14_NeutralFill",
+              "category": "authored-architecture",
+              "calls": 1,
+              "triangles": 64458,
+              "lines": 0,
+              "points": 0
+            }
+          ],
+          "unknownNames": [
+            "Mesh"
+          ],
+          "unknownObjects": 1,
+          "excludedReasons": {
+            "offscreen": 0,
+            "otherScene": 0,
+            "otherCamera": 0,
+            "foreignReceiver": 0
+          },
+          "classificationErrors": 0,
+          "hookRestored": false
+        },
+        "regionalForest": {
+          "generatedFoliageNormals": {
+            "generator": "bvl-regional-normal-rgb-linear-alpha-v1",
+            "status": "ready",
+            "error": "",
+            "size": 256,
+            "maps": 6,
+            "materials": 7,
+            "textureBytes": 2097144,
+            "retainedBufferBytes": 4194288,
+            "maximumRetainedBufferBytes": 4194304,
+            "sourceDecodedBytes": 6291456,
+            "sourceTextureBytesEstimate": 8388600,
+            "sourcePixels": [
+              {
+                "map": "oak",
+                "png": "e5bc028617c40ed9f59230c2c532e58e34eba22267177889e95738e0e471bb51",
+                "canonical": "4f82183474f6c28103303389ef572931f917c0cb8eb42d27d88fdceb3eefbdeb",
+                "decoded": "3185cd57075069cb26f884a3d9c4d4bc7b41dbd6c4dd952ea41fda6ac0d00c17"
+              },
+              {
+                "map": "birch",
+                "png": "cf8a946858b62aa353ee45e2a23c65a4d56c6a54729e7f5e652e3015d7da2a57",
+                "canonical": "d9fed9451773f097f3ba2deaec6eca4deb7ecd5bca8eab2dfc171204fb3f9288",
+                "decoded": "76cd19b5987202e8fc49b26ffd3f05fc53ffa78edf8b8b6de0f740d60ba38e5b"
+              },
+              {
+                "map": "ash",
+                "png": "27a09e9ffca0b21c849d1898f8d2d48f3a939749f383d3aa8e255d6fdca80fb6",
+                "canonical": "2891adff4cd973c40bc02e70dc514636cb1278b7adfab598c56c67de3776b246",
+                "decoded": "23b85cd3f287b202db060bfabfe79cda2458e1a1093bf6fbffe281aae6b5cf56"
+              },
+              {
+                "map": "pine",
+                "png": "90979c7be101e9d9e8cad83899fd03e10758622dd926c83636cbc81733d91180",
+                "canonical": "7ac605406e194e705ec9e3ecc98f1a2c8e43ec1d325b0cd795e1cc297cddddc2",
+                "decoded": "79834110bf440a0fbb91feba78f0c9b426c37288b50fe995c7b6ef818be1b47a"
+              },
+              {
+                "map": "hazel",
+                "png": "5130e2e0ac83e1615edb53a21918ff12521cc65c8e04adcd87cc5dff3137372a",
+                "canonical": "833fb68e23e0b88b9825b5a003f791c901d1f471733c2a9ad0c07292c9b53cc3",
+                "decoded": "0076760b4ab5e0eb31f0d0dbf2d66211bd771d795f1ccd406fa896405b023ae7"
+              },
+              {
+                "map": "bramble",
+                "png": "ded37a1e216af75de22fde0f97563cfc267900146cf3edc9733203bd6c206719",
+                "canonical": "38357f2e0f0f7eee6ffa27763fd3bf84b66cd8c59129145d8abc484633821797",
+                "decoded": "31e97537b0a029e894ddabd2a7a1421d9b3eacc1a541b704b73724eb02408144"
+              }
+            ]
+          },
+          "scannedShrubs": {
+            "status": "ready",
+            "error": "",
+            "ownershipEpoch": 1,
+            "sourceTextureBytes": 16777212,
+            "sourceGeometryBytes": 178104,
+            "derivativeBudgetBytes": 8388608,
+            "detail": {
+              "sourceTextureBytes": 16777212,
+              "sourceGeometryBytes": 178104,
+              "softFoliage": true,
+              "navigationAuthority": false,
+              "gpuRetirement": {
+                "pending": 4,
+                "completed": 0,
+                "retries": 0,
+                "waitingForQueue": 4,
+                "waitingForGPU": 0,
+                "ownerScoped": 0
+              },
+              "status": "ready",
+              "sourceFamily": "PolyHaven_shrub_02_b",
+              "sourceSha256": "dac726332205f4712a36caa571ce22c1d845148514b8adb13978476f24916958",
+              "cohortVersion": "ealdholt-shrub02-b-bramble-source-v1",
+              "eligible": 250,
+              "examined": 592,
+              "rejectedRoots": 342,
+              "detailed": 0,
+              "preparing": 0,
+              "retiring": 2,
+              "visible": 58,
+              "far": 58,
+              "canopies": 58,
+              "error": "",
+              "levels": [
+                0,
+                0,
+                0,
+                58
+              ],
+              "detailLimit": 4,
+              "maximumSourceTriangles": 20968,
+              "maximumTransitionTriangles": 41936,
+              "memoryBudgetBytes": 8388608,
+              "sourceTrianglesPerShrub": 5242
+            }
+          },
+          "realisticTrees": {
+            "gpuRetirement": {
+              "pending": 0,
+              "completed": 0,
+              "retries": 0,
+              "waitingForQueue": 0,
+              "waitingForGPU": 0,
+              "ownerScoped": 0
+            },
+            "status": "ready",
+            "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+            "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+            "cohortVersion": "ealdholt-complete-alder-near-v1",
+            "eligible": 128,
+            "examined": 234,
+            "rejectedRoots": 10,
+            "rejectedWalking": 96,
+            "heldWalkingUncertain": 0,
+            "walkingGuardVersion": "terrain-walk-volume-v1",
+            "detailed": 0,
+            "preparing": 3,
+            "retiring": 0,
+            "visible": 70,
+            "far": 70,
+            "canopies": 70,
+            "error": "",
+            "ownerLifetime": {
+              "active": 2,
+              "draining": 0,
+              "fencing": 0,
+              "releasing": 0,
+              "retired": 0,
+              "held": 0,
+              "pendingReady": 2,
+              "acquired": 26
+            },
+            "fullActorIds": [],
+            "densityActorIds": [],
+            "densityEligible": 0,
+            "densityFailures": 0,
+            "densityError": "",
+            "densityProofSha256": "",
+            "densityProfileVersion": "",
+            "densityAllowedReadyMask": 0,
+            "densityRequiredReadyMask": 0,
+            "primarySettled": false,
+            "levels": [
+              0,
+              0,
+              0,
+              70
+            ],
+            "detailLimit": 4,
+            "maximumSourceTriangles": 112766,
+            "maximumTransitionTriangles": 225532,
+            "memoryBudgetBytes": 16777216,
+            "sourceTrianglesPerTree": 9883,
+            "pp3": {
+              "gpuRetirement": {
+                "pending": 0,
+                "completed": 0,
+                "retries": 0,
+                "waitingForQueue": 0,
+                "waitingForGPU": 0,
+                "ownerScoped": 0
+              },
+              "status": "ready",
+              "sourceFamily": "SM_BlackAlder_Forest_05_PP3",
+              "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+              "cohortVersion": "ealdholt-complete-alder-near-v1",
+              "eligible": 27,
+              "examined": 129,
+              "rejectedRoots": 6,
+              "rejectedWalking": 96,
+              "heldWalkingUncertain": 0,
+              "walkingGuardVersion": "terrain-walk-volume-v1",
+              "detailed": 0,
+              "preparing": 2,
+              "retiring": 0,
+              "visible": 11,
+              "far": 11,
+              "canopies": 11,
+              "error": "",
+              "ownerLifetime": {
+                "active": 2,
+                "draining": 0,
+                "fencing": 0,
+                "releasing": 0,
+                "retired": 0,
+                "held": 0,
+                "pendingReady": 2,
+                "acquired": 26
+              },
+              "fullActorIds": [],
+              "densityActorIds": [],
+              "densityEligible": 0,
+              "densityFailures": 0,
+              "densityError": "",
+              "densityProofSha256": "",
+              "densityProfileVersion": "",
+              "densityAllowedReadyMask": 0,
+              "densityRequiredReadyMask": 0,
+              "primarySettled": false,
+              "levels": [
+                0,
+                0,
+                0,
+                11
+              ],
+              "detailLimit": 2,
+              "maximumSourceTriangles": 19766,
+              "maximumTransitionTriangles": 39532,
+              "memoryBudgetBytes": 16777216,
+              "sourceTrianglesPerTree": 9883
+            },
+            "forest01": {
+              "gpuRetirement": {
+                "pending": 0,
+                "completed": 0,
+                "retries": 0,
+                "waitingForQueue": 0,
+                "waitingForGPU": 0,
+                "ownerScoped": 0
+              },
+              "status": "ready",
+              "sourceFamily": "SM_BlackAlder_Forest_01",
+              "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+              "cohortVersion": "ealdholt-complete-alder-near-v1",
+              "eligible": 101,
+              "examined": 105,
+              "rejectedRoots": 4,
+              "rejectedWalking": 0,
+              "heldWalkingUncertain": 0,
+              "walkingGuardVersion": "terrain-walk-volume-v1",
+              "detailed": 0,
+              "preparing": 1,
+              "retiring": 0,
+              "visible": 59,
+              "far": 59,
+              "canopies": 59,
+              "error": "",
+              "ownerLifetime": {
+                "active": 1,
+                "draining": 0,
+                "fencing": 0,
+                "releasing": 0,
+                "retired": 0,
+                "held": 0,
+                "pendingReady": 1,
+                "acquired": 14
+              },
+              "fullActorIds": [],
+              "densityActorIds": [],
+              "densityEligible": 101,
+              "densityFailures": 0,
+              "densityError": "",
+              "densityProofSha256": "0835bf8c3eba8f7bf70fbe8c2ef86befa64d04ad6b470c850bfe02bc6cd2f08d",
+              "densityProfileVersion": "forest01-whole-leaf-clusters-v1",
+              "densityAllowedReadyMask": 14,
+              "densityRequiredReadyMask": 14,
+              "primarySettled": false,
+              "levels": [
+                0,
+                0,
+                0,
+                59
+              ],
+              "detailLimit": 2,
+              "maximumSourceTriangles": 93000,
+              "maximumTransitionTriangles": 186000,
+              "memoryBudgetBytes": 16777216,
+              "sourceTrianglesPerTree": 58411
+            },
+            "budget": {
+              "maximumSourceTriangles": 112766,
+              "maximumTransitionTriangles": 225532,
+              "chargedSourceTriangles": 78177,
+              "leases": 3,
+              "retiring": 0,
+              "forest01": 1,
+              "pp3": 2,
+              "forest01Density": 0
+            },
+            "resourcePool": {
+              "entries": 24,
+              "bytes": 7713976,
+              "reservedBytes": 1398096,
+              "hits": 19,
+              "builds": 24,
+              "evictions": 0,
+              "cancelled": 0,
+              "failed": 0,
+              "persistent": {
+                "available": true,
+                "hits": 4,
+                "misses": 2,
+                "writes": 0,
+                "invalid": 0,
+                "evicted": 0,
+                "bytes": 34499507,
+                "entries": 93,
+                "warning": "",
+                "lastFailure": null
+              }
+            },
+            "maximumCombinedCohort": 128,
+            "sourceTriangleCosts": {
+              "pp3": 9883,
+              "forest01": 58411,
+              "forest01Density": 34589
+            },
+            "gpuSharedRetirement": {
+              "pending": 0,
+              "completed": 1,
+              "retries": 0,
+              "waitingForQueue": 0,
+              "waitingForGPU": 0,
+              "ownerScoped": 1
+            }
+          },
+          "prototypeProfile": "quest",
+          "prototypeSourceSha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+          "groundcover": {
+            "status": "ready",
+            "error": "",
+            "placed": 8192,
+            "visible": 591,
+            "renderedGrass": 591,
+            "triangles": 119915,
+            "triangleBudget": 120000,
+            "drawCalls": 5,
+            "submittedRendererFrame": 288,
+            "placementVersion": "riparian-source-height-clusters-v3",
+            "riparian": 227,
+            "riparianHeightQualified": 7,
+            "sourceFamilies": [
+              "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+              "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+              "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+            ],
+            "natural": {
+              "status": "ready",
+              "error": "",
+              "reservationBytes": 6291456,
+              "accountedBytes": 4528850,
+              "sourceSha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+              "uploadedTextures": 6,
+              "submitted": true,
+              "retiring": false,
+              "retired": false
+            },
+            "naturalEligible": 201,
+            "naturalVisible": 24,
+            "naturalTriangles": 48396,
+            "naturalRendered": 24,
+            "naturalSelectedIds": [
+              8134,
+              8133,
+              8015,
+              8132,
+              8117,
+              8143,
+              8016,
+              8105,
+              8154,
+              8086,
+              8080,
+              8104,
+              8088,
+              8087,
+              8155,
+              8171,
+              8153,
+              8012,
+              8111,
+              8024,
+              7973,
+              8139,
+              8013,
+              8179
+            ],
+            "naturalFallbackIds": [],
+            "naturalHeld": ""
+          },
+          "rocks": {
+            "status": "ready",
+            "error": "",
+            "placed": 4096,
+            "visible": 451,
+            "near": 5,
+            "far": 446,
+            "renderedRocks": 451,
+            "submittedRendererFrame": 288,
+            "drawCalls": 6,
+            "triangles": 286016,
+            "lodPolicy": "resident-rock-screen-size-v1",
+            "screenSizeDemotions": 86,
+            "projectionFallbacks": 0,
+            "projectionViews": 1,
+            "lodStateBytes": 512,
+            "instanceBufferBytes": 524288
+          },
+          "forestFloor": {
+            "status": "ready",
+            "error": "",
+            "materials": 1,
+            "fieldBytes": 262144,
+            "textureBytes": 1048576,
+            "samplers": 1,
+            "coverageVersion": "canopy-area-v3",
+            "textureVersion": "litter-rgb-cover-alpha-v1"
+          },
+          "status": "ready",
+          "error": "",
+          "placementVersion": "ealdholt-solstice-woodland-v7-root-contact",
+          "detailFocus": [
+            47.38139182777521,
+            2.0874034993557586,
+            13.033829380788285
+          ],
+          "villageFootprint": {
+            "minX": -21.427578718051578,
+            "maxX": 82.40871298897653,
+            "minZ": -19.969437122002,
+            "maxZ": 77.13642795293566
+          },
+          "treesWithin20mOfVillage": 100,
+          "actors": 56287,
+          "shrubs": 8192,
+          "totalInstances": 64479,
+          "cells": 732,
+          "visibleActors": 2771,
+          "visibleTrees": 1221,
+          "visibleShrubs": 1550,
+          "renderedFarTrees": 780,
+          "renderedFarShrubs": 561,
+          "submittedRendererFrame": 288,
+          "detailCells": 2,
+          "sourceFallbackCells": 2,
+          "detailRequestedCells": 3,
+          "detailReadyCells": 0,
+          "detailPendingCells": 3,
+          "detailHeldCells": 0,
+          "detailError": "",
+          "detailReady": false,
+          "readyPrototypes": 15,
+          "readyCanopies": 15,
+          "canopyPreparation": "ready",
+          "canopyError": "",
+          "renderedCanopies": 0,
+          "nearPreparing": 2,
+          "levels": [
+            0,
+            531,
+            0,
+            1469
+          ],
+          "placementsBytes": 1547496,
+          "impostorBytes": 10485840,
+          "drawCalls": 15,
+          "species": [
+            3271,
+            7739,
+            6688,
+            2713,
+            5404,
+            4931,
+            2720,
+            6292,
+            5485,
+            1833,
+            4871,
+            4340,
+            2851,
+            2549,
+            2792
+          ],
+          "landmarks": [
+            {
+              "id": "western-fort",
+              "x": 103.5607681274414,
+              "y": 13.759013742907932,
+              "z": -810.3999977,
+              "yaw": 3.141592653589793,
+              "radius": 140,
+              "foundationDepth": 2
+            },
+            {
+              "id": "temple-ruins",
+              "x": 1931.7839352344893,
+              "y": 155.88363455891286,
+              "z": -690.3999977,
+              "yaw": 0.18,
+              "radius": 55,
+              "foundationDepth": 15.419561681606211
+            }
+          ],
+          "residentLimit": 3
+        },
+        "environment": {
+          "status": "ready",
+          "error": "",
+          "clock": "existing-persisted-village-clock",
+          "hour": 15,
+          "minute": 21,
+          "day": 5,
+          "weather": "clear",
+          "rain": 0,
+          "wetness": 0.007285961109065518,
+          "daylight": 1,
+          "cloudVolume": [
+            64,
+            24,
+            64
+          ],
+          "cloudLayout": "density-occurrence-rg8-v3",
+          "cloudBytes": 196608,
+          "cloudSteps": 12,
+          "cloudBackend": "persistent-density",
+          "cloudFallbackReason": "",
+          "cloudDensityBuilds": 0,
+          "cloudDensityRestores": 1,
+          "cloudUploadRetries": 0,
+          "cloudMotionSeconds": 0,
+          "cloudOffset": [
+            0,
+            0
+          ],
+          "windStrength": 0,
+          "windDirection": [
+            0.9912123516171804,
+            0.13228028576299355
+          ],
+          "windProgramsReady": 122,
+          "windShadowProgramsReady": 0,
+          "ownedColourMaterials": 122,
+          "ownedShadowMaterials": 0,
+          "colourBudgetHeld": false,
+          "activeWindMaterialSlots": 91,
+          "activeWindReadyMaterialSlots": 91,
+          "materials": 232,
+          "materialProgramsPending": 0,
+          "surfaceWeather": "wind-only-lighting-fallback",
+          "surfaceWeatherError": "",
+          "nativeAmbientFallback": false,
+          "cache": {
+            "available": true,
+            "hits": 1,
+            "misses": 0,
+            "writes": 0,
+            "invalid": 0,
+            "evicted": 0,
+            "bytes": 34499507,
+            "entries": 93,
+            "warning": "",
+            "lastFailure": null
+          }
+        },
+        "camera": {
+          "position": "[47.38139182777521,2.0874034993557586,13.033829380788285]",
+          "target": "[45.115270885146536,2.0874034993557586,13.86617801414403]"
+        },
+        "gpu": {
+          "pending": true,
+          "submitted": 82,
+          "completed": 81,
+          "deferred": 8,
+          "failures": 0,
+          "preparationPolls": 7
+        },
+        "glDiagnostics": {
+          "version": "completed-world-frame-gl-errors-v1",
+          "pending": null,
+          "completed": {
+            "canvasFrame": 82,
+            "rendererFrame": 288,
+            "status": "clean",
+            "reason": null,
+            "errors": []
+          },
+          "errors": []
+        },
+        "presence": {
+          "version": "source-qualified-presence-frame-v1",
+          "canvasFrame": 82,
+          "residentId": "ealdholt-house-steward",
+          "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+          "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+          "profile": "desktop",
+          "navigationAuthority": "resident-life",
+          "counterProvenance": "simulated-routine",
+          "sampleTime": {
+            "absoluteWorldMinute": 8121,
+            "dayIndex": 5,
+            "dayMinute": 921,
+            "fractionalMinute": 0.08625,
+            "elapsedWorldMinutes": 7581.08625,
+            "deferredMilliseconds": 0
+          },
+          "observation": {
+            "mode": "forward-projection",
+            "requestedMilliseconds": 30324345,
+            "completedMilliseconds": 30324345,
+            "pendingMilliseconds": 0,
+            "millisecondsPerWorldMinute": 4000
+          },
+          "observerSpeed": {
+            "key": "crownfall.ealdholt.observer.v1:[\"house-ealdholt\",\"2026-11-11T19:40:29.162Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+            "version": 1,
+            "speed": 0,
+            "visibleSpeed": "0"
+          },
+          "resident": {
+            "residentId": "ealdholt-house-steward",
+            "label": "House steward",
+            "householdId": "ealdholt-hall-household",
+            "householdMemberIds": [
+              "ealdholt-house-steward",
+              "ealdholt-hall-cook",
+              "ealdholt-hall-page",
+              "ealdholt-hall-elder",
+              "ealdholt-hall-groom",
+              "ealdholt-house-messenger"
+            ],
+            "family": {
+              "kind": "local-kin",
+              "ties": [
+                {
+                  "residentId": "ealdholt-hall-cook",
+                  "kind": "partner",
+                  "description": "Partner, the hall cook; they share the household and its decisions."
+                },
+                {
+                  "residentId": "ealdholt-hall-page",
+                  "kind": "child",
+                  "description": "Their child, the hall page."
+                },
+                {
+                  "residentId": "ealdholt-hall-elder",
+                  "kind": "parent",
+                  "description": "Parent, the elder of the hall."
+                },
+                {
+                  "residentId": "ealdholt-hall-groom",
+                  "kind": "other",
+                  "description": "In-law, the hall groom."
+                }
+              ]
+            },
+            "roleId": "house-steward",
+            "roleLabel": "House steward",
+            "homePlaceId": "proposed-house-hall",
+            "workPlaceId": "proposed-house-hall",
+            "simulatedPlaceId": "proposed-house-hall",
+            "intent": {
+              "residentId": "ealdholt-house-steward",
+              "activityKey": "work",
+              "targetPlaceId": "proposed-mill",
+              "activity": "Inspects the mill and the stored grain.",
+              "priority": 40,
+              "issuedAbsoluteMinute": 8115,
+              "indoor": false,
+              "companionIds": [],
+              "reason": "routine"
+            },
+            "status": "queued",
+            "needs": {
+              "hunger": 142,
+              "fatigue": 717,
+              "social": 911
+            },
+            "counters": {
+              "dutyMinutes": 1033,
+              "completedDuties": 34,
+              "mealCount": 16,
+              "sleepMinutes": 2550,
+              "careMinutes": 0,
+              "visits": 6,
+              "protectMinutes": 0,
+              "shelterMinutes": 217
+            },
+            "relationships": [
+              {
+                "residentId": "ealdholt-guard-captain",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-hall-cook",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-hall-elder",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 6
+              },
+              {
+                "residentId": "ealdholt-hall-groom",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-hall-page",
+                "sharedMeals": 16,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-house-messenger",
+                "sharedMeals": 10,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-parish-priest",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-village-reeve",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              },
+              {
+                "residentId": "ealdholt-village-smith",
+                "sharedMeals": 0,
+                "careMinutes": 0,
+                "visits": 0
+              }
+            ],
+            "latestEvent": {
+              "sequence": 7700,
+              "atMinute": 8114,
+              "kind": "visit",
+              "actorIds": [
+                "ealdholt-hall-elder",
+                "ealdholt-house-steward"
+              ],
+              "placeId": "proposed-house-hall",
+              "provenance": "simulated-routine"
+            },
+            "presentation": {
+              "activity": "Waits to leave.",
+              "patrol": null,
+              "status": "waiting",
+              "reason": "destination-unmapped",
+              "position": [
+                45.115270885146536,
+                1.0874034993557586,
+                13.86617801414403
+              ],
+              "arrivalEvidence": "certified-route-arrival",
+              "arrivedAtAbsoluteMinute": 7983.792940908003,
+              "sourcePlacePresentable": true
+            }
+          },
+          "follow": {
+            "version": "selected-resident-submission-v1",
+            "residentId": "ealdholt-house-steward",
+            "body": "qualified",
+            "reason": null,
+            "sourcePosition": [
+              45.115270885146536,
+              1.0874034993557586,
+              13.86617801414403
+            ],
+            "bodyReady": true,
+            "rendererFrame": 288,
+            "canvasFrame": 82,
+            "availabilityFrame": 288,
+            "submittedResidentId": "ealdholt-house-steward",
+            "submittedFrame": 288,
+            "submissionCamera": "main"
+          }
+        },
+        "bytes": 361416,
+        "file": "/workspace/private-assets/crownfall/capture-paired-paused-presence-20261112-01/attempt-1-PAUSED-waiting-frame-b.png",
+        "sha256": "18665a69d2e0007b00bc592f8be12e905b9d3268799894052a329371ba00846e"
+      }
+    }
+  ],
+  "continuation": {
+    "populationSha256": "54585fccc29be74c2ac8fc9ecba9988cfc1d80dea419a35965c76a8a7739ac48",
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 5670.1375,
+        "journeyCount": 100
+      }
+    ],
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "generation": 5953,
+    "offsetMilliseconds": 9853520
+  },
+  "servedSourceAfter": {
+    "commit": "5fff39a7aa42e16cb7e6d55b4784541fe75321ae",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "ef5afc25c416b62fdfd5ca24e7e45296dbe81de78fda7b19789b57f5c32f5a83",
+        "transformedBytesSha256": "70f68f22e782b031cb53feec2df5837f779819920e5d552a61499c5107437245",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "30fd5a863586c1561ded34152086c94ba3f4b777227082cfe58b89ea64c74bbd",
+        "transformedBytesSha256": "33057c4aa91fd71f3a6cec57c0c353113e53aa7e3396a37a06c04e1c65f903e7",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "originalSourceSha256": "c66d3d46edb5c9f10abbb52f9abb03d015cd513ec87c8efb0f55d7e1126dd2b3",
+        "transformedBytesSha256": "34f230fe799e4b2a902624036926ee146354222983102a279eea6b6c7c4ade85",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "originalSourceSha256": "37494287be87765409ff12c852e8ad4bd8159cb38f3a78322c68b27aabc02925",
+        "transformedBytesSha256": "1f932f5c1d2f2c6de153614b5d134ecf82a9d3337826034d24d4a72dd97a8c05",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "originalSourceSha256": "4009d98ef21203bdfda37d0c11c6e64bcbbd5edbd72f30cf9431f60d9366564f",
+        "transformedBytesSha256": "5031dd5e37d8f59cf8c9e5c0aa52602a5d5f7517454ec907a4df0b32f9889966",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "main game/src/legacy/aethelgard/village-population-view.ts",
+        "route": "/src/legacy/aethelgard/village-population-view.ts",
+        "originalSourceSha256": "0bca11d21ccc3ccbe28520b4a4845b90b0a51b70380b8e8c669bdfa491f5b0ec",
+        "transformedBytesSha256": "49377599ce7393aae5e78ac518e9393c1076abd15686c5cf0d9e74f2a76d0ca9",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "afterCleanupExport": {
+    "status": "exported-read-only",
+    "populationBytes": 1135991,
+    "populationSha256": "8001732a2eff8c7e108f01a9eb51f694e198d924e9dd987186791da712c63cb7",
+    "observerBytes": 35271,
+    "observerSha256": "953b2124a105e1a9bfbb32ed2b278d4381b2d5d8c9f98d99eb3ef8c75e10abe8",
+    "allStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0,
+    "blankRequests": [
+      {
+        "url": "http://127.0.0.1:4192/__crownfall_readonly_after_cleanup",
+        "navigation": true
+      }
+    ]
+  },
+  "continuationAfterCleanup": {
+    "populationSha256": "8001732a2eff8c7e108f01a9eb51f694e198d924e9dd987186791da712c63cb7",
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 5675.1375,
+        "journeyCount": 100
+      }
+    ],
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "generation": 5958,
+    "offsetMilliseconds": 9853520
+  },
+  "servedSourceAtClose": {
+    "commit": "5fff39a7aa42e16cb7e6d55b4784541fe75321ae",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "ef5afc25c416b62fdfd5ca24e7e45296dbe81de78fda7b19789b57f5c32f5a83",
+        "transformedBytesSha256": "70f68f22e782b031cb53feec2df5837f779819920e5d552a61499c5107437245",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "30fd5a863586c1561ded34152086c94ba3f4b777227082cfe58b89ea64c74bbd",
+        "transformedBytesSha256": "33057c4aa91fd71f3a6cec57c0c353113e53aa7e3396a37a06c04e1c65f903e7",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "originalSourceSha256": "c66d3d46edb5c9f10abbb52f9abb03d015cd513ec87c8efb0f55d7e1126dd2b3",
+        "transformedBytesSha256": "34f230fe799e4b2a902624036926ee146354222983102a279eea6b6c7c4ade85",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "originalSourceSha256": "37494287be87765409ff12c852e8ad4bd8159cb38f3a78322c68b27aabc02925",
+        "transformedBytesSha256": "1f932f5c1d2f2c6de153614b5d134ecf82a9d3337826034d24d4a72dd97a8c05",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "originalSourceSha256": "4009d98ef21203bdfda37d0c11c6e64bcbbd5edbd72f30cf9431f60d9366564f",
+        "transformedBytesSha256": "5031dd5e37d8f59cf8c9e5c0aa52602a5d5f7517454ec907a4df0b32f9889966",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "main game/src/legacy/aethelgard/village-population-view.ts",
+        "route": "/src/legacy/aethelgard/village-population-view.ts",
+        "originalSourceSha256": "0bca11d21ccc3ccbe28520b4a4845b90b0a51b70380b8e8c669bdfa491f5b0ec",
+        "transformedBytesSha256": "49377599ce7393aae5e78ac518e9393c1076abd15686c5cf0d9e74f2a76d0ca9",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "browserClosed": true,
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x13c001bb200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x13c06a19200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x13c06a19200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x13c06a19200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "scope": "Real paused selected steward body in two main-camera frames; current source-owned life. No normal-speed motion, job, full population visibility or hardware acceptance."
+}

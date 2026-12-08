@@ -1,0 +1,9 @@
+PASS A legal local exhibition prepares and plays from hands; reduced motion preserves logical playback
+PASS Timeline seek, first/previous/next/end, speed and four original arena choices respond to hands
+PASS Real playback advances; global Pause freezes its position and Resume requires explicit Play
+PASS Save writes an actual local archive, its replay opens, Back returns to it and Cancel preserves it
+PASS Exit VR ends the immersive session and halts the exhibition clock before asynchronous acknowledgement
+PASS Replay archive survives a fresh document, pages cleanly, and confirmed deletion updates its real stored entries
+PASS 125% and 150% text, medium/high stage quality, standing posture and near distance preserve named targets and real controls
+PASS Real module Workers respond and terminate, and their actual requested dev URLs return 200
+PASS native Showcase: 8 groups

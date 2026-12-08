@@ -1,0 +1,196 @@
+{
+  "passed": true,
+  "method": "Actual captured ECS transforms + independently quaternion-transformed authored geometry/all-arena background + conservative piece/dust envelopes; does not call fitQuestStage/stageFitPoints",
+  "scope": "Stationary recentered emulated viewer. No physical headset optics/comfort/performance claim.",
+  "cases": [
+    {
+      "name": "default100",
+      "quality": "medium",
+      "points": 21832,
+      "actualStageTransform": {
+        "position": [
+          -0.2715318202972412,
+          -0.17012684047222137,
+          -1.770482063293457
+        ],
+        "orientation": [
+          0.2377026230096817,
+          0,
+          0,
+          0.9713379740715027
+        ],
+        "scale": [
+          0.4442552626132965,
+          0.4442552626132965,
+          0.4442552626132965
+        ],
+        "parent": {
+          "entityIndex": 12,
+          "name": "Crownfall Space"
+        }
+      },
+      "actualMenuTransform": {
+        "position": [
+          0,
+          -0.11999999731779099,
+          -1.5
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.15000000596046448,
+          0.15000000596046448,
+          0.15000000596046448
+        ],
+        "parent": {
+          "entityIndex": 12,
+          "name": "Crownfall Space"
+        }
+      },
+      "projected": {
+        "left": 316.11423576721074,
+        "right": 653.8681631133339,
+        "top": 203.366139069281,
+        "bottom": 467.94649949990395
+      },
+      "margins": {
+        "left": 211.11423576721074,
+        "right": 171.13183688666606,
+        "top": 15.36613906928099,
+        "bottom": 16.05350050009605
+      },
+      "nearGap": 0.04499998038680175,
+      "reportedDeltaPixels": 0.00001043836186909175
+    },
+    {
+      "name": "comfort125",
+      "quality": "medium",
+      "points": 21832,
+      "actualStageTransform": {
+        "position": [
+          -0.3398376703262329,
+          -0.17702095210552216,
+          -1.8364245891571045
+        ],
+        "orientation": [
+          0.2377026230096817,
+          0,
+          0,
+          0.9713379740715027
+        ],
+        "scale": [
+          0.574178159236908,
+          0.574178159236908,
+          0.574178159236908
+        ],
+        "parent": {
+          "entityIndex": 12,
+          "name": "Crownfall Space"
+        }
+      },
+      "actualMenuTransform": {
+        "position": [
+          0,
+          -0.11999999731779099,
+          -1.5
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        "parent": {
+          "entityIndex": 12,
+          "name": "Crownfall Space"
+        }
+      },
+      "projected": {
+        "left": 311.249523051635,
+        "right": 657.823319786212,
+        "top": 203.20228027050993,
+        "bottom": 467.9541719637624
+      },
+      "margins": {
+        "left": 206.24952305163498,
+        "right": 167.17668021378802,
+        "top": 15.202280270509931,
+        "bottom": 16.045828036237594
+      },
+      "nearGap": 0.04500004520760026,
+      "reportedDeltaPixels": 0.000018194678375493822
+    },
+    {
+      "name": "comfort150",
+      "quality": "high",
+      "points": 21832,
+      "actualStageTransform": {
+        "position": [
+          -0.4119551479816437,
+          -0.2715883255004883,
+          -1.6025526523590088
+        ],
+        "orientation": [
+          0.2377026230096817,
+          0,
+          0,
+          0.9713379740715027
+        ],
+        "scale": [
+          0.7044668793678284,
+          0.7044668793678284,
+          0.7044668793678284
+        ],
+        "parent": {
+          "entityIndex": 12,
+          "name": "Crownfall Space"
+        }
+      },
+      "actualMenuTransform": {
+        "position": [
+          0,
+          -0.20000000298023224,
+          -1.2000000476837158
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.22499999403953552,
+          0.22499999403953552,
+          0.22499999403953552
+        ],
+        "parent": {
+          "entityIndex": 12,
+          "name": "Crownfall Space"
+        }
+      },
+      "projected": {
+        "left": 309.38477278158376,
+        "right": 657.4020978833599,
+        "top": 202.87865236544647,
+        "bottom": 467.96269078237304
+      },
+      "margins": {
+        "left": 204.38477278158376,
+        "right": 167.59790211664006,
+        "top": 14.87865236544647,
+        "bottom": 16.037309217626955
+      },
+      "nearGap": 0.04499992569470379,
+      "reportedDeltaPixels": 0.000030160933192746597
+    }
+  ]
+}

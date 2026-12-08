@@ -1,0 +1,1050 @@
+{
+  "passed": false,
+  "scope": "Native backing/border presentation; reuses prior full functional and fit acceptance",
+  "startedAt": "2026-11-02T03:55:25.209Z",
+  "physicalHeadset": false,
+  "input": "Active IWER hands, both controllers disconnected",
+  "checks": [
+    "Default battle/replay/arena backing and transparent frame preserve actual Play/seek/save/archive/open/arena actions"
+  ],
+  "interactions": [
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_battles",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Play",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Seek_2",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Save",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Archive",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_Replay_0",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_arenas",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Arena_3",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "arenas"
+    },
+    {
+      "id": "Nav_Settings",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Settings_video",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Setting_Increase_1",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Btn_Back",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "settings"
+    },
+    {
+      "id": "Nav_Showcase",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "showcase"
+    },
+    {
+      "id": "Showcase_battles",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "holdSeconds": 0.01,
+      "legacyView": "",
+      "screen": "library"
+    },
+    {
+      "id": "Showcase_First",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 1,
+      "aim": {
+        "active": false,
+        "clipped": false,
+        "disabled": false,
+        "displayed": true,
+        "hovered": false,
+        "visible": true
+      }
+    },
+    {
+      "id": "Showcase_First",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 2,
+      "aim": {
+        "active": false,
+        "clipped": false,
+        "disabled": false,
+        "displayed": true,
+        "hovered": false,
+        "visible": true
+      }
+    },
+    {
+      "id": "Showcase_First",
+      "device": "hand-right",
+      "kind": "ray",
+      "attempt": 3,
+      "aim": {
+        "active": false,
+        "clipped": false,
+        "disabled": false,
+        "displayed": true,
+        "hovered": false,
+        "visible": true
+      }
+    }
+  ],
+  "cliRetries": [],
+  "captures": [
+    {
+      "file": "../artifacts/showcase/native-presentation-verified/quest-player100.png",
+      "fov": 60,
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_Save",
+        "screen": "library",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 0,
+        "showcasePlaying": false,
+        "showcasePly": 12,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "Saved on this device.",
+        "showcaseView": "player",
+        "showcaseSaved": true,
+        "showcaseReplays": 1,
+        "showcaseRecord": "replay-d96f0170-6f5b-4678-aed2-76c1cb5a8d86",
+        "showcaseArena": 0,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 24,
+        "quality": "medium",
+        "textScale": 100,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": true,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 38.93880081176758,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "frame": {
+        "id": "Showcase_StageFrame",
+        "classes": [],
+        "componentType": "_Container",
+        "uuid": "e42fb31e-5d11-4369-aefa-6f4465bf86ab",
+        "state": {
+          "active": false,
+          "clipped": false,
+          "disabled": false,
+          "displayed": true,
+          "hovered": false,
+          "visible": true
+        },
+        "layout": {
+          "relativeCenter": [
+            -175,
+            24
+          ],
+          "size": [
+            720,
+            296
+          ]
+        },
+        "properties": {
+          "display": "flex",
+          "visibility": "visible",
+          "pointerEvents": "none"
+        }
+      },
+      "decorativeTargetListed": true,
+      "diagnostics": {
+        "stage": {
+          "draws": 45,
+          "triangles": 27750,
+          "pieces": 32,
+          "arena": 0,
+          "quality": "medium",
+          "scope": "exhibition-stage",
+          "presentation": {
+            "draws": 1,
+            "triangles": 2,
+            "depth": 2.2864839804902557,
+            "modelFarGap": 0.04999999999999982,
+            "projected": {
+              "left": 105,
+              "top": 188,
+              "right": 825,
+              "bottom": 484
+            },
+            "view": "battle"
+          },
+          "particles": 28,
+          "placement": {
+            "x": -0.2715318202972412,
+            "y": -0.17012684047222137,
+            "z": -1.770482063293457,
+            "scale": 0.4442552626132965,
+            "tilt": 0.48,
+            "projected": {
+              "left": 316.1142253288489,
+              "right": 653.8681545428848,
+              "top": 203.3661337727127,
+              "bottom": 467.94649336535144
+            },
+            "margins": {
+              "left": 211.11422532884887,
+              "right": 171.13184545711522,
+              "top": 15.366133772712686,
+              "bottom": 16.053506634648556
+            },
+            "nearGap": 0.04499999999999993
+          },
+          "visible": true,
+          "paused": false
+        },
+        "suspended": false,
+        "active": true,
+        "entered": true,
+        "page": 0,
+        "deletePending": false
+      },
+      "actualTransforms": {
+        "stage": {
+          "entityIndex": 21,
+          "active": true,
+          "name": "Showcase stationary table anchor",
+          "components": [
+            {
+              "componentId": "Transform",
+              "description": "Component for 3D transformation (position, rotation, scale)",
+              "values": {
+                "position": [
+                  -0.2715318202972412,
+                  -0.17012684047222137,
+                  -1.770482063293457
+                ],
+                "orientation": [
+                  0.2377026230096817,
+                  0,
+                  0,
+                  0.9713379740715027
+                ],
+                "scale": [
+                  0.4442552626132965,
+                  0.4442552626132965,
+                  0.4442552626132965
+                ],
+                "parent": {
+                  "entityIndex": 12,
+                  "name": "Crownfall Space"
+                }
+              }
+            }
+          ]
+        },
+        "menu": {
+          "entityIndex": 14,
+          "active": true,
+          "name": "Crownfall Menu",
+          "components": [
+            {
+              "componentId": "Transform",
+              "description": "Component for 3D transformation (position, rotation, scale)",
+              "values": {
+                "position": [
+                  0,
+                  -0.11999999731779099,
+                  -1.5
+                ],
+                "orientation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.15000000596046448,
+                  0.15000000596046448,
+                  0.15000000596046448
+                ],
+                "parent": {
+                  "entityIndex": 12,
+                  "name": "Crownfall Space"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "generation": 2,
+        "id": "tab-mvyq51yq-i2o0hg",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      }
+    },
+    {
+      "file": "../artifacts/showcase/native-presentation-verified/quest-archive100.png",
+      "fov": 60,
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_Archive",
+        "screen": "library",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 0,
+        "showcasePlaying": false,
+        "showcasePly": 12,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "",
+        "showcaseView": "archive",
+        "showcaseSaved": true,
+        "showcaseReplays": 1,
+        "showcaseRecord": "replay-d96f0170-6f5b-4678-aed2-76c1cb5a8d86",
+        "showcaseArena": 0,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 24,
+        "quality": "medium",
+        "textScale": 100,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": true,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 38.93880081176758,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "frame": {
+        "id": "Showcase_StageFrame",
+        "classes": [],
+        "componentType": "_Container",
+        "uuid": "e42fb31e-5d11-4369-aefa-6f4465bf86ab",
+        "state": {
+          "active": false,
+          "clipped": false,
+          "disabled": false,
+          "displayed": true,
+          "hovered": false,
+          "visible": true
+        },
+        "layout": {
+          "relativeCenter": [
+            -175,
+            24
+          ],
+          "size": [
+            720,
+            296
+          ]
+        },
+        "properties": {
+          "display": "flex",
+          "visibility": "visible",
+          "pointerEvents": "none"
+        }
+      },
+      "decorativeTargetListed": true,
+      "diagnostics": {
+        "stage": {
+          "draws": 45,
+          "triangles": 27750,
+          "pieces": 32,
+          "arena": 0,
+          "quality": "medium",
+          "scope": "exhibition-stage",
+          "presentation": {
+            "draws": 1,
+            "triangles": 2,
+            "depth": 2.2864839804902557,
+            "modelFarGap": 0.04999999999999982,
+            "projected": {
+              "left": 105,
+              "top": 188,
+              "right": 825,
+              "bottom": 484
+            },
+            "view": "battle"
+          },
+          "particles": 28,
+          "placement": {
+            "x": -0.2715318202972412,
+            "y": -0.17012684047222137,
+            "z": -1.770482063293457,
+            "scale": 0.4442552626132965,
+            "tilt": 0.48,
+            "projected": {
+              "left": 316.1142253288489,
+              "right": 653.8681545428848,
+              "top": 203.3661337727127,
+              "bottom": 467.94649336535144
+            },
+            "margins": {
+              "left": 211.11422532884887,
+              "right": 171.13184545711522,
+              "top": 15.366133772712686,
+              "bottom": 16.053506634648556
+            },
+            "nearGap": 0.04499999999999993
+          },
+          "visible": true,
+          "paused": false
+        },
+        "suspended": false,
+        "active": true,
+        "entered": true,
+        "page": 0,
+        "deletePending": false
+      },
+      "actualTransforms": {
+        "stage": {
+          "entityIndex": 21,
+          "active": true,
+          "name": "Showcase stationary table anchor",
+          "components": [
+            {
+              "componentId": "Transform",
+              "description": "Component for 3D transformation (position, rotation, scale)",
+              "values": {
+                "position": [
+                  -0.2715318202972412,
+                  -0.17012684047222137,
+                  -1.770482063293457
+                ],
+                "orientation": [
+                  0.2377026230096817,
+                  0,
+                  0,
+                  0.9713379740715027
+                ],
+                "scale": [
+                  0.4442552626132965,
+                  0.4442552626132965,
+                  0.4442552626132965
+                ],
+                "parent": {
+                  "entityIndex": 12,
+                  "name": "Crownfall Space"
+                }
+              }
+            }
+          ]
+        },
+        "menu": {
+          "entityIndex": 14,
+          "active": true,
+          "name": "Crownfall Menu",
+          "components": [
+            {
+              "componentId": "Transform",
+              "description": "Component for 3D transformation (position, rotation, scale)",
+              "values": {
+                "position": [
+                  0,
+                  -0.11999999731779099,
+                  -1.5
+                ],
+                "orientation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.15000000596046448,
+                  0.15000000596046448,
+                  0.15000000596046448
+                ],
+                "parent": {
+                  "entityIndex": 12,
+                  "name": "Crownfall Space"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "generation": 2,
+        "id": "tab-mvyq51yq-i2o0hg",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      }
+    },
+    {
+      "file": "../artifacts/showcase/native-presentation-verified/quest-arena100.png",
+      "fov": 60,
+      "activeXR": true,
+      "state": {
+        "selectedControl": "Showcase_arenas",
+        "screen": "arenas",
+        "modal": "",
+        "category": "",
+        "entered": true,
+        "paused": false,
+        "pauseReason": "",
+        "visitStep": 0,
+        "chapterIndex": 0,
+        "arenaIndex": 3,
+        "showcasePlaying": false,
+        "showcasePly": 0,
+        "showcaseLoad": "ready",
+        "showcaseNotice": "",
+        "showcaseView": "arena",
+        "showcaseSaved": false,
+        "showcaseReplays": 1,
+        "showcaseRecord": "replay-d96f0170-6f5b-4678-aed2-76c1cb5a8d86",
+        "showcaseArena": 3,
+        "showcaseSpeed": 1,
+        "showcaseProgress": 1,
+        "showcaseLength": 24,
+        "quality": "medium",
+        "textScale": 100,
+        "panelDistance": 1.5,
+        "panelHeight": "middle",
+        "posture": "seated",
+        "motion": true,
+        "showHints": true,
+        "contrast": "standard",
+        "volume": 65,
+        "musicVolume": 35,
+        "sfxVolume": 70,
+        "music": true,
+        "soundEffects": true,
+        "audioState": "running",
+        "audioPlaying": true,
+        "visitComplete": false,
+        "handsTracked": true,
+        "leftTracked": true,
+        "rightTracked": true,
+        "modelReady": true,
+        "animationTime": 42.50149917602539,
+        "legacyLoad": "",
+        "legacyActive": false,
+        "legacyView": "",
+        "legacySession": "",
+        "legacyPersistent": false,
+        "legacySaved": false,
+        "legacySave": "",
+        "legacyLabel": "",
+        "legacyPreview": "",
+        "legacyFounded": false,
+        "legacyBanner": "",
+        "legacyNation": "",
+        "legacyDraftName": "",
+        "legacyMotto": "",
+        "legacyHeraldry": "",
+        "legacyRepresentative": "",
+        "legacyFile": "",
+        "legacyMemberChoice": "",
+        "legacyFileChoice": "",
+        "legacyLandmark": "",
+        "legacyHover": "",
+        "legacySelectSource": "",
+        "legacyNotice": "",
+        "legacyChallenge": "",
+        "legacyRecordTab": "",
+        "legacyChronicle": 0,
+        "legacyUnread": 0,
+        "legacyAftermath": 0,
+        "legacyMirrorBack": "",
+        "legacyMirrorPrimary": "",
+        "legacyEnvironment": "",
+        "legacyEnvironmentReady": false,
+        "legacyRecenters": 0,
+        "legacyMessage": "",
+        "legacyPanelTopDegrees": 0,
+        "legacyPanelBottomDegrees": 0,
+        "legacyPanelDistance": 0,
+        "legacyTrayDistance": 0,
+        "legacyTrayElevationDegrees": 0,
+        "legacyTrayTouch": false,
+        "legacyTrayTouchGateDegrees": 0,
+        "settingsSaved": true,
+        "settingsStatus": "Saved on this device"
+      },
+      "frame": {
+        "id": "Arena_StageFrame",
+        "classes": [],
+        "componentType": "_Container",
+        "uuid": "8f253b84-90d9-4c45-9152-b389751beb0b",
+        "state": {
+          "active": false,
+          "clipped": false,
+          "disabled": false,
+          "displayed": true,
+          "hovered": false,
+          "visible": true
+        },
+        "layout": {
+          "relativeCenter": [
+            -175,
+            5
+          ],
+          "size": [
+            720,
+            334
+          ]
+        },
+        "properties": {
+          "visibility": "visible",
+          "pointerEvents": "none"
+        }
+      },
+      "decorativeTargetListed": true,
+      "diagnostics": {
+        "stage": {
+          "draws": 43,
+          "triangles": 26546,
+          "pieces": 32,
+          "arena": 3,
+          "quality": "medium",
+          "scope": "exhibition-stage",
+          "presentation": {
+            "draws": 1,
+            "triangles": 2,
+            "depth": 2.2864839804902557,
+            "modelFarGap": 0.04999999999999982,
+            "projected": {
+              "left": 105,
+              "top": 188,
+              "right": 825,
+              "bottom": 522
+            },
+            "view": "arena"
+          },
+          "particles": 28,
+          "placement": {
+            "x": -0.2715318202972412,
+            "y": -0.17012684047222137,
+            "z": -1.770482063293457,
+            "scale": 0.4442552626132965,
+            "tilt": 0.48,
+            "projected": {
+              "left": 316.1142253288489,
+              "right": 653.8681545428848,
+              "top": 203.3661337727127,
+              "bottom": 467.94649336535144
+            },
+            "margins": {
+              "left": 211.11422532884887,
+              "right": 171.13184545711522,
+              "top": 15.366133772712686,
+              "bottom": 16.053506634648556
+            },
+            "nearGap": 0.04499999999999993
+          },
+          "visible": true,
+          "paused": false
+        },
+        "suspended": true,
+        "active": true,
+        "entered": true,
+        "page": 0,
+        "deletePending": false
+      },
+      "actualTransforms": {
+        "stage": {
+          "entityIndex": 21,
+          "active": true,
+          "name": "Showcase stationary table anchor",
+          "components": [
+            {
+              "componentId": "Transform",
+              "description": "Component for 3D transformation (position, rotation, scale)",
+              "values": {
+                "position": [
+                  -0.2715318202972412,
+                  -0.17012684047222137,
+                  -1.770482063293457
+                ],
+                "orientation": [
+                  0.2377026230096817,
+                  0,
+                  0,
+                  0.9713379740715027
+                ],
+                "scale": [
+                  0.4442552626132965,
+                  0.4442552626132965,
+                  0.4442552626132965
+                ],
+                "parent": {
+                  "entityIndex": 12,
+                  "name": "Crownfall Space"
+                }
+              }
+            }
+          ]
+        },
+        "menu": {
+          "entityIndex": 14,
+          "active": true,
+          "name": "Crownfall Menu",
+          "components": [
+            {
+              "componentId": "Transform",
+              "description": "Component for 3D transformation (position, rotation, scale)",
+              "values": {
+                "position": [
+                  0,
+                  -0.11999999731779099,
+                  -1.5
+                ],
+                "orientation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.15000000596046448,
+                  0.15000000596046448,
+                  0.15000000596046448
+                ],
+                "parent": {
+                  "entityIndex": 12,
+                  "name": "Crownfall Space"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "generation": 2,
+        "id": "tab-mvyq51yq-i2o0hg",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      }
+    }
+  ],
+  "failure": "Error: Hand pinch did not produce the expected state for Showcase_First\n    at pinch (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:110:11)\n    at Object.menuPinch (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:112:70)\n    at press (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-presentation.mjs:6:43)\n    at file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-presentation.mjs:31:3",
+  "final": {
+    "selectedControl": "Showcase_battles",
+    "screen": "library",
+    "modal": "",
+    "category": "",
+    "entered": true,
+    "paused": false,
+    "pauseReason": "",
+    "visitStep": 0,
+    "chapterIndex": 0,
+    "arenaIndex": 3,
+    "showcasePlaying": false,
+    "showcasePly": 0,
+    "showcaseLoad": "ready",
+    "showcaseNotice": "",
+    "showcaseView": "player",
+    "showcaseSaved": false,
+    "showcaseReplays": 1,
+    "showcaseRecord": "replay-d96f0170-6f5b-4678-aed2-76c1cb5a8d86",
+    "showcaseArena": 3,
+    "showcaseSpeed": 1,
+    "showcaseProgress": 1,
+    "showcaseLength": 24,
+    "quality": "medium",
+    "textScale": 125,
+    "panelDistance": 1.5,
+    "panelHeight": "middle",
+    "posture": "seated",
+    "motion": true,
+    "showHints": true,
+    "contrast": "standard",
+    "volume": 65,
+    "musicVolume": 35,
+    "sfxVolume": 70,
+    "music": true,
+    "soundEffects": true,
+    "audioState": "running",
+    "audioPlaying": true,
+    "visitComplete": false,
+    "handsTracked": true,
+    "leftTracked": true,
+    "rightTracked": true,
+    "modelReady": true,
+    "animationTime": 59.98509979248047,
+    "legacyLoad": "",
+    "legacyActive": false,
+    "legacyView": "",
+    "legacySession": "",
+    "legacyPersistent": false,
+    "legacySaved": false,
+    "legacySave": "",
+    "legacyLabel": "",
+    "legacyPreview": "",
+    "legacyFounded": false,
+    "legacyBanner": "",
+    "legacyNation": "",
+    "legacyDraftName": "",
+    "legacyMotto": "",
+    "legacyHeraldry": "",
+    "legacyRepresentative": "",
+    "legacyFile": "",
+    "legacyMemberChoice": "",
+    "legacyFileChoice": "",
+    "legacyLandmark": "",
+    "legacyHover": "",
+    "legacySelectSource": "",
+    "legacyNotice": "",
+    "legacyChallenge": "",
+    "legacyRecordTab": "",
+    "legacyChronicle": 0,
+    "legacyUnread": 0,
+    "legacyAftermath": 0,
+    "legacyMirrorBack": "",
+    "legacyMirrorPrimary": "",
+    "legacyEnvironment": "",
+    "legacyEnvironmentReady": false,
+    "legacyRecenters": 0,
+    "legacyMessage": "",
+    "legacyPanelTopDegrees": 0,
+    "legacyPanelBottomDegrees": 0,
+    "legacyPanelDistance": 0,
+    "legacyTrayDistance": 0,
+    "legacyTrayElevationDegrees": 0,
+    "legacyTrayTouch": false,
+    "legacyTrayTouchGateDegrees": 0,
+    "settingsSaved": true,
+    "settingsStatus": "Saved on this device"
+  },
+  "originalStorageRestored": true,
+  "finishedAt": "2026-11-02T03:57:50.938Z"
+}

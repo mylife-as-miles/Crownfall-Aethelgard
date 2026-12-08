@@ -1,0 +1,2534 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-11T22:49:00.735Z",
+  "sourceCommit": "f3ff1c024853851b67b53dfbe4d761a8e6a71d73",
+  "url": "http://127.0.0.1:4192/?ealdholt-house=1&ealdholtWorldTrace=1",
+  "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+  "browserLaunched": true,
+  "browserClosed": true,
+  "preferencesMode": "preserved-visible-Low50",
+  "quality": "low",
+  "renderScale": 50,
+  "reducedMotion": "OS reduce",
+  "acceptance": "presence",
+  "sourcePins": {
+    "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "desktopSite": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "questSite": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+    "manifest": "0f2f6a6d8227011cf8af6167d916fdf7cdcdd44113faf65d78d360cc050446ee",
+    "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+    "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+    "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+  },
+  "uiActions": [
+    {
+      "label": "Settings tab",
+      "selector": "[role=\"tab\"][aria-label=\"Settings\"]",
+      "at": "2026-11-11T22:49:21.144Z"
+    },
+    {
+      "label": "Video settings",
+      "selector": ".settings-grid button[aria-label=\"Video\"]",
+      "at": "2026-11-11T22:49:21.200Z"
+    },
+    {
+      "label": "Back from Video settings",
+      "selector": ".settings-footer-button[aria-label=\"Back\"]",
+      "at": "2026-11-11T22:49:21.278Z"
+    },
+    {
+      "label": "Home tab",
+      "selector": "[role=\"tab\"][aria-label=\"Home\"]",
+      "at": "2026-11-11T22:49:21.315Z"
+    },
+    {
+      "label": "My Legacy",
+      "selector": ".home-tile[data-home-slot=\"feature\"][aria-label=\"My Legacy\"]",
+      "at": "2026-11-11T22:49:21.343Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T22:52:08.538Z"
+    },
+    {
+      "label": "Views",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"views\"]",
+      "at": "2026-11-11T22:52:51.525Z"
+    },
+    {
+      "label": "Well before acceleration",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-view=\"well\"]",
+      "at": "2026-11-11T22:53:28.777Z"
+    },
+    {
+      "label": "Watch",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-ealdholt-tool=\"watch\"]",
+      "at": "2026-11-11T22:59:06.276Z"
+    },
+    {
+      "label": "Follow actual waiting resident ealdholt-midwife",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-watch=\"ealdholt-midwife\"]",
+      "at": "2026-11-11T22:59:41.792Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T23:04:24.566Z"
+    }
+  ],
+  "stages": [
+    {
+      "label": "launch-exact-preserved-task-profile",
+      "at": "2026-11-11T22:49:02.799Z"
+    },
+    {
+      "label": "read-only-preserved-profile-identity",
+      "at": "2026-11-11T22:49:04.003Z"
+    },
+    {
+      "label": "ordinary-menu",
+      "at": "2026-11-11T22:49:04.323Z"
+    },
+    {
+      "label": "verify-existing-visible-video-preferences",
+      "at": "2026-11-11T22:49:21.109Z"
+    },
+    {
+      "label": "normal-inherited-entry",
+      "at": "2026-11-11T22:49:21.344Z"
+    },
+    {
+      "label": "preserved-clock-current-wait-or-ordinary-daylight",
+      "at": "2026-11-11T22:54:06.487Z"
+    },
+    {
+      "label": "preserved-offset-deferred-catchup",
+      "at": "2026-11-11T22:54:06.489Z"
+    },
+    {
+      "label": "all100-Watch-qualified-source-wait",
+      "at": "2026-11-11T22:58:48.142Z"
+    }
+  ],
+  "attempts": [],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x370c001ba600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x370c00e5c600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x370c00e5c600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x370c00e5c600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "limits": "Actual Desktop software-rendered submitted body only. Presence accepts strictly qualified stationary IDLE WAITING; it claims no movement, work, arrival or completed patrol. The separate moving-patrol mode retains displacement>0.01m. No unobscured-pixel,100-drawn-body, smooth idle-cycle or Quest hardware claim.",
+  "servedSourceBefore": {
+    "commit": "f3ff1c024853851b67b53dfbe4d761a8e6a71d73",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "adb0db1bd1811cb8dcaff82408d949ad2cdb5be050782c5462dc1f2d20b956ef",
+        "transformedBytesSha256": "143c2bf2091d759feac8ae1f0d39971f4f05952dc16b9942cef695ac5929c2db",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "30fd5a863586c1561ded34152086c94ba3f4b777227082cfe58b89ea64c74bbd",
+        "transformedBytesSha256": "33057c4aa91fd71f3a6cec57c0c353113e53aa7e3396a37a06c04e1c65f903e7",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "originalSourceSha256": "5833c4e4689e1ddd29f6428d1806709a5dec42686d0f20568c16c6fd700274b4",
+        "transformedBytesSha256": "f21c32bc10da735100dbb26cb89f1d8bc7e36aef432a1ce325f980e3f4b7db8a",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "originalSourceSha256": "37494287be87765409ff12c852e8ad4bd8159cb38f3a78322c68b27aabc02925",
+        "transformedBytesSha256": "1f932f5c1d2f2c6de153614b5d134ecf82a9d3337826034d24d4a72dd97a8c05",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "originalSourceSha256": "4009d98ef21203bdfda37d0c11c6e64bcbbd5edbd72f30cf9431f60d9366564f",
+        "transformedBytesSha256": "5031dd5e37d8f59cf8c9e5c0aa52602a5d5f7517454ec907a4df0b32f9889966",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "main game/src/legacy/aethelgard/village-population-view.ts",
+        "route": "/src/legacy/aethelgard/village-population-view.ts",
+        "originalSourceSha256": "0bca11d21ccc3ccbe28520b4a4845b90b0a51b70380b8e8c669bdfa491f5b0ec",
+        "transformedBytesSha256": "49377599ce7393aae5e78ac518e9393c1076abd15686c5cf0d9e74f2a76d0ca9",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "canvasHelper": {
+    "path": "/workspace/Crownfall-resident-lives/main game/scripts/actual-world-canvas-readback.mjs",
+    "sha256": "a4afccb4116c475defe9749d733c5dadf635a1309afe1bc27ec34fa890aa136a"
+  },
+  "ownerMarkerSha256": "a2018bb3ceb64217998a8787aa5927755a6f7b2fce21c7b6c425fdaca7efc37c",
+  "stage": "all100-Watch-qualified-source-wait",
+  "priorContinuationIdentity": {
+    "populationSha256": "e5533fe03f597954586d8737167357a53db95f53cb1395a0a8e9d50b9536ca1f",
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 3226.30925,
+        "journeyCount": 100
+      }
+    ],
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "generation": 3312,
+    "offsetMilliseconds": 5785147
+  },
+  "resumePreflight": {
+    "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "populationKeySha256": "b621e4d97089641e6e749788feb29033db480284c87d465a1958b6e1c326b1fb",
+    "populationBytes": 1130007,
+    "populationSha256": "e5533fe03f597954586d8737167357a53db95f53cb1395a0a8e9d50b9536ca1f",
+    "observerSha256": "fe9df54d3c95bf20142e721b35104ebc031d0d09cdfba593129b9df0641ec09f",
+    "offsetMilliseconds": 5785147,
+    "speed": 1,
+    "generation": 3312,
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 3226.30925,
+        "journeyCount": 100
+      }
+    ],
+    "allStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0,
+    "blankRequests": [
+      {
+        "url": "http://127.0.0.1:4192/__crownfall_readonly_resume_preflight",
+        "navigation": true
+      }
+    ]
+  },
+  "lastState": {
+    "step": "village",
+    "busy": "false",
+    "modelReady": "true",
+    "modelProfile": "desktop",
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "populationStatus": "ready",
+    "populationError": "",
+    "registered": 100,
+    "renderFrames": 45,
+    "selectedView": "well",
+    "followId": "ealdholt-midwife",
+    "reducedMotion": true,
+    "speedControl": "1",
+    "observerSpeed": {
+      "key": "crownfall.ealdholt.observer.v1:[\"house-ealdholt\",\"2026-11-11T19:40:29.162Z\",{\"confirmed\":true,\"heraldry\":{\"division\":\"per-fess\",\"field\":[\"sanguine\",\"sable\"],\"ordinary\":\"none\",\"ordinaryTincture\":\"or\",\"charge\":\"tree\",\"chargeTincture\":\"or\"}}]",
+      "version": 1,
+      "speed": 1,
+      "visibleSpeed": "1"
+    },
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 11,
+      "minute": 43,
+      "day": 3,
+      "weather": "clear",
+      "rain": 0,
+      "wetness": 0,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudLayout": "density-occurrence-rg8-v3",
+      "cloudBytes": 196608,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 0,
+      "cloudOffset": [
+        0,
+        0
+      ],
+      "windStrength": 0,
+      "windDirection": [
+        0.8939978340206002,
+        0.4480712808990055
+      ],
+      "windProgramsReady": 118,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 118,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 83,
+      "activeWindReadyMaterialSlots": 83,
+      "materials": 226,
+      "materialProgramsPending": 0,
+      "surfaceWeather": "wind-only-lighting-fallback",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 34499507,
+        "entries": 93,
+        "warning": ""
+      }
+    },
+    "observation": {
+      "mode": "forward-projection",
+      "requestedMilliseconds": 17973497,
+      "completedMilliseconds": 17956526,
+      "pendingMilliseconds": 16971,
+      "millisecondsPerWorldMinute": 4000
+    },
+    "pump": {
+      "tasks": 730,
+      "slices": 826,
+      "notifications": 100,
+      "cancellations": 0,
+      "taskPending": true,
+      "maximumSliceMilliseconds": 155.20000000298023,
+      "error": ""
+    },
+    "trace": {
+      "version": "selected-resident-submission-v1",
+      "residentId": "ealdholt-midwife",
+      "body": "held",
+      "reason": "activity-indoors",
+      "sourcePosition": null,
+      "bodyReady": false,
+      "rendererFrame": 102,
+      "canvasFrame": 45,
+      "availabilityFrame": 102,
+      "submittedResidentId": null,
+      "submittedFrame": null,
+      "submissionCamera": null
+    },
+    "gpu": {
+      "pending": false,
+      "submitted": 45,
+      "completed": 45,
+      "deferred": 22,
+      "failures": 0,
+      "preparationPolls": 21
+    },
+    "webgl": [],
+    "candidates": [
+      {
+        "id": "ealdholt-village-smith",
+        "presentation": {
+          "activity": "Quenches and racks finished pieces.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-smithy-spinner",
+        "presentation": {
+          "activity": "Trades yarn and news in the courtyard.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-smithy-child",
+        "presentation": {
+          "activity": "Plays in the courtyard.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-smithy-elder",
+        "presentation": {
+          "activity": "Watches the forge work and offers advice.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": [
+            52.84669135022248,
+            0.9999999999999964,
+            8.800318491257897
+          ],
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-house-steward",
+        "presentation": {
+          "activity": "Hears villagers' concerns at the hall.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3930.792940908003,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-hall-cook",
+        "presentation": {
+          "activity": "Cooks and bakes for the hall.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-hall-page",
+        "presentation": {
+          "activity": "Learns letters and the hall accounts.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 4681.74402725678,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-hall-elder",
+        "presentation": {
+          "activity": "Mends sacks and harness in the hall.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 4954.096518046822,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-hall-groom",
+        "presentation": {
+          "activity": "Mucks out and feeds the hall horses.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-house-messenger",
+        "presentation": {
+          "activity": "Travels the road with messages and news.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3992.808202854033,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-village-reeve",
+        "presentation": {
+          "activity": "Walks the arable strips and sets the day's labour.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-dairy-keeper",
+        "presentation": {
+          "activity": "Sells cheese, butter and milk from door to door in the lanes.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-reeve-elder-son",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-reeve-daughter",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-reeve-younger-son",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-parish-priest",
+        "presentation": {
+          "activity": "Tends the graves and the churchyard path.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 722.1478377212097,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-church-keeper",
+        "presentation": {
+          "activity": "Sweeps the church and trims the lamps.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-church-ward",
+        "presentation": {
+          "activity": "Learns letters with the parish clerk.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": [
+            52.96176042271833,
+            1.0000000000000036,
+            15.42694182368215
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1922.1478377212097,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-parish-clerk",
+        "presentation": {
+          "activity": "Writes letters for villagers who ask in the lanes.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-clerk-weaver",
+        "presentation": {
+          "activity": "Weaves at the upright loom.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-clerk-daughter",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-healer",
+        "presentation": {
+          "activity": "Visits the sick and injured in the lanes.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-thatcher",
+        "presentation": {
+          "activity": "Ties straw and reed bundles.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 2445.369073603859,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-healer-apprentice",
+        "presentation": {
+          "activity": "Weeds and picks in the herb garden.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-midwife",
+        "presentation": {
+          "activity": "Prepares salves and linen at home.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 4955.353872180977,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-cobbler",
+        "presentation": {
+          "activity": "Stitches uppers and soles at the bench.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-cobbler-apprentice",
+        "presentation": {
+          "activity": "Cuts soles and waxes thread.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 4680.069450435344,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-midwife-mother",
+        "presentation": {
+          "activity": "Minds the hearth and the youngest children.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-master-mason",
+        "presentation": {
+          "activity": "Dresses stone for the church repairs.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-baker",
+        "presentation": {
+          "activity": "Kneads and bakes the morning batch.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-mason-apprentice",
+        "presentation": {
+          "activity": "Carries and roughs out stone.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1800.7383330224661,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-guard-captain",
+        "presentation": {
+          "activity": "Walks the rounds of the watch.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3610.1144141921677,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-brewster",
+        "presentation": {
+          "activity": "Waits to begin work.",
+          "patrol": null,
+          "status": "at-threshold",
+          "reason": "life-resource-unavailable",
+          "position": [
+            21.001592533785924,
+            1,
+            34.29416691948059
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 4719.56674178326,
+          "sourcePlacePresentable": true
+        }
+      },
+      {
+        "id": "ealdholt-captain-daughter",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3969.1144141921677,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-retired-guard",
+        "presentation": {
+          "activity": "Sits at the guard yard and gives advice.",
+          "patrol": null,
+          "status": "at-threshold",
+          "reason": null,
+          "position": [
+            42.741965888067554,
+            1,
+            37.747751026604874
+          ],
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": true
+        }
+      },
+      {
+        "id": "ealdholt-guard-serjeant",
+        "presentation": {
+          "activity": "Walks the rounds of the watch in the lanes.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 721.9417069186926,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-potter",
+        "presentation": {
+          "activity": "Throws pots at the kick wheel.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-serjeant-son",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-gate-ward",
+        "presentation": {
+          "activity": "Keeps the approach and questions travellers.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 978.079021372678,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-poultry-seller",
+        "presentation": {
+          "activity": "Sells eggs and birds at the courtyard market.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-gate-ward-son",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-gate-ward-daughter",
+        "presentation": {
+          "activity": "Helps at the poultry stall.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-spearman-husband",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3960.792940908003,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-field-worker",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3964.792940908003,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-spearman-son",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-spearman-mother",
+        "presentation": {
+          "activity": "Winds yarn and minds the children.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 4950.792940908003,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-archer",
+        "presentation": {
+          "activity": "Keeps the lookout over the approaches.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-netmaker",
+        "presentation": {
+          "activity": "Twists rope along the lane.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-archer-daughter",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": [
+            52.96176042271833,
+            1.0000000000000036,
+            15.42694182368215
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1831.1402188472284,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-fletcher",
+        "presentation": {
+          "activity": "Straightens and fletches arrow shafts.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-reeve-guard-son",
+        "presentation": {
+          "activity": "Sleeps after the night watch.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-garrison-spearman",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 934.4050915825956,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-widower-spearman",
+        "presentation": {
+          "activity": "Sleeps after the night watch.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-lookout",
+        "presentation": {
+          "activity": "Keeps the lookout over the approaches.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-miller",
+        "presentation": {
+          "activity": "Grinds grain and dresses the stones.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-flour-seller",
+        "presentation": {
+          "activity": "Sells flour and meal at the courtyard market.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-miller-apprentice",
+        "presentation": {
+          "activity": "Carries grain sacks into the mill.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1800.2153742298472,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-miller-son",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-miller-mother",
+        "presentation": {
+          "activity": "Minds the hearth and the youngest children.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-carpenter",
+        "presentation": {
+          "activity": "Saws and planes timber in the yard.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": [
+            50.84044007915869,
+            0.9999999999999964,
+            17.54826216724179
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 2460.190683785172,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-basket-weaver",
+        "presentation": {
+          "activity": "Weaves baskets at the doorstep.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": [
+            50.84044007915869,
+            0.9999999999999964,
+            17.54826216724179
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 2446.190683785172,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-carpenter-apprentice",
+        "presentation": {
+          "activity": "Holds and saws timber in the yard.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "awaiting-decision-boundary",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1050.190683785172,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-lame-craftsman",
+        "presentation": {
+          "activity": "Is helped home along the lane.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-master-weaver",
+        "presentation": {
+          "activity": "Weaves fine cloth at the loom.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-fuller",
+        "presentation": {
+          "activity": "Treads cloth in the fulling trough.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 3964.069450435344,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-weaver-apprentice",
+        "presentation": {
+          "activity": "Cards wool and winds bobbins.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-weaver-mother",
+        "presentation": {
+          "activity": "Sorts fleece and picks out burrs.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-tanner",
+        "presentation": {
+          "activity": "Scrapes hides over the beam.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-saddler",
+        "presentation": {
+          "activity": "Stitches harness and belts at the bench.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-tanner-son",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": [
+            13.684839930478216,
+            1,
+            37.32486508029929
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1920.3471784572807,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-guard-recruit",
+        "presentation": {
+          "activity": "Stands the watch beside an older guard.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-cooper",
+        "presentation": {
+          "activity": "Raises staves and drives hoops.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-pedlar",
+        "presentation": {
+          "activity": "Trades needles, ribbons and salt at the market.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-candle-maker",
+        "presentation": {
+          "activity": "Dips candles over the tallow pot.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-cooper-son",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-east-farmer",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-east-farmer-partner",
+        "presentation": {
+          "activity": "Digs and plants the vegetable plots.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-east-farmhand",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-east-daughter",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "corridor-reserved",
+          "position": [
+            13.684839930478216,
+            1,
+            37.32486508029929
+          ],
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1831.9417069186927,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-east-grandmother",
+        "presentation": {
+          "activity": "Minds the hearth and the youngest children.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-shepherd",
+        "presentation": {
+          "activity": "Moves the flock to fresh grazing.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-shepherd-partner",
+        "presentation": {
+          "activity": "Sells cheese, butter and milk from door to door in the lanes.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-shepherd-son",
+        "presentation": {
+          "activity": "Watches the lambs with the shepherd.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-shepherd-aunt",
+        "presentation": {
+          "activity": "Is helped home along the lane.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-shepherd-brother",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-west-farmer",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-west-farmer-partner",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-west-ox-driver",
+        "presentation": {
+          "activity": "Ploughs, hoes or sows the arable strips.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-west-son",
+        "presentation": {
+          "activity": "Helps at home with small chores.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-orchard-keeper",
+        "presentation": {
+          "activity": "Prunes and picks in the orchard.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-gardener",
+        "presentation": {
+          "activity": "Digs and plants the vegetable plots.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-convalescent",
+        "presentation": {
+          "activity": "Is helped home along the lane.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "life-resource-unavailable",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-orchard-son",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-butcher",
+        "presentation": {
+          "activity": "Cuts and hangs meat at the block.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1022.1478377212097,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-sausage-seller",
+        "presentation": {
+          "activity": "Sells sausages and puddings at the market.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-swineherd",
+        "presentation": {
+          "activity": "Drives the pigs to the woodland edge.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-milkmaid",
+        "presentation": {
+          "activity": "Sells cheese, butter and milk at the market.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-reserved",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-elder-herdsman",
+        "presentation": {
+          "activity": "Watches the flock come home along the lane.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-woodcutter",
+        "presentation": {
+          "activity": "Fells and splits wood at the woodland edge.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-laundress",
+        "presentation": {
+          "activity": "Washes and beats linen at the river.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1050.2153742298472,
+          "sourcePlacePresentable": false
+        }
+      }
+    ],
+    "watch": [],
+    "preparation": "ready",
+    "speed": "1",
+    "speedError": null
+  },
+  "preferencesVerifiedWithoutChanging": true,
+  "normalEntryStep": "village",
+  "resumedExistingInheritedWorld": true,
+  "sourceIdentity": {
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "modelProfile": "desktop"
+  },
+  "normalSpeedRestored": true,
+  "catchup": {
+    "before": {
+      "requested": 17355438,
+      "completed": 11556993,
+      "pending": 5798445,
+      "pace": 4000,
+      "absoluteMinute": 3429.24825
+    },
+    "samples": [
+      {
+        "at": 1794437666300,
+        "elapsedMilliseconds": 19643,
+        "requested": 17355540,
+        "completed": 11564993,
+        "pending": 5790547,
+        "pace": 4000,
+        "absoluteMinute": 3431.24825,
+        "measuredCompletedPerRealMillisecond": 0.4072697653107977,
+        "pump": {
+          "tasks": 12,
+          "slices": 21,
+          "notifications": 8,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 21.399999998509884,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437681461,
+        "elapsedMilliseconds": 34804,
+        "requested": 17390304,
+        "completed": 11588993,
+        "pending": 5801311,
+        "pace": 4000,
+        "absoluteMinute": 3437.24825,
+        "measuredCompletedPerRealMillisecond": 0.9194345477531318,
+        "pump": {
+          "tasks": 14,
+          "slices": 24,
+          "notifications": 10,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 21.399999998509884,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437707114,
+        "elapsedMilliseconds": 60457,
+        "requested": 17415887,
+        "completed": 11628993,
+        "pending": 5786894,
+        "pace": 4000,
+        "absoluteMinute": 3447.24825,
+        "measuredCompletedPerRealMillisecond": 1.190929090097094,
+        "pump": {
+          "tasks": 17,
+          "slices": 29,
+          "notifications": 12,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 21.399999998509884,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437727248,
+        "elapsedMilliseconds": 80591,
+        "requested": 17435882,
+        "completed": 11652993,
+        "pending": 5782889,
+        "pace": 4000,
+        "absoluteMinute": 3453.24825,
+        "measuredCompletedPerRealMillisecond": 1.1912000099266669,
+        "pump": {
+          "tasks": 19,
+          "slices": 32,
+          "notifications": 13,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 21.399999998509884,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437747147,
+        "elapsedMilliseconds": 100490,
+        "requested": 17455925,
+        "completed": 11668993,
+        "pending": 5786932,
+        "pace": 4000,
+        "absoluteMinute": 3457.24825,
+        "measuredCompletedPerRealMillisecond": 1.1145387600756294,
+        "pump": {
+          "tasks": 20,
+          "slices": 34,
+          "notifications": 15,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 21.399999998509884,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437763461,
+        "elapsedMilliseconds": 116804,
+        "requested": 17472325,
+        "completed": 11692993,
+        "pending": 5779332,
+        "pace": 4000,
+        "absoluteMinute": 3463.24825,
+        "measuredCompletedPerRealMillisecond": 1.164343686860039,
+        "pump": {
+          "tasks": 21,
+          "slices": 37,
+          "notifications": 17,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 84.10000000149012,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437790310,
+        "elapsedMilliseconds": 143653,
+        "requested": 17499152,
+        "completed": 11732993,
+        "pending": 5766159,
+        "pace": 4000,
+        "absoluteMinute": 3473.24825,
+        "measuredCompletedPerRealMillisecond": 1.2251745525676456,
+        "pump": {
+          "tasks": 24,
+          "slices": 42,
+          "notifications": 19,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 84.10000000149012,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437811664,
+        "elapsedMilliseconds": 165007,
+        "requested": 17520424,
+        "completed": 11956993,
+        "pending": 5563431,
+        "pace": 4000,
+        "absoluteMinute": 3529.24825,
+        "measuredCompletedPerRealMillisecond": 2.424139581957129,
+        "pump": {
+          "tasks": 47,
+          "slices": 70,
+          "notifications": 24,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 84.10000000149012,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437832214,
+        "elapsedMilliseconds": 185557,
+        "requested": 17540991,
+        "completed": 12060993,
+        "pending": 5479998,
+        "pace": 4000,
+        "absoluteMinute": 3555.24825,
+        "measuredCompletedPerRealMillisecond": 2.716146521015106,
+        "pump": {
+          "tasks": 56,
+          "slices": 83,
+          "notifications": 27,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 84.10000000149012,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437853422,
+        "elapsedMilliseconds": 206765,
+        "requested": 17541493,
+        "completed": 12148993,
+        "pending": 5392500,
+        "pace": 4000,
+        "absoluteMinute": 3577.24825,
+        "measuredCompletedPerRealMillisecond": 2.8631538219718036,
+        "pump": {
+          "tasks": 65,
+          "slices": 94,
+          "notifications": 28,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 84.10000000149012,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437877784,
+        "elapsedMilliseconds": 231127,
+        "requested": 17566846,
+        "completed": 13620993,
+        "pending": 3945853,
+        "pace": 4000,
+        "absoluteMinute": 3945.24825,
+        "measuredCompletedPerRealMillisecond": 8.930155282593553,
+        "pump": {
+          "tasks": 231,
+          "slices": 278,
+          "notifications": 45,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 133.29999999701977,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437893858,
+        "elapsedMilliseconds": 247201,
+        "requested": 17588427,
+        "completed": 14012993,
+        "pending": 3575434,
+        "pace": 4000,
+        "absoluteMinute": 4043.24825,
+        "measuredCompletedPerRealMillisecond": 9.935234889826498,
+        "pump": {
+          "tasks": 272,
+          "slices": 327,
+          "notifications": 52,
+          "cancellations": 0,
+          "taskPending": true,
+          "maximumSliceMilliseconds": 155.20000000298023,
+          "error": ""
+        }
+      },
+      {
+        "at": 1794437916798,
+        "elapsedMilliseconds": 270141,
+        "requested": 17606871,
+        "completed": 17606871,
+        "pending": 0,
+        "pace": 4000,
+        "absoluteMinute": 4941.71775,
+        "measuredCompletedPerRealMillisecond": 22.395260252979,
+        "pump": {
+          "tasks": 705,
+          "slices": 778,
+          "notifications": 71,
+          "cancellations": 0,
+          "taskPending": false,
+          "maximumSliceMilliseconds": 155.20000000298023,
+          "error": ""
+        }
+      }
+    ],
+    "after": {
+      "requested": 17625824,
+      "completed": 17614871,
+      "pending": 10953,
+      "pace": 4000,
+      "absoluteMinute": 4943.71775
+    }
+  },
+  "presenceTimeAdvance": [],
+  "currentPresenceOpportunity": {
+    "pass": 0,
+    "at": "2026-11-11T22:58:48.141Z",
+    "candidate": {
+      "id": "ealdholt-midwife",
+      "presentation": {
+        "activity": "Waits to leave.",
+        "patrol": null,
+        "status": "waiting",
+        "reason": "corridor-reserved",
+        "position": [
+          44.91417709413907,
+          1,
+          19.293523664657005
+        ],
+        "arrivalEvidence": "certified-route-arrival",
+        "arrivedAtAbsoluteMinute": 4710.353872180977,
+        "sourcePlacePresentable": true
+      }
+    },
+    "progress": {
+      "requested": 17636989,
+      "completed": 17630871,
+      "pending": 6118,
+      "pace": 4000,
+      "absoluteMinute": 4947.71775
+    }
+  },
+  "watch": [
+    {
+      "id": "ealdholt-village-smith",
+      "label": "Village smith"
+    },
+    {
+      "id": "ealdholt-smithy-spinner",
+      "label": "Spinner and dyer"
+    },
+    {
+      "id": "ealdholt-smithy-child",
+      "label": "Household child"
+    },
+    {
+      "id": "ealdholt-smithy-elder",
+      "label": "Household elder"
+    },
+    {
+      "id": "ealdholt-house-steward",
+      "label": "House steward"
+    },
+    {
+      "id": "ealdholt-hall-cook",
+      "label": "Hall cook"
+    },
+    {
+      "id": "ealdholt-hall-page",
+      "label": "Hall page"
+    },
+    {
+      "id": "ealdholt-hall-elder",
+      "label": "Elder of the hall"
+    },
+    {
+      "id": "ealdholt-hall-groom",
+      "label": "Hall groom"
+    },
+    {
+      "id": "ealdholt-house-messenger",
+      "label": "House messenger"
+    },
+    {
+      "id": "ealdholt-village-reeve",
+      "label": "Village reeve"
+    },
+    {
+      "id": "ealdholt-dairy-keeper",
+      "label": "Dairy keeper"
+    },
+    {
+      "id": "ealdholt-reeve-elder-son",
+      "label": "Reeve's elder son"
+    },
+    {
+      "id": "ealdholt-reeve-daughter",
+      "label": "Reeve's daughter"
+    },
+    {
+      "id": "ealdholt-reeve-younger-son",
+      "label": "Reeve's younger son"
+    },
+    {
+      "id": "ealdholt-parish-priest",
+      "label": "Parish priest"
+    },
+    {
+      "id": "ealdholt-church-keeper",
+      "label": "Church-house keeper"
+    },
+    {
+      "id": "ealdholt-church-ward",
+      "label": "Church ward"
+    },
+    {
+      "id": "ealdholt-parish-clerk",
+      "label": "Parish clerk"
+    },
+    {
+      "id": "ealdholt-clerk-weaver",
+      "label": "Weaver of the clerk's house"
+    },
+    {
+      "id": "ealdholt-clerk-daughter",
+      "label": "Clerk's daughter"
+    },
+    {
+      "id": "ealdholt-healer",
+      "label": "Healer and herbalist"
+    },
+    {
+      "id": "ealdholt-thatcher",
+      "label": "Thatcher"
+    },
+    {
+      "id": "ealdholt-healer-apprentice",
+      "label": "Healer's apprentice"
+    },
+    {
+      "id": "ealdholt-midwife",
+      "label": "Midwife"
+    },
+    {
+      "id": "ealdholt-cobbler",
+      "label": "Cobbler"
+    },
+    {
+      "id": "ealdholt-cobbler-apprentice",
+      "label": "Cobbler's apprentice"
+    },
+    {
+      "id": "ealdholt-midwife-mother",
+      "label": "Midwife's mother"
+    },
+    {
+      "id": "ealdholt-master-mason",
+      "label": "Master mason"
+    },
+    {
+      "id": "ealdholt-baker",
+      "label": "Baker"
+    },
+    {
+      "id": "ealdholt-mason-apprentice",
+      "label": "Mason's apprentice"
+    },
+    {
+      "id": "ealdholt-guard-captain",
+      "label": "Guard captain"
+    },
+    {
+      "id": "ealdholt-brewster",
+      "label": "Brewster and alewife"
+    },
+    {
+      "id": "ealdholt-captain-daughter",
+      "label": "Captain's daughter"
+    },
+    {
+      "id": "ealdholt-retired-guard",
+      "label": "Retired guard"
+    },
+    {
+      "id": "ealdholt-guard-serjeant",
+      "label": "Guard serjeant"
+    },
+    {
+      "id": "ealdholt-potter",
+      "label": "Potter"
+    },
+    {
+      "id": "ealdholt-serjeant-son",
+      "label": "Serjeant's son"
+    },
+    {
+      "id": "ealdholt-gate-ward",
+      "label": "Gate-ward"
+    },
+    {
+      "id": "ealdholt-poultry-seller",
+      "label": "Poultry and egg seller"
+    },
+    {
+      "id": "ealdholt-gate-ward-son",
+      "label": "Gate-ward's son"
+    },
+    {
+      "id": "ealdholt-gate-ward-daughter",
+      "label": "Gate-ward's daughter"
+    },
+    {
+      "id": "ealdholt-spearman-husband",
+      "label": "Spearman of the watch"
+    },
+    {
+      "id": "ealdholt-field-worker",
+      "label": "Field worker"
+    },
+    {
+      "id": "ealdholt-spearman-son",
+      "label": "Spearman's son"
+    },
+    {
+      "id": "ealdholt-spearman-mother",
+      "label": "Spearman's mother"
+    },
+    {
+      "id": "ealdholt-archer",
+      "label": "Lookout and archer"
+    },
+    {
+      "id": "ealdholt-netmaker",
+      "label": "Rope and net maker"
+    },
+    {
+      "id": "ealdholt-archer-daughter",
+      "label": "Archer's daughter"
+    },
+    {
+      "id": "ealdholt-fletcher",
+      "label": "Fletcher"
+    },
+    {
+      "id": "ealdholt-reeve-guard-son",
+      "label": "Reeve's guard son"
+    },
+    {
+      "id": "ealdholt-garrison-spearman",
+      "label": "Spearman from the garrison town"
+    },
+    {
+      "id": "ealdholt-widower-spearman",
+      "label": "Widowed spearman"
+    },
+    {
+      "id": "ealdholt-lookout",
+      "label": "Lookout of the watch"
+    },
+    {
+      "id": "ealdholt-miller",
+      "label": "Miller"
+    },
+    {
+      "id": "ealdholt-flour-seller",
+      "label": "Flour and meal seller"
+    },
+    {
+      "id": "ealdholt-miller-apprentice",
+      "label": "Miller's apprentice"
+    },
+    {
+      "id": "ealdholt-miller-son",
+      "label": "Miller's son"
+    },
+    {
+      "id": "ealdholt-miller-mother",
+      "label": "Miller's mother"
+    },
+    {
+      "id": "ealdholt-carpenter",
+      "label": "Carpenter"
+    },
+    {
+      "id": "ealdholt-basket-weaver",
+      "label": "Basket weaver"
+    },
+    {
+      "id": "ealdholt-carpenter-apprentice",
+      "label": "Carpenter's apprentice"
+    },
+    {
+      "id": "ealdholt-lame-craftsman",
+      "label": "Carpenter's lame brother"
+    },
+    {
+      "id": "ealdholt-master-weaver",
+      "label": "Master weaver"
+    },
+    {
+      "id": "ealdholt-fuller",
+      "label": "Fuller"
+    },
+    {
+      "id": "ealdholt-weaver-apprentice",
+      "label": "Weaver's apprentice"
+    },
+    {
+      "id": "ealdholt-weaver-mother",
+      "label": "Master weaver's mother"
+    },
+    {
+      "id": "ealdholt-tanner",
+      "label": "Tanner"
+    },
+    {
+      "id": "ealdholt-saddler",
+      "label": "Saddler and leatherworker"
+    },
+    {
+      "id": "ealdholt-tanner-son",
+      "label": "Tanner's son"
+    },
+    {
+      "id": "ealdholt-guard-recruit",
+      "label": "Guard recruit"
+    },
+    {
+      "id": "ealdholt-cooper",
+      "label": "Cooper"
+    },
+    {
+      "id": "ealdholt-pedlar",
+      "label": "Pedlar and market trader"
+    },
+    {
+      "id": "ealdholt-candle-maker",
+      "label": "Candle maker"
+    },
+    {
+      "id": "ealdholt-cooper-son",
+      "label": "Cooper's son"
+    },
+    {
+      "id": "ealdholt-east-farmer",
+      "label": "East farm farmer"
+    },
+    {
+      "id": "ealdholt-east-farmer-partner",
+      "label": "East farm farmer's partner"
+    },
+    {
+      "id": "ealdholt-east-farmhand",
+      "label": "East farm farmhand"
+    },
+    {
+      "id": "ealdholt-east-daughter",
+      "label": "East farm daughter"
+    },
+    {
+      "id": "ealdholt-east-grandmother",
+      "label": "East farm grandmother"
+    },
+    {
+      "id": "ealdholt-shepherd",
+      "label": "Shepherd"
+    },
+    {
+      "id": "ealdholt-shepherd-partner",
+      "label": "Shepherd's partner, a dairy keeper"
+    },
+    {
+      "id": "ealdholt-shepherd-son",
+      "label": "Shepherd's son"
+    },
+    {
+      "id": "ealdholt-shepherd-aunt",
+      "label": "Shepherd's aunt"
+    },
+    {
+      "id": "ealdholt-shepherd-brother",
+      "label": "Shepherd's brother"
+    },
+    {
+      "id": "ealdholt-west-farmer",
+      "label": "West farm farmer"
+    },
+    {
+      "id": "ealdholt-west-farmer-partner",
+      "label": "West farm farmer's partner"
+    },
+    {
+      "id": "ealdholt-west-ox-driver",
+      "label": "West farm ox driver"
+    },
+    {
+      "id": "ealdholt-west-son",
+      "label": "West farm son"
+    },
+    {
+      "id": "ealdholt-orchard-keeper",
+      "label": "Orchard keeper and beekeeper"
+    },
+    {
+      "id": "ealdholt-gardener",
+      "label": "Vegetable gardener"
+    },
+    {
+      "id": "ealdholt-convalescent",
+      "label": "Convalescent daughter"
+    },
+    {
+      "id": "ealdholt-orchard-son",
+      "label": "Orchard son"
+    },
+    {
+      "id": "ealdholt-butcher",
+      "label": "Butcher"
+    },
+    {
+      "id": "ealdholt-sausage-seller",
+      "label": "Sausage maker and market seller"
+    },
+    {
+      "id": "ealdholt-swineherd",
+      "label": "Swineherd"
+    },
+    {
+      "id": "ealdholt-milkmaid",
+      "label": "Milkmaid"
+    },
+    {
+      "id": "ealdholt-elder-herdsman",
+      "label": "Old herdsman"
+    },
+    {
+      "id": "ealdholt-woodcutter",
+      "label": "Woodcutter"
+    },
+    {
+      "id": "ealdholt-laundress",
+      "label": "Laundress"
+    }
+  ],
+  "candidateWaits": [
+    {
+      "id": "ealdholt-midwife",
+      "presentation": {
+        "activity": "Waits to leave.",
+        "patrol": null,
+        "status": "waiting",
+        "reason": "corridor-reserved",
+        "position": [
+          44.91417709413907,
+          1,
+          19.293523664657005
+        ],
+        "arrivalEvidence": "certified-route-arrival",
+        "arrivedAtAbsoluteMinute": 4710.353872180977,
+        "sourcePlacePresentable": true
+      }
+    }
+  ],
+  "selected": {
+    "id": "ealdholt-midwife",
+    "presentation": {
+      "activity": "Waits to leave.",
+      "patrol": null,
+      "status": "waiting",
+      "reason": "corridor-reserved",
+      "position": [
+        44.91417709413907,
+        1,
+        19.293523664657005
+      ],
+      "arrivalEvidence": "certified-route-arrival",
+      "arrivedAtAbsoluteMinute": 4710.353872180977,
+      "sourcePlacePresentable": true
+    }
+  },
+  "failure": "Error: independently qualified followed idle body exceeded its bounded wait.",
+  "stack": "Error: independently qualified followed idle body exceeded its bounded wait.\n    at until (file:///workspace/private-assets/crownfall/patrol-presence-capture-helper-2026-11-11-02/capture-resume-paired-presence-v5.mjs:314:11)\n    at async main (file:///workspace/private-assets/crownfall/patrol-presence-capture-helper-2026-11-11-02/capture-resume-paired-presence-v5.mjs:612:7)\n    at async file:///workspace/private-assets/crownfall/patrol-presence-capture-helper-2026-11-11-02/capture-resume-paired-presence-v5.mjs:651:79",
+  "afterCleanupExport": {
+    "status": "exported-read-only",
+    "populationBytes": 1131095,
+    "populationSha256": "890f32ba9a56fa2e5db71ed0790c90921442ee71d3fcebd4b8180a60cd2df135",
+    "observerBytes": 25781,
+    "observerSha256": "23d13c450a823a2f07b00d373d9cc3f8501ed16657c5fb99daf8ea06e093a57c",
+    "allStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0,
+    "blankRequests": [
+      {
+        "url": "http://127.0.0.1:4192/__crownfall_readonly_after_cleanup",
+        "navigation": true
+      }
+    ]
+  },
+  "continuationAfterCleanup": {
+    "populationSha256": "890f32ba9a56fa2e5db71ed0790c90921442ee71d3fcebd4b8180a60cd2df135",
+    "navigation": [
+      {
+        "profile": "desktop",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "siteIdentity": "desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28:49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+        "navigationAllocation": {
+          "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+          "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+          "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+        },
+        "absoluteMinute": 3543.31275,
+        "journeyCount": 100
+      }
+    ],
+    "worldKeySha256": "68f732b4b24f7d387d772648fe798a878e81816d67c8e186dd89b03483e38ca2",
+    "generation": 3780,
+    "offsetMilliseconds": 5960347
+  },
+  "servedSourceAtClose": {
+    "commit": "f3ff1c024853851b67b53dfbe4d761a8e6a71d73",
+    "rows": [
+      {
+        "file": "main game/src/legacy/aethelgard/village-view.ts",
+        "route": "/src/legacy/aethelgard/village-view.ts",
+        "originalSourceSha256": "adb0db1bd1811cb8dcaff82408d949ad2cdb5be050782c5462dc1f2d20b956ef",
+        "transformedBytesSha256": "143c2bf2091d759feac8ae1f0d39971f4f05952dc16b9942cef695ac5929c2db",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-observation-pump.ts",
+        "originalSourceSha256": "edb1c9090c43410b35bf6aa82146727cbcb7b0d4eaa2a6997585c6de4a1fd54a",
+        "transformedBytesSha256": "d61cdd1b7aabb12a647dea617f04872cb4fbcd308224443d0aaf56c39eb4c15f",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-population-runtime.ts",
+        "originalSourceSha256": "30fd5a863586c1561ded34152086c94ba3f4b777227082cfe58b89ea64c74bbd",
+        "transformedBytesSha256": "33057c4aa91fd71f3a6cec57c0c353113e53aa7e3396a37a06c04e1c65f903e7",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-life-navigation.ts",
+        "originalSourceSha256": "5833c4e4689e1ddd29f6428d1806709a5dec42686d0f20568c16c6fd700274b4",
+        "transformedBytesSha256": "f21c32bc10da735100dbb26cb89f1d8bc7e36aef432a1ce325f980e3f4b7db8a",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-activity-presentation.ts",
+        "originalSourceSha256": "37494287be87765409ff12c852e8ad4bd8159cb38f3a78322c68b27aabc02925",
+        "transformedBytesSha256": "1f932f5c1d2f2c6de153614b5d134ecf82a9d3337826034d24d4a72dd97a8c05",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "route": "/@fs/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+        "originalSourceSha256": "4009d98ef21203bdfda37d0c11c6e64bcbbd5edbd72f30cf9431f60d9366564f",
+        "transformedBytesSha256": "5031dd5e37d8f59cf8c9e5c0aa52602a5d5f7517454ec907a4df0b32f9889966",
+        "originalSourceEqualsCommit": true
+      },
+      {
+        "file": "main game/src/legacy/aethelgard/village-population-view.ts",
+        "route": "/src/legacy/aethelgard/village-population-view.ts",
+        "originalSourceSha256": "0bca11d21ccc3ccbe28520b4a4845b90b0a51b70380b8e8c669bdfa491f5b0ec",
+        "transformedBytesSha256": "49377599ce7393aae5e78ac518e9393c1076abd15686c5cf0d9e74f2a76d0ca9",
+        "originalSourceEqualsCommit": true
+      }
+    ]
+  },
+  "finishedAt": "2026-11-11T23:04:26.567Z"
+}

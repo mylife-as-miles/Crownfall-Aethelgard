@@ -1,0 +1,9 @@
+{
+ "id": "c2-ab-8-glow",
+ "camera": "int_hero",
+ "X": "before",
+ "Y": "after",
+ "before": "/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/wm-cathedral/shots/ab4/int_hero_d.jpg",
+ "after": "/tmp/claude-0/-home-user/fe077ac9-b24c-5c40-9625-a19fe342999a/scratchpad/wm-cathedral/shots/ab4/int_hero_glow.jpg",
+ "made": "2026-11-17T03:21:10.693Z"
+}

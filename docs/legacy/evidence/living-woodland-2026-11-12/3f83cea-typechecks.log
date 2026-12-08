@@ -1,0 +1,4 @@
+
+> typecheck
+> cd "main game" && npx tsc -b && cd ../main-game-vr && npx tsc --noEmit
+

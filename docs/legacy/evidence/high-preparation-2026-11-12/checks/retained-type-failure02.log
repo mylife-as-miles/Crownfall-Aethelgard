@@ -1,0 +1,6 @@
+
+> typecheck
+> cd "main game" && npx tsc -b && cd ../main-game-vr && npx tsc --noEmit
+
+src/legacy/aethelgard/world-environment-colour-progress.test.ts(46,372): error TS2550: Property 'at' does not exist on type 'WorldEnvironmentChangeReason[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.
+src/legacy/aethelgard/world-environment-colour-progress.test.ts(100,468): error TS2550: Property 'at' does not exist on type '{ uniforms: Record<string, { value: unknown; }>; }[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.

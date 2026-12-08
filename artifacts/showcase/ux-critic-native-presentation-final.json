@@ -1,0 +1,58 @@
+{
+  "reviewer": "Independent Showcase UI/UX/art critic",
+  "status": "Verified software-scope acceptance after focused native presentation correction",
+  "visualEvidence": "artifacts/showcase/native-presentation-runtime-review.jpg (one600px-wide sheet this round; before plus100/125/150presentation frames)",
+  "evidence": [
+    "artifacts/showcase/native-presentation-acceptance.json",
+    "artifacts/showcase/native-presentation-verified/verification.json",
+    "artifacts/showcase/native-presentation-continuation/verification.json",
+    "artifacts/showcase/native-fit-verified/verification.json",
+    "artifacts/showcase/native-live-projection.json"
+  ],
+  "scores": {
+    "artDirectionAndHierarchy": 8.8,
+    "taskFlowAndFeedback": 9.1,
+    "readabilityAndInteraction": 9.0,
+    "honestyAccessibilityAndRecovery": 9.2
+  },
+  "weightedNativeSoftwareScore": 9.005,
+  "displayNativeSoftwareScore": 9.0,
+  "nativeSoftwareTargetMet": true,
+  "acceptedCorrection": [
+    "Quiet dark aperture,thin brass frame and receding floor replace the broad undifferentiated brown stage background. Native now follows the accepted desktop stage/sidebar/transport hierarchy.",
+    "Fitted model remains primary and distinct from both backing and actionable controls. Surface contrast and explicit stage boundary improve spatial input clarity.",
+    "All actual table ECS poses are unchanged at100/125/150. Backing lies50mm behind the model; frame is passive with pointerEvents:none. Proven model/control clearance is preserved."
+  ],
+  "packetReconciliation": {
+    "defaultRun": "Raw passed=false retained. One completed default control group and19logged interactions precede a harness attempt to activate correctly disabled Start at ply0.",
+    "continuation": "Two groups and17logged interactions pass. Explicitly inspects disabled Start pointerEvents:none,then uses enabled Next,Start,Next and seeking at125/150.",
+    "storage": "Original storage restored in both packets.",
+    "fitAndFunctionalBase": "Earlier8groups/78handinteractions and corrected3groups/52handinteractions remain applicable; presentation changes preserve actual table poses and controller/session logic."
+  },
+  "remainingCriticalSoftwareBlockers": [],
+  "historicalReviewsPreserved": [
+    "ux-critic-native-final.json(native8.7beforepresentation)",
+    "ux-critic-round-1.json",
+    "ux-critic-round-2.json",
+    "ux-critic-round-3.json(desktop9.0)"
+  ],
+  "captureLimits": {
+    "activeIWERQuest3": true,
+    "controllersConnected": false,
+    "physicalHeadset": false,
+    "mono": true,
+    "actualFramebufferScale": 0.35,
+    "rawImageSize": [
+      780,
+      493
+    ],
+    "defaultFov": 60,
+    "largeTextFov": 90
+  },
+  "unassessed": [
+    "Physical Quest comfort,reach,tracking,head movement,stereo and optical text clarity",
+    "Physical hardware FPS,coldstart,GPU/thermal performance",
+    "Fine piece/text detail beyond compact-sheet evidence"
+  ],
+  "claimBoundary": "Desktop9.0 and native9.0 are independent rubric scores for verified software UX/art scope. They are not an industry AAA/ArtStation certification or physical Quest acceptance."
+}

@@ -1,0 +1,21 @@
+{
+  "oldSha256": "4ca5ff0af2a62c9a3b72a2c671958c03f1a720f8e4cfb2aeb1af7a463605dc33",
+  "newSha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7",
+  "newBytes": 9354,
+  "numericalPhysicsFieldsUnchanged": true,
+  "original239Unchanged": true,
+  "productionModuleHashesMatch": true,
+  "sourcePin": "e03b288ffbfef17c7c52063967842b673f7e265c",
+  "rootSourcePin": "d073f9585ec398c908360a48dc603fff50468eca",
+  "input": "/workspace/private-assets/crownfall/guard-watch-independent-replay-2026-11-12-07/measurement.json",
+  "prior06Backup": "/workspace/private-assets/crownfall/guard-watch-review-evidence-2026-11-12/proof-before-independent-07.json",
+  "callerAndMeasuredModuleSha256": {
+    "main game/src/legacy/aethelgard/characters/crowd-residents.ts": "256ca0b38aeeba8737afb7f353868dc6c77524c3c6ebc7c05fdd0d05f0e01435",
+    "main game/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts": "0d037895c582d8ce47bd4c2ef1cb26c6926c80fb0ef651548d8f9d914db35e8a",
+    "main game/src/legacy/aethelgard/resident-actors.ts": "8273c66d5bf5099b1087d9cee61db4636b23b693efd47ad1e48e3a936c525f67",
+    "shared/legacy/aethelgard/characters/guard-watch-ik.ts": "aa3423b1fee8e609d67dd951a1dbc6e60cbeba045c522614e7b1f18eb8ab9ad3",
+    "main-game-vr/src/legacy/aethelgard/characters/crowd-residents.ts": "7ce33b29fb3fc0194e40579b1cd00bfb853356b0fac7bb41a303011f3800b713",
+    "main-game-vr/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts": "9159a9715433b43458f1fef3c57d5e3b1b936adf84bf49237e720acbd3b48a20",
+    "main-game-vr/src/legacy/aethelgard/resident-actors.ts": "4f2b511dd8bb8761831bb310e966757d5eb64d4181215c3b4a81844ca19dcd1a"
+  }
+}

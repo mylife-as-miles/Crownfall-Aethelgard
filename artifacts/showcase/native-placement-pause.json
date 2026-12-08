@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "data": {
+    "workspaceRoot": "/workspace/Crownfall/main-game-vr",
+    "operation": "xr.exit",
+    "result": {
+      "success": true
+    }
+  }
+}

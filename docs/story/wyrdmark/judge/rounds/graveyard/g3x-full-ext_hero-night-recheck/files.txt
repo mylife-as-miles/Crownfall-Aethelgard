@@ -1,0 +1,10 @@
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/target.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/ref1_e33-13.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/ref2_skycity-30.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/ref3_e33-28.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/current_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/current_tomb.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/current_puddle.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/current_portal.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/previous_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3x-full-ext_hero-night-recheck/previous_verdict.txt

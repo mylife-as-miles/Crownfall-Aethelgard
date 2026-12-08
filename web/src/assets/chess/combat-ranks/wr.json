@@ -1,0 +1,139 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "wr",
+  "bytes": 91400,
+  "sha256": "266c68d60566cd59a8c640d2392f3763728c733e59af2ec40f44a204ade2aec5",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Aethelgard Rook",
+  "kingdom": "ivory",
+  "kind": "r",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-rigged.glb",
+      "sha256": "7de1709310d9491e64ca06c5fb233e3ef755bcf493268eec5f803cb880ee8ba9",
+      "bytes": 976996
+    },
+    {
+      "role": "attack",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-heavy-hammer-swing.glb",
+      "sha256": "763b3e3012cc935b212b7000a8cdb2566a7d5034a68d3b0b73b8c071e9b9e0a2",
+      "bytes": 40616
+    },
+    {
+      "role": "death",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-knock-down.glb",
+      "sha256": "71a9118080dec18baffca9ca27988ecc09bb20ce85c3d4f13d42340d4f0ec996",
+      "bytes": 56864
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wr",
+      "tags": [
+        "attack",
+        "hammer",
+        "overhead"
+      ],
+      "fps": 30,
+      "duration": 1.8666666666666667,
+      "markers": [
+        {
+          "name": "foot_left_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 8,
+          "time": 0.26666666666666666
+        },
+        {
+          "name": "contact",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "impact",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 56,
+          "time": 1.8666666666666667
+        }
+      ],
+      "source": {
+        "maker": "rork",
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-heavy-hammer-swing.glb",
+        "seconds": [
+          0.0,
+          1.8667
+        ],
+        "action": "Heavy Hammer Swing"
+      },
+      "contact": {
+        "driver": "RightHand",
+        "frame": 47,
+        "reachMetres": 0.9105
+      }
+    },
+    {
+      "id": "death.backward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wr",
+      "tags": [
+        "death",
+        "backward"
+      ],
+      "fps": 30,
+      "duration": 2.533333333333333,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 4,
+          "time": 0.13333333333333333
+        },
+        {
+          "name": "land",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 76,
+          "time": 2.533333333333333
+        }
+      ],
+      "source": {
+        "maker": "rork",
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-knock-down.glb",
+        "seconds": [
+          0.0,
+          2.5333
+        ],
+        "action": "Knock Down"
+      }
+    }
+  ]
+}

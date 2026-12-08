@@ -1,0 +1,561 @@
+{
+  "pin": "a316d0f79fa86990614d5956a1e69a0c7bc33b80",
+  "proofBefore": {
+    "head": "a316d0f79fa86990614d5956a1e69a0c7bc33b80",
+    "status": "",
+    "modules": [
+      {
+        "file": "shared/legacy/aethelgard/environment/world-bake-idb.ts",
+        "sha256": "a60c864044d5cca7ae2982982f986dac83e6023492cc67257f3dd081cfb7b9b8",
+        "matchesFrozen": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/environment/world-bake-diagnostics.ts",
+        "sha256": "22b2cdb633e7cbea6ca2c5771eb77e8cf0a4c8471f50e699e6d35b79096f46da",
+        "matchesFrozen": true
+      }
+    ]
+  },
+  "startedAt": "2026-11-12T02:45:06.423Z",
+  "transpiledStoreSha256": "0fc3849bc87aef3b164798ba31b3da30378cf82b239e552db5e1976af44f51e0",
+  "transpiledDiagnosticsSha256": "6c19fbf2f7e053207ebf3038348e4d48560e5b8487b6d19a21469573375353ec",
+  "scope": "Exact frozen production source, only TypeScript erasure and relative diagnostics import URL relocation. Fresh non-GL blank ephemeral context, three tiny task-only native databases, one shared4.2s main-task stall. Native timer observation forwards the original delay/callback once; no experimental scheduler. No world, renderer, original profile, source assets or real cache; no lock/warm-world conclusion.",
+  "browserClosed": true,
+  "errors": [],
+  "requestedUrls": [
+    "http://127.0.0.1:4098/__task_only_cache_turn_final"
+  ],
+  "result": {
+    "results": [
+      {
+        "label": "production-0",
+        "okay": true,
+        "validData": true,
+        "timing": {
+          "operation": "get",
+          "mode": "readwrite",
+          "phase": "settled",
+          "elapsedMilliseconds": 4206.1,
+          "openMilliseconds": 0,
+          "transactionMilliseconds": 0.1,
+          "dispatchMilliseconds": 0.3,
+          "firstRequestMilliseconds": 4202.3,
+          "lastRequestMilliseconds": 4204.6,
+          "valueReadyMilliseconds": 4202.7,
+          "requests": 3,
+          "requestSuccesses": 3,
+          "requestErrors": 0,
+          "lastRequest": "lru-touch",
+          "sameRealmTransactionsAtCreation": 1,
+          "outcome": "complete",
+          "watchdog": {
+            "elapsedMilliseconds": 4204.3,
+            "latenessMilliseconds": 1204.3,
+            "phase": "value-ready",
+            "abort": "invalid-state",
+            "graceEventTurns": 2
+          }
+        }
+      },
+      {
+        "label": "production-1",
+        "okay": true,
+        "validData": true,
+        "timing": {
+          "operation": "get",
+          "mode": "readwrite",
+          "phase": "settled",
+          "elapsedMilliseconds": 4206.2,
+          "openMilliseconds": 0.3,
+          "transactionMilliseconds": 0.4,
+          "dispatchMilliseconds": 0.5,
+          "firstRequestMilliseconds": 4202.9,
+          "lastRequestMilliseconds": 4204.7,
+          "valueReadyMilliseconds": 4202.9,
+          "requests": 3,
+          "requestSuccesses": 3,
+          "requestErrors": 0,
+          "lastRequest": "lru-touch",
+          "sameRealmTransactionsAtCreation": 1,
+          "outcome": "complete",
+          "watchdog": {
+            "elapsedMilliseconds": 4204.1,
+            "latenessMilliseconds": 1204.1,
+            "phase": "value-ready",
+            "abort": "invalid-state",
+            "graceEventTurns": 2
+          }
+        }
+      },
+      {
+        "label": "production-2",
+        "okay": true,
+        "validData": true,
+        "timing": {
+          "operation": "get",
+          "mode": "readwrite",
+          "phase": "settled",
+          "elapsedMilliseconds": 4206.2,
+          "openMilliseconds": 0.5,
+          "transactionMilliseconds": 0.5,
+          "dispatchMilliseconds": 0.6,
+          "firstRequestMilliseconds": 4203,
+          "lastRequestMilliseconds": 4204.8,
+          "valueReadyMilliseconds": 4203,
+          "requests": 3,
+          "requestSuccesses": 3,
+          "requestErrors": 0,
+          "lastRequest": "lru-touch",
+          "sameRealmTransactionsAtCreation": 1,
+          "outcome": "complete",
+          "watchdog": {
+            "elapsedMilliseconds": 4204.2,
+            "latenessMilliseconds": 1204.2,
+            "phase": "value-ready",
+            "abort": "invalid-state",
+            "graceEventTurns": 2
+          }
+        }
+      }
+    ],
+    "events": [
+      {
+        "elapsed": 34.2,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "open",
+        "type": "onupgradeneeded"
+      },
+      {
+        "elapsed": 36.6,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "open",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 37.8,
+        "event": "transaction",
+        "label": "production-0",
+        "mode": "readwrite"
+      },
+      {
+        "elapsed": 39.3,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "metadata.getAllKeys",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 39.5,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "metadata.getAll",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 41.4,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "metadata.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 41.6,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "payloads.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 43.6,
+        "event": "transaction-event",
+        "label": "production-0",
+        "type": "oncomplete"
+      },
+      {
+        "elapsed": 46,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "open",
+        "type": "onupgradeneeded"
+      },
+      {
+        "elapsed": 48.6,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "open",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 48.9,
+        "event": "transaction",
+        "label": "production-1",
+        "mode": "readwrite"
+      },
+      {
+        "elapsed": 49.7,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "metadata.getAllKeys",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 49.9,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "metadata.getAll",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 50.7,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "metadata.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 50.7,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "payloads.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 51.2,
+        "event": "transaction-event",
+        "label": "production-1",
+        "type": "oncomplete"
+      },
+      {
+        "elapsed": 53.8,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "open",
+        "type": "onupgradeneeded"
+      },
+      {
+        "elapsed": 54.8,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "open",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 54.9,
+        "event": "transaction",
+        "label": "production-2",
+        "mode": "readwrite"
+      },
+      {
+        "elapsed": 55.4,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "metadata.getAllKeys",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 55.5,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "metadata.getAll",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 56.1,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "metadata.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 56.3,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "payloads.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 56.5,
+        "event": "transaction-event",
+        "label": "production-2",
+        "type": "oncomplete"
+      },
+      {
+        "elapsed": 56.8,
+        "event": "transaction",
+        "label": "production-0",
+        "mode": "readwrite"
+      },
+      {
+        "elapsed": 57.1,
+        "event": "transaction",
+        "label": "production-1",
+        "mode": "readwrite"
+      },
+      {
+        "elapsed": 57.2,
+        "event": "transaction",
+        "label": "production-2",
+        "mode": "readwrite"
+      },
+      {
+        "elapsed": 57.4,
+        "event": "stall-begin",
+        "milliseconds": 4200
+      },
+      {
+        "elapsed": 4257.4,
+        "event": "stall-end"
+      },
+      {
+        "elapsed": 4258.9,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "metadata.get",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4259.1,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "payloads.get",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4259.6,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "metadata.get",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4259.6,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "payloads.get",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4259.7,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "metadata.get",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4259.7,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "payloads.get",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4261,
+        "event": "production-timer-dispatched",
+        "delay": 3000,
+        "lateness": 1204.2
+      },
+      {
+        "elapsed": 4261.2,
+        "event": "production-timer-dispatched",
+        "delay": 3000,
+        "lateness": 1204.1
+      },
+      {
+        "elapsed": 4261.2,
+        "event": "request-event",
+        "label": "production-0",
+        "kind": "metadata.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4261.4,
+        "event": "production-timer-dispatched",
+        "delay": 3000,
+        "lateness": 1204.2
+      },
+      {
+        "elapsed": 4261.4,
+        "event": "production-timer-dispatched",
+        "delay": 0,
+        "lateness": 0.2
+      },
+      {
+        "elapsed": 4261.4,
+        "event": "production-timer-dispatched",
+        "delay": 0,
+        "lateness": 0.2
+      },
+      {
+        "elapsed": 4261.4,
+        "event": "request-event",
+        "label": "production-1",
+        "kind": "metadata.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4261.5,
+        "event": "request-event",
+        "label": "production-2",
+        "kind": "metadata.put",
+        "type": "onsuccess"
+      },
+      {
+        "elapsed": 4261.5,
+        "event": "production-timer-dispatched",
+        "delay": 0,
+        "lateness": 0.1
+      },
+      {
+        "elapsed": 4261.5,
+        "event": "production-timer-dispatched",
+        "delay": 0,
+        "lateness": 0.1
+      },
+      {
+        "elapsed": 4261.7,
+        "event": "abort-attempt",
+        "label": "production-0",
+        "requests": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "elapsed": 4262.5,
+        "event": "abort-threw",
+        "label": "production-0",
+        "name": "InvalidStateError"
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "production-timer-dispatched",
+        "delay": 0,
+        "lateness": 1.3
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "abort-attempt",
+        "label": "production-1",
+        "requests": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "abort-threw",
+        "label": "production-1",
+        "name": "InvalidStateError"
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "production-timer-dispatched",
+        "delay": 0,
+        "lateness": 1.2
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "abort-attempt",
+        "label": "production-2",
+        "requests": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "abort-threw",
+        "label": "production-2",
+        "name": "InvalidStateError"
+      },
+      {
+        "elapsed": 4262.7,
+        "event": "transaction-event",
+        "label": "production-0",
+        "type": "oncomplete"
+      },
+      {
+        "elapsed": 4262.9,
+        "event": "transaction-event",
+        "label": "production-1",
+        "type": "oncomplete"
+      },
+      {
+        "elapsed": 4262.9,
+        "event": "transaction-event",
+        "label": "production-2",
+        "type": "oncomplete"
+      }
+    ],
+    "cleanup": [
+      {
+        "label": "production-0",
+        "realm": {
+          "owners": 0,
+          "connections": 0,
+          "transactions": 0
+        }
+      },
+      {
+        "label": "production-1",
+        "realm": {
+          "owners": 0,
+          "connections": 0,
+          "transactions": 0
+        }
+      },
+      {
+        "label": "production-2",
+        "realm": {
+          "owners": 0,
+          "connections": 0,
+          "transactions": 0
+        }
+      }
+    ],
+    "deleted": [
+      {
+        "taskIndex": 0,
+        "terminal": "success"
+      },
+      {
+        "taskIndex": 1,
+        "terminal": "success"
+      },
+      {
+        "taskIndex": 2,
+        "terminal": "success"
+      }
+    ],
+    "remainingDatabases": 0,
+    "pendingProductionTimers": 0,
+    "taskDatabases": 3,
+    "nonTaskDatabases": 0,
+    "elapsedMilliseconds": 4275.4
+  },
+  "harnessPassed": true,
+  "elapsedMilliseconds": 5384,
+  "finishedAt": "2026-11-12T02:45:11.809Z",
+  "proofAfter": {
+    "head": "a316d0f79fa86990614d5956a1e69a0c7bc33b80",
+    "status": "",
+    "modules": [
+      {
+        "file": "shared/legacy/aethelgard/environment/world-bake-idb.ts",
+        "sha256": "a60c864044d5cca7ae2982982f986dac83e6023492cc67257f3dd081cfb7b9b8",
+        "matchesFrozen": true
+      },
+      {
+        "file": "shared/legacy/aethelgard/environment/world-bake-diagnostics.ts",
+        "sha256": "22b2cdb633e7cbea6ca2c5771eb77e8cf0a4c8471f50e699e6d35b79096f46da",
+        "matchesFrozen": true
+      }
+    ]
+  },
+  "sourceStable": true
+}

@@ -1,0 +1,87 @@
+{
+  "reviewedCurrentPins": {
+    "sourceTypefix": "e03b288ffbfef17c7c52063967842b673f7e265c",
+    "rootEquivalentSource": "d073f9585ec398c908360a48dc603fff50468eca",
+    "proofIngestion": "0f6463695348fd7479fad65a244b4ca530fa758f"
+  },
+  "result": "Clear: no remaining source/CPU/checksum blocker; root should cherry only the proof-ingestion commit because source typefix is already present.",
+  "scope": "Independent exact-source updated07 dense CPU replay plus light final proof checksum review",
+  "typefix": "Only two caller optional-action ternary narrowings; no clip/IK/asset/geometry/capsule/nav/game-rule changes.",
+  "independentReplay": {
+    "oneRunForThisSourcePin": true,
+    "nice": 19,
+    "internalBudgetMs": 85000,
+    "outerCapSeconds": 90,
+    "elapsedMilliseconds": 32484.10177,
+    "pass": true,
+    "currentRootAndOwnAllMeasuredHashesMatchBeforeAfter": true,
+    "all239OriginalActualAssetBytesMatchBeforeAfter": true,
+    "perPlatformSkinHeldVertexSamples": 21767832,
+    "perPlatformBlendSamples": 5670,
+    "actualOwnerMatrixError": 0,
+    "allNumericalFieldsDeepEqual06": true,
+    "raw07Sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7",
+    "raw07Bytes": 9354
+  },
+  "checksumIngestion": {
+    "changedFiles": 4,
+    "committedReportExactlyRaw07": true,
+    "registryAndPublishedSourceChecksumReferencesMatch": true,
+    "allMeasuredProductionFingerprintsUnchangedFromExactReplay": true,
+    "old06AndItsPrivateBackupPreserved": true,
+    "addonGlbSha256": "3bcd07e9f86a1574e3ff139a37730f43fdbc91cff8f5e7e3a943ab612071cb0a",
+    "provenanceSha256": "2fb2654feadd5ed0f8d9c3cedf0139e465bdc70e3151499cb8d8e69ac90fa331",
+    "postIngestionAuthor5CaseLogHashVerified": true,
+    "postIngestionTestsRerunByReviewer": false
+  },
+  "limits": [
+    "Old06 remains a correct historical proof for its old source hashes, not a substitute for current07.",
+    "Dense replay samples full skin/held spear and measured blend domains plus one actor-owner comparison; not dense full-presenter or continuous-collision coverage.",
+    "Root owns final combined application builds/sync, Native generated asset checksum/delivery and actual guard scene verification.",
+    "No browser/new pixels, world/save/profile/source/asset edits by reviewer or newvisual9/10/hardware/FPS claim."
+  ],
+  "headAtVerification": "0f6463695348fd7479fad65a244b4ca530fa758f",
+  "worktreeClean": true,
+  "evidence": [
+    {
+      "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/dense-07-before.json",
+      "bytes": 1837,
+      "sha256": "f095e2cd63b7f689a07acad607333ae1e01c094042f1f56c7c4a84d17574db59"
+    },
+    {
+      "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/dense-07.log",
+      "bytes": 1051,
+      "sha256": "9f1e40eb170885ae551b05755a225149d9bb6acd302990224eed598cdb19bb86"
+    },
+    {
+      "path": "/workspace/scratch/guard-watch-independent-review-2026-11-12/dense-07-verification.json",
+      "bytes": 3562,
+      "sha256": "96d7efe4f4cf6026da9221127e959453f6c4c20978def2329d8980adbd04e3ba"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/main game/public/assets/legacy/environment/aethelgard/characters/crowd-v1/addons/guard-watch-compact-v1/measurement.json",
+      "bytes": 9354,
+      "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7"
+    },
+    {
+      "path": "/workspace/private-assets/crownfall/guard-watch-independent-replay-2026-11-12-07/measurement.json",
+      "bytes": 9354,
+      "sha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7"
+    },
+    {
+      "path": "/workspace/private-assets/crownfall/guard-watch-review-evidence-2026-11-12/post-independent-07-ingestion-tests.log",
+      "bytes": 1641,
+      "sha256": "92250d0580fee44faf637cf37d2f512bc1625848809eae83b442551f138c8556"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/guard-watch-published.ts",
+      "bytes": 7423,
+      "sha256": "595bf83f0532ac4528da0545e0712f950ebb68f3e41d32d37144d24e41f9e712"
+    },
+    {
+      "path": "/workspace/Crownfall-guard-compact-watch-dwell/shared/legacy/aethelgard/characters/population-asset-integrity.ts",
+      "bytes": 28773,
+      "sha256": "2a9a133c012b6f8fb2e88ab80452de6595a34361196b49e3f91aa5b36834daef"
+    }
+  ]
+}

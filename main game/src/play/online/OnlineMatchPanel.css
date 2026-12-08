@@ -1,0 +1,58 @@
+/* The online panel of the match HUD, in the HUD's look (MatchHud.css): the blurred panel under a fading orange rule,
+   quiet uppercase headings, the kingdom's stripe and medallion, condensed names. It stands bottom right, clear of the
+   kingdoms (top left), the actions and move record (top right) and the skip prompts (bottom left). */
+.match-experience .online-match {
+  --om-active: var(--menu-active-tab, #f87b00);
+  --om-text: var(--menu-text, #cdc6b8);
+  --om-heading: var(--menu-inactive-heading, #b5b2ac);
+  --om-quiet: #98958e;
+  --om-panel: #100d08b8;
+  --om-line: #ffffff14;
+  --om-condensed: var(--menu-font-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  position: absolute;
+  right: clamp(12px, 1.1cqw, 18px);
+  bottom: clamp(12px, 1.1cqw, 18px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(290px, 30cqw);
+  padding: 10px 10px 10px;
+  background: var(--om-panel);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px var(--om-line), 0 24px 60px #0007;
+  color: var(--om-text);
+  font-size: 14px;
+  line-height: 1.3;
+  pointer-events: auto;
+}
+.match-experience .online-match::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--om-active), #f87b0033 60%, transparent); }
+.online-match .online-match-chip { color: var(--om-quiet); }
+.online-match .online-match-foe { display: flex; align-items: center; gap: 12px; padding: 8px 10px; box-shadow: inset 3px 0 0 var(--army-tint, #ffffff22); background: #ffffff08; }
+.online-match .online-match-foe .setup-sigil { width: 34px; height: 34px; flex: 0 0 auto; }
+.online-match .online-match-id { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.online-match .online-match-id small { color: var(--om-quiet); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.online-match .online-match-id strong { font-family: var(--om-condensed); font-size: 22px; font-weight: 600; letter-spacing: .05em; color: #efe6cf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.online-match .online-match-id em { font-style: normal; color: var(--om-heading); font-size: 13px; }
+.online-match .online-match-dot { width: 10px; height: 10px; border-radius: 50%; background: #6b625a; box-shadow: 0 0 0 2px #0006; }
+.online-match .online-match-dot[data-here] { background: #8fdcb8; box-shadow: 0 0 10px #8fdcb888; }
+.online-match .online-match-line { margin: 0; padding: 6px 10px; font-size: 14px; background: #ffffff08; }
+.online-match .online-match-line[data-tone="turn"] { color: #1a0f04; background: linear-gradient(90deg, #f88a1a, #d77010); font-weight: 600; }
+.online-match .online-match-line[data-tone="wait"] { color: var(--om-text); box-shadow: inset 3px 0 0 #ffffff33; }
+.online-match .online-match-line[data-tone="alert"] { color: #f6dcc4; background: #3b1a0ccc; box-shadow: inset 3px 0 0 var(--om-active); }
+.online-match .online-match-line[data-tone="quiet"] { color: var(--om-quiet); }
+.online-match .online-match-emote { display: flex; align-items: center; gap: 8px; margin: 0; color: #f8d79a; font-family: var(--om-condensed); font-size: 18px; letter-spacing: .04em; animation: online-emote 4s both; }
+.online-match .online-match-emote.is-own { color: var(--om-heading); }
+.online-match .online-gesture { width: 26px; height: 26px; flex: 0 0 auto; }
+.online-match .online-match-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.online-match .online-match-gestures { display: flex; gap: 4px; }
+.match-experience .online-match .online-match-gestures button { display: grid; place-items: center; min-width: 44px; padding: 6px; color: #e9dfc8; }
+.match-experience .online-match .online-match-row .online-match-action { padding: 8px 12px; font-size: 13px; }
+@keyframes online-emote { 0% { opacity: .2; transform: translateY(4px); } 4%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.online-match .online-match-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; background: #2a1c0ee6; box-shadow: inset 0 0 0 1px #f87b0066; }
+.online-match .online-match-offer p { flex: 1 1 100%; margin: 0; font-size: 15px; color: #efe6cf; }
+.match-experience .online-match button { min-height: 44px; padding: 8px 16px; border: 0; background: #ffffff10; box-shadow: inset 0 0 0 1px var(--om-line); color: var(--om-text); font: inherit; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.match-experience .online-match button:hover, .match-experience .online-match button:focus-visible { color: #fff; box-shadow: inset 0 0 0 1px var(--om-active); outline: none; }
+.match-experience .online-match .online-match-offer button[data-online-action^="accept"] { background: linear-gradient(180deg, #f88a1a, #c96200); color: #1a0f04; font-weight: 700; }
+.match-experience .online-match .online-match-action { align-self: flex-start; }

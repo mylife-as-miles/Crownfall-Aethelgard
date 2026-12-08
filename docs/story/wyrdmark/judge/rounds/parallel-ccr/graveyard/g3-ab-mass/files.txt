@@ -1,0 +1,8 @@
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/target.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/ref1_e33-13.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/ref2_skycity-30.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/ref3_e33-28.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/X_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/Y_full.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/X_portal.jpg
+/home/user/Crownfall/docs/story/wyrdmark/judge/rounds/graveyard/g3-ab-mass/Y_portal.jpg

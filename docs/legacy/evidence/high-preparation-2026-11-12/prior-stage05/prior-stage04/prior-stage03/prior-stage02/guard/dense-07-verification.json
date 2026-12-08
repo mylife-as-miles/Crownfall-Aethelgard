@@ -1,0 +1,67 @@
+{
+  "sourceCommit": "e03b288ffbfef17c7c52063967842b673f7e265c",
+  "rootSourceCommitBefore": "d073f9585ec398c908360a48dc603fff50468eca",
+  "rootSourceCommitAfter": "d073f9585ec398c908360a48dc603fff50468eca",
+  "proof": "/workspace/private-assets/crownfall/guard-watch-independent-replay-2026-11-12-07/measurement.json",
+  "proofBytes": 9354,
+  "proofSha256": "476904d5e9df8b4fb38731ab2bf156a898b6a0092e19e5ac35198771291572b7",
+  "milliseconds": 32484.10177,
+  "pass": true,
+  "currentSourceRootAndOwnHashesMatch": true,
+  "allProductionFingerprintsBeforeAfterMatch": true,
+  "all239OriginalActualAssetBytesBeforeAfterMatch": true,
+  "allNumericalPerPlatformFieldsDeepEqual06": true,
+  "original06Preserved": true,
+  "sourceTypefixOnly": "2 caller ternary type narrowings; no asset/IK/physics change",
+  "platforms": [
+    {
+      "threeRevision": "185",
+      "vertexSamples": 21767832,
+      "blendSamples": 5670,
+      "ownerMatrixError": 0,
+      "maximumHandGapMetres": 3.184363955492257e-05,
+      "maximumGripAngleDegrees": 0.003648544713771318,
+      "maximumFootCorrectionMetres": 0.0635802212177056,
+      "blends": {
+        "radiusMetres": 0.5506471427397078,
+        "heightMetres": 3.1270282508522014,
+        "minimumBodyYMetres": 0.0005833790272337468,
+        "minimumPropYMetres": -0.0073956847635152645
+      },
+      "sourceModuleSha256": {
+        "main game/src/legacy/aethelgard/characters/crowd-residents.ts": "256ca0b38aeeba8737afb7f353868dc6c77524c3c6ebc7c05fdd0d05f0e01435",
+        "main game/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts": "0d037895c582d8ce47bd4c2ef1cb26c6926c80fb0ef651548d8f9d914db35e8a",
+        "main game/src/legacy/aethelgard/resident-actors.ts": "8273c66d5bf5099b1087d9cee61db4636b23b693efd47ad1e48e3a936c525f67",
+        "shared/legacy/aethelgard/characters/guard-watch-ik.ts": "aa3423b1fee8e609d67dd951a1dbc6e60cbeba045c522614e7b1f18eb8ab9ad3"
+      },
+      "platform": "desktop"
+    },
+    {
+      "threeRevision": "185",
+      "vertexSamples": 21767832,
+      "blendSamples": 5670,
+      "ownerMatrixError": 0,
+      "maximumHandGapMetres": 3.184363955492257e-05,
+      "maximumGripAngleDegrees": 0.003648544713771318,
+      "maximumFootCorrectionMetres": 0.0635802212177056,
+      "blends": {
+        "radiusMetres": 0.5506471427397078,
+        "heightMetres": 3.1270282508522014,
+        "minimumBodyYMetres": 0.0005833790272337468,
+        "minimumPropYMetres": -0.0073956847635152645
+      },
+      "sourceModuleSha256": {
+        "main-game-vr/src/legacy/aethelgard/characters/crowd-residents.ts": "7ce33b29fb3fc0194e40579b1cd00bfb853356b0fac7bb41a303011f3800b713",
+        "main-game-vr/src/legacy/aethelgard/characters/guard-watch-pose-correction.ts": "9159a9715433b43458f1fef3c57d5e3b1b936adf84bf49237e720acbd3b48a20",
+        "main-game-vr/src/legacy/aethelgard/resident-actors.ts": "4f2b511dd8bb8761831bb310e966757d5eb64d4181215c3b4a81844ca19dcd1a",
+        "shared/legacy/aethelgard/characters/guard-watch-ik.ts": "aa3423b1fee8e609d67dd951a1dbc6e60cbeba045c522614e7b1f18eb8ab9ad3"
+      },
+      "platform": "quest"
+    }
+  ],
+  "scope": "ONE updated current-source full-skin/held-prop and blend-domain CPU replay plus one actual owner blend; no full-presenter dense coverage or scene/browser/device proof.",
+  "limits": [
+    "Source/CPU ready only; author must checksum-ingest accepted07 proof and root must centrally verify Native generated delivery/current application checks.",
+    "No new actual guard image, hardware/FPS/Quest or continuous-time collision claim."
+  ]
+}

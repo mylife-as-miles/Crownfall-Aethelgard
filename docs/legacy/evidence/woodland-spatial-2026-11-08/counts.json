@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-08T08:42:46.017Z",
+  "views": [
+    {
+      "id": "well",
+      "registered": 100,
+      "drawn": 3,
+      "ready": 11,
+      "selected": 3,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 20,
+        "unmapped": 80,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 81,
+        "motion-floor-unqualified:crowd:sit": 7,
+        "motion-floor-unqualified:crowd:play_toss": 1
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "c36284136bae4289341bdd0afa0ded7651c26c2520959b8f3d21cb12108c741a",
+      "renderFrames": "6",
+      "renderTriangles": 4382444,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-and-shadow",
+        "total": 200,
+        "qualityActors": 150,
+        "visibleActors": 15,
+        "culledActors": 135,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 18,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 32,
+        "visibleActors": 0,
+        "culledActors": 32,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 0,
+        "instanceUploads": 2,
+        "cpuMatrixSnapshotBytes": 9216
+      }
+    }
+  ],
+  "errors": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "quality": "medium",
+  "finishedAt": "2026-11-08T08:47:55.442Z"
+}

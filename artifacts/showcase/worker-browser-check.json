@@ -1,0 +1,36 @@
+{
+  "scope": "Real Chromium module Worker CPU fixture; no graphics, XR or physical headset claims.",
+  "result": {
+    "constructorMs": 1.199999999254942,
+    "hydrationMs": 537.1999999992549,
+    "openingMs": 150.90000000037253,
+    "importMs": 129.5,
+    "generationMs": 346.30000000074506,
+    "maxHeartbeatGapMs": 13.099999999627471,
+    "heartbeatTasks": 354,
+    "longTasks": [],
+    "workersCreated": 7,
+    "workersTerminated": 7,
+    "archiveBytes": 41739,
+    "recordPlies": 512,
+    "writes": 0,
+    "checks": [
+      "12×512-ply Worker hydration",
+      "512-ply Worker open and strict PGN import",
+      "JSON frame roundtrip",
+      "structured clone immutable boundaries",
+      "cancelOpening preserves prior record",
+      "dispose prevents archive publication",
+      "forced Worker creation failure preserves record/archive",
+      "seeded96-ply legal Worker generation"
+    ]
+  },
+  "workerUrls": [
+    "http://localhost:5173/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+    "http://localhost:5173/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+    "http://localhost:5173/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+    "http://localhost:5173/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module",
+    "http://localhost:5173/@fs/workspace/Crownfall/shared/showcase/replay-worker.ts?worker_file&type=module"
+  ],
+  "errors": []
+}

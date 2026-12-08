@@ -1,0 +1,4 @@
+PASS Default fitted stage, actual visible transport/seek/save/archive/open/delete-cancel and all four arena controls respond to hands
+PASS 125%text retains measured labels, fitted-stage capture and actual transport/save/archive/delete-cancel control
+PASS 150%text retains measured labels, fitted-stage capture and actual transport/save/archive/delete-cancel control
+PASS focused native fit: 3groups

@@ -1,0 +1,102 @@
+{
+  "villageFootprint": {
+    "minX": -21.427578718051578,
+    "maxX": 82.40871298897653,
+    "minZ": -19.969437122002,
+    "maxZ": 77.13642795293566
+  },
+  "edgeBands": [
+    {
+      "distanceFromVillageBoundary": 12,
+      "trees": 34,
+      "shrubs": 21
+    },
+    {
+      "distanceFromVillageBoundary": 20,
+      "trees": 103,
+      "shrubs": 99
+    },
+    {
+      "distanceFromVillageBoundary": 40,
+      "trees": 410,
+      "shrubs": 509
+    },
+    {
+      "distanceFromVillageBoundary": 60,
+      "trees": 756,
+      "shrubs": 1057
+    },
+    {
+      "distanceFromVillageBoundary": 100,
+      "trees": 1236,
+      "shrubs": 1917
+    }
+  ],
+  "source": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "profile": "quest",
+  "version": "ealdholt-solstice-woodland-v5-measured-village-edge",
+  "sourceEnvelope": {
+    "minX": -50.3999977,
+    "maxX": 101.7839352344893,
+    "minZ": -50.3999977,
+    "maxZ": 101.7839352344893
+  },
+  "trees": 56287,
+  "shrubs": 8192,
+  "cells": 736,
+  "bands": [
+    {
+      "radius": 250,
+      "trees": 2333,
+      "shrubs": 2227
+    },
+    {
+      "radius": 500,
+      "trees": 7402,
+      "shrubs": 2711
+    },
+    {
+      "radius": 1000,
+      "trees": 17804,
+      "shrubs": 3808
+    },
+    {
+      "radius": 2000,
+      "trees": 38217,
+      "shrubs": 6288
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "western-fort",
+      "x": 103.5607681274414,
+      "y": 13.759013742907932,
+      "z": -810.3999977,
+      "yaw": 3.141592653589793,
+      "radius": 140,
+      "foundationDepth": 2
+    },
+    {
+      "id": "temple-ruins",
+      "x": 1931.7839352344893,
+      "y": 155.88363455891286,
+      "z": -690.3999977,
+      "yaw": 0.18,
+      "radius": 55,
+      "foundationDepth": 15.419561681606211
+    }
+  ],
+  "attempts": 1022258,
+  "rejected": {
+    "natural-clearing": 386792,
+    "water": 163299,
+    "unsupported-or-alpine": 112516,
+    "landmark-clearing": 3836,
+    "trunk-spacing": 240864,
+    "shore-canopy": 1638,
+    "authored-canopy-clearance": 1539,
+    "authored-settlement": 143
+  },
+  "placementsSha256": "6417804be52f5562dc8112ba94de91f67f198d63f54ebfc66d13244277664211"
+}

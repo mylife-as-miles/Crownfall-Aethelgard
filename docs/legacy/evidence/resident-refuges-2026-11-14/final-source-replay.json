@@ -1,0 +1,485 @@
+{
+  "scope": "Fresh deterministic CPU fixture. PublicLure/startRaid and publicresolver select the actualsource burn; normalframeAt/150m localalarm/exact affectedhomes/fullfinitefire physics and NPC receipts run without outcome, position or receipt override. This is not the owned liveworld/capture.",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "siteIdentity": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475",
+  "worldKey": "actual-source-causal-burning-fixture-v1-1792",
+  "raid": {
+    "id": "raid-540-0",
+    "seed": 802774829,
+    "band": "the Ashfen Cutthroats",
+    "size": 10,
+    "target": {
+      "siteIndex": 6,
+      "bearing": "west",
+      "label": "the west farmstead",
+      "buildingBinding": {
+        "catalogueId": "raid-building-parts-v1:desktop:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "profile": "desktop",
+        "buildingId": "door:S_Medieval_Modular_Door_ueojadodw_lod3_Var1_cell_0_1:0fe8cd01073b97792689529103488ccd:b4165c85e54f3bd9c1996353308e3a95:0",
+        "siteIndex": 6
+      }
+    },
+    "watch": true
+  },
+  "ignitionMinute": 620,
+  "firstWaterMinute": null,
+  "returnedAtMinute": null,
+  "maxEvacuating": 15,
+  "codeCommit": "d17d860411046af48406aea3d60b53a9056c9d11",
+  "harnessSha256": "ceeb731dc37b60fccd7181d823302289cf5f58bd133ed136d0d99be0909a98f6",
+  "runtimeModuleSha256": [
+    "bf8d4d769cc9c725639ea3cd473b0b5db6a424ca8cc2e680b529e5ec4850b6bc  shared/legacy/aethelgard/characters/village-population-runtime.ts",
+    "cc83bc50cb153aa4516c027f1e04b4b4b5b05dc4bf38ba159393c4a7603f9606  shared/legacy/aethelgard/characters/village-life-navigation.ts",
+    "a387f88b6b3b8db6431dd3f4ac1036fcb34ebad1e525f1372d77e3dcd4e658ef  shared/legacy/aethelgard/characters/source-trajectory.ts",
+    "dc72398183ff2ca61af081077afb0a3f6a19427f5d764ed3604e3f86820bc202  shared/legacy/aethelgard/characters/resident-routine-actions.ts",
+    "e17c1874f70246f571db97da4caa3d03c42e513806be8fbf212d5bf4c5c04882  shared/legacy/aethelgard/characters/resident-action-queue.ts",
+    "3aba4a106d9dc9a420415f02e14d569986f22853f5587564bfe483a782cad6fe  shared/legacy/aethelgard/characters/resident-action-wait.ts",
+    "63896a36270c9576776a22bd0dc9a4f95f26ba7f2398d7277901283a6da0521d  shared/legacy/aethelgard/characters/village-emergency-refuges.ts",
+    "aea4e2ba61babdd51643d1ddf3ced0d9cca3a01fef1a1359c52e76fb3b97e6a3  shared/legacy/aethelgard/characters/population-motion-clearance.ts",
+    "ecdbead86a61b54970c2a8d9ccb45024d4f501660f9cc030df388f748ad93035  shared/legacy/aethelgard/characters/village-activity-presentation.ts"
+  ],
+  "fullReportSha256": "2e28969daf53349a2f34b2a5ee3656c01598de507a85b150cfb918734e321287",
+  "verification": {
+    "sourceReplayPassed": true,
+    "uniqueResidentsAtCertifiedRefuge": 15,
+    "lastRefugeArrivalAbsoluteMinute": 646.2217401917866,
+    "arrivedBeforeCollapse": 7,
+    "responderDepartedAt": 620,
+    "waterDeliveryVerified": false,
+    "rebuildVerified": false,
+    "ordinaryOccupationalProvidersComplete": false,
+    "actualRenderedMotionVerified": false,
+    "physicalQuestVerified": false
+  },
+  "persistence": {
+    "utf8LimitBytes": 2097152,
+    "emergencyCheckpointBytes": {
+      "605": 1299761,
+      "610": 1299840,
+      "625": 1840947,
+      "640": 1811339,
+      "700": 1681499,
+      "720": 1717607
+    },
+    "largestCheckpointBytes": 1840947
+  },
+  "samples": [
+    {
+      "minute": 620,
+      "targetPhase": "burning",
+      "targetFuel": 1200,
+      "targetDamage": 0,
+      "collapsedAt": null,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": null,
+        "reason": "destination-unmapped",
+        "position": null,
+        "anchor": "proposed-home-butcher",
+        "progress": 0,
+        "inside": true
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 0,
+        "certifiedArrivals": 0,
+        "currentHeld": 0,
+        "responderDepartedAt": null
+      }
+    },
+    {
+      "minute": 625,
+      "targetPhase": "burning",
+      "targetFuel": 1023,
+      "targetDamage": 143,
+      "collapsedAt": null,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-water",
+        "reason": null,
+        "position": [
+          48.10068705984778,
+          1,
+          23.94409637738683
+        ],
+        "anchor": "proposed-home-butcher",
+        "progress": 20,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 8,
+        "certifiedArrivals": 0,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 635,
+      "targetPhase": "burning",
+      "targetFuel": 591,
+      "targetDamage": 538,
+      "collapsedAt": null,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-water",
+        "reason": null,
+        "position": [
+          18.118544923852227,
+          1,
+          40.014182335015185
+        ],
+        "anchor": "proposed-home-butcher",
+        "progress": 60,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 5,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 639,
+      "targetPhase": "burning",
+      "targetFuel": 411,
+      "targetDamage": 706,
+      "collapsedAt": 639,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-fire",
+        "reason": null,
+        "position": [
+          13.565125451925766,
+          1.0000000000000036,
+          34.41388139803304
+        ],
+        "anchor": "disaster-ealdholt-swineherd-water-1szyiz",
+        "progress": 0,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 7,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 649,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "to-fire",
+        "reason": "emergency-contact-unqualified",
+        "position": [
+          13.565125451925766,
+          1.0000000000000036,
+          34.41388139803304
+        ],
+        "anchor": "disaster-ealdholt-swineherd-water-1szyiz",
+        "progress": 0,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 15,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 670,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 2,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "returning-home",
+        "reason": "dynamic-obstacle",
+        "position": [
+          13.565125451925766,
+          1.0000000000000036,
+          34.41388139803304
+        ],
+        "anchor": "disaster-ealdholt-swineherd-water-1szyiz",
+        "progress": 0,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 15,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 700,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 1,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "returning-home",
+        "reason": "dynamic-obstacle",
+        "position": [
+          13.565125451925766,
+          1.0000000000000036,
+          34.41388139803304
+        ],
+        "anchor": "disaster-ealdholt-swineherd-water-1szyiz",
+        "progress": 0,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 15,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 707,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 0,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "returning-home",
+        "reason": "dynamic-obstacle",
+        "position": [
+          13.565125451925766,
+          1.0000000000000036,
+          34.41388139803304
+        ],
+        "anchor": "disaster-ealdholt-swineherd-water-1szyiz",
+        "progress": 0,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": []
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 15,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    },
+    {
+      "minute": 720,
+      "targetPhase": "charred",
+      "targetFuel": 0,
+      "targetDamage": 1000,
+      "collapsedAt": 639,
+      "burning": 0,
+      "waterReceiptIds": [],
+      "worker": {
+        "phase": "returning-home",
+        "reason": "dynamic-obstacle",
+        "position": [
+          13.565125451925766,
+          1.0000000000000036,
+          34.41388139803304
+        ],
+        "anchor": "disaster-ealdholt-swineherd-water-1szyiz",
+        "progress": 0,
+        "inside": false
+      },
+      "repair": {
+        "requestedAt": null,
+        "labour": 0,
+        "timber": 0,
+        "rebuiltAt": null,
+        "attempts": [
+          {
+            "atMinute": 707,
+            "availableTimber": 0,
+            "accepted": false,
+            "refusal": "Needs 12 timber."
+          }
+        ]
+      },
+      "evacuationProof": {
+        "departed": 15,
+        "certifiedArrivals": 15,
+        "currentHeld": 0,
+        "responderDepartedAt": 620
+      }
+    }
+  ],
+  "finalRefugeJourneys": [
+    {
+      "residentId": "ealdholt-baker",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 621,
+      "certifiedArrivalAt": 633.777321992558,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-baker"
+    },
+    {
+      "residentId": "ealdholt-east-daughter",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 620,
+      "certifiedArrivalAt": 628.8582596303136,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-east-daughter"
+    },
+    {
+      "residentId": "ealdholt-east-farmer",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 621,
+      "certifiedArrivalAt": 633.4945813224182,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-east-farmer"
+    },
+    {
+      "residentId": "ealdholt-east-farmer-partner",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 629,
+      "certifiedArrivalAt": 641.4988573990025,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-east-farmer-partner"
+    },
+    {
+      "residentId": "ealdholt-east-farmhand",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 630,
+      "certifiedArrivalAt": 639.4070456866611,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-east-farmhand"
+    },
+    {
+      "residentId": "ealdholt-east-grandmother",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 620,
+      "certifiedArrivalAt": 630.3341220651614,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-east-grandmother"
+    },
+    {
+      "residentId": "ealdholt-guard-recruit",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 622,
+      "certifiedArrivalAt": 635.5843182872522,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-guard-recruit"
+    },
+    {
+      "residentId": "ealdholt-guard-serjeant",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 631,
+      "certifiedArrivalAt": 644.4267056747166,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-guard-serjeant"
+    },
+    {
+      "residentId": "ealdholt-mason-apprentice",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 623,
+      "certifiedArrivalAt": 634.358350296246,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-mason-apprentice"
+    },
+    {
+      "residentId": "ealdholt-master-mason",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 624,
+      "certifiedArrivalAt": 638.6861989687679,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-master-mason"
+    },
+    {
+      "residentId": "ealdholt-potter",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 632,
+      "certifiedArrivalAt": 646.2217401917866,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-potter"
+    },
+    {
+      "residentId": "ealdholt-saddler",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 625,
+      "certifiedArrivalAt": 640.5618864851689,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-saddler"
+    },
+    {
+      "residentId": "ealdholt-serjeant-son",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 633,
+      "certifiedArrivalAt": 643.7389132224596,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-serjeant-son"
+    },
+    {
+      "residentId": "ealdholt-tanner",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 626,
+      "certifiedArrivalAt": 641.9097984675515,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-tanner"
+    },
+    {
+      "residentId": "ealdholt-tanner-son",
+      "incidentId": "building-fire:raid-540-0:6:620",
+      "departedAt": 627,
+      "certifiedArrivalAt": 639.4388294585168,
+      "targetPlaceId": "ealdholt-refuge-ealdholt-tanner-son"
+    }
+  ]
+}

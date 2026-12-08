@@ -1,0 +1,227 @@
+{
+  "scope": "Numeric-only cold production atlas producer at renderer pixel ratios .5/1/2 on exact committed regional source; no world, screenshots, app state or browser caches restored.",
+  "passed": false,
+  "result": {
+    "profile": "quest",
+    "sourceSha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+    "items": [
+      {
+        "id": "tree-ash-1",
+        "pixelRatio": 0.5,
+        "passed": true,
+        "coverage": [
+          0.01171875,
+          0.01171875,
+          0.01171875,
+          0.01171875,
+          0.01171875,
+          0.01171875,
+          0.01171875,
+          0.01171875
+        ],
+        "mips": 9,
+        "extent": [
+          7.500336050153875,
+          7.500336050153875
+        ]
+      },
+      {
+        "id": "tree-ash-2",
+        "pixelRatio": 0.5,
+        "passed": false,
+        "error": "VegetationCaptureEmptyError: Source vegetation capture view 0 is empty; retain the resident source LOD. Capture facts: {\"view\":0,\"topDown\":true,\"tileSize\":64,\"parts\":[{\"positions\":2452,\"indices\":3678,\"drawStart\":0,\"drawCount\":\"unbounded\"}],\"submission\":{\"calls\":1,\"triangles\":1226,\"autoReset\":true,\"frame\":3},\"alpha\":{\"maximum\":0,\"nonzeroPixels\":0,\"pixels\":4096},\"webgl\":{\"contextLost\":false,\"errorQueuePolled\":false}}",
+        "diagnostics": {
+          "view": 0,
+          "topDown": true,
+          "tileSize": 64,
+          "parts": [
+            {
+              "positions": 2452,
+              "indices": 3678,
+              "drawStart": 0,
+              "drawCount": "unbounded"
+            }
+          ],
+          "submission": {
+            "calls": 1,
+            "triangles": 1226,
+            "autoReset": true,
+            "frame": 3
+          },
+          "alpha": {
+            "maximum": 0,
+            "nonzeroPixels": 0,
+            "pixels": 4096
+          },
+          "webgl": {
+            "contextLost": false,
+            "errorQueuePolled": false
+          }
+        }
+      },
+      {
+        "id": "elder",
+        "pixelRatio": 0.5,
+        "passed": false,
+        "error": "VegetationCaptureEmptyError: Source vegetation capture view 0 is empty; retain the resident source LOD. Capture facts: {\"view\":0,\"topDown\":true,\"tileSize\":64,\"parts\":[{\"positions\":1200,\"indices\":1800,\"drawStart\":0,\"drawCount\":\"unbounded\"}],\"submission\":{\"calls\":1,\"triangles\":600,\"autoReset\":true,\"frame\":4},\"alpha\":{\"maximum\":0,\"nonzeroPixels\":0,\"pixels\":4096},\"webgl\":{\"contextLost\":false,\"errorQueuePolled\":false}}",
+        "diagnostics": {
+          "view": 0,
+          "topDown": true,
+          "tileSize": 64,
+          "parts": [
+            {
+              "positions": 1200,
+              "indices": 1800,
+              "drawStart": 0,
+              "drawCount": "unbounded"
+            }
+          ],
+          "submission": {
+            "calls": 1,
+            "triangles": 600,
+            "autoReset": true,
+            "frame": 4
+          },
+          "alpha": {
+            "maximum": 0,
+            "nonzeroPixels": 0,
+            "pixels": 4096
+          },
+          "webgl": {
+            "contextLost": false,
+            "errorQueuePolled": false
+          }
+        }
+      },
+      {
+        "id": "tree-ash-1",
+        "pixelRatio": 1,
+        "passed": true,
+        "coverage": [
+          0.154541015625,
+          0.154541015625,
+          0.154541015625,
+          0.154541015625,
+          0.154541015625,
+          0.154541015625,
+          0.154541015625,
+          0.154541015625
+        ],
+        "mips": 9,
+        "extent": [
+          7.500336050153875,
+          7.500336050153875
+        ]
+      },
+      {
+        "id": "tree-ash-2",
+        "pixelRatio": 1,
+        "passed": true,
+        "coverage": [
+          0.05615234375,
+          0.05615234375,
+          0.05615234375,
+          0.05615234375,
+          0.05615234375,
+          0.05615234375,
+          0.05615234375,
+          0.05615234375
+        ],
+        "mips": 9,
+        "extent": [
+          12.42413199831734,
+          12.42413199831734
+        ]
+      },
+      {
+        "id": "elder",
+        "pixelRatio": 1,
+        "passed": true,
+        "coverage": [
+          0.077880859375,
+          0.077880859375,
+          0.077880859375,
+          0.077880859375,
+          0.077880859375,
+          0.077880859375,
+          0.077880859375,
+          0.077880859375
+        ],
+        "mips": 9,
+        "extent": [
+          6.840767460743004,
+          6.840767460743004
+        ]
+      },
+      {
+        "id": "tree-ash-1",
+        "pixelRatio": 2,
+        "passed": true,
+        "coverage": [
+          0.21142578125,
+          0.21142578125,
+          0.21142578125,
+          0.21142578125,
+          0.21142578125,
+          0.21142578125,
+          0.21142578125,
+          0.21142578125
+        ],
+        "mips": 9,
+        "extent": [
+          7.500336050153875,
+          7.500336050153875
+        ]
+      },
+      {
+        "id": "tree-ash-2",
+        "pixelRatio": 2,
+        "passed": true,
+        "coverage": [
+          0.146728515625,
+          0.146728515625,
+          0.146728515625,
+          0.146728515625,
+          0.146728515625,
+          0.146728515625,
+          0.146728515625,
+          0.146728515625
+        ],
+        "mips": 9,
+        "extent": [
+          12.42413199831734,
+          12.42413199831734
+        ]
+      },
+      {
+        "id": "elder",
+        "pixelRatio": 2,
+        "passed": true,
+        "coverage": [
+          0.1591796875,
+          0.1591796875,
+          0.1591796875,
+          0.1591796875,
+          0.1591796875,
+          0.1591796875,
+          0.1591796875,
+          0.1591796875
+        ],
+        "mips": 9,
+        "extent": [
+          6.840767460743004,
+          6.840767460743004
+        ]
+      }
+    ],
+    "preparation": {
+      "pending": 0,
+      "completed": 14,
+      "cancelled": 0,
+      "failed": 2,
+      "bytesSubmitted": 262144,
+      "lastCpuMilliseconds": 3.800000000745058
+    },
+    "contextLost": false
+  }
+}

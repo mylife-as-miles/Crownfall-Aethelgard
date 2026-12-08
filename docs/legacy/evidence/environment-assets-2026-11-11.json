@@ -1,0 +1,251 @@
+{
+  "schema": "crownfall-environment-asset-verification-v1",
+  "date": "2026-11-11",
+  "sourceCommit": "926eb17",
+  "sourceRun": "environment-prewarm-verified-2026-11-11",
+  "acquisition": {
+    "megascansCandidates": 50,
+    "distinct3dCandidates": 43,
+    "megascansOriginalsAcquired": 0,
+    "megascansOriginalsImported": 0,
+    "blocker": "Official download HTTP 403; no supported Download-dialog browser control."
+  },
+  "proofAsset": {
+    "collection": "Poly Haven Namaqualand",
+    "license": "CC0-1.0",
+    "newMegascansAsset": false,
+    "preferredSourceBytes": 3943092,
+    "preferredDerivedBytes": 3538017,
+    "completeArchiveBytes": 5908114,
+    "sourceGlbBytes": 194488,
+    "derivedGlbBytes": 162684,
+    "immutableFixtureVersion": "namaqualand-desktop-v4"
+  },
+  "actualDecoderGpuCheck": {
+    "passed": true,
+    "kind": "actual-derived-asset-decoder-api-without-world-or-image",
+    "modelSha256": "4b2fc666c563d27c5fccb074c60d5ff748d7703502622c6e8f02b7610c9e1100",
+    "manifestSha256": "b19806056ea1fcd2d5ae22d39d247f09a758bbb2bcfe087333b7d46fc22bb9d4",
+    "sourceLicense": "CC0-1.0",
+    "fixtureBytes": 5908114,
+    "requests": [
+      {
+        "file": "asset-draco-ktx2.glb",
+        "sha256": "4b2fc666c563d27c5fccb074c60d5ff748d7703502622c6e8f02b7610c9e1100"
+      },
+      {
+        "file": "textures/image-0-srgb.ktx2",
+        "sha256": "77c971245be999282660e55002024b5edfd7a5bc49537688e1256f9ca635ee15"
+      },
+      {
+        "file": "textures/image-2-orm.ktx2",
+        "sha256": "01868bae85a4236f7c23288b9992136913dbeb8349cc18364344b9392f67ec03"
+      },
+      {
+        "file": "textures/namaqualand_boulder_02_nor_gl_512.png",
+        "sha256": "0dbf288f57b2761daf7bc0950cadc86a1978af2bd57d7565a7a19fd7d578478b"
+      },
+      {
+        "file": "textures/namaqualand_boulder_04_diff_512.webp",
+        "sha256": "86f3ad87605db5b92d571e8d8462cb6c0ca3c3e4454b3248f4001268898bbaa0"
+      },
+      {
+        "file": "textures/image-5-orm.ktx2",
+        "sha256": "60da6e9bdc2fbc339170d236776acfd6639daba0cce4c54c5579350c96763c55"
+      },
+      {
+        "file": "textures/image-4-normal.ktx2",
+        "sha256": "8b3215d6d34f53cf08db038cdbd728266088c258f8365349d634903fdc6b75ec"
+      },
+      {
+        "file": "textures/image-6-srgb.ktx2",
+        "sha256": "c4048ba8c3fc2ae874ff83655dd31ee3b981e41447d9b49b4624b9d2dc068d4a"
+      },
+      {
+        "file": "textures/image-8-orm.ktx2",
+        "sha256": "f9f2d1255406b21d987b2b7dab3a178ca920f32e46ed63c4ccbe870879d9dfd2"
+      },
+      {
+        "file": "textures/namaqualand_boulder_06_nor_gl_512.png",
+        "sha256": "9063e21ebb11a508dd204dd8528cef2beef9bfa90086a132564567e1171f0ba4"
+      }
+    ],
+    "blocked": [],
+    "sceneActivated": false,
+    "screenshotTaken": false,
+    "routesRemoved": true,
+    "probeDocumentClosed": true,
+    "result": {
+      "passed": true,
+      "meshes": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "vertices": 1706,
+          "triangles": 1800
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "vertices": 1028,
+          "triangles": 1800
+        },
+        {
+          "mesh": 2,
+          "primitive": 0,
+          "vertices": 1188,
+          "triangles": 1800
+        }
+      ],
+      "textures": [
+        {
+          "role": "srgb",
+          "sourceImage": 0,
+          "encoding": "uastc-ktx2",
+          "expectedLevels": 10,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "format": 36492,
+          "type": 1009,
+          "colorSpace": "srgb",
+          "compressed": true,
+          "dataTexture": false
+        },
+        {
+          "role": "normal",
+          "sourceImage": 1,
+          "encoding": "lossless-png",
+          "expectedLevels": 1,
+          "width": 512,
+          "height": 512,
+          "levels": 1,
+          "format": 1023,
+          "type": 1009,
+          "colorSpace": "",
+          "compressed": false,
+          "dataTexture": false
+        },
+        {
+          "role": "orm",
+          "sourceImage": 2,
+          "encoding": "uastc-ktx2",
+          "expectedLevels": 10,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "format": 36492,
+          "type": 1009,
+          "colorSpace": "srgb-linear",
+          "compressed": true,
+          "dataTexture": false
+        },
+        {
+          "role": "srgb",
+          "sourceImage": 3,
+          "encoding": "unchanged-original",
+          "expectedLevels": 1,
+          "width": 512,
+          "height": 512,
+          "levels": 1,
+          "format": 1023,
+          "type": 1009,
+          "colorSpace": "srgb",
+          "compressed": false,
+          "dataTexture": false
+        },
+        {
+          "role": "normal",
+          "sourceImage": 4,
+          "encoding": "uastc-ktx2",
+          "expectedLevels": 10,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "format": 36492,
+          "type": 1009,
+          "colorSpace": "srgb-linear",
+          "compressed": true,
+          "dataTexture": false
+        },
+        {
+          "role": "orm",
+          "sourceImage": 5,
+          "encoding": "uastc-ktx2",
+          "expectedLevels": 10,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "format": 36492,
+          "type": 1009,
+          "colorSpace": "srgb-linear",
+          "compressed": true,
+          "dataTexture": false
+        },
+        {
+          "role": "srgb",
+          "sourceImage": 6,
+          "encoding": "uastc-ktx2",
+          "expectedLevels": 10,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "format": 36492,
+          "type": 1009,
+          "colorSpace": "srgb",
+          "compressed": true,
+          "dataTexture": false
+        },
+        {
+          "role": "normal",
+          "sourceImage": 7,
+          "encoding": "lossless-png",
+          "expectedLevels": 1,
+          "width": 512,
+          "height": 512,
+          "levels": 1,
+          "format": 1023,
+          "type": 1009,
+          "colorSpace": "",
+          "compressed": false,
+          "dataTexture": false
+        },
+        {
+          "role": "orm",
+          "sourceImage": 8,
+          "encoding": "uastc-ktx2",
+          "expectedLevels": 10,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "format": 36492,
+          "type": 1009,
+          "colorSpace": "srgb-linear",
+          "compressed": true,
+          "dataTexture": false
+        }
+      ],
+      "compressedPreferred": 6,
+      "rgbaPreferredFallbacks": 0,
+      "gpuErrors": [],
+      "cleanup": {
+        "fixtureResourcesReleased": true,
+        "pool": {
+          "pending": 0,
+          "loaded": 1,
+          "lateReleased": 0,
+          "retired": true,
+          "decodersReleased": true
+        },
+        "detachedContextReleased": true
+      },
+      "renderer": "WebKit WebGL"
+    }
+  },
+  "limits": [
+    "Detached decoder/upload API proof only; no world rendered or screenshot taken.",
+    "These compressed derivatives were not installed in the actual village.",
+    "No physical Quest or target-device performance measurement.",
+    "No AAA art score or per-file Megascans licence confirmation."
+  ]
+}

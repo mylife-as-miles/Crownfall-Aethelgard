@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "sourceCommit": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "sources": [
+    {
+      "file": "main game/src/usePreferredFullscreen.ts",
+      "sha256": "3d557aca88f5ef295dae336490f66bf33f7721aebf3b232578b4d22bf6b10f26"
+    },
+    {
+      "file": "main game/src/SettingsDetail.tsx",
+      "sha256": "96958c929b1b5f80158d19c649e8a0b93223270491dc7fe8b6a1e0d4f564e9c1"
+    }
+  ],
+  "argumentTemplateSha256": "7cf9fb3cece183e9c59a9e98edbf7787063d7d8ae40c546fc27bb18fad20e600",
+  "bundleSha256": "47d04fb635c764d7bc63c74e884886964e1e703b3a977fe4bb506b6081a103ed",
+  "scope": "Exact production SettingsDetail and usePreferredFullscreen in fresh task-only React UI state. CSS imports omitted for tiny visible control fixture. No original profile, localStorage writes, world, canvas or WebGL calls. All observation, polling and semantic actions use the capture-equivalent CDP Runtime.evaluate userGesture:false, avoiding Playwright evaluation activation. Native activation/fullscreen events, not a world-render or durable original-profile proof.",
+  "failure": null,
+  "results": [
+    {
+      "case": "stepper-only",
+      "before": {
+        "quality": "high",
+        "renderScale": 100,
+        "fullscreen": true,
+        "activation": {
+          "active": false,
+          "ever": false
+        },
+        "actualFullscreen": false
+      },
+      "steps": [
+        {
+          "quality": "medium",
+          "renderScale": 90,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        },
+        {
+          "quality": "low",
+          "renderScale": 75,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        },
+        {
+          "quality": "low",
+          "renderScale": 70,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        },
+        {
+          "quality": "low",
+          "renderScale": 65,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        },
+        {
+          "quality": "low",
+          "renderScale": 60,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        },
+        {
+          "quality": "low",
+          "renderScale": 55,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        },
+        {
+          "quality": "low",
+          "renderScale": 50,
+          "fullscreen": true,
+          "activation": {
+            "active": false,
+            "ever": false
+          },
+          "actualFullscreen": false
+        }
+      ],
+      "after": {
+        "quality": "low",
+        "renderScale": 50,
+        "fullscreen": true,
+        "activation": {
+          "active": false,
+          "ever": false
+        },
+        "actualFullscreen": false
+      },
+      "trustedInputsSent": 0
+    },
+    {
+      "case": "old-Home-positive-control",
+      "after": {
+        "quality": "high",
+        "renderScale": 50,
+        "fullscreen": true,
+        "activation": {
+          "active": false,
+          "ever": true
+        },
+        "actualFullscreen": true
+      },
+      "trustedInputsSent": 1
+    }
+  ],
+  "sourceStable": true,
+  "browsersClosed": true,
+  "ephemeralProfilesDeleted": 2,
+  "elapsedMilliseconds": 1895,
+  "finishedAt": "2026-11-12T06:12:15.891Z"
+}

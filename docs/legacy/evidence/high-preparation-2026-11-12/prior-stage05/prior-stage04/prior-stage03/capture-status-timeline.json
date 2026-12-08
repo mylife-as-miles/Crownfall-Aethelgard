@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "high03": {
+    "status": "failed-closed-no-PNG",
+    "ownCleanupPassed": false,
+    "errors": {
+      "events": 49,
+      "exactUniqueMessages": 21,
+      "redefinitionMentions": {
+        "cfDirectionalWorld": 49
+      }
+    }
+  },
+  "separateNormalUiRecovery": {
+    "passed": true,
+    "browserClosed": true,
+    "originalStoredStringsSha256": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+    "retroactivelyChangesHigh03Status": false
+  },
+  "high04": {
+    "status": "failed-closed-no-PNG",
+    "errors": {
+      "events": 53,
+      "exactUniqueMessages": 22,
+      "redefinitionMentions": {
+        "cfDirectionalWorld": 53
+      }
+    },
+    "ownCleanupPassed": true
+  },
+  "shaderFix": {
+    "status": "Isolated implementation/one reserved GPU fixture under author review; not integrated/accepted in this stage.",
+    "rootStill": "2efc0db5d42369f5d5abef02b766645485cb5531"
+  },
+  "high05": {
+    "prepared": false,
+    "retargeted": false,
+    "gate": "Await checked shader fix and explicit final root source pin."
+  },
+  "visualAcceptance": {
+    "newHighPng": false,
+    "newBankPng": false,
+    "currentAcceptedBaseline": 5.1125,
+    "hardwareOrFpsClaim": false
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "scope": "Original source skinned figures and actual weapon geometry; board-world units; no render/arena claim",
+  "passed": true,
+  "measurements": [
+    {
+      "archetype": "wp",
+      "attack": "attack.thrust",
+      "cue": "contact",
+      "standoffUnits": 0.5535354823275985,
+      "markerFrame": 24,
+      "markerSeconds": 0.8,
+      "errorBeforeUnits": 0.008097171334644526,
+      "errorAfterUnits": 2.407187801428244e-8,
+      "defenderShieldBeforeFacingDot": 0.7569044243824926,
+      "defenderShieldFacingDot": 0.7129800986435454
+    },
+    {
+      "archetype": "wp",
+      "attack": "attack.bash-thrust",
+      "cue": "clash",
+      "standoffUnits": 0.5535354823275985,
+      "markerFrame": 20,
+      "markerSeconds": 0.6666666666666666,
+      "errorBeforeUnits": 2.231040004829791e-7,
+      "errorAfterUnits": 2.526069320019123e-9,
+      "defenderShieldBeforeFacingDot": 0.8123407614991803,
+      "defenderShieldFacingDot": 0.852403556429502
+    },
+    {
+      "archetype": "wp",
+      "attack": "attack.bash-thrust",
+      "cue": "contact",
+      "standoffUnits": 0.5535354823275985,
+      "markerFrame": 45,
+      "markerSeconds": 1.5,
+      "errorBeforeUnits": 0.00931959481551977,
+      "errorAfterUnits": 4.211503138690828e-8,
+      "defenderShieldBeforeFacingDot": 0.6656966189951778,
+      "defenderShieldFacingDot": 0.9200125259079158
+    },
+    {
+      "archetype": "wp",
+      "attack": "attack.feint-step",
+      "cue": "contact",
+      "standoffUnits": 0.5535354823275985,
+      "markerFrame": 49,
+      "markerSeconds": 1.6333333333333333,
+      "errorBeforeUnits": 0.005394069345684277,
+      "errorAfterUnits": 2.914176694957949e-8,
+      "defenderShieldBeforeFacingDot": 0.5352869588831425,
+      "defenderShieldFacingDot": 0.839334669906951
+    },
+    {
+      "archetype": "bp",
+      "attack": "attack.thrust",
+      "cue": "contact",
+      "standoffUnits": 0.5690084675226461,
+      "markerFrame": 24,
+      "markerSeconds": 0.8,
+      "errorBeforeUnits": 0.008216703122965924,
+      "errorAfterUnits": 3.365122656754236e-8,
+      "defenderShieldBeforeFacingDot": 0.7901848511453206,
+      "defenderShieldFacingDot": 0.7617359244541648
+    },
+    {
+      "archetype": "bp",
+      "attack": "attack.bash-thrust",
+      "cue": "clash",
+      "standoffUnits": 0.5690084675226461,
+      "markerFrame": 20,
+      "markerSeconds": 0.6666666666666666,
+      "errorBeforeUnits": 1.9117317985326947e-7,
+      "errorAfterUnits": 3.875297494060848e-9,
+      "defenderShieldBeforeFacingDot": 0.8569392886613011,
+      "defenderShieldFacingDot": 0.8884229759975126
+    },
+    {
+      "archetype": "bp",
+      "attack": "attack.bash-thrust",
+      "cue": "contact",
+      "standoffUnits": 0.5690084675226461,
+      "markerFrame": 45,
+      "markerSeconds": 1.5,
+      "errorBeforeUnits": 0.009479466836905072,
+      "errorAfterUnits": 8.736743169520586e-9,
+      "defenderShieldBeforeFacingDot": 0.6948178407132793,
+      "defenderShieldFacingDot": 0.9298391089418798
+    },
+    {
+      "archetype": "bp",
+      "attack": "attack.feint-step",
+      "cue": "contact",
+      "standoffUnits": 0.5690084675226461,
+      "markerFrame": 49,
+      "markerSeconds": 1.6333333333333333,
+      "errorBeforeUnits": 0.005501930126891581,
+      "errorAfterUnits": 1.9327170901475748e-8,
+      "defenderShieldBeforeFacingDot": 0.5565165731682161,
+      "defenderShieldFacingDot": 0.8660210798460408
+    }
+  ]
+}

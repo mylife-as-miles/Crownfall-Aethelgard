@@ -1,0 +1,148 @@
+Ealdholt instance-cell streaming, integration patch 1 of 2: Desktop village view
+================================================================================
+
+Proposed by the Claude environment workflow (streaming module, round 1 fixes) on
+2026-11-06. NOT APPLIED. Read streaming-README.md in this folder first. Check with:
+
+    git apply --check docs/legacy/claude-integration/environment/streaming-01-desktop-village-view.patch
+
+What it changes (main game/src/legacy/aethelgard/village-view.ts only):
+  * A type-only import; the view is loaded with await import() inside the
+    `instanceCellLayers.length` branch, so the empty default adds no bundle code.
+  * Creates the view (stepwise, yielding between layers and chunks) after
+    foliage density and BEFORE neutral fill, which adapts its owned materials.
+  * kindOf: rock/debris cells cast like architecture, understory like trees,
+    groundcover never; collectModel honours the cells' explicit alpha-mip flag.
+  * Per rendered frame: update(camera, drawing-buffer height) after cullPlants
+    (allocation-free), shadowDirty when a casting cell changed, a wider frustum
+    slack while the opt-in planar pond is active, and observeFrame() after the
+    render so the share follows measured headroom (and a still-settling density
+    gain renders again until it settles: small steps, about 100 frames from
+    full density to the floor).
+  * The preset is forwarded each frame (a no-op when unchanged), so setQuality is
+    untouched; both disposal paths release the view after export repairs
+    (neutral fill is already released by then).
+Revert: git apply -R. Borrowed geometry and materials are never disposed here.
+
+diff --git a/main game/src/legacy/aethelgard/village-view.ts b/main game/src/legacy/aethelgard/village-view.ts
+index e713a4f..e72c268 100644
+--- a/main game/src/legacy/aethelgard/village-view.ts
++++ b/main game/src/legacy/aethelgard/village-view.ts
+@@ -18,6 +18,8 @@ import { createEaldholtOuterContinuation, type EaldholtOuterContinuation } from
+ import { createEaldholtRiverMargin, type EaldholtRiverMargin } from "./river-margin";
+ import { createEaldholtFoliageDensity, type EaldholtFoliageDensity } from "./foliage-density";
+ import { applyEaldholtFoliageCoverageMips, type EaldholtFoliageCoverageMips } from "./foliage-coverage-mips";
++// Type-only: the view itself loads with await import() only when layers exist.
++import type { EaldholtInstanceCellLayer, EaldholtInstanceCells } from "./instance-cells-view";
+ import { applyEaldholtNeutralFill, type EaldholtNeutralFill } from "./neutral-fill";
+ import { applyEaldholtPondShore, type EaldholtPondShore } from "./pond-shore";
+ import { EALDHOLT_NEUTRAL_HEMISPHERE_SKY_LINEAR } from "../../../../shared/legacy/aethelgard/environment/neutral-fill";
+@@ -190,6 +192,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+   let coastalContinuity: EaldholtCoastalContinuity | null = null;
+   let outerContinuation: EaldholtOuterContinuation | null = null;
+   let riverMargin: EaldholtRiverMargin | null = null;
++  let instanceCells: EaldholtInstanceCells | null = null;
+   let foliageDensity: EaldholtFoliageDensity | null = null;
+   let coverageMips: EaldholtFoliageCoverageMips | null = null;
+   let neutralFill: EaldholtNeutralFill | null = null;
+@@ -284,6 +287,10 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+   scene.add(sun, sun.target);
+ 
+   function kindOf(object: Object3D): string {
++    // Cell-streamed layers: rock and debris cast like architecture, understory like trees
++    // (radius and triangle budgets); groundcover never casts.
++    const cell = object.userData.crownfallInstanceCell;
++    if (cell) return cell.castShadow ? (cell.kind === "rock" || cell.kind === "debris" ? "architecture" : "tree") : "groundcover";
+     if (object instanceof Mesh && (Array.isArray(object.material) ? object.material : [object.material])
+       .some(material => material.userData.crownfallWaterLook || material.userData.crownfallRiver || /water/i.test(material.name))) return "water";
+     for (let current: Object3D | null = object; current && current !== scene; current = current.parent) {
+@@ -311,7 +318,8 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       const materials = Array.isArray(object.material) ? object.material : [object.material];
+       const kind = kindOf(object);
+       shadowMeshes.push({ mesh: object, kind, box: new Box3().setFromObject(object), triangles: meshTriangles(object) });
+-      let namedVegetation = kind === "tree";
++      // Cell layers state alpha-mip eligibility explicitly; every LOD material has its own slot mesh.
++      let namedVegetation = kind === "tree" || object.userData.crownfallInstanceCell?.alphaMips === true;
+       for (let current: Object3D | null = object; !namedVegetation && current && current !== model; current = current.parent) {
+         namedVegetation = kind === "groundcover" && /Grass|flower/i.test(current.name);
+       }
+@@ -518,6 +526,25 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       atmosphere?.update(fireTime, !reducedMotion);
+       riverValley?.update(fireTime, !reducedMotion);
+       cullPlants();
++      if (instanceCells) {
++        // Selection reads the current camera matrices and real focal length; cullPlants may return early.
++        camera.updateMatrixWorld();
++        // The preset is forwarded here (a no-op when unchanged), keeping setQuality untouched.
++        instanceCells.setQuality(quality.preset);
++        // The opt-in planar pond reflects banks outside the main frustum: widen the slack while it is active.
++        instanceCells.setFrustumMargin(planarPond ? 24 : null);
++        if (instanceCells.update(camera, renderer.domElement.height)) {
++          const cells = instanceCells.diagnostics;
++          // The shadow map updates on demand: a changed casting cell needs a refresh.
++          if (cells.changedShadowCasters > 0) shadowDirty = true;
++          options.host.dataset.instanceCellVisible = String(cells.visibleCells);
++          options.host.dataset.instanceCellDrawCalls = String(cells.drawCalls);
++          options.host.dataset.instanceCellTriangles = String(cells.triangles);
++          options.host.dataset.instanceCellCoarsened = String(cells.coarsenedCells);
++          options.host.dataset.instanceCellBudgetCulled = String(cells.budgetCulled);
++          options.host.dataset.instanceCellShare = `${cells.shareDraws}/${cells.shareTriangles}`;
++        }
++      }
+       updateShadows();
+       updateLocalLights();
+       pondProbe?.update();
+@@ -538,6 +565,13 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       renderer.render(scene, camera);
+       lastFrame = now;
+       dirty = false;
++      // Cell shares follow measured headroom (this frame minus the cells); a new share, or a
++      // density gain still settling toward the triangle share, reselects on the next frame.
++      if (instanceCells && (instanceCells.observeFrame(renderer.info.render.calls, renderer.info.render.triangles) || instanceCells.diagnostics.settling)) {
++        options.host.dataset.instanceCellOverBudget = String(instanceCells.diagnostics.overBudget);
++        options.host.dataset.instanceCellDensityGain = instanceCells.diagnostics.densityGain.toFixed(3);
++        requestRender();
++      }
+       options.host.dataset.renderFrames = String(++renders);
+       options.host.dataset.renderTriangles = String(renderer.info.render.triangles);
+       diagnosticSpherical.setFromVector3(diagnosticOffset.copy(camera.position).sub(controls.target));
+@@ -822,6 +856,23 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       riverMargin = createEaldholtRiverMargin(model, riverValley.object, albedo.surfaceMaps.rock, { profile: quality.preset === "low" ? "quest" : "desktop" });
+       model.add(riverMargin.object);
+       foliageDensity = createEaldholtFoliageDensity(model, quality.preset);
++      // Cell-streamed groundcover, understory, rock and debris layers (instance-cells-view.ts).
++      // Placement modules sample the final land above and append their layers here; with
++      // none, nothing is loaded or created. Cells stay outside authored foliage families and
++      // are created before neutral fill, which then adapts their owned materials like any other.
++      const instanceCellLayers: EaldholtInstanceCellLayer[] = [];
++      if (instanceCellLayers.length) {
++        const { createEaldholtInstanceCellsAsync } = await import("./instance-cells-view");
++        const cells = await createEaldholtInstanceCellsAsync(instanceCellLayers, { profile: "desktop", quality: quality.preset }, { signal: abort.signal });
++        if (disposed) { cells.dispose(); return; }
++        instanceCells = cells; model.add(cells.object);
++      }
++      options.host.dataset.instanceCellCount = String(instanceCells?.cellCount ?? 0);
++      options.host.dataset.instanceCellMeshes = String(instanceCells?.meshCount ?? 0);
++      options.host.dataset.instanceCellInstances = String(instanceCells?.instanceCount ?? 0);
++      options.host.dataset.instanceCellOwnedBytes = String(instanceCells?.ownedInstanceBytes ?? 0);
++      options.host.dataset.instanceCellBuildMs = (instanceCells?.buildMilliseconds ?? 0).toFixed(2);
++      options.host.dataset.instanceCellLongestStepMs = (instanceCells?.longestBuildStepMilliseconds ?? 0).toFixed(2);
+       options.host.dataset.riverMarginTriangles = String(riverMargin.triangles);
+       options.host.dataset.riverMarginDrawCalls = String(riverMargin.drawCalls);
+       options.host.dataset.riverMarginGrassInstances = String(riverMargin.grassInstanceCount);
+@@ -1023,6 +1074,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+           options.host.dataset.pondProbeError = "Village setup failed after the configured pond reflection loaded.";
+         }
+         exportRepairs?.dispose(); exportRepairs = null;
++        instanceCells?.dispose(); instanceCells = null;
+         foliageDensity?.dispose(); foliageDensity = null;
+         riverMargin?.dispose(); riverMargin = null;
+         outerContinuation?.dispose(); outerContinuation = null;
+@@ -1128,6 +1180,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       options.host.dataset.pondProbeStatus = "disposed";
+       options.host.dataset.pondProbeMaterials = "0";
+       exportRepairs?.dispose(); exportRepairs = null;
++      instanceCells?.dispose(); instanceCells = null;
+       foliageDensity?.dispose(); foliageDensity = null;
+       riverMargin?.dispose(); riverMargin = null;
+       outerContinuation?.dispose(); outerContinuation = null;

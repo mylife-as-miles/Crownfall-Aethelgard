@@ -1,0 +1,3476 @@
+{
+  "schema": 1,
+  "project": "Crownfall / House Ealdholt",
+  "purpose": "Download-only candidate queue; not an imported or licensed asset inventory.",
+  "selectedDate": "2026-11-11",
+  "scope": "Public official listing discovery only. No runtime, compression, placement, model or game-state changes.",
+  "counts": {
+    "genericFormat3dObjects": 43,
+    "retainedInitialPicks": 9,
+    "additionalNon3dCandidates": 7,
+    "uniqueCandidates": 50,
+    "downloadedFiles": 0,
+    "importedAssets": 0,
+    "perFileLicensesVerified": 0
+  },
+  "categoryCounts": {
+    "woodland-rock": 6,
+    "coast-and-cliff": 5,
+    "deadwood": 5,
+    "stump": 5,
+    "root": 3,
+    "ground-plant": 5,
+    "medieval-prop": 14
+  },
+  "acquisitionRules": {
+    "officialRouteOnly": true,
+    "purchasesAuthorized": false,
+    "acquireOnly": "Zero-price official download or independently verified existing entitlement, with the exact applicable EULA captured.",
+    "blockedBy": "Direct official Fab seller GET returned HTTP403Forbidden; no supported Fab connector/browser download-control route is available. Public metadata reads expose no supported asset download URL.",
+    "credentials": "No credentials created/read and no access-denial bypass.",
+    "nextStep": "Use the supported official Download dialog or user-provided private originals with per-file licensing evidence.",
+    "noFurtherProcessing": "Download-only acquisition stage; no automatic compression/placement by this catalogue. Separately authorized conversion/integration follows only after actual files, per-file rights and hashes are verified."
+  },
+  "sourceNotes": [
+    "All 43 counted objects have official generic3D-format metadata (GLB/glTF and/or FBX); source archives and runtime readiness remain unverified.",
+    "Two 3D objects are also in the original 9 selections; candidates are deduplicated by listing ID.",
+    "Same-titled stumps/logs/cliffs are distinct catalogue IDs/dimensions, kept as bounded family variations; geometry duplication remains untested until download.",
+    "Dimensions follow publisher order and are not validated model axes. Null/N/A is not a zero-sized model.",
+    "Prices and licences must be checked in the actual Download dialog. A free-library announcement is not per-file entitlement evidence.",
+    "No current binary byte sizes, source filenames or SHA-256 hashes exist; null values are deliberate."
+  ],
+  "officialReferences": {
+    "seller": "https://www.fab.com/sellers/Quixel%20Megascans",
+    "purchasing": "https://dev.epicgames.com/documentation/fab/purchasing-and-downloading-assets-in-fab",
+    "genericFabStandardSummary": "https://www.fab.com/eula",
+    "datedAnnouncement": "https://quixel.com/news/update-megascans-are-going-free-again"
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "category": "woodland-rock",
+      "count": 6,
+      "candidateIds": [
+        "6cde0f0f-a9da-4672-8d17-352c2b869eec",
+        "957f0b2e-59a4-42dd-976f-11edc1bb7bc4",
+        "8cf6b5fa-fc74-4e00-aa37-8cb239bf9782",
+        "38bd35a5-4268-4d9b-89be-38681fc865e3",
+        "9633e52a-3e80-4866-afc9-751e4392016f",
+        "f206c142-4785-4637-aec1-8f39b926cb01"
+      ]
+    },
+    {
+      "batch": 2,
+      "category": "coast-and-cliff",
+      "count": 5,
+      "candidateIds": [
+        "448785d4-aca1-40cb-884d-93a39c2df19c",
+        "2b92107b-bcdc-4606-930c-b69a9162b9e7",
+        "35d695d8-ac00-4ac5-8bba-1d46e973af68",
+        "0af4c55f-dea7-4646-b1e5-01c95ecc5e3e",
+        "7ef2f6e7-5a49-4897-89cd-cb561d708870"
+      ]
+    },
+    {
+      "batch": 3,
+      "category": "deadwood",
+      "count": 5,
+      "candidateIds": [
+        "823c168e-17da-4d93-91f6-59bf40b5d8d3",
+        "a7e3d289-51f9-4490-92ed-3fbb63130eb2",
+        "54720a35-daa0-4860-97be-67badb43c739",
+        "09cd62c7-9e33-4543-8c77-b02eea7c2497",
+        "0c05052e-31ab-45c4-8067-e321a2b9bbb9"
+      ]
+    },
+    {
+      "batch": 4,
+      "category": "stump",
+      "count": 5,
+      "candidateIds": [
+        "0570b8c4-dc44-4c69-b55c-513af16763c0",
+        "25abd26a-d3e5-4bf9-af55-9d20eb248385",
+        "93444d1d-28e9-468c-a01c-a611a05027ab",
+        "cae3461c-107d-4d9f-8575-4d7177efd862",
+        "ed8af4af-861e-44b8-8c47-e442ee2d33e1"
+      ]
+    },
+    {
+      "batch": 5,
+      "category": "root",
+      "count": 3,
+      "candidateIds": [
+        "a2051e20-d064-49d2-b478-b0c446143d4d",
+        "a47b9f0f-2095-4df9-a0fc-7b3cbf7e619a",
+        "7e94f243-63a9-4732-836a-760dd54f1549"
+      ]
+    },
+    {
+      "batch": 6,
+      "category": "ground-plant",
+      "count": 5,
+      "candidateIds": [
+        "bc67dbc4-912f-46ca-ab17-197211fa5d3f",
+        "00b15724-f11f-448d-8710-3167dab82cda",
+        "3eead001-af7f-4b65-afcc-89c368f089bc",
+        "b4bf4ef7-f341-48ee-b851-c3297909485d",
+        "981de672-418c-4e86-9c98-ebf78b9004fe"
+      ]
+    },
+    {
+      "batch": 7,
+      "category": "medieval-prop",
+      "count": 14,
+      "candidateIds": [
+        "718fcede-96fb-4e3f-9d2c-6677d8663327",
+        "3655c9b4-706d-4189-a821-b35ee3a6c632",
+        "6c3e539a-7eae-40f9-8cd8-24bef19bc3bb",
+        "306c7380-045b-4ddd-ad43-15a71a76461a",
+        "1dce3710-b51f-44e5-a4bd-6d8facba5b81",
+        "78acfbd1-dcd0-4875-867f-07d94b66efc0",
+        "48a29ad2-8970-455d-b1cc-32c56338d8a7",
+        "53db74ab-0ec0-458b-b52c-52260af512ed",
+        "ca1c1dc2-f18a-4015-babc-b46ad869ff0d",
+        "33bd8ecc-0a2e-4320-977e-706945800000",
+        "63543a09-7252-49eb-8aee-e865df1669ed",
+        "9c2c26fc-8d38-4bd2-a922-69174c3b20b5",
+        "b23a5b46-aed8-40df-a3c1-6fa89128fa09",
+        "392cd474-7d34-44ac-bbb2-54696a4341aa"
+      ]
+    },
+    {
+      "batch": 8,
+      "category": "retained-materials-atlas-decals-brush",
+      "count": 7,
+      "candidateIds": [
+        "59d1a99e-78d5-4f27-8cae-ad65ce961e31",
+        "e838f8e1-ef9b-41ee-82a2-f96193850ade",
+        "bfae5e52-8e11-47b9-9863-efc977f70577",
+        "f89afe41-0002-43b8-a017-ea21237cd129",
+        "16744ea0-5ded-4f93-adcc-a74d17c9c1e9",
+        "874d948f-b6a2-4846-bdeb-49840d70658b",
+        "81c7f48c-148b-4696-9bf6-dc1f27bd8350"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "listingId": "6cde0f0f-a9da-4672-8d17-352c2b869eec",
+      "title": "Forest European Broadleaf Cluster Rock M",
+      "officialListingUrl": "https://www.fab.com/listings/6cde0f0f-a9da-4672-8d17-352c2b869eec",
+      "publisher": "Quixel Megascans",
+      "category": "woodland-rock",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        2.24,
+        3.08,
+        0.96
+      ],
+      "physicalSizeText": "2.24m x 3.08m x 0.96m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Woodland boulders, rocky clearings and small stream-bank outcrops.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": true,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Weathered",
+        "Photogrammetry",
+        "Rock",
+        "Woodland",
+        "Broadleaf",
+        "Photorealistic",
+        "Environment",
+        "Nature",
+        "Realistic",
+        "European",
+        "Cluster",
+        "Forest",
+        "Ancient",
+        "Primeval"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "957f0b2e-59a4-42dd-976f-11edc1bb7bc4",
+      "title": "Mossy Forest Rock",
+      "officialListingUrl": "https://www.fab.com/listings/957f0b2e-59a4-42dd-976f-11edc1bb7bc4",
+      "publisher": "Quixel Megascans",
+      "category": "woodland-rock",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.87,
+        0.59,
+        0.62
+      ],
+      "physicalSizeText": "0.87m x 0.59m x 0.62m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Woodland boulders, rocky clearings and small stream-bank outcrops.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Boulder",
+        "Outdoor",
+        "Weathered",
+        "Stone",
+        "Rock",
+        "Mossy",
+        "Grassland",
+        "Dirty",
+        "Broadleaf",
+        "Moss",
+        "Nature",
+        "Rough",
+        "Temperate",
+        "Forest",
+        "Jungle"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "8cf6b5fa-fc74-4e00-aa37-8cb239bf9782",
+      "title": "Mossy Forest Boulder",
+      "officialListingUrl": "https://www.fab.com/listings/8cf6b5fa-fc74-4e00-aa37-8cb239bf9782",
+      "publisher": "Quixel Megascans",
+      "category": "woodland-rock",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.98,
+        1.98,
+        1.29
+      ],
+      "physicalSizeText": "1.98m x 1.98m x 1.29m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Woodland boulders, rocky clearings and small stream-bank outcrops.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "yesterday",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Boulder",
+        "Outdoor",
+        "Weathered",
+        "Stone",
+        "Rock",
+        "Mossy",
+        "Grassland",
+        "Dirty",
+        "Broadleaf",
+        "Moss",
+        "Nature",
+        "Rough",
+        "Temperate",
+        "Forest",
+        "Jungle"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "38bd35a5-4268-4d9b-89be-38681fc865e3",
+      "title": "Forest American Rock Cluster Stone Medium",
+      "officialListingUrl": "https://www.fab.com/listings/38bd35a5-4268-4d9b-89be-38681fc865e3",
+      "publisher": "Quixel Megascans",
+      "category": "woodland-rock",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.43,
+        2.13,
+        1.17
+      ],
+      "physicalSizeText": "1.43m x 2.13m x 1.17m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Woodland boulders, rocky clearings and small stream-bank outcrops.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Photogrammetry",
+        "Hard",
+        "Stone",
+        "Rock",
+        "Natural",
+        "North",
+        "Photorealistic",
+        "America",
+        "Hardsurface",
+        "Realistic",
+        "Temperate",
+        "Forest",
+        "Montane"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "9633e52a-3e80-4866-afc9-751e4392016f",
+      "title": "Forest American Rock Boulder Stone Large 02",
+      "officialListingUrl": "https://www.fab.com/listings/9633e52a-3e80-4866-afc9-751e4392016f",
+      "publisher": "Quixel Megascans",
+      "category": "woodland-rock",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        2.44,
+        2.9,
+        1.44
+      ],
+      "physicalSizeText": "2.44m x 2.9m x 1.44m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Woodland boulders, rocky clearings and small stream-bank outcrops.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "2 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Photogrammetry",
+        "Hard",
+        "Stone",
+        "Rock",
+        "Natural",
+        "North",
+        "Photorealistic",
+        "America",
+        "Hardsurface",
+        "Realistic",
+        "Temperate",
+        "Forest",
+        "Montane"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "f206c142-4785-4637-aec1-8f39b926cb01",
+      "title": "Forest American Rock Flat Stone Large",
+      "officialListingUrl": "https://www.fab.com/listings/f206c142-4785-4637-aec1-8f39b926cb01",
+      "publisher": "Quixel Megascans",
+      "category": "woodland-rock",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        4.66,
+        8.78,
+        0.34
+      ],
+      "physicalSizeText": "4.66m x 8.78m x 0.34m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Woodland boulders, rocky clearings and small stream-bank outcrops.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "4 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Photogrammetry",
+        "Hard",
+        "Stone",
+        "Rock",
+        "Natural",
+        "North",
+        "Photorealistic",
+        "America",
+        "Hardsurface",
+        "Realistic",
+        "Temperate",
+        "Forest",
+        "Montane"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "448785d4-aca1-40cb-884d-93a39c2df19c",
+      "title": "Nordic Beach Rock",
+      "officialListingUrl": "https://www.fab.com/listings/448785d4-aca1-40cb-884d-93a39c2df19c",
+      "publisher": "Quixel Megascans",
+      "category": "coast-and-cliff",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.22,
+        0.3,
+        0.14
+      ],
+      "physicalSizeText": "0.22m x 0.3m x 0.14m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Western-sea/inlet stone and coastal outcrops; retain the established shoreline.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": true,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Shoreline",
+        "Small",
+        "Coastal",
+        "Stone",
+        "Rock",
+        "Beach",
+        "Shore",
+        "Sea",
+        "Moss",
+        "Mountain",
+        "Ocean",
+        "Round",
+        "Seaside",
+        "Smooth",
+        "Eroded"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "2b92107b-bcdc-4606-930c-b69a9162b9e7",
+      "title": "Large Nordic Coastal Cliff",
+      "officialListingUrl": "https://www.fab.com/listings/2b92107b-bcdc-4606-930c-b69a9162b9e7",
+      "publisher": "Quixel Megascans",
+      "category": "coast-and-cliff",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        6.5,
+        2.94,
+        2.23
+      ],
+      "physicalSizeText": "6.5m x 2.94m x 2.23m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Western-sea/inlet stone and coastal outcrops; retain the established shoreline.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "yesterday",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Drone",
+        "Outdoor",
+        "Cracked",
+        "Coastal",
+        "Nordic",
+        "Lichen",
+        "Crack",
+        "Rock",
+        "Beach",
+        "Layered",
+        "Sea",
+        "Mountain",
+        "Rough",
+        "Eroded",
+        "Cliff"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "35d695d8-ac00-4ac5-8bba-1d46e973af68",
+      "title": "Nordic Coastal Cliff",
+      "officialListingUrl": "https://www.fab.com/listings/35d695d8-ac00-4ac5-8bba-1d46e973af68",
+      "publisher": "Quixel Megascans",
+      "category": "coast-and-cliff",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.04,
+        2.57,
+        4.1
+      ],
+      "physicalSizeText": "1.04m x 2.57m x 4.1m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Western-sea/inlet stone and coastal outcrops; retain the established shoreline.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Cracked",
+        "Coastal",
+        "Nordic",
+        "Lichen",
+        "Crack",
+        "Rock",
+        "Beach",
+        "Layered",
+        "Sea",
+        "Mountain",
+        "Rough",
+        "Seaside",
+        "Eroded",
+        "Cliff"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "0af4c55f-dea7-4646-b1e5-01c95ecc5e3e",
+      "title": "Coast Rauk Ground Patch Rock L 02",
+      "officialListingUrl": "https://www.fab.com/listings/0af4c55f-dea7-4646-b1e5-01c95ecc5e3e",
+      "publisher": "Quixel Megascans",
+      "category": "coast-and-cliff",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        4.8,
+        4.17,
+        0.3
+      ],
+      "physicalSizeText": "4.8m x 4.17m x 0.3m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Western-sea/inlet stone and coastal outcrops; retain the established shoreline.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Landscape",
+        "Weathered",
+        "Nordic",
+        "Photogrammetry",
+        "Ground",
+        "Rock",
+        "Natural",
+        "Photorealistic",
+        "Environment",
+        "Realistic",
+        "Patch",
+        "Coast",
+        "Eroded"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "823c168e-17da-4d93-91f6-59bf40b5d8d3",
+      "title": "Fallen Tree",
+      "officialListingUrl": "https://www.fab.com/listings/823c168e-17da-4d93-91f6-59bf40b5d8d3",
+      "publisher": "Quixel Megascans",
+      "category": "deadwood",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.28,
+        2.6,
+        0.79
+      ],
+      "physicalSizeText": "1.28m x 2.6m x 0.79m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Fallen wood and branches beside forest paths and in clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "2 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Ground",
+        "Fallen",
+        "Moss",
+        "Forest",
+        "Log",
+        "Root",
+        "Dead"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "a7e3d289-51f9-4490-92ed-3fbb63130eb2",
+      "title": "Large Fallen Tree",
+      "officialListingUrl": "https://www.fab.com/listings/a7e3d289-51f9-4490-92ed-3fbb63130eb2",
+      "publisher": "Quixel Megascans",
+      "category": "deadwood",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        3.2,
+        6.83,
+        1.01
+      ],
+      "physicalSizeText": "3.2m x 6.83m x 1.01m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Fallen wood and branches beside forest paths and in clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Cracked",
+        "Grassland",
+        "Damaged",
+        "Dry",
+        "Fallen",
+        "Broadleaf",
+        "Branch",
+        "Nature",
+        "Dried",
+        "Forest",
+        "Rotten",
+        "Jungle",
+        "Dead",
+        "Eroded"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "54720a35-daa0-4860-97be-67badb43c739",
+      "title": "Large Fallen Tree",
+      "officialListingUrl": "https://www.fab.com/listings/54720a35-daa0-4860-97be-67badb43c739",
+      "publisher": "Quixel Megascans",
+      "category": "deadwood",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        2.31,
+        5.08,
+        1.33
+      ],
+      "physicalSizeText": "2.31m x 5.08m x 1.33m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Fallen wood and branches beside forest paths and in clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "2 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Cracked",
+        "Mossy",
+        "Grassland",
+        "Damaged",
+        "Dry",
+        "Fallen",
+        "Broadleaf",
+        "Branch",
+        "Nature",
+        "Dried",
+        "Forest",
+        "Jungle",
+        "Dead",
+        "Eroded"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "09cd62c7-9e33-4543-8c77-b02eea7c2497",
+      "title": "Forest American Tree Branch Wood Medium 05",
+      "officialListingUrl": "https://www.fab.com/listings/09cd62c7-9e33-4543-8c77-b02eea7c2497",
+      "publisher": "Quixel Megascans",
+      "category": "deadwood",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.15,
+        1.19,
+        0.14
+      ],
+      "physicalSizeText": "0.15m x 1.19m x 0.14m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Fallen wood and branches beside forest paths and in clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Tree",
+        "Photogrammetry",
+        "Natural",
+        "North",
+        "Photorealistic",
+        "Vegetation",
+        "America",
+        "Realistic",
+        "Wood",
+        "Swamp",
+        "Temperate",
+        "Forest"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "0c05052e-31ab-45c4-8067-e321a2b9bbb9",
+      "title": "Old Tree Branch",
+      "officialListingUrl": "https://www.fab.com/listings/0c05052e-31ab-45c4-8067-e321a2b9bbb9",
+      "publisher": "Quixel Megascans",
+      "category": "deadwood",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.48,
+        4.1,
+        0.38
+      ],
+      "physicalSizeText": "0.48m x 4.1m x 0.38m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Fallen wood and branches beside forest paths and in clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "5 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Conifer",
+        "Weathered",
+        "Tree",
+        "Grassland",
+        "Damaged",
+        "Fallen",
+        "Nature",
+        "Dried",
+        "Temperate",
+        "Forest",
+        "Log",
+        "Jungle",
+        "Dead",
+        "Eroded",
+        "Trunk"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "0570b8c4-dc44-4c69-b55c-513af16763c0",
+      "title": "Tree Stump",
+      "officialListingUrl": "https://www.fab.com/listings/0570b8c4-dc44-4c69-b55c-513af16763c0",
+      "publisher": "Quixel Megascans",
+      "category": "stump",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.06,
+        1.33,
+        2.85
+      ],
+      "physicalSizeText": "1.06m x 1.33m x 2.85m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Tree-stump variation in existing woodland and worked clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Cut",
+        "Tree",
+        "Stump"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "25abd26a-d3e5-4bf9-af55-9d20eb248385",
+      "title": "Tree Stump",
+      "officialListingUrl": "https://www.fab.com/listings/25abd26a-d3e5-4bf9-af55-9d20eb248385",
+      "publisher": "Quixel Megascans",
+      "category": "stump",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        3.65,
+        3.76,
+        2.72
+      ],
+      "physicalSizeText": "3.65m x 3.76m x 2.72m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Tree-stump variation in existing woodland and worked clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "yesterday",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Tall",
+        "Stump",
+        "Dry",
+        "Leaves",
+        "Soil",
+        "Dead"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "93444d1d-28e9-468c-a01c-a611a05027ab",
+      "title": "Rotten Tree Stump",
+      "officialListingUrl": "https://www.fab.com/listings/93444d1d-28e9-468c-a01c-a611a05027ab",
+      "publisher": "Quixel Megascans",
+      "category": "stump",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.86,
+        1.09,
+        1.61
+      ],
+      "physicalSizeText": "0.86m x 1.09m x 1.61m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Tree-stump variation in existing woodland and worked clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Conifer",
+        "Outdoor",
+        "Cracked",
+        "Pine",
+        "Grassland",
+        "Damaged",
+        "Dry",
+        "Chipped",
+        "Nature",
+        "Old",
+        "Dried",
+        "Forest",
+        "Jungle",
+        "Dead",
+        "Eroded"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "cae3461c-107d-4d9f-8575-4d7177efd862",
+      "title": "Old Tree Stump",
+      "officialListingUrl": "https://www.fab.com/listings/cae3461c-107d-4d9f-8575-4d7177efd862",
+      "publisher": "Quixel Megascans",
+      "category": "stump",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.87,
+        1.34,
+        0.52
+      ],
+      "physicalSizeText": "0.87m x 1.34m x 0.52m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Tree-stump variation in existing woodland and worked clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Cracked",
+        "Weathered",
+        "Tree",
+        "Stump",
+        "Mossy",
+        "Grassland",
+        "Damaged",
+        "Broadleaf",
+        "Nature",
+        "Temperate",
+        "Forest",
+        "Rotten",
+        "Jungle",
+        "Dead"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "ed8af4af-861e-44b8-8c47-e442ee2d33e1",
+      "title": "Spruce Tree Stump",
+      "officialListingUrl": "https://www.fab.com/listings/ed8af4af-861e-44b8-8c47-e442ee2d33e1",
+      "publisher": "Quixel Megascans",
+      "category": "stump",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.23,
+        1.34,
+        2.41
+      ],
+      "physicalSizeText": "1.23m x 1.34m x 2.41m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Tree-stump variation in existing woodland and worked clearings.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Bark",
+        "Nordic",
+        "Stump",
+        "Ground",
+        "Mossy",
+        "Chipped",
+        "Moss",
+        "Fir",
+        "Rough",
+        "Soil",
+        "Forest",
+        "Broken"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "a2051e20-d064-49d2-b478-b0c446143d4d",
+      "title": "Mossy Forest Roots",
+      "officialListingUrl": "https://www.fab.com/listings/a2051e20-d064-49d2-b478-b0c446143d4d",
+      "publisher": "Quixel Megascans",
+      "category": "root",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        2.61,
+        5.26,
+        0.43
+      ],
+      "physicalSizeText": "2.61m x 5.26m x 0.43m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Source 3D root dressing for forest-floor detail; not a substitute for correct tree grounding.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Ground",
+        "Mossy",
+        "Grassland",
+        "Terrain",
+        "Broadleaf",
+        "Moss",
+        "Nature",
+        "Rough",
+        "Temperate",
+        "Forest",
+        "Root",
+        "Jungle"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "a47b9f0f-2095-4df9-a0fc-7b3cbf7e619a",
+      "title": "Forest American Tree Root Mixed Medium 02",
+      "officialListingUrl": "https://www.fab.com/listings/a47b9f0f-2095-4df9-a0fc-7b3cbf7e619a",
+      "publisher": "Quixel Megascans",
+      "category": "root",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.78,
+        1.73,
+        0.2
+      ],
+      "physicalSizeText": "0.78m x 1.73m x 0.2m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Source 3D root dressing for forest-floor detail; not a substitute for correct tree grounding.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Tree",
+        "Photogrammetry",
+        "Natural",
+        "North",
+        "Photorealistic",
+        "Vegetation",
+        "America",
+        "Realistic",
+        "Wood",
+        "Swamp",
+        "Temperate",
+        "Forest"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "7e94f243-63a9-4732-836a-760dd54f1549",
+      "title": "Forest American Tree Root Mixed Small 03",
+      "officialListingUrl": "https://www.fab.com/listings/7e94f243-63a9-4732-836a-760dd54f1549",
+      "publisher": "Quixel Megascans",
+      "category": "root",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.05,
+        1.89,
+        0.1
+      ],
+      "physicalSizeText": "1.05m x 1.89m x 0.1m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Source 3D root dressing for forest-floor detail; not a substitute for correct tree grounding.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "4 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Tree",
+        "Photogrammetry",
+        "Natural",
+        "North",
+        "Photorealistic",
+        "Vegetation",
+        "America",
+        "Realistic",
+        "Wood",
+        "Swamp",
+        "Temperate",
+        "Forest"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "bc67dbc4-912f-46ca-ab17-197211fa5d3f",
+      "title": "Fern",
+      "officialListingUrl": "https://www.fab.com/listings/bc67dbc4-912f-46ca-ab17-197211fa5d3f",
+      "publisher": "Quixel Megascans",
+      "category": "ground-plant",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "gltf",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": null,
+      "physicalSizeText": null,
+      "physicalDimensionStatus": "not-published-or-N/A",
+      "meshType": null,
+      "purpose": "Temperate woodland understory mesh selection.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Weathered",
+        "Healthy",
+        "Fern",
+        "Forest"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "00b15724-f11f-448d-8710-3167dab82cda",
+      "title": "Beech Fern",
+      "officialListingUrl": "https://www.fab.com/listings/00b15724-f11f-448d-8710-3167dab82cda",
+      "publisher": "Quixel Megascans",
+      "category": "ground-plant",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "gltf",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": null,
+      "physicalSizeText": null,
+      "physicalDimensionStatus": "not-published-or-N/A",
+      "meshType": null,
+      "purpose": "Temperate woodland understory mesh selection.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Garden",
+        "Green",
+        "Plant",
+        "Decorative",
+        "House",
+        "Potted",
+        "Healthy",
+        "Home",
+        "Fern",
+        "Office",
+        "Beech",
+        "Forest",
+        "Ornamental",
+        "Jungle",
+        "Lush"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "3eead001-af7f-4b65-afcc-89c368f089bc",
+      "title": "Lady Fern",
+      "officialListingUrl": "https://www.fab.com/listings/3eead001-af7f-4b65-afcc-89c368f089bc",
+      "publisher": "Quixel Megascans",
+      "category": "ground-plant",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "gltf",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": null,
+      "physicalSizeText": null,
+      "physicalDimensionStatus": "not-published-or-N/A",
+      "meshType": null,
+      "purpose": "Temperate woodland understory mesh selection.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Lady",
+        "Grown",
+        "Garden",
+        "Green",
+        "Plant",
+        "Grassland",
+        "House",
+        "Broadleaf",
+        "Healthy",
+        "Nature",
+        "Home",
+        "Fern",
+        "Forest",
+        "Ornamental",
+        "Jungle"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "b4bf4ef7-f341-48ee-b851-c3297909485d",
+      "title": "Bracken Fern",
+      "officialListingUrl": "https://www.fab.com/listings/b4bf4ef7-f341-48ee-b851-c3297909485d",
+      "publisher": "Quixel Megascans",
+      "category": "ground-plant",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "gltf",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": null,
+      "physicalSizeText": null,
+      "physicalDimensionStatus": "not-published-or-N/A",
+      "meshType": null,
+      "purpose": "Temperate woodland understory mesh selection.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "2 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rural",
+        "Green",
+        "Decorative",
+        "Hillside",
+        "Dry",
+        "Leaves",
+        "Fern",
+        "Field",
+        "Meadow",
+        "Forest",
+        "Brake",
+        "Deciduous",
+        "Lush",
+        "Dead",
+        "Eagle"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "identityNote": "3D FBX/glTF mesh listing b4bf4ef7-f341-48ee-b851-c3297909485d, distinct from original texture-atlas listing 59d1a99e-78d5-4f27-8cae-ad65ce961e31.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "981de672-418c-4e86-9c98-ebf78b9004fe",
+      "title": "Silvery Glade Fern",
+      "officialListingUrl": "https://www.fab.com/listings/981de672-418c-4e86-9c98-ebf78b9004fe",
+      "publisher": "Quixel Megascans",
+      "category": "ground-plant",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "gltf",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": null,
+      "physicalSizeText": null,
+      "physicalDimensionStatus": "not-published-or-N/A",
+      "meshType": null,
+      "purpose": "Temperate woodland understory mesh selection.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Landscape",
+        "Area",
+        "Stream",
+        "Grown",
+        "Garden",
+        "Shady",
+        "Broadleaf",
+        "Nature",
+        "Fern",
+        "Bank",
+        "Temperate",
+        "Forest",
+        "Ornamental",
+        "Deciduous",
+        "Lush"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "718fcede-96fb-4e3f-9d2c-6677d8663327",
+      "title": "Historic Medieval Farm Barrel Wood 01",
+      "officialListingUrl": "https://www.fab.com/listings/718fcede-96fb-4e3f-9d2c-6677d8663327",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.75,
+        0.77,
+        0.9
+      ],
+      "physicalSizeText": "0.75m x 0.77m x 0.9m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Barrel",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Wooden",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "3655c9b4-706d-4189-a821-b35ee3a6c632",
+      "title": "Barrel On Stand",
+      "officialListingUrl": "https://www.fab.com/listings/3655c9b4-706d-4189-a821-b35ee3a6c632",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.48,
+        0.47,
+        1.05
+      ],
+      "physicalSizeText": "0.48m x 0.47m x 1.05m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "5 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Metal",
+        "Rope",
+        "Worn",
+        "Barrel",
+        "Wooden",
+        "Wood",
+        "Western",
+        "Stand"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Wooden/Wood/Rope catalogue tags; Western-tagged fittings need visual review.",
+      "catalogueMaterialEvidence": [
+        "Metal",
+        "Rope",
+        "Wooden",
+        "Wood"
+      ],
+      "visualFitNote": "Wood/rope barrel with metal parts; review Western-tagged fittings before any future village use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "6c3e539a-7eae-40f9-8cd8-24bef19bc3bb",
+      "title": "Historic Medieval Farm Wagon Wood Base",
+      "officialListingUrl": "https://www.fab.com/listings/6c3e539a-7eae-40f9-8cd8-24bef19bc3bb",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.21,
+        3.93,
+        2.1
+      ],
+      "physicalSizeText": "1.21m x 3.93m x 2.1m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Wagon",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Cart",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Wooden",
+        "Wood"
+      ],
+      "partWarning": "Component scan; not a complete assembled wagon.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "306c7380-045b-4ddd-ad43-15a71a76461a",
+      "title": "Historic Medieval Farm Wheel Wood 01",
+      "officialListingUrl": "https://www.fab.com/listings/306c7380-045b-4ddd-ad43-15a71a76461a",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.34,
+        0.52,
+        0.53
+      ],
+      "physicalSizeText": "0.34m x 0.52m x 0.53m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Wagon",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Cart",
+        "Functional",
+        "Domestic",
+        "Wheel"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Wooden",
+        "Wood"
+      ],
+      "partWarning": "Component scan; not a complete assembled wagon.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "1dce3710-b51f-44e5-a4bd-6d8facba5b81",
+      "title": "Historic Medieval Farm Oven Clay",
+      "officialListingUrl": "https://www.fab.com/listings/1dce3710-b51f-44e5-a4bd-6d8facba5b81",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.52,
+        1.8,
+        0.7
+      ],
+      "physicalSizeText": "1.52m x 1.8m x 0.7m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Clay",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Oven",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Clay"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "78acfbd1-dcd0-4875-867f-07d94b66efc0",
+      "title": "Historic Medieval Farm Jug Clay S 02",
+      "officialListingUrl": "https://www.fab.com/listings/78acfbd1-dcd0-4875-867f-07d94b66efc0",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.08,
+        0.1,
+        0.1
+      ],
+      "physicalSizeText": "0.08m x 0.1m x 0.1m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "2 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Clay",
+        "Rural",
+        "Photogrammetry",
+        "Decoration",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Functional",
+        "Domestic",
+        "Ceramic",
+        "Jug"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Clay",
+        "Ceramic"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "48a29ad2-8970-455d-b1cc-32c56338d8a7",
+      "title": "Historic Medieval Farm Pot S",
+      "officialListingUrl": "https://www.fab.com/listings/48a29ad2-8970-455d-b1cc-32c56338d8a7",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.16,
+        0.37,
+        0.07
+      ],
+      "physicalSizeText": "0.16m x 0.37m x 0.07m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "2 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Pot",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Wooden",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "53db74ab-0ec0-458b-b52c-52260af512ed",
+      "title": "Historic Medieval Farm Millstone S 01",
+      "officialListingUrl": "https://www.fab.com/listings/53db74ab-0ec0-458b-b52c-52260af512ed",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.58,
+        0.59,
+        0.06
+      ],
+      "physicalSizeText": "0.58m x 0.59m x 0.06m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Millstone",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Stone",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Stone"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "ca1c1dc2-f18a-4015-babc-b46ad869ff0d",
+      "title": "Historic Medieval Farm Shovel Metal",
+      "officialListingUrl": "https://www.fab.com/listings/ca1c1dc2-f18a-4015-babc-b46ad869ff0d",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.3,
+        1.22,
+        0.14
+      ],
+      "physicalSizeText": "0.3m x 1.22m x 0.14m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Shovel",
+        "Metal",
+        "Natural",
+        "Rusty",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Handle",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Metal",
+        "Rusty",
+        "Wooden",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "33bd8ecc-0a2e-4320-977e-706945800000",
+      "title": "Historic Medieval Farm Hammer Rusted 01",
+      "officialListingUrl": "https://www.fab.com/listings/33bd8ecc-0a2e-4320-977e-706945800000",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.1,
+        0.3,
+        0.04
+      ],
+      "physicalSizeText": "0.1m x 0.3m x 0.04m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Metal",
+        "Natural",
+        "Hammer",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Handle",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Tool",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Metal",
+        "Wooden",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "63543a09-7252-49eb-8aee-e865df1669ed",
+      "title": "Historic Medieval Farm Knife Rusted 01",
+      "officialListingUrl": "https://www.fab.com/listings/63543a09-7252-49eb-8aee-e865df1669ed",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": null,
+      "physicalSizeText": "N/A x N/A x N/A",
+      "physicalDimensionStatus": "not-published-or-N/A",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Rusty",
+        "Equipment",
+        "Photorealistic",
+        "Dull",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Tool",
+        "Functional",
+        "Knife",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Rusty",
+        "Rusted tool (title); exact metal/PBR content unverified."
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "7ef2f6e7-5a49-4897-89cd-cb561d708870",
+      "title": "Nordic Coastal Cliff",
+      "officialListingUrl": "https://www.fab.com/listings/7ef2f6e7-5a49-4897-89cd-cb561d708870",
+      "publisher": "Quixel Megascans",
+      "category": "coast-and-cliff",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        1.53,
+        2.37,
+        4.18
+      ],
+      "physicalSizeText": "1.53m x 2.37m x 4.18m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Open mesh",
+      "purpose": "Western-sea/inlet stone and coastal outcrops; retain the established shoreline.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "yesterday",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Outdoor",
+        "Cracked",
+        "Coastal",
+        "Nordic",
+        "Lichen",
+        "Crack",
+        "Rock",
+        "Beach",
+        "Layered",
+        "Sea",
+        "Jagged",
+        "Mountain",
+        "Rough",
+        "Eroded",
+        "Cliff"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "9c2c26fc-8d38-4bd2-a922-69174c3b20b5",
+      "title": "Old Wooden Bucket",
+      "officialListingUrl": "https://www.fab.com/listings/9c2c26fc-8d38-4bd2-a922-69174c3b20b5",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.53,
+        0.49,
+        0.36
+      ],
+      "physicalSizeText": "0.53m x 0.49m x 0.36m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "4 days ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Wine",
+        "Bucket",
+        "Dusty",
+        "Dirty",
+        "Metal",
+        "Cellar",
+        "Medieval",
+        "Worn",
+        "Rough",
+        "Wood",
+        "Stained"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Medieval/Wood catalogue tags.",
+      "catalogueMaterialEvidence": [
+        "Metal",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "b23a5b46-aed8-40df-a3c1-6fa89128fa09",
+      "title": "Historic Medieval Farm Bench Wood M 01",
+      "officialListingUrl": "https://www.fab.com/listings/b23a5b46-aed8-40df-a3c1-6fa89128fa09",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.49,
+        2.53,
+        0.51
+      ],
+      "physicalSizeText": "0.49m x 2.53m x 0.51m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "not-exposed-or-license-selection",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "3 weeks ago",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Bench",
+        "Natural",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Wooden",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "392cd474-7d34-44ac-bbb2-54696a4341aa",
+      "title": "Historic Medieval Farm Chair Wood",
+      "officialListingUrl": "https://www.fab.com/listings/392cd474-7d34-44ac-bbb2-54696a4341aa",
+      "publisher": "Quixel Megascans",
+      "category": "medieval-prop",
+      "kind": "3d-object",
+      "advertisedFormats": [
+        "fbx",
+        "gltf",
+        "glb",
+        "usdz"
+      ],
+      "preferredDownloadFormat": "glb",
+      "formatQualification": "Advertised generic source format; archive/model contents and runtime readiness unverified.",
+      "physicalDimensionsM": [
+        0.59,
+        0.36,
+        0.94
+      ],
+      "physicalSizeText": "0.59m x 0.36m x 0.94m",
+      "physicalDimensionStatus": "catalog-order-not-model-validated",
+      "meshType": "Closed mesh",
+      "purpose": "Period-appropriate village/workshop/farm household dressing.",
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Recheck live official Download dialog; no purchase authorized.",
+      "listingCacheAgeAtRead": "today",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "retainedFromInitialSelection": false,
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only",
+      "catalogueTags": [
+        "Rustic",
+        "Primitive",
+        "Weathered",
+        "Rural",
+        "Photogrammetry",
+        "Natural",
+        "Chair",
+        "Photorealistic",
+        "Utility",
+        "Historical",
+        "Medieval",
+        "Realistic",
+        "Worn",
+        "Wooden",
+        "Rough",
+        "Homestead",
+        "Handcrafted",
+        "Wood",
+        "Functional",
+        "Domestic"
+      ],
+      "visualFitStatus": "unverified-metadata-only",
+      "browserContainerFormats": [
+        "gltf",
+        "glb"
+      ],
+      "formatReview": "GLB/glTF container compatibility is advertised; inspect actual geometry, textures and PBR data after download. FBX/OBJ alternatives require reviewed PBR export before runtime use.",
+      "periodFitEvidence": "Official Historic Medieval Farm theme.",
+      "catalogueMaterialEvidence": [
+        "Wooden",
+        "Wood"
+      ],
+      "exportAlternativesNeedingReview": [
+        "fbx"
+      ]
+    },
+    {
+      "listingId": "59d1a99e-78d5-4f27-8cae-ad65ce961e31",
+      "title": "Bracken Fern",
+      "officialListingUrl": "https://www.fab.com/listings/59d1a99e-78d5-4f27-8cae-ad65ce961e31",
+      "publisher": "Quixel Megascans",
+      "category": "plant-atlas",
+      "kind": "plant-atlas",
+      "advertisedFormats": [
+        "texture set"
+      ],
+      "preferredDownloadFormat": "texture set",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "0.41 x 0.41m scan",
+      "purpose": "Temperate woodland foliage cards/undergrowth; this listing is a texture atlas, not a mesh.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    },
+    {
+      "listingId": "e838f8e1-ef9b-41ee-82a2-f96193850ade",
+      "title": "Nordic Forest Ground Root Moss Coarse",
+      "officialListingUrl": "https://www.fab.com/listings/e838f8e1-ef9b-41ee-82a2-f96193850ade",
+      "publisher": "Quixel Megascans",
+      "category": "ground-material",
+      "kind": "ground-material",
+      "advertisedFormats": [
+        "texture set",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "texture set",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "2 x 2m scan",
+      "purpose": "Forest-floor transition outside authored roads/buildings and water.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    },
+    {
+      "listingId": "bfae5e52-8e11-47b9-9863-efc977f70577",
+      "title": "Wet Soil Ground",
+      "officialListingUrl": "https://www.fab.com/listings/bfae5e52-8e11-47b9-9863-efc977f70577",
+      "publisher": "Quixel Megascans",
+      "category": "ground-material",
+      "kind": "ground-material",
+      "advertisedFormats": [
+        "texture set",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "texture set",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "2 x 2m scan",
+      "purpose": "Wet mud around existing banks and path edges; preserve dry paths and pond current.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    },
+    {
+      "listingId": "f89afe41-0002-43b8-a017-ea21237cd129",
+      "title": "Fort Stone Wall",
+      "officialListingUrl": "https://www.fab.com/listings/f89afe41-0002-43b8-a017-ea21237cd129",
+      "publisher": "Quixel Megascans",
+      "category": "stone-material",
+      "kind": "stone-material",
+      "advertisedFormats": [
+        "texture set",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "texture set",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "2 x 2m scan",
+      "purpose": "Ruined-fort stone surface treatment while retaining the current fort meshes/placement.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    },
+    {
+      "listingId": "16744ea0-5ded-4f93-adcc-a74d17c9c1e9",
+      "title": "Moss",
+      "officialListingUrl": "https://www.fab.com/listings/16744ea0-5ded-4f93-adcc-a74d17c9c1e9",
+      "publisher": "Quixel Megascans",
+      "category": "decal",
+      "kind": "decal",
+      "advertisedFormats": [
+        "texture set",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "texture set",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "1 x 1m scan",
+      "purpose": "Localized damp moss on rocks/ruins, masked to suitable surfaces.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    },
+    {
+      "listingId": "874d948f-b6a2-4846-bdeb-49840d70658b",
+      "title": "Fallen Branches",
+      "officialListingUrl": "https://www.fab.com/listings/874d948f-b6a2-4846-bdeb-49840d70658b",
+      "publisher": "Quixel Megascans",
+      "category": "decal",
+      "kind": "decal",
+      "advertisedFormats": [
+        "texture set",
+        "gltf"
+      ],
+      "preferredDownloadFormat": "texture set",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "2 x 2m scan",
+      "purpose": "Sparse forest-litter decals away from navigation/entrances.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    },
+    {
+      "listingId": "81c7f48c-148b-4696-9bf6-dc1f27bd8350",
+      "title": "Drops",
+      "officialListingUrl": "https://www.fab.com/listings/81c7f48c-148b-4696-9bf6-dc1f27bd8350",
+      "publisher": "Quixel Megascans",
+      "category": "brush",
+      "kind": "brush",
+      "advertisedFormats": [
+        "image"
+      ],
+      "preferredDownloadFormat": "image",
+      "physicalDimensionsM": null,
+      "advertisedScanSize": "0.06 x 0.06m scan",
+      "purpose": "Offline wetness/roughness mask painting; not automatically a ready-made runtime rain effect.",
+      "retainedFromInitialSelection": true,
+      "listingPriceObservation": "Free",
+      "priceFreshness": "Earlier official public listing observation; recheck live Download dialog.",
+      "listingMetadataCheckedDate": "2026-11-11",
+      "visualFitStatus": "unverified-metadata-only",
+      "acquisition": {
+        "status": "not-downloaded",
+        "downloadUrl": null,
+        "sourcePath": null,
+        "originalFilename": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA",
+        "exactApplicableLicense": null,
+        "acquisitionEvidence": null
+      },
+      "workflow": "download-only"
+    }
+  ],
+  "exportNeeded": [
+    {
+      "listingId": "9de7ce19-5813-42d2-a5f0-5e6447006f72",
+      "title": "European Black Alder",
+      "officialListingUrl": "https://www.fab.com/listings/9de7ce19-5813-42d2-a5f0-5e6447006f72",
+      "publisher": "Quixel Megascans",
+      "advertisedFormats": [
+        "Unreal Engine"
+      ],
+      "qualification": "Separate official acquisition and compatible export required; not counted among the 43 generic-source 3D objects.",
+      "acquisition": {
+        "status": "not-downloaded",
+        "sourcePath": null,
+        "bytes": null,
+        "sha256": null
+      },
+      "license": {
+        "status": "pending-official-download-EULA"
+      }
+    }
+  ],
+  "excludedMatches": [
+    {
+      "listingId": "a34269ec-3e3a-4f1c-a4f2-7b41fe3699dc",
+      "title": "Jagged Shale Beach Cliff",
+      "officialListingUrl": "https://www.fab.com/listings/a34269ec-3e3a-4f1c-a4f2-7b41fe3699dc",
+      "reason": "Official listing describes a texture-set material, not a 3D cliff object. Excluded from the object count."
+    }
+  ],
+  "selectionBounds": "No urban trash, plastic props, steel drums, pneumatic wheels, industrial labelled objects or science-fiction objects were selected. Metadata-only style suitability does not establish a visual-quality score."
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only actual immutable Desktop v4 source-site parsing plus neutral source-bound navigation save checks. No actual saved world or storage was read, advanced or written.",
+  "sourceSiteSha256": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+  "sourceModelSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "profile": "desktop",
+  "capsule": {
+    "height": 3.5,
+    "radius": 0.85
+  },
+  "navigationRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+  "navigationAllocation": {
+    "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+    "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+    "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+  },
+  "baseAnchors": 158,
+  "baseRoutes": 460,
+  "connectorEndpointsPreserved": true,
+  "smithHomeAnchor": "candidate-v1-door-49-positive-1005",
+  "smithWellAnchor": "candidate-v1-well-1-720-14",
+  "smithHomeWellBasePathMetres": 6.652868392569495,
+  "smithCommuteAlreadyConnected": true,
+  "smithBaseLegs": [
+    {
+      "id": "candidate-v1-link-557",
+      "reverse": true
+    },
+    {
+      "id": "candidate-v1-link-430",
+      "reverse": false
+    },
+    {
+      "id": "candidate-v1-link-583",
+      "reverse": true
+    }
+  ],
+  "forgeMapped": false,
+  "unchangedOldSaveRoundTrip": true,
+  "unsupportedExtensionFields": [
+    {
+      "name": "independent-extension-identity-is-not-a-supported-navigation-save-field",
+      "error": "Invalid navigation snapshot."
+    },
+    {
+      "name": "new-journey-extension-provenance-is-not-a-supported-save-field",
+      "error": "Invalid saved resident journey."
+    },
+    {
+      "name": "a-route-without-its-own-complete-site-certificate-is-refused",
+      "error": "Every village site route needs one matching clearance certificate."
+    }
+  ],
+  "differentRevisionRetainsOldAllocationAndCursor": true,
+  "retainedHoldReason": "source-site-changed",
+  "artifactShaRetainedInRuntimeLayout": true,
+  "installed": false,
+  "saveOrProfileMigrationImplemented": false,
+  "typedAdditiveSeamImplemented": true,
+  "potentialRoutineBenefits": [],
+  "actualNewArrivalsClaimed": false,
+  "actualConnectorActivationRefused": "Unexpected or incomplete place data.",
+  "questEndpoint": [
+    50.84547808383455,
+    1.0000425281825258,
+    17.53798386578181
+  ],
+  "questLocalGeometryProofAvailable": false,
+  "blocker": "Genuine Quest original-buffer local connector proof and jointly registered paired extension packet are absent. Desktop candidate is not an activation packet; no configuration registration or source/profile rebind is made."
+}

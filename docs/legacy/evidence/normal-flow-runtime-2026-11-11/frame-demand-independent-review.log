@@ -1,0 +1,31 @@
+✔ fallback waits for a new actual frame and does not request a render or change view/time (5.279765ms)
+✔ a changed view refuses the readback and releases its observer (1.857286ms)
+✔ resident metadata stays bound to the captured frame while later village activity continues (0.470456ms)
+✔ malformed or inconsistent image evidence cannot be reported as a canvas capture (3.395305ms)
+✔ selected body and submission costs are captured atomically without equating renderer and canvas frame counters (0.549117ms)
+✔ a selected-resident trace from another canvas pass rejects capture rather than claiming visible-body evidence (1.033199ms)
+✔ browser readback exceptions do not write an image or claim a successful compositor (0.743519ms)
+✔ a busy frame may delay command dispatch before the bounded next-frame response (54.101765ms)
+✔ pixels are read immediately once, then frozen until that exact GPU frame completes cleanly (1.561067ms)
+✔ pending empty diagnostics or clean results for another frame never certify captured pixels (4.636829ms)
+✔ large Reduced Motion backlog coalesces automatic wakes, then requests exactly one final draw on real drain (1.757417ms)
+✔ a completion-only poll cannot become an environmentChanged draw while held; input and required preparation remain allowed (0.378103ms)
+✔ inactive/disposed owners cancel held presentation work without a final redraw; normal motion stays unchanged (0.227949ms)
+✔ removing or replacing the observer cancels a held branch even when canonical reads provide no further accepted callback (0.574797ms)
+✔ every readiness caller drains diagnostics only after the actual fence and before further shared-context work (5.944419ms)
+✔ a final demand-render frame completes through a bounded non-render poll (2.026754ms)
+✔ failed, unknown and lost-context fences never read errors or become clean proof (0.676163ms)
+✔ WebGL1, null fences, renderer failure and disposal remain explicitly uncertified (2.17528ms)
+✔ a next pending frame retains the exact previous completion; observed errors stay accumulated (2.010083ms)
+✔ task-driven preparation waits for the actual world-frame gate without requiring another render (14.789636ms)
+✔ bounded preparation can finish while the previous world frame remains in flight (1.326212ms)
+✔ pending frames defer duplicate submissions through zero-timeout polling and dispose exactly once (0.565458ms)
+✔ a terminal failed fence leaves no pending frame or preparation retry timer (0.841974ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 642.633361

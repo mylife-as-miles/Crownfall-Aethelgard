@@ -1,0 +1,54 @@
+{
+  "kind": "prior-single-frame-scoped-subjective-critique",
+  "sourceImage": "/workspace/private-assets/crownfall/evidence-combined-source-forest-2026-11-11-03/riverside-combined.png",
+  "sourceImageSha256": "71763affff3ca95841360fdb16a5a7bf82a2b0f35e06fc32213379a7eb0bbfba",
+  "sourceRuntime": "46",
+  "quality": "Low",
+  "resolution": [
+    480,
+    300
+  ],
+  "reduceMotion": true,
+  "weightedScore": 4.775,
+  "scoreScale": 10,
+  "criteria": [
+    {
+      "name": "regional foliage silhouette",
+      "score": 4.5,
+      "weight": 0.3
+    },
+    {
+      "name": "bank and ground dressing",
+      "score": 4,
+      "weight": 0.25
+    },
+    {
+      "name": "water integration",
+      "score": 5,
+      "weight": 0.2
+    },
+    {
+      "name": "depth and atmosphere",
+      "score": 6.5,
+      "weight": 0.15
+    },
+    {
+      "name": "coherence",
+      "score": 4.5,
+      "weight": 0.1
+    }
+  ],
+  "topFlaws": [
+    "Large flat angular green shapes dominate close foreground foliage beside finer crowns; trace draw ownership before attributing an LOD cause.",
+    "Exposed brown right bank lacks varied natural transitions and scale cues.",
+    "Visible river reads as flat blue fill with a hard land-water boundary."
+  ],
+  "strength": "Sky tone and overlapping forest layers supply some depth.",
+  "limits": [
+    "One existing Low-resolution still only; no new image inspection performed for this copy.",
+    "ReduceMotion still cannot verify flow, wind, streaming, performance, NPC behavior or hardware.",
+    "This is not a full-game or AAA score and does not assess the later unmerged L2 work.",
+    "No prior image was viewed for a measured before-after comparison.",
+    "Original evidence and original reports remain unchanged."
+  ]
+}

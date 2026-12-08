@@ -1,0 +1,313 @@
+{
+  "passed": false,
+  "startedAt": "2026-11-11T19:40:05.834Z",
+  "sourceCommit": "60fa6dab657bb8e77a39d9ddb93c30cd6ca80f2e",
+  "url": "http://127.0.0.1:4192/?ealdholt-house=1&ealdholtWorldTrace=1",
+  "profile": "/workspace/private-assets/crownfall/crownfall-ealdholt-capture-patrol-20261111-01",
+  "browserLaunched": true,
+  "browserClosed": true,
+  "preferencesMode": "visible",
+  "quality": "low",
+  "renderScale": 50,
+  "reducedMotion": "OS reduce",
+  "sourcePins": {
+    "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "desktopSite": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "questSite": "9606453222688e249bd81bb01eba761a4905d2299767945cc435c9d3a620e66c",
+    "manifest": "0f2f6a6d8227011cf8af6167d916fdf7cdcdd44113faf65d78d360cc050446ee",
+    "generation": "26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd",
+    "desktopRevision": "49e6f2a45b9ac34e00b931d79f4efe904410e02a05fe2f0c0cae8b761d2d09f7",
+    "questRevision": "960b577b078490740deb585a3d07d9ec2bc754aee7c8aa7b7076a282bb463148"
+  },
+  "uiActions": [
+    {
+      "label": "Settings tab",
+      "selector": "[role=\"tab\"][aria-label=\"Settings\"]",
+      "at": "2026-11-11T19:40:22.775Z"
+    },
+    {
+      "label": "Video settings",
+      "selector": ".settings-grid button[aria-label=\"Video\"]",
+      "at": "2026-11-11T19:40:22.826Z"
+    },
+    {
+      "label": "Visible Video selects: Overall Quality Low then Render Resolution50%",
+      "at": "2026-11-11T19:40:23.009Z"
+    },
+    {
+      "label": "Back from Video settings",
+      "selector": ".settings-footer-button[aria-label=\"Back\"]",
+      "at": "2026-11-11T19:40:23.051Z"
+    },
+    {
+      "label": "Home tab",
+      "selector": "[role=\"tab\"][aria-label=\"Home\"]",
+      "at": "2026-11-11T19:40:23.120Z"
+    },
+    {
+      "label": "My Legacy",
+      "selector": ".home-tile[data-home-slot=\"feature\"][aria-label=\"My Legacy\"]",
+      "at": "2026-11-11T19:40:24.079Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T19:44:25.515Z"
+    },
+    {
+      "label": "Visible16× bounded time advance",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"16\"]",
+      "at": "2026-11-11T19:45:12.587Z"
+    },
+    {
+      "label": "Return to1× through visible control",
+      "selector": ".ealdholt-preview[aria-hidden=\"false\"] [data-observer-speed=\"1\"]",
+      "at": "2026-11-11T19:49:59.052Z"
+    }
+  ],
+  "stages": [
+    {
+      "label": "launch-new-task-profile",
+      "at": "2026-11-11T19:40:06.736Z"
+    },
+    {
+      "label": "ordinary-menu",
+      "at": "2026-11-11T19:40:07.929Z"
+    },
+    {
+      "label": "visible-settings-Low50",
+      "at": "2026-11-11T19:40:22.729Z"
+    },
+    {
+      "label": "normal-inherited-entry",
+      "at": "2026-11-11T19:40:24.080Z"
+    },
+    {
+      "label": "reach13-to16-through-visible-time",
+      "at": "2026-11-11T19:44:49.301Z"
+    }
+  ],
+  "attempts": [],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x9ec001ba000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x9ec01214e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x9ec01214e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x9ec0659be00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "limits": "Actual Desktop software-rendered canvas submission and source movement only. Reduce Motion can hold animation cadence; no walking-cycle, unobscured-pixel,100-drawn-body or Quest hardware claim.",
+  "canvasHelper": {
+    "path": "/workspace/Crownfall-resident-lives/main game/scripts/actual-world-canvas-readback.mjs",
+    "sha256": "a46ddac90912e36f3f8ade14f7b1783fea8261f564ab545f3d734979e7276a0e"
+  },
+  "stage": "reach13-to16-through-visible-time",
+  "lastState": {
+    "step": "village",
+    "busy": "false",
+    "modelReady": "true",
+    "modelProfile": "desktop",
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "populationStatus": "ready",
+    "populationError": "",
+    "registered": 100,
+    "renderFrames": 22,
+    "selectedView": "overview",
+    "followId": "",
+    "reducedMotion": true,
+    "speed": "1",
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 9,
+      "minute": 55,
+      "day": 0,
+      "weather": "overcast",
+      "rain": 0.004628895798075294,
+      "wetness": 0.17839135197785402,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudLayout": "density-occurrence-rg8-v3",
+      "cloudBytes": 196608,
+      "cloudSteps": 12,
+      "cloudBackend": "cpu-worker",
+      "cloudFallbackReason": "WebGPU adapter unavailable; use CPU worker.",
+      "cloudDensityBuilds": 1,
+      "cloudDensityRestores": 0,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 0,
+      "cloudOffset": [
+        0,
+        0
+      ],
+      "windStrength": 0,
+      "windDirection": [
+        0.9114590866803807,
+        0.41139073070229265
+      ],
+      "windProgramsReady": 100,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 102,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 103,
+      "activeWindReadyMaterialSlots": 97,
+      "materials": 229,
+      "materialProgramsPending": 2,
+      "surfaceWeather": "compiling",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 0,
+        "misses": 1,
+        "writes": 1,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 1596093,
+        "entries": 3,
+        "warning": ""
+      }
+    },
+    "observation": {
+      "mode": "forward-projection",
+      "requestedMilliseconds": 4823272,
+      "completedMilliseconds": 221461,
+      "pendingMilliseconds": 4601811,
+      "millisecondsPerWorldMinute": 4000
+    },
+    "trace": {
+      "version": "selected-resident-submission-v1",
+      "residentId": null,
+      "body": null,
+      "reason": null,
+      "sourcePosition": null,
+      "bodyReady": false,
+      "rendererFrame": 808,
+      "canvasFrame": 22,
+      "availabilityFrame": null,
+      "submittedResidentId": null,
+      "submittedFrame": null,
+      "submissionCamera": null
+    },
+    "gpu": {
+      "pending": true,
+      "submitted": 22,
+      "completed": 21,
+      "deferred": 11,
+      "failures": 0,
+      "preparationPolls": 10
+    },
+    "webgl": [],
+    "candidates": [
+      {
+        "id": "ealdholt-spearman-husband",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      },
+      {
+        "id": "ealdholt-garrison-spearman",
+        "presentation": {
+          "activity": "Stands the morning watch at the approach.",
+          "patrol": null,
+          "status": "waiting",
+          "reason": "destination-unmapped",
+          "position": null,
+          "arrivalEvidence": "initial-placement",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": false
+        }
+      }
+    ],
+    "watch": [],
+    "preparation": "ready"
+  },
+  "normalEntryStep": "village",
+  "ordinaryInheritedAutoFoundation": true,
+  "sourceIdentity": {
+    "sourceSha": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "siteSha": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+    "modelProfile": "desktop"
+  },
+  "normalSpeedRestored": true,
+  "timeAdvance": {
+    "before": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 9,
+      "minute": 33,
+      "day": 0,
+      "weather": "overcast",
+      "rain": 0.004628895798075294,
+      "wetness": 0.20158315289832363,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudLayout": "density-occurrence-rg8-v3",
+      "cloudBytes": 196608,
+      "cloudSteps": 12,
+      "cloudBackend": "cpu-worker",
+      "cloudFallbackReason": "WebGPU adapter unavailable; use CPU worker.",
+      "cloudDensityBuilds": 1,
+      "cloudDensityRestores": 0,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 0,
+      "cloudOffset": [
+        0,
+        0
+      ],
+      "windStrength": 0,
+      "windDirection": [
+        0.9125454693419923,
+        0.4089752637793672
+      ],
+      "windProgramsReady": 92,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 94,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 103,
+      "activeWindReadyMaterialSlots": 81,
+      "materials": 209,
+      "materialProgramsPending": 2,
+      "surfaceWeather": "compiling",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 0,
+        "misses": 1,
+        "writes": 1,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 1596093,
+        "entries": 3,
+        "warning": ""
+      }
+    },
+    "speed": 16,
+    "forecastMilliseconds": 51750,
+    "pendingMilliseconds": 23809
+  },
+  "failure": "Error: 13:00–16:00 through normal observer time exceeded its bounded wait.",
+  "stack": "Error: 13:00–16:00 through normal observer time exceeded its bounded wait.\n    at until (file:///workspace/private-assets/crownfall/fresh-patrol-normal-ui-capture-helper-2026-11-11-01/capture-fresh-paired-patrol-spearman-v1.mjs:117:11)\n    at async main (file:///workspace/private-assets/crownfall/fresh-patrol-normal-ui-capture-helper-2026-11-11-01/capture-fresh-paired-patrol-spearman-v1.mjs:231:9)\n    at async file:///workspace/private-assets/crownfall/fresh-patrol-normal-ui-capture-helper-2026-11-11-01/capture-fresh-paired-patrol-spearman-v1.mjs:285:79",
+  "finishedAt": "2026-11-11T19:50:25.170Z"
+}

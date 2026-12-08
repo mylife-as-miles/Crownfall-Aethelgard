@@ -1,0 +1,20 @@
+
+> check:sync
+> npm --prefix main-game-vr run check:sync
+
+
+> crownfall-quest@0.1.0 check:sync
+> tsx ../scripts/check-menu-sync.ts
+
+Generated /tmp/crownfall-sync-HJIUbs/menu.uikitml: 492 stable native elements, exact1280x720 desktop geometry.
+PASS Chronicles: 28 Quest UI ids, the Home tile, the shared Atlas map, 86 boxes inside the control surface's extent, 13 registered room textures, and 13 switch-off checks with no unapproved text
+PASS shared desktop/Quest content, design tokens, 163 byte-identical assets and 31 resolvable UI resources
+PASS end-credits film: desktop and Quest copies match provenance (7606715 bytes, sha256 4e27cc61f5b6...)
+PASS opening film full: desktop and Quest copies match provenance (27606154 bytes, sha256 6615895dda44...)
+PASS opening film short: desktop and Quest copies match provenance (1291470 bytes, sha256 4e663041a603...)
+PASS opening film prologue: desktop and Quest copies match provenance (31593586 bytes, sha256 4eea5e4849a9...)
+Generated Quest My Legacy panels: 567 + 22 stable native elements, 170 controls of at least 3.07 degrees (tray: 4.2 cm), text of at least 0.92 degrees.
+PASS My Legacy Quest panels match shared Legacy content (589 elements, 170 controls of at least 3.07 degrees, touch-tray controls of at least 4.2 cm, text of at least 0.92 degrees)
+PASS world-first Ealdholt reader matches shared copy (173 stable elements; legacy controls retained only for binding compatibility)
+PASS Ealdholt contextual touch tray (51 authored targets, 4.2 cm minimum near hit; only the current group is enabled)
+PASS legacy environment: 87 manifest textures verified, 468 byte-identical Quest assets, 138 shared modules free of platform imports

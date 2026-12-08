@@ -1,0 +1,95 @@
+{
+  "scope": "Read-only code/lifecycle analysis at f2b8dc1 during root-owned live capture; no app edits, browser, GPU, test or cap change.",
+  "observations": {
+    "reportedEarlier": {
+      "frame": 29,
+      "nearDetailed": 0,
+      "nearPreparing": 0,
+      "nearRetiring": 3,
+      "sharedRetirementPending": 9,
+      "sharedRetirementCompleted": 0,
+      "chargedSourceTriangles": 78177,
+      "queueCompleted": 2275,
+      "queuePending": 12
+    },
+    "laterReadOnlyProgressSnapshot": {
+      "frame": 49,
+      "queueCompleted": 2558,
+      "queuePending": 2,
+      "queueFailed": 0,
+      "gpuFramesSubmitted": 49,
+      "gpuFramesCompleted": 49,
+      "sharedRetirementPending": 0,
+      "sharedRetirementCompleted": 9,
+      "retiringBudgetLeases": 0,
+      "nearPreparing": 3,
+      "nearDetailed": 0
+    },
+    "interpretation": "Earlier state progressed. It is not a demonstrated deadlock or demonstrated GPU-fence stall; completed9/pending0 shows the retirement requests eventually finished and slots are now preparing at Riverside."
+  },
+  "provedCodeFacts": [
+    {
+      "path": "world-resource-retirement.ts",
+      "fact": "stats.pending increments before await queue.whenIdle. getContext/fenceSync are reached only after it resolves. Pending counts retirement requests, not exclusively allocated WebGLSync objects."
+    },
+    {
+      "path": "world-preparation-queue.ts",
+      "fact": "whenIdle resolves only when running=false and jobs.length=0; notifyIdle does not snapshot all already-produced work or track a logical owner. Unrelated continuously replenished queue jobs can prevent global idle indefinitely."
+    },
+    {
+      "path": "realistic-regional-trees.ts retire",
+      "fact": "A tree leaves near immediately, its budget becomes retiring, and its group detaches. Budget/wrapper release waits Promise.all([tree.level.preparation,retirementFence()]). Concurrent evaluation does not order the fence after the producer."
+    },
+    {
+      "path": "vegetation-cell-hlod.ts preparation",
+      "fact": "The source owner awaits sequential geometry upload readiness, material setup, L0/L1 compilation, canopy capture, L2 branch/canopy setup and full capture/L3 compilation. These can enqueue later work after an earlier job temporarily leaves the queue idle."
+    },
+    {
+      "path": "world-buffer-upload.ts / vegetation-prototype.ts",
+      "fact": "Paged uploads and capture/compile jobs use the queue in successive asynchronous steps. A fulfilled JavaScript upload job means its GL commands were submitted, not that those commands are GPU-complete."
+    },
+    {
+      "path": "realistic-regional-woodland.ts scopeRealisticTreeResources",
+      "fact": "Each normal lease release currently waits that individual lease.ready and then the shared global fence. A geometry lease.ready alone does not prove that a later owner compile has stopped using it. The explicit never-submitted rejected L2 release is a separate valid case and must remain immediate."
+    },
+    {
+      "path": "vegetation-cell-hlod.ts dispose",
+      "fact": "Owned views/cards/instanced draws already use preparation.then(retirementFence) internally. Budget wrapper retirement uses the different concurrent Promise.all order. Borrowed GLB/material ownership remains outside both scopes."
+    }
+  ],
+  "risks": {
+    "liveness": "Confirmed structural dependence on unrelated global work; a finite queue may drain as observed, but a continuously replenished one need not. This can leave all three near-source triangle leases retiring and force valid atlases even after obsolete near draws detach.",
+    "ordering": "Code-level hazard, not observed UAF: a retirement fence may be inserted during a temporary global idle; the still-running logical owner then chains another upload/compile; Promise.all can finish after that producer without a GPU fence issued after its final submissions.",
+    "unsafeShortcut": "Replacing global idle with an immediate fence at every existing facade release could evict a ready geometry/material while another late job from its former logical owner still references it. Promise.all does not repair this ordering.",
+    "diagnostic": "Separate owner-quiescence wait, global-queue wait and actual GPU-sync polling counters before identifying the cause of a long retirement."
+  },
+  "safeScopedDesign": {
+    "sequence": [
+      "Remove the actor from admission/update/render traversal first; retain its original fallback and source/budget charge while retiring.",
+      "Abort the owner submission chain and await its complete preparation promise. Track every resource lease/acquire and any asynchronous upload/compile task belonging to that logical cell, including tasks acquired during draining; keep those base leases alive.",
+      "Once the logical owner can no longer enqueue or compile anything, await every tracked lease.ready with allSettled handling for failure/cancellation. This establishes quiescence of that owner, not of unrelated world work.",
+      "Only now create a fresh WebGL GPU fence. It covers the owner last submitted draw, uploads and program work; unrelated future queue jobs do not have to finish. Preserve current lost-context handling, zero-timeout polling and failed/null-sync retry.",
+      "After that fence signals, release the owner held leases to the shared pool, dispose only its owned wrappers/views/instance data, and release its source triangle budget. Idempotence must cover success, abort, failure and repeated dispose."
+    ],
+    "apiBoundary": "Keep existing global queue+GPU retirement default for whole-world or unqualified callers. Add an explicitly owner-quiescent submitted-command fence primitive or gate; do not silently remove global idle everywhere.",
+    "leaseBoundary": "A per-cell resource scope over the existing source-specific shared pool can collect readiness and defer final release until the single ordered owner fence. It must cover late chained jobs, and cannot treat a snapshot of current queued jobs as proof that production is finished. Preserve releaseUnsubmitted for truly unused rejected geometry.",
+    "sharedAndBorrowedData": "Other live source consumers keep their own base leases, preventing pool eviction. The original GLB geometry/material/texture owner must retain assets until all its source scopes have drained and fenced. Whole-view teardown may still await global quiescence plus those retirement promises; per-tree release must not dispose borrowed source objects.",
+    "minimalPartialAlternative": "A budget/wrapper-only correction could await the complete tree preparation and then a new submitted-command fence, while leaving pooled derivative release under existing global barriers. That can release the measured triangle bottleneck safely, but it is not a complete resource-liveness solution and may retain deferred views/materials. Prefer the coherent owner gate if implementation is authorized.",
+    "preserved": "No source actors/transforms/collision/navigation/geometry/art changes; current79064/158128 triangle and16MiB complete-source caps remain. No change to Native source availability or runtime compatibility."
+  },
+  "requiredBoundedTestsIfAuthorized": [
+    "Keep unrelated queue work pending forever while a retired owner has fully settled; its post-owner GPU fence and budget release must still complete.",
+    "Temporary queue idle then a deliberately delayed next own upload/compile: no owner fence may be issued until that late job/producer settles.",
+    "Pending compiler or unsignalled GPU fence retains every owned view/program/buffer and source-budget lease; signal then release once.",
+    "Shared derivative with another active owner remains resident after retiring one consumer.",
+    "Abort/failure during a chained job cannot leak a newly acquired lease or permit a late draw/promotion.",
+    "Never-submitted rejected ready L2 remains immediately evictable, without weakening submitted retirement.",
+    "Borrowed source disposal waits all relevant owner scopes during whole-view teardown."
+  ],
+  "notClaimed": [
+    "No current deadlock",
+    "No measured UAF",
+    "No driver/hardware diagnosis from pending retirement count alone",
+    "No source fix or latest image result"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "note": "Imported by scripts/chronicles/textures/import-library-art.py from the creator's Astra - The Great Library.",
+  "files": [
+    {
+      "file": "wood-albedo-1024.webp",
+      "bytes": 256086,
+      "sha256": "8c96d7c639e3a65e64a7f74b4334090bb564c97eacf75c2dcca7646145ebf9cb",
+      "source": "github.com/swarogan/astra-library-3d/textures/wood-*.jpg (Wood Table 001 (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "albedo resized to 1024, graded from its near-black red to a mid oak (linear light, figure kept), WebP"
+    },
+    {
+      "file": "wood-normal-1024.webp",
+      "bytes": 372970,
+      "sha256": "94d58a7136a077d7c3e88fc6760b144014f6d6e64b1dba4318149bf58719bca5",
+      "source": "github.com/swarogan/astra-library-3d/textures/wood-*.jpg (Wood Table 001 (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "normal map (OpenGL) resized to 1024, with the grain derived from the albedo's high-passed figure added (the source's own is almost flat), WebP"
+    },
+    {
+      "file": "wood-orm-1024.webp",
+      "bytes": 212984,
+      "sha256": "c534c7066d3e17f08a56629df4a24854420ca24db8d135b8db71240bd5c8428c",
+      "source": "github.com/swarogan/astra-library-3d/textures/wood-*.jpg (Wood Table 001 (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "ORM at 1024: occlusion from the grain's pores in R, Poly Haven's roughness raised to a satin finish and roughened in the pores in G, metalness 0 in B, WebP"
+    },
+    {
+      "file": "wood-albedo-512.webp",
+      "bytes": 71796,
+      "sha256": "83c17dd9645713d48a73e297d0580bf085a479d28453932fd2e9167faee3ac26",
+      "source": "github.com/swarogan/astra-library-3d/textures/wood-*.jpg (Wood Table 001 (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "albedo resized to 512, graded from its near-black red to a mid oak (linear light, figure kept), WebP"
+    },
+    {
+      "file": "wood-normal-512.webp",
+      "bytes": 81026,
+      "sha256": "d6913c828826f348e2a5817f4ef9c7f37974464d41e22f88c450b3cf4bf5ecd4",
+      "source": "github.com/swarogan/astra-library-3d/textures/wood-*.jpg (Wood Table 001 (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "normal map (OpenGL) resized to 512, with the grain derived from the albedo's high-passed figure added (the source's own is almost flat), WebP"
+    },
+    {
+      "file": "wood-orm-512.webp",
+      "bytes": 55988,
+      "sha256": "be02e06565e7215d50762daad1154f0390c8923ab9919641cdeed8ccfdfa59dd",
+      "source": "github.com/swarogan/astra-library-3d/textures/wood-*.jpg (Wood Table 001 (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "ORM at 512: occlusion from the grain's pores in R, Poly Haven's roughness raised to a satin finish and roughened in the pores in G, metalness 0 in B, WebP"
+    },
+    {
+      "file": "sandstone-albedo-1024.webp",
+      "bytes": 342408,
+      "sha256": "56df5556d35ed675e1274c627c51cb117e3971b3a650dcaf4092247a979cb966",
+      "source": "github.com/swarogan/astra-library-3d/textures/stone-*.jpg (White Sandstone Bricks (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "albedo resized to 1024 and encoded as WebP"
+    },
+    {
+      "file": "sandstone-normal-1024.webp",
+      "bytes": 191802,
+      "sha256": "02542ee5b51479fd4db57e1e86c11651e2924e0c8358a0246db5e413851b59e1",
+      "source": "github.com/swarogan/astra-library-3d/textures/stone-*.jpg (White Sandstone Bricks (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "normal map (OpenGL) resized to 1024 and encoded as WebP"
+    },
+    {
+      "file": "sandstone-orm-1024.webp",
+      "bytes": 377888,
+      "sha256": "a072d3e68edbe6f3ec98216973198739e28c997bee3353114ad0197a4ac9814d",
+      "source": "github.com/swarogan/astra-library-3d/textures/stone-*.jpg (White Sandstone Bricks (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "roughness packed as an ORM map (occlusion 1 in R, roughness in G, metalness 0 in B) at 1024, WebP"
+    },
+    {
+      "file": "sandstone-albedo-512.webp",
+      "bytes": 81410,
+      "sha256": "b8c4614a26b52c2ddbe0066420a979400a0aaf858d6379cf8f8b3924c4939a35",
+      "source": "github.com/swarogan/astra-library-3d/textures/stone-*.jpg (White Sandstone Bricks (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "albedo resized to 512 and encoded as WebP"
+    },
+    {
+      "file": "sandstone-normal-512.webp",
+      "bytes": 67594,
+      "sha256": "f6a856ff54a87be99bfb528abe9c2c952f5185d43a4e06535424e67a34190f03",
+      "source": "github.com/swarogan/astra-library-3d/textures/stone-*.jpg (White Sandstone Bricks (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "normal map (OpenGL) resized to 512 and encoded as WebP"
+    },
+    {
+      "file": "sandstone-orm-512.webp",
+      "bytes": 107910,
+      "sha256": "193440691871305aec3c01d802a8c47ecacc32ef9df3dc25268f09b446ccdf5f",
+      "source": "github.com/swarogan/astra-library-3d/textures/stone-*.jpg (White Sandstone Bricks (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "roughness packed as an ORM map (occlusion 1 in R, roughness in G, metalness 0 in B) at 512, WebP"
+    },
+    {
+      "file": "flagstone-albedo-1024.webp",
+      "bytes": 171664,
+      "sha256": "73497dcdf9fa0179c352cb4b051826f15c22a1f8506dc2badbc9423adf6b1250",
+      "source": "github.com/swarogan/astra-library-3d/textures/floor-*.jpg (Monastery Stone Floor (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "albedo resized to 1024 and encoded as WebP"
+    },
+    {
+      "file": "flagstone-normal-1024.webp",
+      "bytes": 386526,
+      "sha256": "51f307f31aa1f8d2bac6960ec16eceae3c02c79d18ea5fcab4ede9be41f8c8e5",
+      "source": "github.com/swarogan/astra-library-3d/textures/floor-*.jpg (Monastery Stone Floor (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "normal map (OpenGL) resized to 1024 and encoded as WebP"
+    },
+    {
+      "file": "flagstone-orm-1024.webp",
+      "bytes": 61908,
+      "sha256": "2fa7ef0be1dceabad73ec5d3c9a80eb8c93d3f02da8288cacb0c5f66e97f96c8",
+      "source": "github.com/swarogan/astra-library-3d/textures/floor-*.jpg (Monastery Stone Floor (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "roughness packed as an ORM map (occlusion 1 in R, roughness in G, metalness 0 in B) at 1024, WebP"
+    },
+    {
+      "file": "flagstone-albedo-512.webp",
+      "bytes": 44824,
+      "sha256": "1aad92ba636f046240c4c7b54af6adb1e219cb0ac4d3fc2100ee232ca0684745",
+      "source": "github.com/swarogan/astra-library-3d/textures/floor-*.jpg (Monastery Stone Floor (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "albedo resized to 512 and encoded as WebP"
+    },
+    {
+      "file": "flagstone-normal-512.webp",
+      "bytes": 93038,
+      "sha256": "ecd1da1ad59c0a33c425ab69ed2a18eda308b9237393b74db9237ef5c2d76702",
+      "source": "github.com/swarogan/astra-library-3d/textures/floor-*.jpg (Monastery Stone Floor (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "normal map (OpenGL) resized to 512 and encoded as WebP"
+    },
+    {
+      "file": "flagstone-orm-512.webp",
+      "bytes": 17638,
+      "sha256": "0c7413e1dc7a49b02c63ae91e192897fbc7b47448e7d5edef1a475b2869daf95",
+      "source": "github.com/swarogan/astra-library-3d/textures/floor-*.jpg (Monastery Stone Floor (Poly Haven))",
+      "licence": "CC0 1.0 (Poly Haven, as shipped in \"Astra - The Great Library\"; used with the creator's permission, 21 November 2026)",
+      "processing": "roughness packed as an ORM map (occlusion 1 in R, roughness in G, metalness 0 in B) at 512, WebP"
+    },
+    {
+      "file": "runner-256x1024.webp",
+      "bytes": 130708,
+      "sha256": "9c51e73dee3bbcfa55532ae2ecc8e45941a1e140a9f902ba57d365de71d43bf7",
+      "source": "github.com/swarogan/astra-library-3d/textures/rugs-woven-atlas.png",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026); AI-generated per its README",
+      "processing": "the long runner from the woven-rugs atlas: cropped to (6, 0, 274, 1086) and resized to 256x1024, WebP"
+    },
+    {
+      "file": "rug-512x1024.webp",
+      "bytes": 248130,
+      "sha256": "0eef62e74dcc594f3082907355080e09a0684c932cf187c878231459637ceb42",
+      "source": "github.com/swarogan/astra-library-3d/textures/rugs-woven-atlas.png",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026); AI-generated per its README",
+      "processing": "the medallion rug from the woven-rugs atlas: cropped to (330, 0, 990, 1086) and resized to 512x1024, WebP"
+    },
+    {
+      "file": "rose-glass-1024.webp",
+      "bytes": 280466,
+      "sha256": "04ecc5715976907879400ab527481cb606f1ab725e8b681bc2bf60f25e5e70ba",
+      "source": "github.com/swarogan/astra-library-3d/textures/stained-glass-atlas.png",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026); AI-generated per its README",
+      "processing": "the quatrefoil panel from the stained-glass atlas: cropped to (653, 0, 1254, 610) and resized to 1024x1024, WebP"
+    },
+    {
+      "file": "covers-512x352.webp",
+      "bytes": 77602,
+      "sha256": "cce82fb17b412ac866e54fe67fcff97184bf72ad1c9f4e67d67fdf6a3a6fb59c",
+      "source": "github.com/swarogan/astra-library-3d/textures/book-covers-atlas.png",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026); AI-generated per its README",
+      "processing": "the centres of two of the book covers atlas's four designs (the tree, the sun; their ornamented borders cut away), each in a plain gilt double rule drawn here, side by side at 256x352: crops [(78, 820, 466, 1352), (621, 820, 1009, 1352)], WebP"
+    },
+    {
+      "file": "manuscript-pages-2048x768.webp",
+      "bytes": 552064,
+      "sha256": "a6231511ab062bd2b2bb4afd61df30b66c5981c93068f8f526cc891853a767be",
+      "source": "github.com/swarogan/astra-library-3d/textures/manuscript-art-atlas.png, github.com/swarogan/astra-library-3d/textures/manuscript-science-atlas.png",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026); AI-generated per its README",
+      "processing": "four illuminated pages (botany and the lion and stag from the art atlas, the alchemist's apparatus and the instruments from the science atlas), each 512x768, side by side: crops [(4, 631, 413, 1250), (841, 631, 1250, 1250), (4, 4, 587, 883), (1186, 4, 1770, 883)], WebP"
+    },
+    {
+      "file": "ornate-candlestick.glb",
+      "bytes": 109872,
+      "sha256": "1eec88aa662f4316c149f4e015a8084278394fe0ce8c2198678ae9de2c0d14e6",
+      "source": "github.com/swarogan/astra-library-3d/models/ornate-candlestick/ornate-candlestick.glb",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026)",
+      "processing": "its LOD1 meshes only, merged by material, quantized (KHR_mesh_quantization), brass normal maps dropped; by scripts/chronicles/textures/import-library-models.mjs"
+    },
+    {
+      "file": "library-guardian.glb",
+      "bytes": 518172,
+      "sha256": "d46c114acb68350ffcbbc65ea34cd4dec78f26c75932dc1312eb73dc7bd8e11d",
+      "source": "github.com/swarogan/astra-library-3d/models/library-guardian/library-guardian.glb",
+      "licence": "The Crownfall creator's own work from \"Astra - The Great Library\", used with the creator's permission (21 November 2026)",
+      "processing": "simplified to about 36% of its triangles with meshoptimizer, quantized (KHR_mesh_quantization); by scripts/chronicles/textures/import-library-models.mjs"
+    }
+  ]
+}

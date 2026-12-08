@@ -1,0 +1,34 @@
+{
+  "sourceRevision": "2e2aed0",
+  "focusedTests": {
+    "pass": 14,
+    "fail": 0
+  },
+  "desktopBuildAndTypecheck": "pass",
+  "nativeBuildAndTypecheck": "pass",
+  "sync": "pass",
+  "nativeManagedRuntime": {
+    "browserConnected": true,
+    "browserCommandReady": true,
+    "runtimeWait": "pass",
+    "physicalQuest": false
+  },
+  "villageVisualAcceptance": "not rerun; prior readback blocker remains",
+  "chessArenaRelease": "gameport-2026-11-03",
+  "manifestSha256": "0e967138595080e743ac27948d161c6d7a80a6b520508a5dbef95bc20bcf2dae",
+  "installedAssetsVerified": 8,
+  "screenshots": [
+    {
+      "file": "eclipse.png",
+      "sha256": "6b776241167311b53c64d46847255f2bb61b3d571ac06016e6eb50109cf284f3",
+      "bytes": 947039
+    },
+    {
+      "file": "violet-night.png",
+      "sha256": "c6b8b14588a61b98b05fa728551c9d8543b8d1396ac48e6d4ec171702956ea40",
+      "bytes": 981172
+    }
+  ],
+  "violetFocusedCapture": "pass, initial board only",
+  "combinedOpeningMoveTest": "failed in second arena; first arena legal e4 and screenshot succeeded"
+}

@@ -1,0 +1,148 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "kr",
+  "bytes": 105168,
+  "sha256": "7ee3ea9d840a617ca6fa3344810af0d79fe7984c9c0ab71d2c708c046fec8028",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Kwind-09 Rook, the Foundry Bulwark",
+  "kingdom": "kwind",
+  "kind": "r",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "/models/kwind09/r-rigged.glb",
+      "sha256": "a979472a614d13a1eea9d533ccf2a8e1661216b8135fcfbee1823366d0ce9a56",
+      "bytes": 1020028
+    },
+    {
+      "role": "attack",
+      "url": "/models/kwind09/r-attack.glb",
+      "sha256": "6677cb684448c02ea3d5a79b0b8f28353f360545aa38c39af3ac61c4620df8f1",
+      "bytes": 50628
+    },
+    {
+      "role": "death",
+      "url": "/models/kwind09/r-death.glb",
+      "sha256": "e94712650b98715efdf8bdacd7f60dea0a92ab014a4ffa8d6967601169d49304",
+      "bytes": 54868
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "kr",
+      "tags": [
+        "attack",
+        "hammer",
+        "slam"
+      ],
+      "fps": 30,
+      "duration": 2.3,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 36,
+          "time": 1.2
+        },
+        {
+          "name": "contact",
+          "frame": 48,
+          "time": 1.6
+        },
+        {
+          "name": "impact",
+          "frame": 48,
+          "time": 1.6
+        },
+        {
+          "name": "recovery",
+          "frame": 55,
+          "time": 1.8333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 69,
+          "time": 2.3
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/kwind09/r-attack.glb",
+        "seconds": [
+          0.0333,
+          2.3167
+        ],
+        "task": "01a1c4f2-0ec9-7303-ad43-393ed86f4c15",
+        "action": "Charged Ground Slam",
+        "actionId": 127
+      },
+      "contact": {
+        "driver": "LeftHand+RightHand",
+        "frame": 48,
+        "reachMetres": 0.6313
+      }
+    },
+    {
+      "id": "death.forward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "kr",
+      "tags": [
+        "death",
+        "forward"
+      ],
+      "fps": 30,
+      "duration": 3.5,
+      "markers": [
+        {
+          "name": "hit",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "land",
+          "frame": 67,
+          "time": 2.2333333333333334
+        },
+        {
+          "name": "end",
+          "frame": 105,
+          "time": 3.5
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/kwind09/r-death.glb",
+        "seconds": [
+          0.0,
+          3.5
+        ],
+        "task": "01a1c4f2-0ec9-7303-ad43-393ed86f4c15",
+        "action": "Fall Dead from Abdominal Injury",
+        "actionId": 188
+      }
+    }
+  ]
+}

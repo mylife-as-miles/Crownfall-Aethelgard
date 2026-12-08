@@ -1,0 +1,46 @@
+Resident completeness audit — read-only at f2b8dc1
+
+Exact paired Desktop site:246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461
+Original Desktop source:3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28
+Pair generation:26f3d5e42589206153f20ff852d29ade7a91ac3ca1d1a452f8c22d8a859040fd
+
+100 residents /25families have persistent life records and measured exterior home bindings; these share10source door anchors. This is not100houses, interiors or beds.
+55 residents have a connected canonical work destination, including38home-based.45 residents remain spread across15unmapped work places. Current site has158anchors/460routes, zero workstation anchors and zero measured anvil approaches.
+All100 art entries exist:96crowd +4existing household sets, with108measured motion levels. Direct body/library files match listed sizes;231evidence-referenced artifacts exist and102actual JSON manifests match pinned hashes. No character GLB was parsed or rehashed. All idle/walk/talk core envelopes pass the recorded floor/capsule limits; this is metadata eligibility, never loaded-body or submission proof.
+80residents have at least one different measured work/seated/support clip outside floor/capsule limits. This does NOT mean80missing/unusable characters: their ordinary core motions still fit. The exact per-clip issues are in audit.json.
+
+Unmapped canonical work destinations (every affected ID is in residents.csv /audit.json):
+  smithy-forge:2 — ealdholt-village-smith, ealdholt-smithy-child
+  proposed-road-beyond:1 — ealdholt-house-messenger
+  proposed-fields:8 — ealdholt-village-reeve, ealdholt-reeve-elder-son, ealdholt-field-worker, ealdholt-east-farmer, ealdholt-east-farmhand, ealdholt-west-farmer, ealdholt-west-farmer-partner, ealdholt-west-ox-driver
+  village-pond:1 — ealdholt-reeve-daughter
+  proposed-church:4 — ealdholt-parish-priest, ealdholt-church-keeper, ealdholt-church-ward, ealdholt-parish-clerk
+  proposed-herb-garden:2 — ealdholt-healer, ealdholt-healer-apprentice
+  churchyard:2 — ealdholt-master-mason, ealdholt-mason-apprentice
+  proposed-bakehouse:1 — ealdholt-baker
+  proposed-guard-yard:2 — ealdholt-guard-captain, ealdholt-guard-serjeant
+  proposed-watch-post:13 — ealdholt-gate-ward, ealdholt-gate-ward-son, ealdholt-spearman-husband, ealdholt-archer, ealdholt-reeve-guard-son, ealdholt-garrison-spearman, ealdholt-widower-spearman, ealdholt-lookout, ealdholt-miller-son, ealdholt-guard-recruit, ealdholt-cooper-son, ealdholt-shepherd-brother, ealdholt-orchard-son
+  proposed-mill:2 — ealdholt-miller, ealdholt-miller-apprentice
+  riverside-bank:2 — ealdholt-fuller, ealdholt-laundress
+  proposed-tannery:1 — ealdholt-tanner
+  proposed-pasture:2 — ealdholt-shepherd, ealdholt-shepherd-son
+  woodland-edge:2 — ealdholt-swineherd, ealdholt-woodcutter
+
+The husband and garrison spearmen have separate real lane patrol plans, although their canonical watch-post remains unmapped. Do not count them as permanently unpresentable from that work-place field. Existing archived source-qualified patrol replay is CPU routing/motion evidence, not actual submitted-frame evidence.
+
+Cached actual saved snapshot, read-only sampled at day0 09:50.365:6known source display positions;3pass the real adapter activity/motion gate. Known held cases: hall elder sit floor -0.04495m; spearman mother sit floor -0.11029m; parish priest paused travel has no standing role permission. Qualified cases in that snapshot: brewster, basket-weaver, east-daughter. None was loaded/drawn by this audit.
+Snapshot held reasons:39destination-unmapped;18destination-reserved;11life-resource-unavailable;18activity-indoors;2sit-floor;1locomotion-requires-moving-state;6corridor-reserved;2awaiting-decision-boundary;3qualified. This is a historical cached snapshot, not the current guard clock. Ready/submitted fields are explicitly unknown for every resident.
+
+Source-supported next authoring assessment:
+  ANVIL FIRST: actual S_Blacksmith_Anvil_uckmegpfa_lod3_cell_-1_0 instance0, bounds x[-7.12659,-6.03695], y[1.00000,2.05366], z[10.91327,11.90593]. The nearest CURRENT certified stand is30.0304m away; no current route ends at an anvil approach. Older2.1m diagnostic found outer stands no closer than4.2m and0direct clear connectors in152trials. That diagnostic does not prove a new routed3.5m approach impossible or certify one now.
+  Next bounded authoring should measure a real connected approach and hammer station against current original triangles, then validate tool contact/yaw/full body+prop clearance at the actual anvil. Existing smith hammer envelope fits metadata. Keep the child/bellows task held until its own equipment/contact evidence exists; an anvil is not bellows proof. Do not hide an extra posed workstation inside an existing object or substitute a well.
+  CHURCH/CHURCHYARD: existing named presentation target40.8,3.8,37.75;11CURRENT certified anchors lie within6m. NONE has a current graph path from any of the6affected home anchors. This supports possible measured landmark-approach authoring, not a working church/cemetery/masonry station or a ready-made route.
+  POND/RIVERBANK: existing presentation/geographic targets exist, but no current certified anchor within6m and no ready approach graph. Waterside support/water clearance and appropriate work/contact geometry need fresh measurements.
+  OTHER10semantic places: no qualified exact occupation object/approach is identified in the reviewed source metadata. Fields/pasture/mill/tannery/watch-post/guard-yard/herb-garden/bakehouse/road-beyond/woodland-edge voice positions are heuristic fallback locations, not physical proof. This audit does not claim an exhaustive full-GLB semantic inventory or that all such art is absent.
+
+Additive candidate /old-world protection:
+  Preserve current v4site bytes and both allocation members. Extend a SEPARATE measured candidate, retaining old points/routes/home bindings verbatim where valid; new measurements get new provenance and content revision.
+  Finalize a complete Desktop/Quest pair with a new allocation generation; even an unchanged Quest geometry member needs the consistent pair wrapper. Test only in a new fresh/unbound context. Old bound worlds keep their exact original generation/profile member, source and cursor.
+  Do not flip a global site input on a bound installation. Future coexistence needs an immutable package catalog resolved by the saved allocation, offering a new package only to fresh worlds (or a separately reviewed explicitly authorized migration). No silent reset, unbinding, profile bootstrap, gate relaxation or borrowed approvals.
+
+Files:residents.csv contains all100 IDs and their source-work/asset/cached-hold status. audit.json contains detailed motion clips, dependencies, actual original anvil metadata, current graph checks and per-ID routine edges. No world creation, life advance, new fixture, profile/save/root/sourcepair edit, browser or full GLB parse occurred.

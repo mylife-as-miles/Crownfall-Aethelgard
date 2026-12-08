@@ -1,0 +1,35 @@
+✔ actual worker handler transports both new source descriptors through structured clone without changing placement or terrain output (1376.658679ms)
+✔ actual worker handler transports both new source descriptors through structured clone without changing placement or terrain output (1589.457664ms)
+✔ inline source-map bytes detect stale transforms even when compiled code contains every expected feature marker (4.86758ms)
+✔ worker query suffixes are accepted, while changed line endings, missing or ambiguous original bytes fail closed (1.504207ms)
+✔ capture preflight follows the real caller worker URL and its exact shared import, refusing a stale dependency or missing map (68.95037ms)
+✔ cold/warm reads validate payloads, source/generator/backend identities invalidate independently, and static keys omit the sun (37.0616ms)
+✔ storage absence/failure, oversize resources, cancellation and cache clearing cannot block world preparation (4.589658ms)
+✔ logical byte and entry budgets evict old bakes instead of growing without bound (4.663268ms)
+✔ clearing or cancelling a pending lookup cannot publish stale bytes; a cleared queued bake cannot write later (4.228061ms)
+✔ obsolete storage failures cannot disable a cleared or cancelled generation (4.296764ms)
+✔ a malformed derived resource is evicted without disabling other warm resources when its decoder throws (12.699712ms)
+✔ stale writes and clear failures cannot poison newer cache generations (14.283695ms)
+✔ cache shutdown tolerates store-close failures and pending clears cannot reopen a disposed world (1.207108ms)
+✔ a static voxel restoration preserves exact channels and refuses wrong grids, truncated buffers and invalid metadata (2.619392ms)
+✔ relightable vegetation restoration retains every colour/normal mip and rejects incompatible layouts (27.055365ms)
+✔ a committed transaction waits for its delayed completion event after the watchdog cannot abort it (7.408408ms)
+✔ delayed native abort and error retain the actual terminal cause after InvalidStateError (1.777589ms)
+✔ an unfinished transaction still aborts and rejects at the bounded three-second deadline (1.779522ms)
+✔ normal completion clears the watchdog and native callbacks exactly once (0.871829ms)
+✔ closing an active owner immediately retires pending transactions and cancels their timers (1.810231ms)
+✔ closing also settles terminal-event waiters that can no longer be aborted (4.606127ms)
+✔ close during a shared pending open retires all waiters and closes a late database without starting work (1.229295ms)
+✔ an unfinished open retains its bounded fallback and disposes any late success (1.018174ms)
+✔ a synchronous work failure is not masked by abort throwing InvalidStateError (0.888599ms)
+✔ unexpected abort exceptions fail closed without waiting indefinitely for a native event (1.628435ms)
+✔ native transaction errors before the deadline clear timers and retain the original failure (2.28768ms)
+✔ a valid cache hit survives delayed native usage completion instead of disabling its cache owner (24.416206ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2158.743058

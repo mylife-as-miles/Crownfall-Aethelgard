@@ -1,0 +1,462 @@
+{
+  "date": "2026-11-13",
+  "sourceCommit": "4869b6fa",
+  "scope": "Actual My Legacy High75, normal motion, exclusively owned persistent profile, Chromium SwiftShader. Existing UI controls; readonly DOM and GPU/frame evidence. No canonical reset/rebind or injected clock/pose.",
+  "source": {
+    "modelSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+    "navigationSha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475"
+  },
+  "observed": {
+    "residentId": "ealdholt-brewster",
+    "movingFrame": {
+      "at": 1794567738384,
+      "frame": 26,
+      "speed": "1",
+      "observation": {
+        "mode": "forward-projection",
+        "requestedMilliseconds": 5541177,
+        "completedMilliseconds": 5541177,
+        "pendingMilliseconds": 0,
+        "millisecondsPerWorldMinute": 4000
+      },
+      "follow": {
+        "version": "selected-resident-submission-v1",
+        "residentId": "ealdholt-brewster",
+        "body": "qualified",
+        "reason": null,
+        "sourcePosition": [
+          25.041588524804656,
+          1,
+          34.12920573759768
+        ],
+        "bodyReady": true,
+        "rendererFrame": 74,
+        "canvasFrame": 26,
+        "availabilityFrame": 74,
+        "submittedResidentId": "ealdholt-brewster",
+        "submittedFrame": 74,
+        "submissionCamera": "main"
+      },
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 3,
+        "unmapped": 74,
+        "moving": 1,
+        "blocked": 23
+      },
+      "time": {
+        "absoluteWorldMinute": 1925,
+        "dayIndex": 1,
+        "dayMinute": 485,
+        "fractionalMinute": 0.29425,
+        "elapsedWorldMinutes": 1385.29425,
+        "deferredMilliseconds": 0
+      },
+      "animation": {
+        "ready": 0,
+        "playing": 1,
+        "finishing": 0,
+        "completed": 0,
+        "failed": 0,
+        "held": 0,
+        "markerEvents": 0,
+        "lifecycleEvents": 35,
+        "droppedEvents": 0
+      },
+      "resident": {
+        "residentId": "ealdholt-brewster",
+        "label": "Brewster and alewife",
+        "householdId": "ealdholt-captain-household",
+        "householdMemberIds": [
+          "ealdholt-guard-captain",
+          "ealdholt-brewster",
+          "ealdholt-captain-daughter",
+          "ealdholt-retired-guard"
+        ],
+        "family": {
+          "kind": "local-kin",
+          "ties": [
+            {
+              "residentId": "ealdholt-guard-captain",
+              "kind": "partner",
+              "description": "Partner, the guard captain; they share the household and its decisions."
+            },
+            {
+              "residentId": "ealdholt-captain-daughter",
+              "kind": "child",
+              "description": "Their child, the captain's daughter."
+            },
+            {
+              "residentId": "ealdholt-retired-guard",
+              "kind": "other",
+              "description": "In-law, the retired guard."
+            }
+          ]
+        },
+        "roleId": "brewster",
+        "roleLabel": "Brewster and alewife",
+        "homePlaceId": "proposed-home-captain",
+        "workPlaceId": "village-courtyard",
+        "simulatedPlaceId": "proposed-home-captain",
+        "intent": {
+          "residentId": "ealdholt-brewster",
+          "activityKey": "shelter",
+          "targetPlaceId": "proposed-home-captain",
+          "activity": "Shelters indoors.",
+          "priority": 70,
+          "issuedAbsoluteMinute": 1924,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "weather"
+        },
+        "status": "active",
+        "needs": {
+          "hunger": 216,
+          "fatigue": 197,
+          "social": 935
+        },
+        "counters": {
+          "dutyMinutes": 319,
+          "completedDuties": 10,
+          "mealCount": 3,
+          "sleepMinutes": 510,
+          "careMinutes": 0,
+          "visits": 1,
+          "protectMinutes": 0,
+          "shelterMinutes": 62
+        },
+        "relationships": [
+          {
+            "residentId": "ealdholt-captain-daughter",
+            "sharedMeals": 3,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-guard-captain",
+            "sharedMeals": 3,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-potter",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-poultry-seller",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-retired-guard",
+            "sharedMeals": 3,
+            "careMinutes": 0,
+            "visits": 1
+          }
+        ],
+        "latestEvent": {
+          "sequence": 1398,
+          "atMinute": 1924,
+          "kind": "weather-interrupted",
+          "actorIds": [
+            "ealdholt-brewster"
+          ],
+          "placeId": "village-courtyard",
+          "provenance": "simulated-routine"
+        },
+        "presentation": {
+          "activity": "Shelters indoors.",
+          "patrol": null,
+          "status": "travelling",
+          "reason": null,
+          "position": [
+            25.041588524804656,
+            1,
+            34.12920573759768
+          ],
+          "arrivalEvidence": "none",
+          "arrivedAtAbsoluteMinute": null,
+          "sourcePlacePresentable": true
+        }
+      },
+      "gpu": {
+        "pending": true,
+        "submitted": 26,
+        "completed": 25,
+        "deferred": 66435,
+        "failures": 0,
+        "preparationPolls": 50
+      },
+      "completion": {
+        "canvasFrame": 25,
+        "rendererFrame": 73,
+        "status": "clean",
+        "reason": null,
+        "errors": []
+      }
+    },
+    "completedTravelFrame": {
+      "canvasFrame": 26,
+      "rendererFrame": 74,
+      "status": "clean",
+      "reason": null,
+      "errors": []
+    },
+    "arrivalFrame": {
+      "at": 1794567773792,
+      "frame": 27,
+      "speed": "1",
+      "observation": {
+        "mode": "forward-projection",
+        "requestedMilliseconds": 5578430,
+        "completedMilliseconds": 5578430,
+        "pendingMilliseconds": 0,
+        "millisecondsPerWorldMinute": 4000
+      },
+      "follow": {
+        "version": "selected-resident-submission-v1",
+        "residentId": "ealdholt-brewster",
+        "body": "held",
+        "reason": "activity-indoors",
+        "sourcePosition": null,
+        "bodyReady": false,
+        "rendererFrame": 75,
+        "canvasFrame": 27,
+        "availabilityFrame": 75,
+        "submittedResidentId": null,
+        "submittedFrame": null,
+        "submissionCamera": null
+      },
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 3,
+        "unmapped": 75,
+        "moving": 1,
+        "blocked": 22
+      },
+      "time": {
+        "absoluteWorldMinute": 1934,
+        "dayIndex": 1,
+        "dayMinute": 494,
+        "fractionalMinute": 0.6075,
+        "elapsedWorldMinutes": 1394.6075,
+        "deferredMilliseconds": 0
+      },
+      "animation": {
+        "ready": 0,
+        "playing": 0,
+        "finishing": 0,
+        "completed": 0,
+        "failed": 0,
+        "held": 0,
+        "markerEvents": 0,
+        "lifecycleEvents": 36,
+        "droppedEvents": 0
+      },
+      "resident": {
+        "residentId": "ealdholt-brewster",
+        "label": "Brewster and alewife",
+        "householdId": "ealdholt-captain-household",
+        "householdMemberIds": [
+          "ealdholt-guard-captain",
+          "ealdholt-brewster",
+          "ealdholt-captain-daughter",
+          "ealdholt-retired-guard"
+        ],
+        "family": {
+          "kind": "local-kin",
+          "ties": [
+            {
+              "residentId": "ealdholt-guard-captain",
+              "kind": "partner",
+              "description": "Partner, the guard captain; they share the household and its decisions."
+            },
+            {
+              "residentId": "ealdholt-captain-daughter",
+              "kind": "child",
+              "description": "Their child, the captain's daughter."
+            },
+            {
+              "residentId": "ealdholt-retired-guard",
+              "kind": "other",
+              "description": "In-law, the retired guard."
+            }
+          ]
+        },
+        "roleId": "brewster",
+        "roleLabel": "Brewster and alewife",
+        "homePlaceId": "proposed-home-captain",
+        "workPlaceId": "village-courtyard",
+        "simulatedPlaceId": "proposed-home-captain",
+        "intent": {
+          "residentId": "ealdholt-brewster",
+          "activityKey": "shelter",
+          "targetPlaceId": "proposed-home-captain",
+          "activity": "Shelters indoors.",
+          "priority": 70,
+          "issuedAbsoluteMinute": 1924,
+          "indoor": true,
+          "companionIds": [],
+          "reason": "weather"
+        },
+        "status": "active",
+        "needs": {
+          "hunger": 225,
+          "fatigue": 188,
+          "social": 944
+        },
+        "counters": {
+          "dutyMinutes": 319,
+          "completedDuties": 10,
+          "mealCount": 3,
+          "sleepMinutes": 510,
+          "careMinutes": 0,
+          "visits": 1,
+          "protectMinutes": 0,
+          "shelterMinutes": 71
+        },
+        "relationships": [
+          {
+            "residentId": "ealdholt-captain-daughter",
+            "sharedMeals": 3,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-guard-captain",
+            "sharedMeals": 3,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-potter",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-poultry-seller",
+            "sharedMeals": 0,
+            "careMinutes": 0,
+            "visits": 0
+          },
+          {
+            "residentId": "ealdholt-retired-guard",
+            "sharedMeals": 3,
+            "careMinutes": 0,
+            "visits": 1
+          }
+        ],
+        "latestEvent": {
+          "sequence": 1398,
+          "atMinute": 1924,
+          "kind": "weather-interrupted",
+          "actorIds": [
+            "ealdholt-brewster"
+          ],
+          "placeId": "village-courtyard",
+          "provenance": "simulated-routine"
+        },
+        "presentation": {
+          "activity": "Shelters indoors.",
+          "patrol": null,
+          "status": "indoors",
+          "reason": "activity-indoors",
+          "position": null,
+          "arrivalEvidence": "certified-route-arrival",
+          "arrivedAtAbsoluteMinute": 1933.5667417832603,
+          "sourcePlacePresentable": false
+        }
+      },
+      "gpu": {
+        "pending": true,
+        "submitted": 27,
+        "completed": 26,
+        "deferred": 70137,
+        "failures": 0,
+        "preparationPolls": 52
+      },
+      "completion": {
+        "canvasFrame": 26,
+        "rendererFrame": 74,
+        "status": "clean",
+        "reason": null,
+        "errors": []
+      }
+    },
+    "sourcePathMetres": 30.613573706433378,
+    "normalSpeedMetresPerSecond": 0.8,
+    "requiredNormalSeconds": 38.26696713304172
+  },
+  "acceptance": {
+    "registered": 100,
+    "fullLifeRecordsRestored": true,
+    "travelSubmission": true,
+    "cleanTravelGPUCompletion": true,
+    "smoothNormalSpeedJourneyVideo": false,
+    "completeHomeWorkHomeVisualCycle": false,
+    "allWorkplacesQualified": false,
+    "hardwarePerformanceMeasured": false,
+    "physicalQuestValidated": false,
+    "aaaScore": null
+  },
+  "remaining": {
+    "sourceUnqualifiedResidents": 45,
+    "sourceUnqualifiedWorkplaces": 15,
+    "forgeImpactBelowAnvilCentimetres": [
+      21,
+      22
+    ],
+    "returnToWorkHold": {
+      "reason": "corridor-reserved",
+      "movingResidentsAtReadOnlyReview": 0,
+      "stationaryPeer": "ealdholt-captain-daughter",
+      "peerCertifiedArrivalMinute": 1943.114414,
+      "routeDistanceMetres": 0.406962,
+      "destinationSeparationMetres": 1.6,
+      "requiredSeparationMetres": 1.7,
+      "logicDefectDemonstrated": false
+    }
+  },
+  "checks": {
+    "characterRegression": {
+      "total": 442,
+      "pass": 436,
+      "skip": 6,
+      "fail": 0
+    },
+    "finalObserverNavigationPresentation": {
+      "total": 41,
+      "pass": 40,
+      "skip": 1,
+      "fail": 0
+    },
+    "regionNavigation": {
+      "pass": 61,
+      "fail": 0
+    },
+    "upstreamReadiness": {
+      "pass": 23,
+      "fail": 0
+    },
+    "countsOverlap": true,
+    "desktopBuild": "pass",
+    "nativeBuild": "pass",
+    "strictTypes": "pass",
+    "sync": "pass"
+  },
+  "captureLimits": {
+    "qualifiedNextMovingCanvas": "No actual canvas frame within readback bound.",
+    "actualCanvas27": "Clean completed actual application canvas; selected resident already indoors, so unsuitable as walking proof.",
+    "compositorStill": "Visible resident during the test; compositor buffering prevents treating this JPEG alone as same-frame geometry/pose proof."
+  }
+}

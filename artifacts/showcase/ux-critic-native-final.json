@@ -1,0 +1,51 @@
+{
+  "reviewer": "Independent Showcase UI/UX/art critic",
+  "status": "Native software interaction/clearance accepted; visual target not yet met",
+  "visualEvidence": "artifacts/showcase/native-ui-runtime-review.jpg (one600px-wide sheet; blocked baseline and corrected100/125/150frames)",
+  "functionalEvidence": [
+    "artifacts/showcase/native-corrected-final/verification.json:8groups,78handinteractions; historical placement blocker preserved separately",
+    "artifacts/showcase/native-fit-verified/verification.json:3focused groups,52handinteractions,0retries,original storage restored",
+    "artifacts/showcase/native-live-projection.json:independent projection from actual ECS transforms,not the fit function",
+    "artifacts/showcase/native-visual-evidence.json:runtime framebuffer scale correction"
+  ],
+  "scores": {
+    "artDirectionAndHierarchy": 8.0,
+    "taskFlowAndFeedback": 9.1,
+    "readabilityAndInteraction": 8.8,
+    "honestyAccessibilityAndRecovery": 9.2
+  },
+  "weightedNativeSoftwareScore": 8.71,
+  "displayNativeSoftwareScore": 8.7,
+  "nativeTargetMet": false,
+  "acceptedEvidence": [
+    "Actual active IWER hand rays/pinches with both controllers disconnected exercise exhibition transport,seek,speed,save,archive,open,delete-cancel,arena and global pause/exit flows.",
+    "Corrected100/125/150frames visibly keep transport and arena controls unobscured. Seven measured visible targets per case are unclipped with50unit minimum action height.",
+    "Independent ECS projection confirms14.8786or more authored units of top clearance,16.037or more bottom clearance and44.9999mm near-plane gap at tested recentered viewpoints.",
+    "Twenty current/result/action string measurements plus4archive strings fit the same bundled TTF widths. This supports layout fit without claiming physical optics legibility.",
+    "Safe Cancel,pause/explicit resume,local-only labels and preserved error/recovery semantics remain coherent."
+  ],
+  "remainingVisualBlocker": {
+    "issue": "Unlike the accepted desktop stage,the native presentation still isolates a small board in a broad brown background without a defined quiet stage aperture or comparable atmospheric depth. Native art/hierarchy remains below8.5rubric minimum.",
+    "focusedCorrection": "Retain proven model fit and controls; add the same quiet dark/brass-framed stage presentation and receding-depth composition as desktop. Any opaque backing must sit behind the model in3D; a transparent UI border can establish the aperture without hiding geometry."
+  },
+  "captureLimits": {
+    "activeXR": true,
+    "physicalHeadset": false,
+    "mono": true,
+    "actualFramebufferScale": 0.35,
+    "archivedHarnessHint": 0.25,
+    "rawImageSize": [
+      780,
+      493
+    ],
+    "defaultCaptureFov": 60,
+    "largeTextCaptureFov": 90,
+    "framebufferCorrectionSource": "native-visual-evidence.json"
+  },
+  "unassessed": [
+    "Physical Quest comfort,reach,tracking,stereo,head movement and optical text clarity",
+    "Physical device FPS,coldstart,GPU/thermal performance",
+    "Fine text and full piece detail beyond compact images"
+  ],
+  "overallClaim": "Desktop9.0 accepted; native8.7software scope. Overall desktop+VR9target is not met by this critic. Technical integration9.1is a separate score."
+}

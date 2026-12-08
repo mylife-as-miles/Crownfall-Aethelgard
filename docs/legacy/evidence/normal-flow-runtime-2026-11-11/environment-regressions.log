@@ -1,0 +1,642 @@
+﹣ cloud coverage preserves empty air, smooth billow edges and unshadowed gaps in the actual WebGL2 sampler (1.349433ms) # Set CROWNFALL_VERIFY_CLOUD_GPU=1 on a browser-capable worker.
+﹣ RG8 occurrence gates and actual producer columns agree with the exact live GLSL transfer (0.34094ms) # Set CROWNFALL_VERIFY_CLOUD_GPU=1 on a browser-capable worker.
+✔ existing bank geometry receives a sparse reversible patch without new resources or bounds growth (1972.260645ms)
+✔ display transforms cancel and a later edit keeps its whole foreign tuple (1714.392393ms)
+✔ replacement geometry and missing bank ownership are respected (1265.192955ms)
+✔ a foreign attribute-array replacement is not restored or disposed (1433.863955ms)
+✔ terrain-first corridor propagates through final continuity, apron and rooted woodland without losing restoration (2177.049739ms)
+✔ only current generated profile/family/UV/material maps can allocate; authored or modified inputs keep originals (68.536981ms)
+✔ all source-pattern-aligned mips share six maps and preserve source PBR/UV/geometry through GPU-fenced restoration (334.729483ms)
+✔ Native uses its actual source profile and128px normals without a Desktop complete-source transplant (219.148781ms)
+✔ a changed source pixel fails closed before upload; no fallback can inherit a mismatched normal map (15.854944ms)
+✔ cancellation of a pending worker cannot promote or leak a late normal chain (48.985907ms)
+✔ partial uploads and source mutation roll back atomically and remain fenced until no GPU user can observe them (125.156076ms)
+✔ foreign source changes during worker preparation cannot acquire stale mapped captures (573.455877ms)
+✔ actual preparation worker dispatches normal jobs, transports owned mip buffers and rejects unpinned map pixels (206.215668ms)
+✔ large Reduced Motion backlog coalesces automatic wakes, then requests exactly one final draw on real drain (5.465769ms)
+✔ a completion-only poll cannot become an environmentChanged draw while held; input and required preparation remain allowed (0.862151ms)
+✔ inactive/disposed owners cancel held presentation work without a final redraw; normal motion stays unchanged (0.209382ms)
+✔ removing or replacing the observer cancels a held branch even when canonical reads provide no further accepted callback (0.139728ms)
+✔ Forest01 borrows all original primitives in validated canonical frames and fails closed for incomplete, divergent or Native sources (321.573047ms)
+✔ a shared resource scope retains ready and pending leases until compiler completion and a world GPU fence, including failed preparation (11.522732ms)
+✔ Forest01 and PP3 share one16MiB pool and weighted pending/live/retiring detail allowance with separate same-source captures (130.422136ms)
+✔ failed or stale Forest01 proof retains its original source while PP3 remains ready, and Native ignores the Desktop-only family (155.665739ms)
+✔ complete qualified source ignores visual counts/ranges, measures referenced wood and borrows original PBR without mutation (25.409821ms)
+✔ bounded near leases use same-source captures and preserve actor data; retirement fences dispose wrappers without borrowed art (146.06058ms)
+✔ failed or mismatched source captures retain original regional ownership and never hot-swap later (13.274418ms)
+✔ missing, old and unknown walking proofs keep original actors without captures or owned promotions (24.933693ms)
+✔ packed floor preserves borrowed image/source ownership and retires one texture after pending GPU work (63.688991ms)
+✔ late source completion after abort never publishes a floor or disposes a borrowed cache texture (25.760354ms)
+✔ unsupported translucent litter reports failure and leaves the existing ground unchanged (18.483763ms)
+✔ forest retirement owns grass instances/materials and waits for submitted work without disposing source geometry (27.148903ms)
+✔ clearing grass borrows a culled complete source family, keeps root contact and obeys Native triangle budgets (26.678021ms)
+✔ worker measures the exact borrowed, hidden source families without changing their geometry/materials (30.50806ms)
+✔ source-measured cell bounds retain a larger qualified grass patch intersecting the edge of the view (1.421037ms)
+✔ only small projected rocks use the resident far mesh; placements, PBR and instance capacity stay unchanged (17.950736ms)
+✔ real render height, camera FOV/zoom and source display scale drive detail without moving the local matrices (3.249473ms)
+✔ actual per-actor state holds its level across the screen-size hysteresis band (1.627467ms)
+✔ full population hysteresis stays within512bytes and cannot enlarge the existing instance budget (35.182796ms)
+✔ stereo uses actual eye viewports and union visibility without rewriting authoritative eye transforms (4.619927ms)
+✔ orthographic, invalid viewport/projection and near-plane cases retain visibility and the original distance fallback (2.596351ms)
+✔ aborted late model loads cannot allocate rock batches or alter borrowed resources (1.471836ms)
+✔ actual Namaqualand scans keep their placement through LOD changes and cull without disposing loader resources (29.447638ms)
+✔ actual resident scan LODs reduce tiny-rock submitted triangles without moving its contact transform (12.990638ms)
+✔ a mature source canopy is borrowed with its real scale/contact and no edits to source actors or buffers (11.452701ms)
+✔ production Low vegetation reduces branches while retaining exact foliage, PBR materials and actor frames (54.026047ms)
+✔ planting protects measured fixtures rather than the Landscape, including hidden source instances (7.967124ms)
+✔ actual worker handler transports both new source descriptors through structured clone without changing placement or terrain output (1170.972673ms)
+✔ shore helper borrows one whole grass primitive, owns only added buffers/outcrops and includes real bounds (771.155533ms)
+✔ multi-part grass is rejected whole rather than dropping components to fit one draw (618.193578ms)
+✔ river adapter ignores display-root scale, includes actual bounds and disposes only owned state (1043.577602ms)
+✔ default valley material borrows complete earth/rock PBR sets and keeps source-space maps, geometry and water intact (547.241596ms)
+✔ grass option is borrowed only by outside land and preserves source geometry, water and map ownership (1107.592372ms)
+✔ qualified bank/meadow pair changes only generated land shading in source metres and borrows every map (1377.73123ms)
+✔ incomplete layer targets retain v2 while qualified targets and physical tile sizes identify distinct programs (2208.679238ms)
+✔ whole-tree woodland ignores display transforms, obeys budgets and owns only its instance buffers (819.532009ms)
+✔ tagged complete prototype is hidden, ordinary source crowns remain protected and new trees can occupy the repaired source exterior (669.485948ms)
+✔ import-renamed source tree owners protect their complete HIGH crowns once while preserving hidden-tier source buffers (746.599098ms)
+✔ final terrain chain roots whole trees on the real continuation apron and preserves source buffers (2739.63776ms)
+✔ actual Desktop shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (37.669027ms)
+✔ actual Native shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (11.733174ms)
+✔ source HLOD ownership uses4/2near leases and matching-source far fallback without changing actor data or disposing borrowed PBR (57.47922ms)
+✔ rejected source captures or mismatched measured contracts never claim original bramble IDs (3.436623ms)
+✔ optional import never gates ordinary ownership, catches synchronous/async errors and ignores late models after disposal (4.654084ms)
+✔ source captures wait for the existing active preparation gate and start once on normal owner service (2.871339ms)
+✔ immediate disposal or abort never starts the optional source import (1.168036ms)
+✔ cancelled tile work holds its worker slot until acknowledgement, bounding rapid teleport backlog (2.896465ms)
+✔ actual family batches draw near/far actors in independent ready levels and omit off-camera instances (15.956016ms)
+✔ pending derivatives retain per-actor L0 fallback and camera turns/teleports refresh buffers without waiting for cell service (5.020242ms)
+✔ a two-eye union keeps actors seen by either actual camera, with complementary per-actor transitions (4.191403ms)
+✔ source frame scale and part transforms preserve source-metres selection and exact L0 matrices (2.861186ms)
+✔ opt-in refuses unowned, shadow-casting and non-instanced source inputs before changing source art (5.828077ms)
+✔ L2 retains the correct woody part frame when foliage is the first source part (10.213999ms)
+✔ cancellation restores original matrices, counts, art and metadata before pending derivatives finish (2.01059ms)
+✔ complete source bounds retain an offscreen root whose crown crosses the real frustum; all level buffers are reused (4.173375ms)
+✔ repeated settled updates preserve every matrix/range version, including fractional coverage (3.026662ms)
+✔ eye changes and teleports update only the necessary packed levels while count-only removal needs no upload (5.719781ms)
+✔ derivative readiness and coverage/fade progress refresh required data, then stop stationary uploads (3.348037ms)
+✔ quality and source/root frame changes are evaluated even when previous level buffers were clean (4.221584ms)
+✔ pending GPU readback restores live state and retires resources after the fence (10.040018ms)
+✔ a blank source capture rejects before a transparent LOD can publish (3.138272ms)
+✔ partial alpha stays rejected while finite source ranges and cumulative submission counters survive later world draws (1.933291ms)
+✔ target-pixel capture preserves the full tile and pending-frame restoration at half, normal and double renderer pixel ratios (5.061261ms)
+✔ persistent capture identity survives new runtime UUIDs and invalidates actual geometry, texture pixels and material inputs (30.172977ms)
+✔ generated-only normal generator identity invalidates captures independently of lighting and leaves untagged source records unchanged (7.875191ms)
+✔ branch-only L2 requires a bounded error and a real saving over the unchanged L1 derivative (1.470706ms)
+✔ cell unavailable L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (29.650752ms)
+✔ shared-scope cell unavailable L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (16.440538ms)
+✔ cell unsaving L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (6.626607ms)
+✔ shared-scope cell unsaving L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (4.54621ms)
+✔ forest unavailable L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (11.701344ms)
+✔ forest unsaving L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (6.059917ms)
+✔ near source trees remain drawable while derived geometry is pending, including a failed preparation (22.023099ms)
+✔ authored single/instanced cells keep exact transforms, PBR sources and independent shadows across all levels (30.684159ms)
+✔ source geometry preparation is shared, compacted and released without disposing borrowed attributes (54.544234ms)
+✔ MASK bark stays 3D at L2; a cutout flag alone never classifies the trunk as canopy (9.433163ms)
+✔ near/far colour draws compact independently while the original shadow and reflection family remains intact (31.63533ms)
+✔ failed derived preparation retains real source actors and releases only owned rendering resources (21.114602ms)
+✔ an unprepared replacement stays outside the live render traversal (6.086141ms)
+✔ submitted shader work retains owned programs while source bindings restore immediately (9.643685ms)
+✔ shared compiler owns its material program beyond the first cell lease and never reparents source draws (73.082586ms)
+﹣ zero wind skips deformation algebra and preserves actual colour, captured and shadow vertex outputs (1.114471ms) # Set CROWNFALL_VERIFY_WIND_GPU=1 on a browser-capable worker.
+✔ water look owns replacements, preserves shared source textures and restores exact assignments (5.488032ms)
+✔ owned ripple time freezes under pause and keeps miniature waves at source-metre scale (1.352488ms)
+✔ source-root ripple sampling survives miniature zoom, rotation and translated recentering (2.398637ms)
+﹣ real regional water shader blends wet contact without changing open water, pond Fresnel or geometry (1.690902ms) # Set CROWNFALL_VERIFY_WATER_GPU=1 on an idle browser-capable worker.
+﹣ actual river field removes unresolved bands, preserves downstream transport and hands off to measured bank contact (0.395709ms) # Set CROWNFALL_VERIFY_WATER_GPU=1 on an idle browser-capable worker.
+✔ every readiness caller drains diagnostics only after the actual fence and before further shared-context work (9.510383ms)
+✔ a final demand-render frame completes through a bounded non-render poll (1.4209ms)
+✔ failed, unknown and lost-context fences never read errors or become clean proof (0.531588ms)
+✔ WebGL1, null fences, renderer failure and disposal remain explicitly uncertified (0.617777ms)
+✔ a next pending frame retains the exact previous completion; observed errors stay accumulated (0.728925ms)
+✔ task-driven preparation waits for the actual world-frame gate without requiring another render (14.564144ms)
+✔ bounded preparation can finish while the previous world frame remains in flight (1.687768ms)
+✔ pending frames defer duplicate submissions through zero-timeout polling and dispose exactly once (0.77593ms)
+✔ a terminal failed fence leaves no pending frame or preparation retry timer (0.99274ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ existing bank geometry receives a sparse reversible patch without new resources or bounds growth (1407.47348ms)
+✔ display transforms cancel and a later edit keeps its whole foreign tuple (1249.533331ms)
+✔ replacement geometry and missing bank ownership are respected (1424.069841ms)
+✔ a foreign attribute-array replacement is not restored or disposed (1422.568248ms)
+✔ terrain-first corridor propagates through final continuity, apron and rooted woodland without losing restoration (1961.133445ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ only current generated profile/family/UV/material maps can allocate; authored or modified inputs keep originals (112.20331ms)
+✔ all source-pattern-aligned mips share six maps and preserve source PBR/UV/geometry through GPU-fenced restoration (431.897267ms)
+✔ Native uses its actual source profile and128px normals without a Desktop complete-source transplant (185.761452ms)
+✔ a changed source pixel fails closed before upload; no fallback can inherit a mismatched normal map (19.050461ms)
+✔ cancellation of a pending worker cannot promote or leak a late normal chain (39.461719ms)
+✔ partial uploads and source mutation roll back atomically and remain fenced until no GPU user can observe them (65.404457ms)
+✔ foreign source changes during worker preparation cannot acquire stale mapped captures (223.388178ms)
+✔ actual preparation worker dispatches normal jobs, transports owned mip buffers and rejects unpinned map pixels (136.597987ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Forest01 borrows all original primitives in validated canonical frames and fails closed for incomplete, divergent or Native sources (79.562311ms)
+✔ a shared resource scope retains ready and pending leases until compiler completion and a world GPU fence, including failed preparation (3.411041ms)
+✔ Forest01 and PP3 share one16MiB pool and weighted pending/live/retiring detail allowance with separate same-source captures (103.105044ms)
+✔ failed or stale Forest01 proof retains its original source while PP3 remains ready, and Native ignores the Desktop-only family (183.831703ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ complete qualified source ignores visual counts/ranges, measures referenced wood and borrows original PBR without mutation (12.573049ms)
+✔ bounded near leases use same-source captures and preserve actor data; retirement fences dispose wrappers without borrowed art (52.613337ms)
+✔ failed or mismatched source captures retain original regional ownership and never hot-swap later (5.112636ms)
+✔ missing, old and unknown walking proofs keep original actors without captures or owned promotions (6.082387ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ forest retirement owns grass instances/materials and waits for submitted work without disposing source geometry (40.121364ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ source-measured cell bounds retain a larger qualified grass patch intersecting the edge of the view (3.916922ms)
+✔ clearing grass borrows a culled complete source family, keeps root contact and obeys Native triangle budgets (9.230146ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ only small projected rocks use the resident far mesh; placements, PBR and instance capacity stay unchanged (6.227471ms)
+✔ real render height, camera FOV/zoom and source display scale drive detail without moving the local matrices (1.951119ms)
+✔ actual per-actor state holds its level across the screen-size hysteresis band (1.362811ms)
+✔ full population hysteresis stays within512bytes and cannot enlarge the existing instance budget (16.864031ms)
+✔ stereo uses actual eye viewports and union visibility without rewriting authoritative eye transforms (1.666826ms)
+✔ orthographic, invalid viewport/projection and near-plane cases retain visibility and the original distance fallback (2.27297ms)
+✔ aborted late model loads cannot allocate rock batches or alter borrowed resources (0.998574ms)
+✔ actual worker handler transports both new source descriptors through structured clone without changing placement or terrain output (1073.667022ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ shore helper borrows one whole grass primitive, owns only added buffers/outcrops and includes real bounds (600.852356ms)
+✔ multi-part grass is rejected whole rather than dropping components to fit one draw (560.067345ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ river adapter ignores display-root scale, includes actual bounds and disposes only owned state (681.756973ms)
+✔ default valley material borrows complete earth/rock PBR sets and keeps source-space maps, geometry and water intact (575.871071ms)
+✔ grass option is borrowed only by outside land and preserves source geometry, water and map ownership (1251.461065ms)
+✔ qualified bank/meadow pair changes only generated land shading in source metres and borrows every map (2123.134835ms)
+✔ incomplete layer targets retain v2 while qualified targets and physical tile sizes identify distinct programs (3333.773365ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ whole-tree woodland ignores display transforms, obeys budgets and owns only its instance buffers (1158.816816ms)
+✔ tagged complete prototype is hidden, ordinary source crowns remain protected and new trees can occupy the repaired source exterior (1136.366509ms)
+✔ import-renamed source tree owners protect their complete HIGH crowns once while preserving hidden-tier source buffers (903.894982ms)
+✔ final terrain chain roots whole trees on the real continuation apron and preserves source buffers (3071.68579ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ actual Desktop shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (32.970772ms)
+✔ actual Native shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (10.915942ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ source HLOD ownership uses4/2near leases and matching-source far fallback without changing actor data or disposing borrowed PBR (53.983711ms)
+✔ rejected source captures or mismatched measured contracts never claim original bramble IDs (3.911887ms)
+✔ optional import never gates ordinary ownership, catches synchronous/async errors and ignores late models after disposal (3.850821ms)
+✔ source captures wait for the existing active preparation gate and start once on normal owner service (2.842995ms)
+✔ immediate disposal or abort never starts the optional source import (1.109202ms)
+✔ cancelled tile work holds its worker slot until acknowledgement, bounding rapid teleport backlog (7.206351ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ actual family batches draw near/far actors in independent ready levels and omit off-camera instances (13.390218ms)
+✔ pending derivatives retain per-actor L0 fallback and camera turns/teleports refresh buffers without waiting for cell service (3.572183ms)
+✔ a two-eye union keeps actors seen by either actual camera, with complementary per-actor transitions (4.086717ms)
+✔ source frame scale and part transforms preserve source-metres selection and exact L0 matrices (3.754625ms)
+✔ opt-in refuses unowned, shadow-casting and non-instanced source inputs before changing source art (1.838292ms)
+✔ L2 retains the correct woody part frame when foliage is the first source part (2.553867ms)
+✔ cancellation restores original matrices, counts, art and metadata before pending derivatives finish (2.034749ms)
+✔ complete source bounds retain an offscreen root whose crown crosses the real frustum; all level buffers are reused (1.989678ms)
+✔ repeated settled updates preserve every matrix/range version, including fractional coverage (5.068204ms)
+✔ eye changes and teleports update only the necessary packed levels while count-only removal needs no upload (2.529353ms)
+✔ derivative readiness and coverage/fade progress refresh required data, then stop stationary uploads (2.813912ms)
+✔ quality and source/root frame changes are evaluated even when previous level buffers were clean (1.399554ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ pending GPU readback restores live state and retires resources after the fence (8.853414ms)
+✔ a blank source capture rejects before a transparent LOD can publish (2.654769ms)
+✔ partial alpha stays rejected while finite source ranges and cumulative submission counters survive later world draws (2.028899ms)
+✔ target-pixel capture preserves the full tile and pending-frame restoration at half, normal and double renderer pixel ratios (4.948743ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ persistent capture identity survives new runtime UUIDs and invalidates actual geometry, texture pixels and material inputs (23.537437ms)
+✔ generated-only normal generator identity invalidates captures independently of lighting and leaves untagged source records unchanged (5.202726ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ branch-only L2 requires a bounded error and a real saving over the unchanged L1 derivative (1.195991ms)
+✔ cell unavailable L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (33.881589ms)
+✔ shared-scope cell unavailable L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (7.74601ms)
+✔ cell unsaving L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (4.909963ms)
+✔ shared-scope cell unsaving L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (5.655577ms)
+✔ forest unavailable L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (14.945742ms)
+✔ forest unsaving L2 retains complete L1 while branches prepare; a rejected component falls back without losing canopy or borrowed buffers (8.019677ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ authored single/instanced cells keep exact transforms, PBR sources and independent shadows across all levels (23.471917ms)
+✔ source geometry preparation is shared, compacted and released without disposing borrowed attributes (37.721484ms)
+✔ MASK bark stays 3D at L2; a cutout flag alone never classifies the trunk as canopy (4.492358ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ failed derived preparation retains real source actors and releases only owned rendering resources (12.482774ms)
+✔ an unprepared replacement stays outside the live render traversal (4.386049ms)
+✔ submitted shader work retains owned programs while source bindings restore immediately (4.046313ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ shared compiler owns its material program beyond the first cell lease and never reparents source draws (7.688793ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ Native water look never edits cached source materials or disposes borrowed resources (4.489041ms)
+✔ owned ripple time freezes under pause and keeps miniature waves at source-metre scale (0.987529ms)
+✔ source-root ripple sampling survives miniature zoom, rotation and translated recentering (1.697431ms)
+✔ cloud and voxel PBR patches compose in either order with one shared cloud sampler (2.124119ms)
+✔ GI samples the same moving cloud field only for bounced sun; source alpha stays geometric (0.338519ms)
+✔ relative cloud sunlight replaces the baseline only when a valid local field is enabled (0.225092ms)
+✔ source UV gradients retain sign, leaf-space alignment and normalized mips, without changing colour/cutout bytes (3.085979ms)
+✔ hidden transparent RGB never creates raised leaf edges and alpha weights mip normals rather than darkening them (0.590916ms)
+✔ canonical visible source identity survives RGBA8 bitmap premultiply/unpremultiply round trips and rejects malformed input (8.138892ms)
+✔ six CPU+GPU chain sets stay inside the carved4/1MiB budgets with no complete-source or grass increase (0.263171ms)
+✔ all six actual existing PNGs pass the strict worker pixel gate; changed pixels or another map cannot promote (424.577671ms)
+✔ one shared weighted cap counts pending, live and retiring source wrappers before admitting Forest01 (2.948904ms)
+✔ cancelled or failed preparation returns its lease once; retirement waits before replacement and Native keeps its own smaller path (0.511367ms)
+✔ new roots must fit the existing Y without floating, excessive burial, unsupported feet or a changed protected envelope (1.827945ms)
+✔ the deterministic small cohort keeps original transforms and rejects conifers, distant actors and failed root support (4.914377ms)
+✔ optional source qualification leaves the regional placement, shrub, rock, grass, cell and landmark streams byte-identical (239.913803ms)
+✔ elevated full/crown captures subdivide their outer fade domain rather than overwriting the near-tree handoff (0.769156ms)
+✔ a second qualified source uses only the remaining cohort slots and never changes original actor rows (0.547827ms)
+✔ walking-volume clipping accounts for actual burial, actor scale and source edge intersections (3.348236ms)
+✔ the walking interval follows terrain under the branch instead of only a centre-height slab (0.535264ms)
+✔ one-time qualification rejects only the unsafe source promotion and preserves every original actor record and fallback ordinal (3.298954ms)
+✔ woodland beside the viewer keeps detail before a distant look target (1.431166ms)
+✔ outside the near band, viewed tree roots still win over coarse cell centres (0.306043ms)
+✔ a bounded low-quality selection includes the camera cell and stays deterministic (1.582772ms)
+✔ focus follows the existing ground ray and priority uses real tree roots only (0.627426ms)
+✔ throttled static detail gets one coalesced deadline without a render loop (1.301569ms)
+✔ an earlier deadline replaces an obsolete wake and cancelled callbacks stay inert (0.380281ms)
+✔ suspend and dispose cancel the timer; resume requests only the normal owner wake (0.339591ms)
+✔ a missed deadline wakes once and malformed deadlines cannot start background work (0.823964ms)
+✔ terminal failed detail frees preparation capacity and reports a bounded explicit hold (1.528646ms)
+✔ packed floor retains every encoded RGB and linear cover byte without changing its borrowed inputs (1.898706ms)
+✔ packing refuses mismatched, translucent, unbounded or unsupported sources without mutating them (0.567154ms)
+✔ floor shader uses one packed sampler while preserving clamped base-level coverage and repeating photographic RGB (0.455463ms)
+✔ small crowns do not become full-strength litter patches on a kilometre-scale grid (26.316848ms)
+✔ source scale contributes canopy area and leaves actor transforms unchanged (25.786777ms)
+✔ authored settlement and empty clearings receive no regional litter override (19.599336ms)
+✔ shrubs never create tree litter and overlapping crowns stay bounded and deterministic (25.83662ms)
+✔ sub-pixel coverage stays comparable across raster resolutions and fractional crown positions (87.81199ms)
+✔ desktop: regional ridge stays east, leaves the source unchanged and rises beyond local hills (178.309892ms)
+✔ quest: regional ridge stays east, leaves the source unchanged and rises beyond local hills (60.955256ms)
+✔ river-bank rows leave the continued waterway open even on the reduced grid (27.888818ms)
+✔ canonical scan stays natural, soft and inside prior bramble envelopes with separately carved budgets (1.310167ms)
+✔ cohort reuses exact IDs/transforms inside unused Landscape margins and holds floating, buried, path and water contacts (2.435582ms)
+✔ complete contact disk rejects holes, boundaries, steep or conflicting support instead of trusting point probes (0.547892ms)
+✔ tagged source cells and compact export roots qualify without duplicating generated parts or hidden prototypes (0.934387ms)
+✔ real simplification preserves cross-tile seams and all retained PBR and shoreline channels (31.160091ms)
+✔ teleport cancellation rejects stale uploads and retains the previous valid terrain (1.702319ms)
+✔ memory pressure evicts unused fine pages while protecting selected and coarse pages (0.612878ms)
+✔ over-budget completion disposes only its owned page and leaves the old terrain active (0.932009ms)
+✔ authored tiles preserve every source triangle, winding, heights and input buffers (16.954986ms)
+✔ every cross-page edge is locked on both sides for mixed terrain levels (6.795476ms)
+✔ measured water and protected gameplay pages retain exact terrain detail (5.687722ms)
+✔ teleport, high cameras, movement prediction and both XR eyes select coherent residency (2.068996ms)
+✔ invalid terrain and unbounded tile domains fail without silently altering source geography (2.473452ms)
+✔ rectangular and square atlas reservations equal the full generated colour/normal mip chain (145.59349ms)
+✔ capture views filter separately with alpha-weighted colour and normalized normals (5.487776ms)
+✔ incomplete captures fail before allocating a mip pyramid (1.047666ms)
+✔ all four default tree and grass levels resolve at their source-metre distances (2.231476ms)
+✔ pending captures never reserve pixels; completed capture starts a bounded complementary fade (0.445875ms)
+✔ teleport, turn, quality change and missing resources keep complete coverage (0.377602ms)
+✔ screen projection and hardware budgets adapt thresholds without changing source positions (0.347517ms)
+✔ reduced motion presents the ready level immediately while retaining missing-level fallback (0.158545ms)
+✔ compaction preserves triangle identity, order, winding and source UV/normal lookup (2.771728ms)
+✔ invalid derived triangles cannot read unrelated source attributes (0.980459ms)
+✔ worker remap preserves retained positions, all attribute channels, winding and bounds (4.4269ms)
+✔ cells share one prepared source resource until all leases release (2.094224ms)
+✔ a stale completion cannot replace a newly requested source identity (1.300364ms)
+✔ residency pressure evicts unused entries and rejects work that cannot fit (0.47274ms)
+✔ derived wood simplifies while retaining source ground contact and attribute ownership (12.677966ms)
+✔ invalid source data cannot enter the WASM worker (1.062693ms)
+✔ binding cache identity ignores actor-inverse noise without rounding measured uniforms or merging distinct plants (2.06216ms)
+✔ wind leaves roots and below-collar foliage fixed, with bounded canopy and grass movement (0.539545ms)
+✔ wind composes with captured-card reconstruction and preserves relit normal correction (0.636844ms)
+✔ wind-only colour, depth and distance programs need no cloud texture or fragment effects (0.753652ms)
+✔ full weather and wind share uniforms without redeclarations or duplicate patches (0.320973ms)
+✔ zero uniform wind bypasses actor frames, curves and normal corrections in every vertex seam (0.5413ms)
+✔ voxel ground transport samples exact authored sloping triangles and leaves unsupported world empty (2.178017ms)
+✔ water consumes the actual world wind contract, normalizes its bearing and stays calm before a valid sample (1.849614ms)
+✔ active surface phase is bounded through fallback clock changes, pause, rewind and unavailable time (0.47826ms)
+✔ wind turns smoothly, settles when calm or invalid and never owns downstream current time (0.547853ms)
+✔ cold/warm reads validate payloads, source/generator/backend identities invalidate independently, and static keys omit the sun (14.196906ms)
+✔ storage absence/failure, oversize resources, cancellation and cache clearing cannot block world preparation (2.005867ms)
+✔ logical byte and entry budgets evict old bakes instead of growing without bound (1.742424ms)
+✔ clearing or cancelling a pending lookup cannot publish stale bytes; a cleared queued bake cannot write later (1.18872ms)
+✔ obsolete storage failures cannot disable a cleared or cancelled generation (1.474204ms)
+✔ a malformed derived resource is evicted without disabling other warm resources when its decoder throws (5.174219ms)
+✔ stale writes and clear failures cannot poison newer cache generations (1.088374ms)
+✔ cache shutdown tolerates store-close failures and pending clears cannot reopen a disposed world (0.657223ms)
+✔ a static voxel restoration preserves exact channels and refuses wrong grids, truncated buffers and invalid metadata (3.397854ms)
+✔ relightable vegetation restoration retains every colour/normal mip and rejects incompatible layouts (9.305829ms)
+✔ a committed transaction waits for its delayed completion event after the watchdog cannot abort it (6.536434ms)
+✔ delayed native abort and error retain the actual terminal cause after InvalidStateError (3.771361ms)
+✔ an unfinished transaction still aborts and rejects at the bounded three-second deadline (2.090106ms)
+✔ normal completion clears the watchdog and native callbacks exactly once (1.086021ms)
+✔ closing an active owner immediately retires pending transactions and cancels their timers (2.034905ms)
+✔ closing also settles terminal-event waiters that can no longer be aborted (0.96075ms)
+✔ close during a shared pending open retires all waiters and closes a late database without starting work (0.983907ms)
+✔ an unfinished open retains its bounded fallback and disposes any late success (0.703915ms)
+✔ a synchronous work failure is not masked by abort throwing InvalidStateError (1.18666ms)
+✔ unexpected abort exceptions fail closed without waiting indefinitely for a native event (0.789092ms)
+✔ native transaction errors before the deadline clear timers and retain the original failure (0.75396ms)
+✔ a valid cache hit survives delayed native usage completion instead of disabling its cache owner (16.201284ms)
+cloud-column-audit {"width":64,"height":24,"bytes":196608,"audit":[{"coverage":0,"occupied":0,"opaque":0,"mean":0,"maximum":0},{"coverage":0.22,"occupied":0.09619140625,"opaque":0.069091796875,"mean":0.06261890717211464,"maximum":0.9493705155864745},{"coverage":0.5,"occupied":0.266845703125,"opaque":0.2138671875,"mean":0.19003162723002293,"maximum":0.969810608944845},{"coverage":0.78,"occupied":0.400634765625,"opaque":0.340087890625,"mean":0.3016514433691966,"maximum":0.9821176053321491},{"coverage":0.91,"occupied":0.480224609375,"opaque":0.402587890625,"mean":0.3636259092878211,"maximum":0.9858220393677992},{"coverage":1,"occupied":0.49072265625,"opaque":0.430908203125,"mean":0.38755582467816996,"maximum":0.9879268414032423}]}
+✔ RG8 cloud source is periodic, validated, independent of live state and bounded (25.768951ms)
+✔ live transfer has exact coverage endpoints, preserves empty air and is monotonic at every source value (575.576177ms)
+✔ actual producer columns respond to clear, partial and storm coverage through spatial occurrence (468.966202ms)
+✔ desktop: meaningful bounded outer relief keeps source, crown support and southern bank exact (2390.140018ms)
+✔ quest: meaningful bounded outer relief keeps source, crown support and southern bank exact (1244.823059ms)
+✔ bad direction, invalid envelope and missing water are refused without mutation (842.631172ms)
+✔ desktop: final-chain continuity retains the continuous riparian grade and bounded inland relief (4503.151139ms)
+✔ quest: final-chain continuity retains the continuous riparian grade and bounded inland relief (2563.644826ms)
+✔ quest: coastal surround preserves immutable base/source joins and fits geometry budgets (734.133053ms)
+✔ desktop: coastal surround preserves immutable base/source joins and fits geometry budgets (797.211018ms)
+✔ static shore wetness follows the actual widened banks and leaves distant low ground dry (328.282623ms)
+✔ inlet widens away from the fixed near bank and connects to finite nonoverlapping sea (428.723306ms)
+✔ coastal bank meets water gently and the widened mouth has submerged support (780.361373ms)
+✔ inlet inspection keeps actual water ahead and observes from supported dry far-bank land for each profile (1085.438214ms)
+✔ nearly coincident Float32 coast cuts weld into manifold banks for a translated/scaled source grid (717.72709ms)
+✔ desktop: barycentric soil/turf and wetness agree with the physical shore beyond the damp edge (490.49248ms)
+✔ quest: barycentric soil/turf and wetness agree with the physical shore beyond the damp edge (488.43891ms)
+✔ woodland support interpolates actual triangles and rejects unsupported or steep roots (1.582248ms)
+✔ woodland clumps are deterministic, fully supported and leave the river and village clear (66.795926ms)
+✔ actual GLB terrain pass appends colour without touching original bytes or path material (23.859623ms)
+✔ source grass affects only its measured footprint at ground height (8.994263ms)
+✔ duplicate exported clumps do not multiply density and source positions stay unchanged (0.301013ms)
+✔ world-space source density greens only nearby transformed ground, keeping unsupported ground dry (0.890762ms)
+✔ invalid source measurements fail rather than spreading NaN over ground (1.085205ms)
+✔ actual normal slopes drive dry soil/rock colours without fabricated grass or wet masks (2.306038ms)
+✔ terrain normals use inverse-transpose world transforms rather than local upness (0.346624ms)
+✔ terrain bake rejects missing, degenerate and invalid numeric inputs (0.604996ms)
+✔ an overhead view prioritizes real woodland around the viewed clearing rather than a large empty cell box (1.910261ms)
+✔ small grass footprints require a complete real supporting triangle, not sparse ray hits (2.585274ms)
+✔ riparian patches are deterministic, bounded, rooted, wind-safe and exclude the complete source/path envelope (17.167243ms)
+✔ physical height uses every measured family and remains 25–45 cm after the full allowed burial (16.432017ms)
+✔ readable-height grass must requalify its larger full footprint rather than reuse the old small support (4.293042ms)
+✔ missing sources, unsupported/steep/submerged ground, excessive burial and protected fixtures hold planting (84.549573ms)
+✔ redistribution cannot exceed the original maximum grass density per streaming cell (18.533441ms)
+✔ existing flat bank shoulders can qualify when the inner cut bank has no full support (14.650179ms)
+✔ hydro clearance follows sloping bank segments and terminal continuation (0.822249ms)
+✔ grass identity changes independently; tree/shrub/rock and source/nav data remain identical (302.743552ms)
+✔ display-frame radius bounds include nonuniform scale/shear without touching source transforms (1.718821ms)
+✔ actual projection, render resolution, zoom and physical scale control the existing rock detail gate (0.483469ms)
+✔ orthographic zoom stays depth-independent and invalid projection retains the original distance policy (0.432493ms)
+✔ near-plane intersections stay detailed without turning wholly behind-camera rocks into infinite priority (0.250281ms)
+✔ quality hysteresis and the unchanged distance caps select exactly one resident geometry (0.296365ms)
+✔ regional GI uses permanent canopy data and preserves source geometry independently of visual streaming (1.691982ms)
+✔ regional forest extends four stable groves with exact terrain contact, full crown clearance and unchanged raw-tree limits (699.200174ms)
+✔ Native far scenery follows its analytic projection and continuously excludes river/sea footprints (48.335992ms)
+✔ all 56,287 additional trees have deterministic dry support outside authored village and landmark clearings (4422.24122ms)
+✔ missing terrain cannot silently invent supported placements (3.766449ms)
+✔ unused Landscape margins can receive trees while the measured village stays clear and roots use actual source ground (119.207639ms)
+✔ river field consumes the already-declared contact in either weather order without new uniforms or resources (3.757948ms)
+✔ missing source/contact or unsupported PBR seams reject atomically instead of compiling a partial water material (1.224955ms)
+✔ river program identity advances independently of existing shore, static occupancy and authored geometry (0.485829ms)
+✔ phase filtering never differentiates a derivative-built tangent or velocity (0.975657ms)
+✔ shore margin leaves irregular gaps, roots on actual dry support and no source-village or outer-edge scatter (47.247726ms)
+✔ the original outcrop has three closed distinct low-profile forms with coherent facets and bounded buffers (5.868045ms)
+✔ unsupported land returns an empty margin instead of forcing floating groups, with explicit profile budgets (12.93177ms)
+✔ Native searches an actual dry shoulder on either bank without reducing its whole outcrop footprint (1.896411ms)
+✔ photo RGB survives the material blend with aligned borrowed earth/rock PBR maps and no old cancellation (2.185417ms)
+✔ source palette classification separates earth, grass and exposed rock without interpreting dark RGB as weights (1.140598ms)
+✔ derivative filtering and macro structure use unchanged source metres under the Native root pose (0.756612ms)
+✔ legacy river wetness remains available and invalid material/shader inputs fail before mutation (1.092975ms)
+✔ optional actual grass maps affect only the grass contribution with aligned two-metre PBR sampling (1.020035ms)
+✔ verified grass physical scale stays independent of root presentation and invalid scale fails before shader mutation (0.703721ms)
+✔ explicit bank/meadow dispatch uses geometric dry meadow and waterline banks without a second canopy owner (7.68233ms)
+✔ explicit woodland contracts reject invalid layers and missing shore attributes before shader mutation (3.491509ms)
+✔ river valley preserves every source join, excludes village interior and includes real expanded bounds (47.944842ms)
+✔ bounded river crosses the proposed landscape and its bed remains below the water surface (18.446872ms)
+✔ runtime boundary intake rejects incomplete or overhanging source edges rather than fabricating a join (1.090745ms)
+✔ outer banks vary between dry soil, meadow and damp shore without changing the source footprint (14.737047ms)
+✔ new meadow meets source land without an artificial surrounding soil band (7.642514ms)
+✔ support broad phase samples exact highest original/generated triangles and avoids a full detailed-landscape scan (43.190803ms)
+✔ new forest includes supported source exterior, protects buildings/props/crowns/water, and returns reproducible whole-tree prefixes (60.682577ms)
+✔ finite woodland capacity connects northern/eastern shoulders and both banks in quality prefixes (9.041775ms)
+✔ a missing opposite bank is reported by zero placements there rather than forced unsupported crowns (25.82892ms)
+✔ source tree roles validate density metadata without treating grass, flowers or generated woodland as trees (0.795053ms)
+✔ independent shore RNG and bank-first reservation keep near trees unchanged when the opposite bank is unsupported (33.457791ms)
+✔ far subshares stay capped and alternate inside geographically balanced quality prefixes (5.492963ms)
+✔ actual adjoining owners retain exact coordinates, winding and rooted support without source mutation (2.496742ms)
+✔ support joining preserves non-float32 local coordinates and offsets beyond the 16-bit render range (4.236401ms)
+✔ incomplete, nonfinite and invalid indexed surfaces reject without modifying the owners (0.901211ms)
+✔ actual bramble wood root is grounded despite its foliage-derived positive source offset (1.4142ms)
+✔ a slope grounds the downhill root ring rather than only the tree centre (0.286541ms)
+✔ source-frame yaw and scale are applied to root support samples (1.121864ms)
+✔ missing support beneath any root rejects an otherwise supported centre (0.198797ms)
+✔ excessive burial or steep local root support rejects the generated candidate (0.214631ms)
+✔ every measured species shares a valid contact placement between Desktop and Quest (1.179968ms)
+✔ invalid root evidence cannot fabricate contact (0.923101ms)
+✔ quest: runtime shore attributes own only two scalar floats per vertex and preserve source data (573.785799ms)
+✔ desktop: runtime shore attributes own only two scalar floats per vertex and preserve source data (717.609206ms)
+✔ signed interpolation resolves channel shallows and deep centres across the widened inlet, without an open-end band (344.825899ms)
+✔ sea shallows follow genuine coastline, skip the river mouth and ignore open chunk boundaries (402.614083ms)
+✔ regional contact optics compose with existing PBR ripple and neutral-light hooks without new samplers or alpha (1.431331ms)
+✔ only the regional shader reduces the weather sky replacement at the real bank contact, including map-less fallback (0.904989ms)
+✔ invalid shape and mismatched strips reject without rewriting source or partially patching a shader (316.627952ms)
+ℹ tests 393
+ℹ suites 0
+ℹ pass 388
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 85773.910112

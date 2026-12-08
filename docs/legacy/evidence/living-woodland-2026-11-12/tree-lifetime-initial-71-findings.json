@@ -1,0 +1,73 @@
+{
+  "reviewer": "forest_visual_critic",
+  "timestampUtc": "2026-11-12T00:02:46.825117+00:00",
+  "pin": "71e87738af4f3d86fa037caebc99f20be4c90d4c",
+  "base": "e0df4f0 plus helper c0b4c841 (local cherry 7977dda)",
+  "status": "Not cleared: confirmed P2 related-producer lifetime gap. Both independent typechecks pass but actual-adapter CPU repro demonstrates premature private-view cleanup/credit return.",
+  "finding": {
+    "priority": "P2",
+    "title": "External near-mesh shader warm-ups are omitted from the new local owner drain.",
+    "source": [
+      "main game/src/legacy/aethelgard/world-environment.ts:73",
+      "main game/src/legacy/aethelgard/voxel-gi.ts:79",
+      "main game/src/legacy/aethelgard/realistic-regional-trees.ts:92"
+    ],
+    "trigger": "WorldEnvironment queues a wind/weather shader preview for a presented near mesh, then that tree leaves the wanted set before the queued compile starts.",
+    "observed": "The real near owner returns all role credit while 2 related compile jobs remain pending. The first preview later observes no position attribute, no normal attribute and no index because its shared private CellHLOD view was cleaned. Borrowed original source geometry remains intact.",
+    "cause": "The new facade tracks only CellHLOD raw-pool lease chains. WorldEnvironment (and analogous voxel-GI material warm-ups) clones the mesh, sharing that private view, but enqueues under a separate world signal without owner-affine admission or readiness registration. Such jobs are related work; global queue idleness cannot simply be skipped for them.",
+    "requiredFix": "Bind every external related producer before queue admission to the same near owner, reject post-seal admission before creating work, include all completion/finally work in readiness, and preserve the separate fenced versus full-owned-cleanup gates. An independent metadata/resource snapshot is an alternative only with an explicit safe lifetime/memory contract. Maintain the strong global barrier for unrelated/default world teardown.",
+    "notClaimed": "The CPU repro proves invalid late geometry metadata access and premature lifecycle credit. It is not an actual GPU crash/use-after-free or frame-time measurement."
+  },
+  "evidence": {
+    "reproScript": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/related-weather-producer-repro.mts",
+    "reproLog": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/related-weather-producer-repro.log",
+    "reproJson": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/related-weather-producer-repro.json",
+    "reproJsonSha256": "96180e92a36d7159bf8ffe95429c447861ba72944650d13f62ea021fe3d1a03b",
+    "result": {
+      "pin": "71e87738af4f3d86fa037caebc99f20be4c90d4c",
+      "scope": "Actual near-tree owner wiring + actual weather adapter, CPU mocks only; no browser/GPU/image/game-state change.",
+      "queuedBeforeRetire": 2,
+      "relatedJobsStillPending": 2,
+      "creditBeforeCompile": 0,
+      "compiled": [
+        {
+          "positionPresent": false,
+          "normalPresent": false,
+          "indexPresent": false,
+          "geometryUuid": "3c74adea-ff1b-4652-be0f-ed671878c039"
+        },
+        {
+          "positionPresent": true,
+          "normalPresent": true,
+          "indexPresent": true,
+          "geometryUuid": "ca503ac7-2ef9-40b2-9a49-b098a1c4b87b"
+        }
+      ],
+      "originalSourceAttributesPreserved": true,
+      "prematureRelatedCompileLifetime": true
+    },
+    "scope": "Actual createRealisticRegionalWoodland + actual createWorldEnvironment adapter over neutral CPU contract fixtures. No browser/GPU/image/game save/real scene mutation."
+  },
+  "independentTypes": {
+    "desktop": {
+      "log": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/desktop-types-71.log",
+      "exitCode": 0,
+      "incremental": false
+    },
+    "native": {
+      "log": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/native-types-71.log",
+      "exitCode": 0,
+      "incremental": false
+    }
+  },
+  "otherSourceChecks": [
+    "Raw shared-pool near leases are separated from family/global capture facades.",
+    "All CellHLOD raw acquired ready promises and complete producer are drained before a fresh owner-specific GPU fence; post-seal raw acquisitions are rejected.",
+    "Separate owner.fenced and CellHLOD.whenRetired gates avoid a direct self-cycle: stop disposes/detaches, producer settles, owner fence resolves, private cleanup resolves, raw leases release, then byte/triangle credit.",
+    "Ready-unused rejected geometry can release early; active shared references remain paid.",
+    "32 KiB reservation is tracked for readiness separately and released only in credit-last, after private/wrapper cleanup and all other raw references.",
+    "Canonical source IDs/role maxima, selected geometry/UVs/PBR and ordinary family/global teardown are unchanged by this wiring."
+  ],
+  "validationPending": "Do not claim source approval or final lifecycle suites from passing types. The corrected related-producer integration needs its own frozen follow-up and meaningful actual-adapter regression. Current accepted scene has no optimized-retirement claim.",
+  "mutations": "No author/root/source/asset/config/save/browser changes. Private reproduction/review artifacts only; no new pixels or score."
+}

@@ -1,0 +1,1032 @@
+{
+ "assets": {
+  "ashlar_grey_1k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from shared/tex/medieval_blocks_03 (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.3, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 375900,
+     "derived_from": "shared/tex/medieval_blocks_03/diff.jpg",
+     "path": "tex/ashlar_grey_1k/diff.jpg",
+     "sha256": "66d21783d484a623203fc2d90a725726fac82e91fde959c09b7b42f9443da9f2",
+     "source_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902"
+    },
+    {
+     "bytes": 605819,
+     "derived_from": "shared/tex/medieval_blocks_03/nor.jpg",
+     "path": "tex/ashlar_grey_1k/nor.jpg",
+     "sha256": "fa59063a58da6c8e0f8ad8663a5ee0fd76c12a0f4c983317e288e0334e036343",
+     "source_sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"
+    },
+    {
+     "bytes": 142113,
+     "derived_from": "shared/tex/medieval_blocks_03/arm.jpg",
+     "path": "tex/ashlar_grey_1k/arm.jpg",
+     "sha256": "6ffa991cac0f8e94ddaf2fedba0a6aa1f9703c32f1052939c8aef5f5929d1758",
+     "source_sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/medieval_blocks_03",
+   "source": "Poly Haven",
+   "use": "runtime variant of medieval_blocks_03: ashlar walls and piers"
+  },
+  "bark_1k": {
+   "authors": "Charlotte Baglioni",
+   "changes": "derived from graveyard/tex/bark_willow_02 (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.5, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 416922,
+     "derived_from": "graveyard/tex/bark_willow_02/diff.jpg",
+     "path": "tex/bark_1k/diff.jpg",
+     "sha256": "f8db3ea62da7c984f3acdef08622e8b64eff73e433d99d763b2f300185599866",
+     "source_sha256": "6bec05b58cad3907ba2704010f2d6878152b679e5f5ab5c6c6ff7d449c373a76"
+    },
+    {
+     "bytes": 605925,
+     "derived_from": "graveyard/tex/bark_willow_02/nor.jpg",
+     "path": "tex/bark_1k/nor.jpg",
+     "sha256": "1137adca6a4d6f7e094bb544d28b788f330f164a481f13ab3efb15d462af082b",
+     "source_sha256": "53a852294a3cd51d55579615d33c73a6d439e380c375af627247b8ef39c38936"
+    },
+    {
+     "bytes": 339628,
+     "derived_from": "graveyard/tex/bark_willow_02/arm.jpg",
+     "path": "tex/bark_1k/arm.jpg",
+     "sha256": "b685946c8cd61898b22a80bfa0c7d6e469ba776ead3fcd55a1a021c3faaf05fc",
+     "source_sha256": "a5bf65306a87b70faea202a07efdfc635f57b2ef87c2b36d1ad21d635564487c"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/bark_willow_02",
+   "source": "Poly Haven",
+   "use": "runtime variant of bark_willow_02: bare tree trunks and limbs"
+  },
+  "bark_willow_02": {
+   "authors": "Charlotte Baglioni",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 4010319,
+     "path": "tex/bark_willow_02/diff.jpg",
+     "sha256": "6bec05b58cad3907ba2704010f2d6878152b679e5f5ab5c6c6ff7d449c373a76",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_willow_02/bark_willow_02_diff_2k.jpg"
+    },
+    {
+     "bytes": 5216489,
+     "path": "tex/bark_willow_02/nor.jpg",
+     "sha256": "53a852294a3cd51d55579615d33c73a6d439e380c375af627247b8ef39c38936",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_willow_02/bark_willow_02_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3670146,
+     "path": "tex/bark_willow_02/arm.jpg",
+     "sha256": "a5bf65306a87b70faea202a07efdfc635f57b2ef87c2b36d1ad21d635564487c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_willow_02/bark_willow_02_arm_2k.jpg"
+    },
+    {
+     "bytes": 543253,
+     "path": "tex/bark_willow_02/disp.jpg",
+     "sha256": "59723a918b8d3a2ee20e5f444e006edcd47263e12eb2cacf06f5439b04eba538",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow_02/bark_willow_02_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/bark_willow_02",
+   "source": "Poly Haven",
+   "use": "bare tree trunks and limbs"
+  },
+  "blocks_grey_1k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from graveyard/tex/medieval_blocks_02 (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.3, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 392233,
+     "derived_from": "graveyard/tex/medieval_blocks_02/diff.jpg",
+     "path": "tex/blocks_grey_1k/diff.jpg",
+     "sha256": "0389585e49abae78e7fb82c51b27b36d4d6672aba01f93d1edf8c5078bc06e1c",
+     "source_sha256": "71036b29cc236f06dcc89f246d8ef4218a553e78ae0dee125e655cd32190ff69"
+    },
+    {
+     "bytes": 513118,
+     "derived_from": "graveyard/tex/medieval_blocks_02/nor.jpg",
+     "path": "tex/blocks_grey_1k/nor.jpg",
+     "sha256": "63dad34c656ea447f6b1890838f8eca15248d07dd22ca00c65f3da7f26097b51",
+     "source_sha256": "958b59a1cdb345fd816e54b17914267286e62ff2f03cfeea06d415a85b1ec6eb"
+    },
+    {
+     "bytes": 292603,
+     "derived_from": "graveyard/tex/medieval_blocks_02/arm.jpg",
+     "path": "tex/blocks_grey_1k/arm.jpg",
+     "sha256": "fae96a096d5c835ea98f9f4ef8d17e4fe7a4a69f4d7f4170cf291105fe8b0d3d",
+     "source_sha256": "18c73eda73b1d159608e38446ba6542044ab58e4ba07ee1298f0098aa1b815fb"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/medieval_blocks_02",
+   "source": "Poly Haven",
+   "use": "runtime variant of medieval_blocks_02: retaining wall ashlar and tomb chest blocks"
+  },
+  "brown_mud_02": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2163682,
+     "path": "tex/brown_mud_02/diff.jpg",
+     "sha256": "5c735b1df784ab1990f4e209c55d27fa4e7a19508e40484ed5aa783266783726",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_02/brown_mud_02_diff_2k.jpg"
+    },
+    {
+     "bytes": 4234657,
+     "path": "tex/brown_mud_02/nor.jpg",
+     "sha256": "3d6eec0adba8fd514d5634c56f806ad40206975c3ef17de1e2468b9e3ebcf719",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_02/brown_mud_02_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 1008909,
+     "path": "tex/brown_mud_02/arm.jpg",
+     "sha256": "3a36675669ede2c2a85062b0201372acbafdfe14ae5e48efae3a2af85b039212",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_02/brown_mud_02_arm_2k.jpg"
+    },
+    {
+     "bytes": 195242,
+     "path": "tex/brown_mud_02/disp.jpg",
+     "sha256": "9b67555e1a95954b496de3c993c92304d36f198cd310f73a0532b10e54c177d2",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_02/brown_mud_02_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/brown_mud_02",
+   "source": "Poly Haven",
+   "use": "dark soil between graves"
+  },
+  "brown_mud_03": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2133326,
+     "path": "tex/brown_mud_03/diff.jpg",
+     "sha256": "57a87dae26769677578ab53b8829fe9b1e4dfec1ae1726f2942ce99fc73f400b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_diff_2k.jpg"
+    },
+    {
+     "bytes": 3728131,
+     "path": "tex/brown_mud_03/nor.jpg",
+     "sha256": "4d9ea1c9321618dbde7bdb2287fae85b646e4bd7b27c294a3475096d30b33880",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 1074767,
+     "path": "tex/brown_mud_03/arm.jpg",
+     "sha256": "29dae9a0c85cb0b91bd8c9b878d184f36363472212bd6a02662f415627f06992",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_arm_2k.jpg"
+    },
+    {
+     "bytes": 103274,
+     "path": "tex/brown_mud_03/disp.jpg",
+     "sha256": "f39d2cc8fe899517234efc62ae87cdda2535f8b8cff6c182f439baa9915482d6",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_03/brown_mud_03_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/brown_mud_03",
+   "source": "Poly Haven",
+   "use": "wet mud around puddles and the grave mound"
+  },
+  "brown_mud_rocks_01": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3144138,
+     "path": "tex/brown_mud_rocks_01/diff.jpg",
+     "sha256": "aa4b314c8e488c2d3d0db399e1023420ffb2198293f7ed07441bde7e70c8c57e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_rocks_01/brown_mud_rocks_01_diff_2k.jpg"
+    },
+    {
+     "bytes": 4213708,
+     "path": "tex/brown_mud_rocks_01/nor.jpg",
+     "sha256": "23bdf3ea51a396379183e01e5899e62cedcda151c5eb1cd9af95330330feca82",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_rocks_01/brown_mud_rocks_01_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 1880570,
+     "path": "tex/brown_mud_rocks_01/arm.jpg",
+     "sha256": "602c47068ca113726f70259bd6ea12fcdfa3b9034e2cfed9012c27bde8f5ae2c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_rocks_01/brown_mud_rocks_01_arm_2k.jpg"
+    },
+    {
+     "bytes": 235490,
+     "path": "tex/brown_mud_rocks_01/disp.jpg",
+     "sha256": "e3f6f86649719a42c8bee4f1ed95f804cb3b20d6784c3d740d4bb50c00bff262",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_rocks_01/brown_mud_rocks_01_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/brown_mud_rocks_01",
+   "source": "Poly Haven",
+   "use": "stony mud at the road edges"
+  },
+  "castle_wall_slates": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2381426,
+     "path": "tex/castle_wall_slates/diff.jpg",
+     "sha256": "89e1dce61cf53decf586bd123b9280365e447019ebedaf3b8e48663ab37eab30",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_diff_2k.jpg"
+    },
+    {
+     "bytes": 4054865,
+     "path": "tex/castle_wall_slates/nor.jpg",
+     "sha256": "ea6042cdb95576d9c2d67c7fa26e3648cca09d8d2fcaf4dfe7d6052a970d7b28",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 1149678,
+     "path": "tex/castle_wall_slates/arm.jpg",
+     "sha256": "0d233f78fde99498001339f5ae87d5e95f1ccd1950f1328868fd273473eb6e37",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_arm_2k.jpg"
+    },
+    {
+     "bytes": 198898,
+     "path": "tex/castle_wall_slates/disp.jpg",
+     "sha256": "d0987f0ba04e5a4be165b2f3f4f84250cb440a623991a96b85bb37f2ebde5c15",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_wall_slates/castle_wall_slates_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/castle_wall_slates",
+   "source": "Poly Haven",
+   "use": "graveyard boundary walls (rubble masonry)"
+  },
+  "castle_wall_varriation": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2386019,
+     "path": "tex/castle_wall_varriation/diff.jpg",
+     "sha256": "47d50ed57e111e3abfbd367872b5d23e3ab128c45b7172886752ce985f5b9f2b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_varriation/castle_wall_varriation_diff_2k.jpg"
+    },
+    {
+     "bytes": 3537669,
+     "path": "tex/castle_wall_varriation/nor.jpg",
+     "sha256": "b78d76a84e3b37a936f8bd3fb870f8740f3e0c5dd56179cef4b35bd1341a4ee5",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_varriation/castle_wall_varriation_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 922380,
+     "path": "tex/castle_wall_varriation/arm.jpg",
+     "sha256": "0f7ab5a92a3b48058ff2a85d40986b4e2ded1694eaecceae86048408061e6a04",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_varriation/castle_wall_varriation_arm_2k.jpg"
+    },
+    {
+     "bytes": 187840,
+     "path": "tex/castle_wall_varriation/disp.jpg",
+     "sha256": "5ed4cef67c9c2a14fc74134d6f1a48a2dba3b831193251fc9087aac5c8d228a0",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_wall_varriation/castle_wall_varriation_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/castle_wall_varriation",
+   "source": "Poly Haven",
+   "use": "ruined walls and the retaining wall, mossy variation"
+  },
+  "dirty_concrete": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2952697,
+     "path": "tex/dirty_concrete/diff.jpg",
+     "sha256": "774ed7fec21f4fe14d625b3d21d3fd882a766a7f63e16217f32f8513b93f78bc",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_concrete/dirty_concrete_diff_2k.jpg"
+    },
+    {
+     "bytes": 1507149,
+     "path": "tex/dirty_concrete/nor.jpg",
+     "sha256": "c41502c1d07f7644428ad6c2141cc131ff04319672bf74b7dc8d5c3fe5f60610",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_concrete/dirty_concrete_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 526449,
+     "path": "tex/dirty_concrete/arm.jpg",
+     "sha256": "219916e7646c423485a24ed60fcc5ce8357fdc5d2a994f3f29f6bf28b67ab609",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_concrete/dirty_concrete_arm_2k.jpg"
+    },
+    {
+     "bytes": 251781,
+     "path": "tex/dirty_concrete/disp.jpg",
+     "sha256": "cb3cd749444323410601a19639a6b616f628f1576cfdd4aa48ac3abc6a019313",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_concrete/dirty_concrete_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/dirty_concrete",
+   "source": "Poly Haven",
+   "use": "stained pale stone: slabs and plinths"
+  },
+  "dressed_grey_2k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from graveyard/tex/rock_01 (see its entry for the download URLs): resized to 2048x2048 (Lanczos), albedo saturation x0.3, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 1969350,
+     "derived_from": "graveyard/tex/rock_01/diff.jpg",
+     "path": "tex/dressed_grey_2k/diff.jpg",
+     "sha256": "5e8838809db1188cd7ed64c6ec278a5af166af645d60d3b462ce6f5d0cfdc6ec",
+     "source_sha256": "fe9013368539b5604602e64bfa48bef1a2a4c452fcb6894868fb556d0b14501c"
+    },
+    {
+     "bytes": 1287256,
+     "derived_from": "graveyard/tex/rock_01/nor.jpg",
+     "path": "tex/dressed_grey_2k/nor.jpg",
+     "sha256": "a83306c9002fdc5da2ee159aa641b26294d52a0c11e9939eec3c991ac5976e47",
+     "source_sha256": "70427a2c81f85c0e1ee4a147e273d028c3d0188bad2583f2509d6df9a3d55b89"
+    },
+    {
+     "bytes": 1056527,
+     "derived_from": "graveyard/tex/rock_01/arm.jpg",
+     "path": "tex/dressed_grey_2k/arm.jpg",
+     "sha256": "1ebcc8e008f93b856732505dd380f4f6be8df065dc4493c84b9fe20d7053180d",
+     "source_sha256": "a954de58336738e6f963466f1453202ef7e186bd6492106c3b989c39f0d2e23c"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rock_01",
+   "source": "Poly Haven",
+   "use": "runtime variant of rock_01: dressed stone: road flagstones, tomb lids"
+  },
+  "forest_leaves_03": {
+   "authors": "Rob Tuytel, Dimitrios Savva",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3404048,
+     "path": "tex/forest_leaves_03/diff.jpg",
+     "sha256": "638aa3006c508566fae0b78bb0f87ab8a3e7c89dd37d7a25966a4b8dd288c651",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_diff_2k.jpg"
+    },
+    {
+     "bytes": 5277984,
+     "path": "tex/forest_leaves_03/nor.jpg",
+     "sha256": "d2d3194cacf1b7cc424304626bbf7d05d556633dae92cfeadd73c1f6b8c3d73f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3600385,
+     "path": "tex/forest_leaves_03/arm.jpg",
+     "sha256": "0a9141b7cad8a46ad7f56dcdfd351e06ab2f475af44abdd1311c913cff0bc2c3",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_arm_2k.jpg"
+    },
+    {
+     "bytes": 405956,
+     "path": "tex/forest_leaves_03/disp.jpg",
+     "sha256": "cfbb21d02723aa1aaf4e4e0b488108e804e2d16986701d1b7f9dd474e7929a82",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_03/forest_leaves_03_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/forest_leaves_03",
+   "source": "Poly Haven",
+   "use": "leaf litter blend on the ground"
+  },
+  "iron_1k": {
+   "authors": "Amal Kumar",
+   "changes": "derived from graveyard/tex/rusty_metal_04 (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.5, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 355353,
+     "derived_from": "graveyard/tex/rusty_metal_04/diff.jpg",
+     "path": "tex/iron_1k/diff.jpg",
+     "sha256": "b6e45a6703e8818d58ce415abb044aebbb791d748f05d134fb2cc1441364f6b0",
+     "source_sha256": "dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22"
+    },
+    {
+     "bytes": 294624,
+     "derived_from": "graveyard/tex/rusty_metal_04/nor.jpg",
+     "path": "tex/iron_1k/nor.jpg",
+     "sha256": "e81745f430c9216121c979411a0e318b8b59b8082c547f333382277cf2468883",
+     "source_sha256": "b230568d198778afbf3d104d2951e2e2306ddb276bc1ed2f441b9040c58af537"
+    },
+    {
+     "bytes": 246256,
+     "derived_from": "graveyard/tex/rusty_metal_04/arm.jpg",
+     "path": "tex/iron_1k/arm.jpg",
+     "sha256": "b8fd66d00d754f22f6d79f4717c18506c8d02ec0a69572e355a3b0ada7e6868c",
+     "source_sha256": "ac62465ccd41994d31fc5b6f0c1651a1e9cdd2d80ec32e3bb0cc3b4fe22f3caa"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rusty_metal_04",
+   "source": "Poly Haven",
+   "use": "runtime variant of rusty_metal_04: iron fence, gates and finials"
+  },
+  "kloppenheim_07_puresky": {
+   "authors": "Greg Zaal, Jarod Guest",
+   "changes": "none",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 5003360,
+     "path": "sky/kloppenheim_07_puresky_2k.hdr",
+     "sha256": "e06e7f63d48dbe86a5f5a7f987920fa87fd1bfc9de017ce74ce91617b33161c1",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_07_puresky_2k.hdr"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/kloppenheim_07_puresky",
+   "source": "Poly Haven",
+   "use": "exterior sky light (bake) candidate B"
+  },
+  "lichen_2k": {
+   "authors": "Rico Cilliers",
+   "changes": "derived from graveyard/tex/lichen_rock (see its entry for the download URLs): resized to 2048x2048 (Lanczos), albedo saturation x0.7, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 1679640,
+     "derived_from": "graveyard/tex/lichen_rock/diff.jpg",
+     "path": "tex/lichen_2k/diff.jpg",
+     "sha256": "294bdee8375ecce7677f2cab89dcc3c41c2cdbf4d7798565e79bccd99a793427",
+     "source_sha256": "f2ec7a10c6cb929653278e00dcfb0e7e07aea178136a37eac7478d2b9cdd5e96"
+    },
+    {
+     "bytes": 1925696,
+     "derived_from": "graveyard/tex/lichen_rock/nor.jpg",
+     "path": "tex/lichen_2k/nor.jpg",
+     "sha256": "3fa15cc0145ef68b62fd4f27fb99578cc4dd17089cd512ce265f4f211347175c",
+     "source_sha256": "89b28336282a07492080a20725d18c7649ae69b1d8e10187ffe143c804bd6d2c"
+    },
+    {
+     "bytes": 907449,
+     "derived_from": "graveyard/tex/lichen_rock/arm.jpg",
+     "path": "tex/lichen_2k/arm.jpg",
+     "sha256": "804a6e779d119f4d75e400218e8e70f07e3e905d840392e9659e7ab796e0a085",
+     "source_sha256": "957b2195e9c9addbec23add8b05315d9e9e5b4ab301c2f1f0595db4f6bca982e"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/lichen_rock",
+   "source": "Poly Haven",
+   "use": "runtime variant of lichen_rock: weathered headstones, crosses and monuments"
+  },
+  "lichen_rock": {
+   "authors": "Rico Cilliers",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 4010129,
+     "path": "tex/lichen_rock/diff.jpg",
+     "sha256": "f2ec7a10c6cb929653278e00dcfb0e7e07aea178136a37eac7478d2b9cdd5e96",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_diff_2k.jpg"
+    },
+    {
+     "bytes": 4844348,
+     "path": "tex/lichen_rock/nor.jpg",
+     "sha256": "89b28336282a07492080a20725d18c7649ae69b1d8e10187ffe143c804bd6d2c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2978561,
+     "path": "tex/lichen_rock/arm.jpg",
+     "sha256": "957b2195e9c9addbec23add8b05315d9e9e5b4ab301c2f1f0595db4f6bca982e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_arm_2k.jpg"
+    },
+    {
+     "bytes": 322057,
+     "path": "tex/lichen_rock/disp.jpg",
+     "sha256": "4f92597a03fc305931e58bcb362744efc0e54cda0a45fad6f4eeab3483b4d814",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/lichen_rock/lichen_rock_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/lichen_rock",
+   "source": "Poly Haven",
+   "use": "weathered headstones, crosses and monuments"
+  },
+  "medieval_blocks_02": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2668806,
+     "path": "tex/medieval_blocks_02/diff.jpg",
+     "sha256": "71036b29cc236f06dcc89f246d8ef4218a553e78ae0dee125e655cd32190ff69",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_02/medieval_blocks_02_diff_2k.jpg"
+    },
+    {
+     "bytes": 4108235,
+     "path": "tex/medieval_blocks_02/nor.jpg",
+     "sha256": "958b59a1cdb345fd816e54b17914267286e62ff2f03cfeea06d415a85b1ec6eb",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_02/medieval_blocks_02_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 775032,
+     "path": "tex/medieval_blocks_02/arm.jpg",
+     "sha256": "18c73eda73b1d159608e38446ba6542044ab58e4ba07ee1298f0098aa1b815fb",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_02/medieval_blocks_02_arm_2k.jpg"
+    },
+    {
+     "bytes": 170975,
+     "path": "tex/medieval_blocks_02/disp.jpg",
+     "sha256": "fa61094871ebacc51ab2aefdad3327013c8c18ae4ea46a17d3c30539fc8727c3",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_02/medieval_blocks_02_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/medieval_blocks_02",
+   "source": "Poly Haven",
+   "use": "retaining wall ashlar and tomb chest blocks"
+  },
+  "mossy_rock": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 4535360,
+     "path": "tex/mossy_rock/diff.jpg",
+     "sha256": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_diff_2k.jpg"
+    },
+    {
+     "bytes": 4033031,
+     "path": "tex/mossy_rock/nor.jpg",
+     "sha256": "78c05b52eb78617fcce4fde7a9ac4872a9725fb2d13aff33248cbdb9c6330563",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3799947,
+     "path": "tex/mossy_rock/arm.jpg",
+     "sha256": "fa508677559b4848a514a91428917a1545ef16d303fba2931e0c0abbbb32309d",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_arm_2k.jpg"
+    },
+    {
+     "bytes": 208904,
+     "path": "tex/mossy_rock/disp.jpg",
+     "sha256": "593ed7b5d842d1306e8d6094ac9f509af7616bed69af5ad26a5d46c651230149",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/mossy_rock",
+   "source": "Poly Haven",
+   "use": "moss and lichen blend on stone tops"
+  },
+  "mud_forest": {
+   "authors": "eye-candy.xyz",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3683329,
+     "path": "tex/mud_forest/diff.jpg",
+     "sha256": "6726cf9ad9b1be9bf284c629dd95d732527b18fc92be06ae9093a96a68f77628",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_diff_2k.jpg"
+    },
+    {
+     "bytes": 5909919,
+     "path": "tex/mud_forest/nor.jpg",
+     "sha256": "8d0ad08c4d0df9aabd2fc42ef34e0d34010d9a63eb472eed214be6fad5bc2d4e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3326167,
+     "path": "tex/mud_forest/arm.jpg",
+     "sha256": "909f709f75601721689f019afe2e1127d7a2fadb90711bba70fd365037003f94",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_arm_2k.jpg"
+    },
+    {
+     "bytes": 521145,
+     "path": "tex/mud_forest/disp.jpg",
+     "sha256": "ac2c11f92ec85a0206f60816659bcb385f8d7b33d0c032b9679f735f5de536c4",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_forest/mud_forest_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/mud_forest",
+   "source": "Poly Haven",
+   "use": "graveyard ground"
+  },
+  "mud_wet_2k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from graveyard/tex/brown_mud_03 (see its entry for the download URLs): resized to 2048x2048 (Lanczos), albedo saturation x0.55, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 1407599,
+     "derived_from": "graveyard/tex/brown_mud_03/diff.jpg",
+     "path": "tex/mud_wet_2k/diff.jpg",
+     "sha256": "77973e8736ea3aeb2383e5859d38ba2a2ee0cad098e62e8fed8fd64b2bed6047",
+     "source_sha256": "57a87dae26769677578ab53b8829fe9b1e4dfec1ae1726f2942ce99fc73f400b"
+    },
+    {
+     "bytes": 1774277,
+     "derived_from": "graveyard/tex/brown_mud_03/nor.jpg",
+     "path": "tex/mud_wet_2k/nor.jpg",
+     "sha256": "58426e8fb5b32601cdc1699047b2d5177855e46b6f794396833735db90348338",
+     "source_sha256": "4d9ea1c9321618dbde7bdb2287fae85b646e4bd7b27c294a3475096d30b33880"
+    },
+    {
+     "bytes": 1221276,
+     "derived_from": "graveyard/tex/brown_mud_03/arm.jpg",
+     "path": "tex/mud_wet_2k/arm.jpg",
+     "sha256": "3c1dfc3b0388eff70320a84dfed171a29f11ba8848a0361d3b5c93343194730e",
+     "source_sha256": "29dae9a0c85cb0b91bd8c9b878d184f36363472212bd6a02662f415627f06992"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/brown_mud_03",
+   "source": "Poly Haven",
+   "use": "runtime variant of brown_mud_03: wet mud around puddles and the grave mound"
+  },
+  "overcast_soil_puresky": {
+   "authors": "Jarod Guest, Sergej Majboroda",
+   "changes": "2k .hdr as downloaded; backdrop_4k.jpg = Poly Haven tone-mapped 8k JPG resized to 4096x2048 (Lanczos), JPEG q90",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 4568000,
+     "path": "sky/overcast_soil_puresky_2k.hdr",
+     "sha256": "5414e1ac0c35e451d28595b2a2cba05e2ca301fdeb755b0a469408443093dafc",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/overcast_soil_puresky_2k.hdr"
+    },
+    {
+     "bytes": 415030,
+     "path": "sky/overcast_soil_puresky_backdrop_4k.jpg",
+     "sha256": "56531e175ea8634796ffbfe8f71a11facca89e565cfbaaba5c2d7f5d2171fe9d",
+     "source_sha256": "3d0363f3f1784fa9739f3f253f8e8f75871d9d6d663a9291bb2f8d012a041e9b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/overcast_soil_puresky.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/overcast_soil_puresky",
+   "source": "Poly Haven",
+   "use": "exterior sky: reflections/light (2k hdr) and the visible backdrop (4k jpg)"
+  },
+  "rock_01": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3020379,
+     "path": "tex/rock_01/diff.jpg",
+     "sha256": "fe9013368539b5604602e64bfa48bef1a2a4c452fcb6894868fb556d0b14501c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_01/rock_01_diff_2k.jpg"
+    },
+    {
+     "bytes": 2989093,
+     "path": "tex/rock_01/nor.jpg",
+     "sha256": "70427a2c81f85c0e1ee4a147e273d028c3d0188bad2583f2509d6df9a3d55b89",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_01/rock_01_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 925560,
+     "path": "tex/rock_01/arm.jpg",
+     "sha256": "a954de58336738e6f963466f1453202ef7e186bd6492106c3b989c39f0d2e23c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_01/rock_01_arm_2k.jpg"
+    },
+    {
+     "bytes": 239516,
+     "path": "tex/rock_01/disp.jpg",
+     "sha256": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_01/rock_01_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rock_01",
+   "source": "Poly Haven",
+   "use": "dressed stone: road flagstones, tomb lids"
+  },
+  "rock_wall_08": {
+   "authors": "Amal Kumar",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3086496,
+     "path": "tex/rock_wall_08/diff.jpg",
+     "sha256": "d01a1cbadd402ca039a76d5905b0334ed5fb3e471b0547fe7ba2bb185c7c5f9f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_wall_08/rock_wall_08_diff_2k.jpg"
+    },
+    {
+     "bytes": 4903478,
+     "path": "tex/rock_wall_08/nor.jpg",
+     "sha256": "0bd5dd743149ecccdf5ff79abdcc72426d4b4eb97f431fde5171f8e6d82d6259",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_wall_08/rock_wall_08_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2343626,
+     "path": "tex/rock_wall_08/arm.jpg",
+     "sha256": "91489a16465996beefdeb868d66a56e9f780458f60950a659bd2376ac35d0edb",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_wall_08/rock_wall_08_arm_2k.jpg"
+    },
+    {
+     "bytes": 329737,
+     "path": "tex/rock_wall_08/disp.jpg",
+     "sha256": "542dad1fad9d7275d76dc806ae8e08f4f731d20de87e4e62817d4314b92c2977",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_08/rock_wall_08_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rock_wall_08",
+   "source": "Poly Haven",
+   "use": "cemetery rubble walls"
+  },
+  "roof_slates_02": {
+   "authors": "Rob Tuytel",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 1838933,
+     "path": "tex/roof_slates_02/diff.jpg",
+     "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_diff_2k.jpg"
+    },
+    {
+     "bytes": 2919261,
+     "path": "tex/roof_slates_02/nor.jpg",
+     "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 788012,
+     "path": "tex/roof_slates_02/arm.jpg",
+     "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_arm_2k.jpg"
+    },
+    {
+     "bytes": 180954,
+     "path": "tex/roof_slates_02/disp.jpg",
+     "sha256": "7a75aab66664bc54dc16506cad0fb135216a3139d700637decca01426d6a203e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/roof_slates_02",
+   "source": "Poly Haven",
+   "use": "cathedral and mausoleum roofs"
+  },
+  "rubble": {
+   "authors": "Amal Kumar",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3004880,
+     "path": "tex/rubble/diff.jpg",
+     "sha256": "81a931b8cf6d448f030ea21cd2089dc492cd560ce0508e651c8d7c28dab23b91",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_diff_2k.jpg"
+    },
+    {
+     "bytes": 4259793,
+     "path": "tex/rubble/nor.jpg",
+     "sha256": "21746eb946263d95c9909bccd8b87e87b5ae954f91be97425d76d55d66898201",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2784282,
+     "path": "tex/rubble/arm.jpg",
+     "sha256": "213b1d95b185da163c281bd24d2f7965b0ebe9d06844c502230653ca7a981a93",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_arm_2k.jpg"
+    },
+    {
+     "bytes": 454738,
+     "path": "tex/rubble/disp.jpg",
+     "sha256": "12d8c6e062bf247edd5d26c5bab2a1438e89e20b089cc797cb308b6c991ef802",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubble/rubble_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rubble",
+   "source": "Poly Haven",
+   "use": "rubble ground at the breach"
+  },
+  "rubblewall_grey_1k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from graveyard/tex/castle_wall_slates (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.45, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 421629,
+     "derived_from": "graveyard/tex/castle_wall_slates/diff.jpg",
+     "path": "tex/rubblewall_grey_1k/diff.jpg",
+     "sha256": "60b08697d8270b1d576583f710b261991e4cf3749b0c13d52ed7ad94348c7d75",
+     "source_sha256": "89e1dce61cf53decf586bd123b9280365e447019ebedaf3b8e48663ab37eab30"
+    },
+    {
+     "bytes": 523847,
+     "derived_from": "graveyard/tex/castle_wall_slates/nor.jpg",
+     "path": "tex/rubblewall_grey_1k/nor.jpg",
+     "sha256": "875b76c8697782349110c3f11c30a868d780d20496c2651bf53127c26e13dbf6",
+     "source_sha256": "ea6042cdb95576d9c2d67c7fa26e3648cca09d8d2fcaf4dfe7d6052a970d7b28"
+    },
+    {
+     "bytes": 415463,
+     "derived_from": "graveyard/tex/castle_wall_slates/arm.jpg",
+     "path": "tex/rubblewall_grey_1k/arm.jpg",
+     "sha256": "e58f3da429a0177e0b31c8890e15e813d6e3a8890104f7fb47cfb0a36527df39",
+     "source_sha256": "0d233f78fde99498001339f5ae87d5e95f1ccd1950f1328868fd273473eb6e37"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/castle_wall_slates",
+   "source": "Poly Haven",
+   "use": "runtime variant of castle_wall_slates: graveyard boundary walls (rubble masonry)"
+  },
+  "rusty_metal_04": {
+   "authors": "Amal Kumar",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3463347,
+     "path": "tex/rusty_metal_04/diff.jpg",
+     "sha256": "dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_diff_2k.jpg"
+    },
+    {
+     "bytes": 3582694,
+     "path": "tex/rusty_metal_04/nor.jpg",
+     "sha256": "b230568d198778afbf3d104d2951e2e2306ddb276bc1ed2f441b9040c58af537",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2940102,
+     "path": "tex/rusty_metal_04/arm.jpg",
+     "sha256": "ac62465ccd41994d31fc5b6f0c1651a1e9cdd2d80ec32e3bb0cc3b4fe22f3caa",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_arm_2k.jpg"
+    },
+    {
+     "bytes": 367356,
+     "path": "tex/rusty_metal_04/disp.jpg",
+     "sha256": "a654b6fcfa804ed611db781579a91d1b4c0ade5a8fd166f9343533edecdadf2c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_04/rusty_metal_04_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/rusty_metal_04",
+   "source": "Poly Haven",
+   "use": "iron fence, gates and finials"
+  },
+  "seaside_rock": {
+   "authors": "Dimitrios Savva",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3883057,
+     "path": "tex/seaside_rock/diff.jpg",
+     "sha256": "a0e01ad03110a84046c0e7ee611cd6d20bf11a9001e96dfa6e92ac6b59989d83",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_diff_2k.jpg"
+    },
+    {
+     "bytes": 4527854,
+     "path": "tex/seaside_rock/nor.jpg",
+     "sha256": "4e067c8f418bb9f2fd5b6fd4bb018ad00a99e70076cf302c1a5581787e2ab8df",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 2590567,
+     "path": "tex/seaside_rock/arm.jpg",
+     "sha256": "1ea4852f5c0744839d97e2c20f307e9c48ee791812659ca8a131b6dc189199b7",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_arm_2k.jpg"
+    },
+    {
+     "bytes": 289531,
+     "path": "tex/seaside_rock/disp.jpg",
+     "sha256": "524849984e333db898852e798389b62fe61f213ce6be1e0f1825d555c07e2d51",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/seaside_rock",
+   "source": "Poly Haven",
+   "use": "dark granular stone variation"
+  },
+  "slab_grey_1k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from graveyard/tex/dirty_concrete (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.4, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 385004,
+     "derived_from": "graveyard/tex/dirty_concrete/diff.jpg",
+     "path": "tex/slab_grey_1k/diff.jpg",
+     "sha256": "342a7a8fbe21a206d971dc004dcb4287e7fc23c45ab7862ebccc5a16888ae492",
+     "source_sha256": "774ed7fec21f4fe14d625b3d21d3fd882a766a7f63e16217f32f8513b93f78bc"
+    },
+    {
+     "bytes": 449059,
+     "derived_from": "graveyard/tex/dirty_concrete/nor.jpg",
+     "path": "tex/slab_grey_1k/nor.jpg",
+     "sha256": "4b75a6e4ec141c063e4fbcc4282ac09447e8df66318a754a4f16958e627cb0d3",
+     "source_sha256": "c41502c1d07f7644428ad6c2141cc131ff04319672bf74b7dc8d5c3fe5f60610"
+    },
+    {
+     "bytes": 167299,
+     "derived_from": "graveyard/tex/dirty_concrete/arm.jpg",
+     "path": "tex/slab_grey_1k/arm.jpg",
+     "sha256": "c193adef29cef57e719e15aa1c427b7479abbe58a6c4710c929d2362b6d134e0",
+     "source_sha256": "219916e7646c423485a24ed60fcc5ce8357fdc5d2a994f3f29f6bf28b67ab609"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/dirty_concrete",
+   "source": "Poly Haven",
+   "use": "runtime variant of dirty_concrete: stained pale stone: slabs and plinths"
+  },
+  "slates_1k": {
+   "authors": "Rob Tuytel",
+   "changes": "derived from graveyard/tex/roof_slates_02 (see its entry for the download URLs): resized to 1024x1024 (Lanczos), albedo saturation x0.8, brightness x1.0, JPEG q90; displacement map dropped",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 368395,
+     "derived_from": "graveyard/tex/roof_slates_02/diff.jpg",
+     "path": "tex/slates_1k/diff.jpg",
+     "sha256": "d2900e55ccfe258adce349fd944e3fbb7e8c001a8c6eaae16926778af0617a69",
+     "source_sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+    },
+    {
+     "bytes": 380943,
+     "derived_from": "graveyard/tex/roof_slates_02/nor.jpg",
+     "path": "tex/slates_1k/nor.jpg",
+     "sha256": "d318327e7670c20ff68a5e72aa67e859382b16411d98b7db4f2dfb3df4626193",
+     "source_sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e"
+    },
+    {
+     "bytes": 302154,
+     "derived_from": "graveyard/tex/roof_slates_02/arm.jpg",
+     "path": "tex/slates_1k/arm.jpg",
+     "sha256": "bda5989c7a14f7e2fafa9afdbd21ebb88691f735ba754c61c8fcf4fee7687f66",
+     "source_sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/roof_slates_02",
+   "source": "Poly Haven",
+   "use": "runtime variant of roof_slates_02: cathedral and mausoleum roofs"
+  },
+  "stony_dirt_path": {
+   "authors": "eye-candy.xyz",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven)",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 4722246,
+     "path": "tex/stony_dirt_path/diff.jpg",
+     "sha256": "9c35b98628c17382b3a494ae15f17f95410edcaaac2e5922e50e5878f98d4a20",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stony_dirt_path/stony_dirt_path_diff_2k.jpg"
+    },
+    {
+     "bytes": 5855159,
+     "path": "tex/stony_dirt_path/nor.jpg",
+     "sha256": "6e0ee32808d6ae091cbfb23f6024ab4c7148495d23ae0baf39d0e7ee1f3269d9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stony_dirt_path/stony_dirt_path_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3472069,
+     "path": "tex/stony_dirt_path/arm.jpg",
+     "sha256": "6b8dcf5c01623d83a0e4902e398367c0cd37193aba4593007d7201606959bd00",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stony_dirt_path/stony_dirt_path_arm_2k.jpg"
+    },
+    {
+     "bytes": 639210,
+     "path": "tex/stony_dirt_path/disp.jpg",
+     "sha256": "85fa1329cacd71485af9ff6c72ce8327384514ecafaff7c46033585a8ac580a8",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/stony_dirt_path",
+   "source": "Poly Haven",
+   "use": "graveyard ground variation"
+  }
+ },
+ "note": "Every file here is CC0. See SOURCES.md.",
+ "schema": 1
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "library": "crownfall-pawn-combat-2",
+  "retrieved": "2026-11-10",
+  "note": "Every animation channel in combat-v2 is derived from the CC0 packs below, retargeted onto the two pinned Crownfall Pawn rigs. The Pawn rigs themselves stay under the project's existing asset rights (see scripts/chess/README.md).",
+  "packs": [
+    {
+      "id": "ual1",
+      "name": "Universal Animation Library",
+      "tier": "Standard (free)",
+      "author": "Quaternius",
+      "version": "itch upload 17958403, archive dated 2026-06-16 (pack released March 2025)",
+      "pageUrl": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "storeUrl": "https://quaternius.itch.io/universal-animation-library",
+      "download": {
+        "method": "itch.io anonymous free download (no account, no payment)",
+        "endpoint": "https://quaternius.itch.io/universal-animation-library/file/17958403",
+        "uploadId": 17958403,
+        "archive": "Universal Animation Library[Standard].zip",
+        "bytes": 15904933,
+        "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "verified": [
+          "quaternius.com pack page: 'License CC0' and 'Free to use in personal, educational and commercial projects. (CC0 License)'",
+          "itch.io page: 'Asset license: Creative Commons Zero v1.0 Universal'",
+          "License.txt inside the archive (text below)"
+        ],
+        "text": "-------------------------------------------------------\nLicense:\nCC0 1.0 Universal (CC0 1.0) \nPublic Domain Dedication\nhttps://creativecommons.org/publicdomain/zero/1.0/\n\n------------------------------------------------------\nModels by @Quaternius\nConsider supporting me on Patreon!\n\nhttps://www.patreon.com/quaternius\n\n"
+      },
+      "files": [
+        {
+          "path": "ual1/UAL1_Standard_RM.glb",
+          "archivePath": "Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard_RM.glb",
+          "bytes": 7620504,
+          "sha256": "be684571ed655a1b892c2c07e6e2aeca053b606c442d34004adaf1d944090d01",
+          "used": true
+        },
+        {
+          "path": "ual1/License.txt",
+          "archivePath": "Universal Animation Library[Standard]/License.txt",
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "used": false
+        }
+      ]
+    },
+    {
+      "id": "ual2",
+      "name": "Universal Animation Library 2",
+      "tier": "Standard (free)",
+      "author": "Quaternius",
+      "version": "itch upload 17958478, archive dated 2026-06-16 (pack released January 2026)",
+      "pageUrl": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "storeUrl": "https://quaternius.itch.io/universal-animation-library-2",
+      "download": {
+        "method": "itch.io anonymous free download (no account, no payment)",
+        "endpoint": "https://quaternius.itch.io/universal-animation-library-2/file/17958478",
+        "uploadId": 17958478,
+        "archive": "Universal Animation Library 2[Standard].zip",
+        "bytes": 18735003,
+        "sha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "verified": [
+          "quaternius.com pack page: 'License CC0' and 'Free to use in personal, educational and commercial projects. (CC0 License)'",
+          "itch.io page: 'Asset license: Creative Commons Zero v1.0 Universal'",
+          "License.txt inside the archive (text below)"
+        ],
+        "text": "-------------------------------------------------------\nLicense:\nCC0 1.0 Universal (CC0 1.0) \nPublic Domain Dedication\nhttps://creativecommons.org/publicdomain/zero/1.0/\n\n------------------------------------------------------\nModels by @Quaternius\nConsider supporting me on Patreon!\n\nhttps://www.patreon.com/quaternius\n\n"
+      },
+      "files": [
+        {
+          "path": "ual2/UAL2_Standard_RM.glb",
+          "archivePath": "Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard_RM.glb",
+          "bytes": 8095936,
+          "sha256": "814eee878f82934992d3ea746c539df25e981487109c591f5efbb8dd03286f99",
+          "used": true
+        },
+        {
+          "path": "ual2/License.txt",
+          "archivePath": "Universal Animation Library 2[Standard]/License.txt",
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "used": false
+        }
+      ]
+    },
+    {
+      "id": "kaykit",
+      "name": "KayKit : Character Animations",
+      "tier": "Free",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "version": "1.1 (itch upload 15799903, 2025-12-10)",
+      "pageUrl": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "storeUrl": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "download": {
+        "method": "itch.io anonymous free download (no account, no payment)",
+        "endpoint": "https://kaylousberg.itch.io/kaykit-character-animations/file/15799903",
+        "uploadId": 15799903,
+        "archive": "KayKit_Character_Animations_1.1 (itch file 'Free 1.1')",
+        "bytes": 14858957,
+        "sha256": "65882f31f905ad2e953819648a59287cdeab8f623908d5ef701971d3758be20f"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "verified": [
+          "itch.io page: 'Free for personal and commercial use, no attribution required. (CC0 Licensed)' and 'Asset license: Creative Commons Zero v1.0 Universal'",
+          "License.txt inside the archive (text below)"
+        ],
+        "text": "\t\n\n\tKayKit : Character Animations (1.1)\n\n\tCreated/distributed by Kay Lousberg (www.kaylousberg.com)\n\tCreation date: 10/12/2025 09:00\n\n\t\t\t------------------------------\n\n\tLicense: (Creative Commons Zero, CC0)\n\thttp://creativecommons.org/publicdomain/zero/1.0/\n\n\tThis content is free to use in personal, educational and commercial projects.\n\tYou can support me by purchasing an asset pack at the EXTRA or SOURCE tiers, leaving a donation/tip on itch.io, or joining my Patreon.\n\tIf you wish to credit me you can do so by crediting \"Kay Lousberg, www.kaylousberg.com\" (this is not mandatory)\n\n\t\t\t------------------------------\n\n\tThis asset pack is here thanks to all the wonderful people who support KayKit on Patreon and those who buy EXTRA or SOURCE packs on itch.io.\n\n\tAnd a big, special thank you to my Super Supporters on Patreon:\n\n\t- Brian McBarron\n\t- Silva\n\t- Joseph Preston\n\t- Leon Burkhardt\n\t- NickyBHobbying\n\t- Emilia\n\t- Darren Laing\n\t- Magic Pig Games\n\t- Lennart Steinke\n\t- OWSC\n\t- tenthtonman\n\t- Ducain23\n\t- flo-bit\n\t- Jezzy Sukaemi\n\t- Martyn Rushton\n\t- Joe\n\t- estee\n\t- Gustavo\n\t- AngyZinn\n\t- Alex Cea\n\t- Matthew A\n\t- Stephen Williams\n\t- Wenpu Ng\n\t- Kevin\n\t- Legionof Light\n\t- Dazusu\n\t- Arnaud Schlupp\n\t- JB\n\t- Neil Castle\n\t- Cedrico Serbruyns\n\t- ovenaut\n\t- Pawel Jarosz\n\n\t\t\t------------------------------\n\n\n\tPatreon:  http://patreon.com/kaylousberg\n\n\tFollow here for updates:\n\thttp://twitter.com/KayLousberg\n\thttps://mastodon.gamedev.place/@Kay\n\thttp://twitter.com/KayLousberg"
+      },
+      "files": [
+        {
+          "path": "kaykit/Rig_Medium_CombatMelee.glb",
+          "archivePath": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb",
+          "bytes": 999416,
+          "sha256": "c55e6ec1c79e83ae21d46fe1cd921c1b64be8b9a524a24517e51c6ba99231459",
+          "used": true
+        },
+        {
+          "path": "kaykit/Rig_Medium_General.glb",
+          "archivePath": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_General.glb",
+          "bytes": 828240,
+          "sha256": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad",
+          "used": true
+        },
+        {
+          "path": "kaykit/Rig_Medium_MovementAdvanced.glb",
+          "archivePath": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementAdvanced.glb",
+          "bytes": 719628,
+          "sha256": "8b2317cf81e3f24149e4b791c27e1932bebd46cd378ed962e7d27d642fad8c56",
+          "used": true
+        },
+        {
+          "path": "kaykit/Rig_Medium_Simulation.glb",
+          "archivePath": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Simulation.glb",
+          "bytes": 855904,
+          "sha256": "ab6ffeed40c8281dd0ce0506534eadf7385151f1c266643a10fa2a0f0a7ba3b1",
+          "used": true
+        },
+        {
+          "path": "kaykit/License.txt",
+          "archivePath": "KayKit_Character_Animations_1.1/License.txt",
+          "bytes": 1548,
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "used": false
+        }
+      ]
+    }
+  ],
+  "inspectedNotUsed": [
+    {
+      "id": "kinemiq",
+      "name": "KinemIQ Free Animation Pack (CC0)",
+      "pageUrl": "https://kinemiq.itch.io/free-game-animations",
+      "used": false,
+      "note": "kinemiq.com is an unconfigured site template with no animations. The KinemIQ pack lives on itch.io / kinemiq.app; there is no sword-and-shield set. Its free CC0 download is 35 clips that its README states are retargets of the Quaternius Universal Animation Library (already taken from the original author above); the remaining 285 clips of the 460 are CC BY 3.0/4.0, not CC0. Nothing from it is in this library.",
+      "archives": [
+        {
+          "name": "KinemIQ_Free_Animations_CC0_GLB.zip",
+          "uploadId": 20173167,
+          "bytes": 2224141,
+          "sha256": "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc"
+        },
+        {
+          "name": "KinemIQ_Free_Animations_CC0_FBX.zip",
+          "uploadId": 20173168,
+          "bytes": 2590904,
+          "sha256": "4ecea37e2117a762c8d2be10c7e0f06d9c7c9005af0f9caa64c8ce5d424efb0e"
+        }
+      ],
+      "licenceText": "KinemIQ Free Animation Pack (CC0) - 35 game animations\n=======================================================\n\n35 character animations for games, each as FBX and GLB (skeleton + animation), on one humanoid skeleton\n(the Quaternius Universal skeleton, 66 bones), 30 fps. KinemIQ_Mannequin.fbx / .glb = the same skeleton\nwith the mannequin mesh (an idle) - use it as the character, the clips play on it.\n\nIdles, walks, runs, sprint, crouch, zombie walk and scratch, jump (take-off, air, landing),\nroll, punches (jab, cross, hook), hit reactions, a death, get up, sit down / stand up,\na dance, climb, interact, pick up, sword slash / idle / block.\n\nUnity: import KinemIQ_Mannequin.fbx and the clips, Rig = Humanoid (clips: Copy From Other Avatar). Unreal Engine, Blender and Godot: FBX or GLB.\n\nLICENCE - CC0 1.0 (public domain)\n---------------------------------\nThe motion comes from the Universal Animation Library by Quaternius (quaternius.com),\nreleased under CC0 1.0. The mesh is CC0 as well. You may use, change and sell everything\nhere in commercial and non-commercial projects, no credit required (a credit to Quaternius\nand KinemIQ is appreciated). https://creativecommons.org/publicdomain/zero/1.0/\nChanges: retargeted, cleaned up and exported by KinemIQ.\n\nWANT MORE?\n----------\nAll 460 free animations (CC0 / CC BY: mocap walking styles, kicks, combos, blocks, dodges)\nin your browser - trim, change speed and direction, export FBX / GLB / BVH:\n    https://kinemiq.app/free-game-animations/\n\nMissing a move? Film it with your phone and turn the video into an animation:\n    https://kinemiq.app/video-to-animation/\n"
+    }
+  ],
+  "generated": {
+    "motionbricks": {
+      "name": "NVIDIA MotionBricks",
+      "model": "MotionBricks-SOMA-RP-v1 (ONNX, mmm_v6_soma_fp32.onnx, software v0.2.0)",
+      "code": "https://github.com/NVlabs/motionbricks (Apache-2.0)",
+      "weights": "https://huggingface.co/nvidia/MotionBricks",
+      "agreement": "NVIDIA Open Model Agreement",
+      "agreementUrl": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/",
+      "notice": "Licensed by NVIDIA Corporation under the NVIDIA Open Model Agreement.",
+      "runtime": "onnxruntime CPUExecutionProvider, run locally and offline at build time; nothing runs at play time and the model is not shipped",
+      "trainingData": "Bones RigPlay 1 (RP1), per NVIDIA's model card; the training corpus is not distributed with the model",
+      "excluded": "No NVIDIA sample motion (assets/motions, NVIDIA Sample Data Evaluation License) is used as a seed, target or source.",
+      "date": "2026-11-22",
+      "use": "Pawn clips regenerated from each rig's own poses (ready.guard; for the staggered falls the rig's own hit pose and its own death.backward) and adopted on all four rigs: the left dodge where every rig measured as good or better; the right and back dodges and the staggered falls where they plainly looked better and were not worse on a hard fault (docs/MOTIONBRICKS_INTAKE.md, docs/play/COMBAT_LIBRARY_V2.md)",
+      "clips": [
+        "defend.dodge-left",
+        "defend.dodge-right",
+        "defend.dodge-back",
+        "death.backward",
+        "death.left",
+        "death.right",
+        "hit.stagger-heavy",
+        "hit.right",
+        "hit.left",
+        "hit.back"
+      ],
+      "overlay": "scripts/motionbricks/publish.py",
+      "overlaySha256": "c83a94ff1b285a62c7380ebb0d12c6e4f4ea9539b00802596d45af6e3e2f99d7"
+    }
+  }
+}

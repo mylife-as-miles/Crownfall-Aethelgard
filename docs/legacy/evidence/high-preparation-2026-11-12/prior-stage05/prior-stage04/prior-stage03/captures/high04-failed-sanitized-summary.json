@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "passed": false,
+  "startedAt": "2026-11-12T03:54:24.043Z",
+  "finishedAt": "2026-11-12T03:58:10.722Z",
+  "browserClosed": true,
+  "sourceStableAcrossRun": true,
+  "failure": "Error: Error: Fragment shader is not compiled.\n",
+  "cleanupPreservation": {
+    "savedVillageByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "allBlankStoredStringsByteIdentical": true,
+    "gameOrAssetRequests": 0,
+    "blankRequests": 1
+  },
+  "preferenceRestoration": {
+    "method": "Visible Video Overall Quality step controls toLow, then native range Home to50.",
+    "byteIdentical": true
+  },
+  "version": "04",
+  "originalPrivateReport": {
+    "path": "/workspace/private-assets/crownfall/evidence-high-riverside-2026-11-12-04/high-preset-verification.json",
+    "bytes": 174008,
+    "sha256": "adfc97bc8128df2d4787888424e1edd41b158a43932b9e369b4523e49932e9b2"
+  },
+  "rawObserverAndStoredStringsExcluded": true,
+  "pngAccepted": false,
+  "actualReadbackAccepted": false,
+  "lastRecordedDiagnostics": {
+    "modelReady": "true",
+    "renderFrames": "7",
+    "selectedView": "riverside",
+    "foliageQuality": "high",
+    "shadowMapSize": "2048"
+  },
+  "errorCounts": {
+    "events": 53,
+    "exactUniqueMessages": 22,
+    "redefinitionMentions": {
+      "cfDirectionalWorld": 53
+    }
+  },
+  "scope": "Final failure metadata, not a successful quality/visual/hardware result.",
+  "preservationStatus": "Normal UI Low50 restoration and blank canonical/preferences/stored-string preservation passed on this failed shader capture."
+}

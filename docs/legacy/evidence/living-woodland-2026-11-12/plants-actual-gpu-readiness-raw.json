@@ -1,0 +1,2273 @@
+{
+  "passed": true,
+  "sourcePin": "e857cfd9413372e2013a67edea6df16ae359c803",
+  "startedUtc": "2026-11-12T00:06:01.507Z",
+  "sourceModules": {
+    "loader": {
+      "path": "main game/src/legacy/aethelgard/environment-asset-loader.ts",
+      "url": "http://127.0.0.1:34357/src/legacy/aethelgard/environment-asset-loader.ts",
+      "sha256": "4a8c2502f220e3858d9a5ad9c4edbc2089f25ab71039da332b97d477eae5ebef",
+      "servedSourceMapMatches": true
+    },
+    "prepare": {
+      "path": "main game/src/legacy/aethelgard/natural-riparian-source.ts",
+      "url": "http://127.0.0.1:34357/src/legacy/aethelgard/natural-riparian-source.ts",
+      "sha256": "b1c654a9411a7b5a5149e4228da472722690c831ec5b7bd602e2f3d0844e19fc",
+      "servedSourceMapMatches": true
+    },
+    "program": {
+      "path": "main game/src/legacy/aethelgard/natural-riparian-program.ts",
+      "url": "http://127.0.0.1:34357/src/legacy/aethelgard/natural-riparian-program.ts",
+      "sha256": "70a3fff9a70ad05291a70580d0a8efa590711ed827d1903a7f4c0f14828cc682",
+      "servedSourceMapMatches": true
+    },
+    "fence": {
+      "path": "main game/src/legacy/aethelgard/world-resource-retirement.ts",
+      "url": "http://127.0.0.1:34357/src/legacy/aethelgard/world-resource-retirement.ts",
+      "sha256": "87e9c340d3dfbc4477f8f9230830b9f3b3099234bfcb7ef50ec75a2734b70852",
+      "servedSourceMapMatches": true
+    },
+    "queue": {
+      "path": "shared/legacy/aethelgard/environment/world-preparation-queue.ts",
+      "url": "http://127.0.0.1:34357/@fs//workspace/Crownfall-riparian-natural-plants/shared/legacy/aethelgard/environment/world-preparation-queue.ts",
+      "sha256": "812e1b5f3cdb011c0db54290d54686e981f9a74e75c463acdfe4c122fedbedf5",
+      "servedSourceMapMatches": true
+    },
+    "data": {
+      "path": "shared/legacy/aethelgard/environment/natural-riparian-asset-data.ts",
+      "url": "http://127.0.0.1:34357/@fs//workspace/Crownfall-riparian-natural-plants/shared/legacy/aethelgard/environment/natural-riparian-asset-data.ts",
+      "sha256": "c19c34e5f1632b2eef2a21ff39cf9877f4497e4a53096c913f79c9e9cd919067",
+      "servedSourceMapMatches": true
+    }
+  },
+  "models": {
+    "desktop": {
+      "file": "natural-bank-desktop-v1.glb",
+      "sha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+      "bytes": 1044428
+    },
+    "native": {
+      "file": "natural-bank-native-v1.glb",
+      "sha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+      "bytes": 391464
+    }
+  },
+  "progress": [
+    {
+      "profile": "desktop",
+      "passed": true,
+      "uploads": 6,
+      "programs": [
+        {
+          "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:grass_medium_02_e",
+          "linked": true
+        },
+        {
+          "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:shrub_03_b",
+          "linked": true
+        }
+      ],
+      "freshFence": true
+    },
+    {
+      "profile": "native",
+      "passed": true,
+      "uploads": 6,
+      "programs": [
+        {
+          "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:grass_medium_02_e",
+          "linked": true
+        },
+        {
+          "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:shrub_03_b",
+          "linked": true
+        }
+      ],
+      "freshFence": true
+    }
+  ],
+  "browserClosed": true,
+  "serverClosed": true,
+  "scope": "Actual WebGLRenderer texture upload and compileNaturalRiparianPrograms over exact prepared plant source geometry/materials in a tiny fog/lit asset fixture. No Crownfall world, profile, draw, screenshot, visual/performance or IWSDK/physical Quest claim.",
+  "helperSha256": "d8f4717f735e0df0bfe07da8e152656eb1e30a865df2fe4027efba0d0a84678a",
+  "origin": "http://127.0.0.1:34357",
+  "blocked": [],
+  "pageErrors": [],
+  "actual": {
+    "passed": true,
+    "threeRevision": "185",
+    "profiles": [
+      {
+        "profile": "desktop",
+        "file": "natural-bank-desktop-v1.glb",
+        "sourceSha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+        "passed": true,
+        "uploads": [
+          {
+            "uuid": "9c471ef5-2b22-4516-9669-a510fcf5e9c3",
+            "type": "DataTexture",
+            "width": 256,
+            "height": 256,
+            "mips": 9,
+            "generateMipmaps": false,
+            "colorSpace": "srgb",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  9,
+                  35907,
+                  256,
+                  256
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  256,
+                  256,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 262144
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  1,
+                  0,
+                  0,
+                  128,
+                  128,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 65536
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  2,
+                  0,
+                  0,
+                  64,
+                  64,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16384
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  3,
+                  0,
+                  0,
+                  32,
+                  32,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4096
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  4,
+                  0,
+                  0,
+                  16,
+                  16,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 1024
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  5,
+                  0,
+                  0,
+                  8,
+                  8,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 256
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  6,
+                  0,
+                  0,
+                  4,
+                  4,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 64
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  7,
+                  0,
+                  0,
+                  2,
+                  2,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  8,
+                  0,
+                  0,
+                  1,
+                  1,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4
+                  }
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "30652aa3-aa03-4048-a099-992ddc082630",
+            "type": "Texture",
+            "width": 128,
+            "height": 128,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [
+              [
+                1,
+                -1
+              ]
+            ],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  8,
+                  32856,
+                  128,
+                  128
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 128,
+                    "height": 128
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "1b372d66-3a22-4418-a685-3f604b85136a",
+            "type": "Texture",
+            "width": 128,
+            "height": 128,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  8,
+                  32856,
+                  128,
+                  128
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 128,
+                    "height": 128
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "82ce6240-75a5-4283-845d-c601483508c7",
+            "type": "DataTexture",
+            "width": 256,
+            "height": 256,
+            "mips": 9,
+            "generateMipmaps": false,
+            "colorSpace": "srgb",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  9,
+                  35907,
+                  256,
+                  256
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  256,
+                  256,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 262144
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  1,
+                  0,
+                  0,
+                  128,
+                  128,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 65536
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  2,
+                  0,
+                  0,
+                  64,
+                  64,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16384
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  3,
+                  0,
+                  0,
+                  32,
+                  32,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4096
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  4,
+                  0,
+                  0,
+                  16,
+                  16,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 1024
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  5,
+                  0,
+                  0,
+                  8,
+                  8,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 256
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  6,
+                  0,
+                  0,
+                  4,
+                  4,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 64
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  7,
+                  0,
+                  0,
+                  2,
+                  2,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  8,
+                  0,
+                  0,
+                  1,
+                  1,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4
+                  }
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "3ad07cd2-2c12-487f-adc5-208ae92850e1",
+            "type": "Texture",
+            "width": 128,
+            "height": 128,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [
+              [
+                1,
+                -1
+              ]
+            ],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  8,
+                  32856,
+                  128,
+                  128
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 128,
+                    "height": 128
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "4ef6c53c-f54b-4586-acf1-72134d2eba88",
+            "type": "Texture",
+            "width": 128,
+            "height": 128,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  8,
+                  32856,
+                  128,
+                  128
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 128,
+                    "height": 128
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          }
+        ],
+        "programs": [
+          {
+            "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:grass_medium_02_e",
+            "linked": true,
+            "infoLog": ""
+          },
+          {
+            "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:shrub_03_b",
+            "linked": true,
+            "infoLog": ""
+          }
+        ],
+        "fence": {
+          "before": {
+            "pending": 0,
+            "completed": 0,
+            "retries": 0
+          },
+          "after": {
+            "pending": 0,
+            "completed": 1,
+            "retries": 0
+          },
+          "freshCompleted": true
+        },
+        "before": [
+          {
+            "name": "grass_medium_02_e",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "84233b5ae9c3056a15e0c45236e0d07f7ea32f6bca816c6bb4995230a8b654e0"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "6709013337bbad3edd31fb31f7799f379929af00080e3efaddeed328f63eaf73"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "00ee2952bd68ee63402239145d9f97d8aae1290d6748c1288ae1ede408068d49"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "08fa2a1d33a46a525c5626bf68f36acc0b6f5922ca8301c1fe49b140db6a9645"
+              }
+            ],
+            "material": {
+              "uuid": "e31bbab7-2bed-4a80-92b1-40db5a85f1fb",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "2e7e2db3-c80e-4d0c-b7c5-4141878e9ed8",
+                  "sourceUuid": "42bd262b-0d12-4e0e-ac8c-ea44e290ca41",
+                  "imageWidth": 256,
+                  "imageHeight": 256,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "6d682ee7-7ade-4527-9204-7379035b491e",
+                  "sourceUuid": "063cbefb-7ebe-455b-b114-a664f5df63c8",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "7ae47d3a-4c2d-497d-95b1-0102d5752ada",
+                  "sourceUuid": "0b305041-c5c0-4b04-bc51-2cc57af8325e",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "shrub_03_b",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "a0f4ede874ac1776872722a3d035b98c5b947144a64ebc77e4fa8654a52b3cbe"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "d01b89796101f52bceb660c9c2dc179706b5a5622c9a0355a154ccc259e0bb06"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "6c3907e4528a8fcf730c66460c10e0b11a5b75a0750bea32153facdfd2eac965"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "f16ab232c1fbb08509768e268b8b47c7863e03d8a8d1d8a6367afd8971cc0464"
+              }
+            ],
+            "material": {
+              "uuid": "512c403d-40a3-4e52-b026-bfd27b6454a0",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "8f29c796-ae77-4ec1-be76-59e2a5a8cf89",
+                  "sourceUuid": "ff8e6b29-3443-4f5a-b6b3-31b16a1d2c42",
+                  "imageWidth": 256,
+                  "imageHeight": 256,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "0115b42a-09bc-45ff-af62-5a55a3d68e51",
+                  "sourceUuid": "38566a74-0d48-40d0-b326-f79eb08aedc6",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "ccf1a49d-f241-488c-aa79-4c12f7bbe88e",
+                  "sourceUuid": "35c98029-e96e-4b9e-9122-a3d22ecf81c3",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          }
+        ],
+        "prepared": {
+          "plants": 2,
+          "accountedBytes": 4528850,
+          "normalScales": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        "instanceMaterials": [
+          {
+            "variant": "grass_medium_02_e",
+            "customProgramCacheKey": ":natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:grass_medium_02_e",
+            "geometryVertices": 1542,
+            "indices": 4992
+          },
+          {
+            "variant": "shrub_03_b",
+            "customProgramCacheKey": ":natural-bank-source-alpha-mips-v1:bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d:shrub_03_b",
+            "geometryVertices": 1530,
+            "indices": 6402
+          }
+        ],
+        "shaderDebugRestored": true,
+        "glError": 0,
+        "after": [
+          {
+            "name": "grass_medium_02_e",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "84233b5ae9c3056a15e0c45236e0d07f7ea32f6bca816c6bb4995230a8b654e0"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "6709013337bbad3edd31fb31f7799f379929af00080e3efaddeed328f63eaf73"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "00ee2952bd68ee63402239145d9f97d8aae1290d6748c1288ae1ede408068d49"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "08fa2a1d33a46a525c5626bf68f36acc0b6f5922ca8301c1fe49b140db6a9645"
+              }
+            ],
+            "material": {
+              "uuid": "e31bbab7-2bed-4a80-92b1-40db5a85f1fb",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "2e7e2db3-c80e-4d0c-b7c5-4141878e9ed8",
+                  "sourceUuid": "42bd262b-0d12-4e0e-ac8c-ea44e290ca41",
+                  "imageWidth": 256,
+                  "imageHeight": 256,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "6d682ee7-7ade-4527-9204-7379035b491e",
+                  "sourceUuid": "063cbefb-7ebe-455b-b114-a664f5df63c8",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "7ae47d3a-4c2d-497d-95b1-0102d5752ada",
+                  "sourceUuid": "0b305041-c5c0-4b04-bc51-2cc57af8325e",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "shrub_03_b",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "a0f4ede874ac1776872722a3d035b98c5b947144a64ebc77e4fa8654a52b3cbe"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "d01b89796101f52bceb660c9c2dc179706b5a5622c9a0355a154ccc259e0bb06"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "6c3907e4528a8fcf730c66460c10e0b11a5b75a0750bea32153facdfd2eac965"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "f16ab232c1fbb08509768e268b8b47c7863e03d8a8d1d8a6367afd8971cc0464"
+              }
+            ],
+            "material": {
+              "uuid": "512c403d-40a3-4e52-b026-bfd27b6454a0",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "8f29c796-ae77-4ec1-be76-59e2a5a8cf89",
+                  "sourceUuid": "ff8e6b29-3443-4f5a-b6b3-31b16a1d2c42",
+                  "imageWidth": 256,
+                  "imageHeight": 256,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "0115b42a-09bc-45ff-af62-5a55a3d68e51",
+                  "sourceUuid": "38566a74-0d48-40d0-b326-f79eb08aedc6",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "ccf1a49d-f241-488c-aa79-4c12f7bbe88e",
+                  "sourceUuid": "35c98029-e96e-4b9e-9122-a3d22ecf81c3",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          }
+        ],
+        "originalSourcePreserved": true,
+        "originalSourceDisposalsBeforeOwnerRelease": 0,
+        "originalCleanup": {
+          "geometries": 2,
+          "materials": 2,
+          "textures": 6,
+          "bitmapsClosed": 6
+        }
+      },
+      {
+        "profile": "native",
+        "file": "natural-bank-native-v1.glb",
+        "sourceSha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+        "passed": true,
+        "uploads": [
+          {
+            "uuid": "8cecf497-5c36-4724-92d4-8344c2826671",
+            "type": "DataTexture",
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "generateMipmaps": false,
+            "colorSpace": "srgb",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  8,
+                  35907,
+                  128,
+                  128
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  128,
+                  128,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 65536
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  1,
+                  0,
+                  0,
+                  64,
+                  64,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16384
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  2,
+                  0,
+                  0,
+                  32,
+                  32,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4096
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  3,
+                  0,
+                  0,
+                  16,
+                  16,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 1024
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  4,
+                  0,
+                  0,
+                  8,
+                  8,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 256
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  5,
+                  0,
+                  0,
+                  4,
+                  4,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 64
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  6,
+                  0,
+                  0,
+                  2,
+                  2,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  7,
+                  0,
+                  0,
+                  1,
+                  1,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4
+                  }
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "61c17cc6-efdc-46ed-9731-e5585e6566e3",
+            "type": "Texture",
+            "width": 64,
+            "height": 64,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [
+              [
+                1,
+                -1
+              ]
+            ],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  7,
+                  32856,
+                  64,
+                  64
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 64,
+                    "height": 64
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "b82bb3e1-06e0-4625-b484-0a9f42617f7c",
+            "type": "Texture",
+            "width": 64,
+            "height": 64,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  7,
+                  32856,
+                  64,
+                  64
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 64,
+                    "height": 64
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "2dfec2ec-6ddb-400c-a69b-8e06ed990f31",
+            "type": "DataTexture",
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "generateMipmaps": false,
+            "colorSpace": "srgb",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  8,
+                  35907,
+                  128,
+                  128
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  128,
+                  128,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 65536
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  1,
+                  0,
+                  0,
+                  64,
+                  64,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16384
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  2,
+                  0,
+                  0,
+                  32,
+                  32,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4096
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  3,
+                  0,
+                  0,
+                  16,
+                  16,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 1024
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  4,
+                  0,
+                  0,
+                  8,
+                  8,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 256
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  5,
+                  0,
+                  0,
+                  4,
+                  4,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 64
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  6,
+                  0,
+                  0,
+                  2,
+                  2,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 16
+                  }
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  7,
+                  0,
+                  0,
+                  1,
+                  1,
+                  6408,
+                  5121,
+                  {
+                    "typedArray": "Uint8Array",
+                    "bytes": 4
+                  }
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "47f07aae-4766-459a-ae6e-9d0f831e4b91",
+            "type": "Texture",
+            "width": 64,
+            "height": 64,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [
+              [
+                1,
+                -1
+              ]
+            ],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  7,
+                  32856,
+                  64,
+                  64
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 64,
+                    "height": 64
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          },
+          {
+            "uuid": "542a525b-3106-4fb3-9c23-c26ec5319cc4",
+            "type": "Texture",
+            "width": 64,
+            "height": 64,
+            "mips": 0,
+            "generateMipmaps": true,
+            "colorSpace": "",
+            "normalScales": [],
+            "calls": [
+              {
+                "method": "texStorage2D",
+                "args": [
+                  3553,
+                  7,
+                  32856,
+                  64,
+                  64
+                ]
+              },
+              {
+                "method": "texSubImage2D",
+                "args": [
+                  3553,
+                  0,
+                  0,
+                  0,
+                  6408,
+                  5121,
+                  {
+                    "type": "ImageBitmap",
+                    "width": 64,
+                    "height": 64
+                  }
+                ]
+              },
+              {
+                "method": "generateMipmap",
+                "args": [
+                  3553
+                ]
+              }
+            ],
+            "glError": 0,
+            "passed": true
+          }
+        ],
+        "programs": [
+          {
+            "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:grass_medium_02_e",
+            "linked": true,
+            "infoLog": ""
+          },
+          {
+            "cacheKey": "physical,STANDARD,,highp,srgb,false,,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,8389185,8521731,srgb,:natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:shrub_03_b",
+            "linked": true,
+            "infoLog": ""
+          }
+        ],
+        "fence": {
+          "before": {
+            "pending": 0,
+            "completed": 1,
+            "retries": 0
+          },
+          "after": {
+            "pending": 0,
+            "completed": 2,
+            "retries": 0
+          },
+          "freshCompleted": true
+        },
+        "before": [
+          {
+            "name": "grass_medium_02_e",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "84233b5ae9c3056a15e0c45236e0d07f7ea32f6bca816c6bb4995230a8b654e0"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "6709013337bbad3edd31fb31f7799f379929af00080e3efaddeed328f63eaf73"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "00ee2952bd68ee63402239145d9f97d8aae1290d6748c1288ae1ede408068d49"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "08fa2a1d33a46a525c5626bf68f36acc0b6f5922ca8301c1fe49b140db6a9645"
+              }
+            ],
+            "material": {
+              "uuid": "f119caea-4cce-4240-9b49-930e75208ea7",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "dda715c1-e879-44a6-a672-e3b131fe65b7",
+                  "sourceUuid": "50610a41-e35c-4572-9379-188ae8a72a91",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "da64fc9e-25fe-49e1-9aa6-19d2fac961c5",
+                  "sourceUuid": "8268f0ec-8ff4-4b22-944b-a077045ac51c",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "bb7dc44e-1f54-4d36-aa25-c899ab3d4253",
+                  "sourceUuid": "6cdfeaae-3d9e-4281-b3f7-c81801cf6976",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "shrub_03_b",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "a0f4ede874ac1776872722a3d035b98c5b947144a64ebc77e4fa8654a52b3cbe"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "d01b89796101f52bceb660c9c2dc179706b5a5622c9a0355a154ccc259e0bb06"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "6c3907e4528a8fcf730c66460c10e0b11a5b75a0750bea32153facdfd2eac965"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "f16ab232c1fbb08509768e268b8b47c7863e03d8a8d1d8a6367afd8971cc0464"
+              }
+            ],
+            "material": {
+              "uuid": "dace3ea6-033f-435c-ac16-e01f61262242",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "574319c2-ce2c-4ebe-ac83-4fc8bd403f72",
+                  "sourceUuid": "a0ffa7ff-fe3c-4e30-b5f3-4900f58a4a51",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "8c6f8614-19ca-4aa0-82ed-0ac6a2dbc894",
+                  "sourceUuid": "7c784414-d8c0-4dd5-b836-4ffff01dc7bc",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "29288b9a-7745-483f-afef-869160c68279",
+                  "sourceUuid": "a8fed45f-e292-4bf5-9e50-5c2d91c3d5bc",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          }
+        ],
+        "prepared": {
+          "plants": 2,
+          "accountedBytes": 1646297,
+          "normalScales": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        "instanceMaterials": [
+          {
+            "variant": "grass_medium_02_e",
+            "customProgramCacheKey": ":natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:grass_medium_02_e",
+            "geometryVertices": 1542,
+            "indices": 4992
+          },
+          {
+            "variant": "shrub_03_b",
+            "customProgramCacheKey": ":natural-bank-source-alpha-mips-v1:1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c:shrub_03_b",
+            "geometryVertices": 1530,
+            "indices": 6402
+          }
+        ],
+        "shaderDebugRestored": true,
+        "glError": 0,
+        "after": [
+          {
+            "name": "grass_medium_02_e",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "84233b5ae9c3056a15e0c45236e0d07f7ea32f6bca816c6bb4995230a8b654e0"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "6709013337bbad3edd31fb31f7799f379929af00080e3efaddeed328f63eaf73"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "00ee2952bd68ee63402239145d9f97d8aae1290d6748c1288ae1ede408068d49"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "08fa2a1d33a46a525c5626bf68f36acc0b6f5922ca8301c1fe49b140db6a9645"
+              }
+            ],
+            "material": {
+              "uuid": "f119caea-4cce-4240-9b49-930e75208ea7",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "dda715c1-e879-44a6-a672-e3b131fe65b7",
+                  "sourceUuid": "50610a41-e35c-4572-9379-188ae8a72a91",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "da64fc9e-25fe-49e1-9aa6-19d2fac961c5",
+                  "sourceUuid": "8268f0ec-8ff4-4b22-944b-a077045ac51c",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "bb7dc44e-1f54-4d36-aa25-c899ab3d4253",
+                  "sourceUuid": "6cdfeaae-3d9e-4281-b3f7-c81801cf6976",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "shrub_03_b",
+            "attributes": [
+              {
+                "name": "position",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "a0f4ede874ac1776872722a3d035b98c5b947144a64ebc77e4fa8654a52b3cbe"
+              },
+              {
+                "name": "normal",
+                "itemSize": 3,
+                "normalized": false,
+                "sha256": "d01b89796101f52bceb660c9c2dc179706b5a5622c9a0355a154ccc259e0bb06"
+              },
+              {
+                "name": "uv",
+                "itemSize": 2,
+                "normalized": false,
+                "sha256": "6c3907e4528a8fcf730c66460c10e0b11a5b75a0750bea32153facdfd2eac965"
+              },
+              {
+                "name": "index",
+                "itemSize": 1,
+                "normalized": false,
+                "sha256": "f16ab232c1fbb08509768e268b8b47c7863e03d8a8d1d8a6367afd8971cc0464"
+              }
+            ],
+            "material": {
+              "uuid": "dace3ea6-033f-435c-ac16-e01f61262242",
+              "type": "MeshStandardMaterial",
+              "normalScale": [
+                1,
+                -1
+              ],
+              "normalMapType": 0,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "alphaTest": 0.5,
+              "transparent": false,
+              "side": 2,
+              "textures": [
+                {
+                  "uuid": "574319c2-ce2c-4ebe-ac83-4fc8bd403f72",
+                  "sourceUuid": "a0ffa7ff-fe3c-4e30-b5f3-4900f58a4a51",
+                  "imageWidth": 128,
+                  "imageHeight": 128,
+                  "colorSpace": "srgb",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "8c6f8614-19ca-4aa0-82ed-0ac6a2dbc894",
+                  "sourceUuid": "7c784414-d8c0-4dd5-b836-4ffff01dc7bc",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                },
+                {
+                  "uuid": "29288b9a-7745-483f-afef-869160c68279",
+                  "sourceUuid": "a8fed45f-e292-4bf5-9e50-5c2d91c3d5bc",
+                  "imageWidth": 64,
+                  "imageHeight": 64,
+                  "colorSpace": "",
+                  "flipY": false,
+                  "generateMipmaps": true,
+                  "wrapS": 1000,
+                  "wrapT": 1000,
+                  "minFilter": 1008,
+                  "magFilter": 1006,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "repeat": [
+                    1,
+                    1
+                  ],
+                  "rotation": 0
+                }
+              ]
+            }
+          }
+        ],
+        "originalSourcePreserved": true,
+        "originalSourceDisposalsBeforeOwnerRelease": 0,
+        "originalCleanup": {
+          "geometries": 2,
+          "materials": 2,
+          "textures": 6,
+          "bitmapsClosed": 6
+        }
+      }
+    ],
+    "rendererCreated": true,
+    "fixture": "Two actual prepared InstancedMeshes, ordinary Fog, HemisphereLight and DirectionalLight, PerspectiveCamera; compile/upload only, no render.",
+    "renderCalls": 0,
+    "worldActivated": false,
+    "screenshotTaken": false,
+    "storageBefore": {
+      "local": {},
+      "session": {}
+    },
+    "gl": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit"
+    },
+    "decoder": {
+      "pending": 0,
+      "loaded": 2,
+      "lateReleased": 0,
+      "retired": true,
+      "decodersReleased": true
+    },
+    "rendererDisposed": true,
+    "canvasCountAfter": 0,
+    "storageAfter": {
+      "local": {},
+      "session": {}
+    },
+    "storageUnchanged": true
+  },
+  "sourceStableAcrossRun": true,
+  "finishedUtc": "2026-11-12T00:06:05.152Z",
+  "elapsedMs": 3644
+}

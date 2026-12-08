@@ -1,0 +1,203 @@
+{
+  "profile": {
+    "version": "wood-l2-root-attributes-v1",
+    "ratio": 0.12,
+    "error": 0.008,
+    "minimumSaving": 0.1,
+    "minimumSourceTriangles": 256
+  },
+  "limits": "Meshoptimizer relative error estimate, not a Hausdorff/silhouette guarantee or measured FPS. Pixel estimates use original recorded maximum actor scale; future rescaling/projections must be checked separately. No image pixels or renderer used. L0/L1 and captures are unchanged.",
+  "rootContactPreserved": true,
+  "sourceSha256": "71ed6b23e363e26369164aec387d68e6178850a861eadd8d9b5482f1e50f8e67",
+  "rows": [
+    {
+      "family": "SM_BlackAlder_Field_04_PP3",
+      "material": "Elderbloom_material_28",
+      "source": 99,
+      "l1": 97,
+      "maximumActorScale": 1.0000000605322383,
+      "geometryUsers": 2,
+      "sourceInstances": 103,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 99,
+          "selectedTriangles": 97,
+          "heldAtL1": true,
+          "error": 0,
+          "maximumSourceMetres": 0,
+          "low300pxAt123_9m": 0,
+          "vr1832pxAt80_5m": 0
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_04_PP3",
+      "material": "Elderbloom_material_29",
+      "source": 188,
+      "l1": 64,
+      "maximumActorScale": 1.0000000605322383,
+      "geometryUsers": 2,
+      "sourceInstances": 103,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 104,
+          "selectedTriangles": 64,
+          "heldAtL1": true,
+          "error": 0.007560578174889088,
+          "maximumSourceMetres": 0.05895586612475613,
+          "low300pxAt123_9m": 0.12362536989383352,
+          "vr1832pxAt80_5m": 0.6708518431090263
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_04_PP3",
+      "material": "Elderbloom_material_31",
+      "source": 19,
+      "l1": 10,
+      "maximumActorScale": 1.0000000605322383,
+      "geometryUsers": 2,
+      "sourceInstances": 103,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 13,
+          "selectedTriangles": 10,
+          "heldAtL1": true,
+          "error": 0.007669335696846247,
+          "maximumSourceMetres": 0.016674583357545313,
+          "low300pxAt123_9m": 0.03496516412870572,
+          "vr1832pxAt80_5m": 0.18973811621753425
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_05_PP3",
+      "material": "Elderbloom_material_32",
+      "source": 180,
+      "l1": 62,
+      "maximumActorScale": 1.0000003719538828,
+      "geometryUsers": 2,
+      "sourceInstances": 22,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 107,
+          "selectedTriangles": 62,
+          "heldAtL1": true,
+          "error": 0.00794318038970232,
+          "maximumSourceMetres": 0.06349540597866558,
+          "low300pxAt123_9m": 0.13314439370733833,
+          "vr1832pxAt80_5m": 0.7225067313845674
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_05_PP3",
+      "material": "Elderbloom_material_34",
+      "source": 145,
+      "l1": 95,
+      "maximumActorScale": 1.0000003719538828,
+      "geometryUsers": 2,
+      "sourceInstances": 22,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 115,
+          "selectedTriangles": 95,
+          "heldAtL1": true,
+          "error": 0.007462495472282171,
+          "maximumSourceMetres": 0.03132713673746921,
+          "low300pxAt123_9m": 0.06569030567185738,
+          "vr1832pxAt80_5m": 0.3564677919443701
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_02_NativeHero_LOD43389",
+      "material": "Elderbloom_material_36",
+      "source": 1983,
+      "l1": 692,
+      "maximumActorScale": 1.0000000414867958,
+      "geometryUsers": 1,
+      "sourceInstances": 2,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 863,
+          "selectedTriangles": 692,
+          "heldAtL1": true,
+          "error": 0.0077495877631008625,
+          "maximumSourceMetres": 0.11787005256918805,
+          "low300pxAt123_9m": 0.24716334109037313,
+          "vr1832pxAt80_5m": 1.3412294180543634
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Field_02_NativeHero_LOD43389_2",
+      "material": "Elderbloom_material_38",
+      "source": 797,
+      "l1": 277,
+      "maximumActorScale": 1.0000000414867958,
+      "geometryUsers": 1,
+      "sourceInstances": 2,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 347,
+          "selectedTriangles": 277,
+          "heldAtL1": true,
+          "error": 0.007973105646669865,
+          "maximumSourceMetres": 0.042876301705140646,
+          "low300pxAt123_9m": 0.08990790919365096,
+          "vr1832pxAt80_5m": 0.48788437716656935
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_01_NativeHero_LOD12946",
+      "material": "Elderbloom_material_36",
+      "source": 1728,
+      "l1": 600,
+      "maximumActorScale": 0.337588906288147,
+      "geometryUsers": 1,
+      "sourceInstances": 1,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 343,
+          "selectedTriangles": 343,
+          "heldAtL1": false,
+          "error": 0.0077910637483000755,
+          "maximumSourceMetres": 0.04984370142375617,
+          "low300pxAt123_9m": 0.1045179458876984,
+          "vr1832pxAt80_5m": 0.5671655963249771
+        }
+      ]
+    },
+    {
+      "family": "SM_BlackAlder_Forest_01_NativeHero_LOD12946_1",
+      "material": "Elderbloom_material_38",
+      "source": 800,
+      "l1": 304,
+      "maximumActorScale": 0.337588906288147,
+      "geometryUsers": 1,
+      "sourceInstances": 1,
+      "candidates": [
+        {
+          "budget": 0.008,
+          "triangles": 334,
+          "selectedTriangles": 304,
+          "heldAtL1": true,
+          "error": 0.007794847711920738,
+          "maximumSourceMetres": 0.021821793790925036,
+          "low300pxAt123_9m": 0.04575842077260681,
+          "vr1832pxAt80_5m": 0.2483076163041905
+        }
+      ]
+    }
+  ]
+}

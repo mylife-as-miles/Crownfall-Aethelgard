@@ -1,0 +1,40 @@
+Ealdholt: isolated Three.js r187 meshlet investigation, 6 November 2026
+
+Result
+
+The official r187 MeshletDrawingPipeline and VisibilityBufferDrawingPipeline exist. The r187 release was published on 30 October 2026:
+https://github.com/mrdoob/three.js/releases/tag/r187
+
+An isolated experiment pins three@0.187.0 and checks addon files against the official r187 Git blobs. It does not upgrade either working application. Desktop remains on Three r185/WebGLRenderer; Native remains on IWSDK's r185 runtime. A two-line pipeline assignment is not a migration of Crownfall's existing shaders or Native SDK.
+
+The tested stock HeadlessChrome 155 exposed navigator.gpu in a secure loopback context, but all three standard adapter requests returned null: default, high-performance and low-power. No device/renderer was created, and no private asset was requested by the browser. No Standard/Meshlet render comparison, visual-parity result, GPU frame time or speedup has been measured. Browser sessions and loopback server were closed. No GPU-enabling/security-bypass flags or permission changes were used.
+
+Relevant official implementation limits
+
+- Meshlets require the actual WebGPU backend. A WebGL fallback renders normally and does not establish acceleration. begin() excludes ArrayCamera and the enabled path requires a PerspectiveCamera. The normal WebXR stereo camera is an ArrayCamera, so this version does not accelerate that path. Quest performance remains untested.
+  https://github.com/mrdoob/three.js/blob/r187/examples/jsm/pipelines/MeshletDrawingPipeline.js#L3538-L3549
+  https://github.com/mrdoob/three.js/blob/r187/src/renderers/common/XRManager.js#L111
+- Recognized FrontSide opaque/alpha-tested materials can qualify. DoubleSide, transparency/transmission, vertex colors, flat shading, alpha-to-coverage, nonzero texture channels and other listed conditions use the regular path. Do not alter those properties simply to obtain a favorable benchmark.
+  https://github.com/mrdoob/three.js/blob/r187/examples/jsm/pipelines/MeshletDrawingPipeline.js#L270-L300
+- Skinned meshes, morph targets, several instancing cases, negative world determinants and custom object render callbacks are excluded. Scene compatibility does not mean every object is accelerated; residents need their own optimization.
+  https://github.com/mrdoob/three.js/blob/r187/examples/jsm/pipelines/MeshletDrawingPipeline.js#L554-L595
+- Material.onBeforeCompile remains WebGLRenderer-only. Crownfall's GLSL terrain, vegetation, water and material repairs need a separately scoped WebGPU/TSL port before a full-scene comparison is valid.
+  https://github.com/mrdoob/three.js/blob/r187/src/materials/Material.js#L526-L533
+
+Actual preparation
+
+The private published Desktop v5 GLB was hash-checked. The experiment selects original architecture roots and their children, keeping original buffers, materials, images, transforms and instancing. Terrain, vegetation and water are omitted equally from both comparison modes. The original full binary remains referenced, including unused ranges: this is a rendering subset, not download-size optimization.
+
+Inventory: 203 original roots plus 3 child mesh nodes, 54 unique meshes and 1,823 source instances. There are 122 FrontSide opaque node groups (1,319 instances, 2,319,091 repeated source triangles) and 84 DoubleSide opaque groups (504 instances, 3,038,174 repeated source triangles). FrontSide groups are raw candidates, not confirmed accelerated draws. DoubleSide groups retain their original fallback semantics.
+
+The official CPU createMeshlets function processed all 36 unique FrontSide architecture primitives (149,906 source triangles). Its six LOD levels produced 8,865,904 bytes of combined packed CPU arrays; summed preprocessing calls took about 604 ms in this Node process, excluding accessor decoding. This proves geometry preparation only. Those bytes are not total GPU residency, and that time is not a browser load or frame-time result.
+
+Prepared next comparison
+
+The isolated page has two fixed cameras (architecture overview and well courtyard), the same scene/materials/lighting, 1280x720 at pixel ratio 1, 32 warm-up frames and 32 samples per mode/camera. Mode order reverses for the second camera. lodThreshold and shadowLodThreshold are zero: positive-error simplified LODs are suppressed, although the stock addon can select exact-zero-error simplifications. Do not call it strict highest-detail-only rendering.
+
+The harness records actual adapter/backend, load and compile/preparation costs, eligibility and fallback reasons, enabled pipeline state, cluster counters, CPU submission duration, optional GPU pass queries, images, errors and disposal. Pass query durations are not presented FPS or end-to-end latency. Its browser rendering branch is syntax-checked but unexecuted here. VisibilityBufferDrawingPipeline is a later experiment, not part of this first A/B.
+
+The private runnable harness, provenance, official file:line references and capability evidence are retained outside Git at /workspace/private-experiments/crownfall-r187-meshlets/. Its README contains the local run instructions. It requires the operator's authorized private asset source and a browser with an available WebGPU adapter. Do not copy its generated asset descriptors, binary data or local results into source/public files.
+
+Decision: retain r185 in the working apps. Use the prepared isolated experiment on a capable GPU before deciding whether a separately scoped Desktop WebGPU migration is worthwhile. Preserve Native SDK ownership and ordinary rendering fallback. No 9/10 art, full LAAS integration, performance improvement or physical Quest acceptance is claimed.

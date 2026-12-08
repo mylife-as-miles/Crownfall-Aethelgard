@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "result": {
+    "backend": "webgpu-tsl",
+    "fallbackReason": "",
+    "debugStack": "",
+    "bytes": 2048,
+    "nonzero": 351,
+    "milliseconds": 1848.1000000089407
+  },
+  "scope": "Browser API check with software adapters permitted; not target hardware performance."
+}

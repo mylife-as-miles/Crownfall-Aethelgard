@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "sourceRelease": "Existing private elderbloom-village-2026-11-06; access and rights unchanged.",
+  "inputs": [
+    {
+      "file": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "bytes": 174285136,
+      "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "role": "original private released Desktop source",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "elderbloom-village-quest-coastal-pond-foliage-candidate-v2-normal16.glb",
+      "bytes": 35577900,
+      "sha256": "71ed6b23e363e26369164aec387d68e6178850a861eadd8d9b5482f1e50f8e67",
+      "role": "original private released Quest source",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "ealdholt-pond-desktop-balanced-r1.hdr",
+      "bytes": 2115634,
+      "sha256": "37f3801b0864ca9c8ac9bec3ce04d84dbde1ad7a63829034f22bffebb021d243",
+      "role": "original Desktop pond HDR",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "ealdholt-pond-desktop-balanced-r1.metadata.json",
+      "bytes": 483,
+      "sha256": "51c42945382e38ff7fa196c942dd2d1356b2a33dad9bbffdddf588b00e9216b3",
+      "role": "original Desktop pond binding",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "vegetation-desktop.glb",
+      "bytes": 12105552,
+      "sha256": "c90f2e95c9c3a4c8404b0c92969d680300143653b85e9142173f3182bb4bc881",
+      "role": "published Desktop regional prototypes",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "vegetation-quest.glb",
+      "bytes": 4247216,
+      "sha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+      "role": "published Low/Quest regional prototypes",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "natural-bank-desktop-v1.glb",
+      "bytes": 1044428,
+      "sha256": "bc7fbaafa5c3dcb65777bb91c44c79e7253252b16800bf5b8f22299568cbe97d",
+      "role": "canonical natural bank Desktop",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    },
+    {
+      "file": "natural-bank-native-v1.glb",
+      "bytes": 391464,
+      "sha256": "1d8357ad480216f58820f2c82c9ce84fb8f38ffd8004256ab639b3d4eb250c1c",
+      "role": "canonical natural bank Native",
+      "scope": "Previously verified published/recovered identity; stat-only during staging. No source binary copied."
+    }
+  ],
+  "sourceModelsReparsedOrRehashed": false,
+  "rawBinariesIncluded": false
+}

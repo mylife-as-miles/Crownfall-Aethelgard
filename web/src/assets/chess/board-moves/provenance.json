@@ -1,0 +1,647 @@
+{
+ "version": "crownfall-board-moves-1",
+ "fps": 30,
+ "date": "2026-11-22",
+ "tool": {
+  "name": "NVIDIA MotionBricks",
+  "model": "MotionBricks-SOMA-RP-v1",
+  "file": "mmm_v6_soma_fp32.onnx",
+  "software": "0.2.0",
+  "code": "https://github.com/NVlabs/motionbricks (Apache-2.0)",
+  "weights": "https://huggingface.co/nvidia/MotionBricks",
+  "licence": "NVIDIA Open Model Agreement (commercial use allowed; NVIDIA claims no ownership of outputs)",
+  "notice": "Licensed by NVIDIA Corporation under the NVIDIA Open Model Agreement.",
+  "run": "offline, onnxruntime CPU; nothing ships or runs at play time"
+ },
+ "seeds": "Only each figure's own stance (idle frame 0) and own walk, retargeted onto SOMA. NVIDIA's sample motions were never downloaded or used.",
+ "handWork": {
+  "turns": "feet stepped round by hand with two-bone IK on the generated turn of the body (scripts/motionbricks/pieces/moves.py step_feet)",
+  "stops": "a pelvis that sank into a squat lifted back with two-bone IK keeping the feet (moves.py unsag)"
+ },
+ "figures": {
+  "wp": {
+   "figure": "Aethelgard Pawn",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/36d8c7d4-2f42-4672-8908-e9298fce9b69-rigged.glb",
+     "sha256": "256037b1f4eaa3f4be1ba63ff05e64b8edd380e371f2cb164f6213978208b746",
+     "bytes": 668196
+    },
+    {
+     "role": "idle",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/36d8c7d4-2f42-4672-8908-e9298fce9b69-anim-combat-stance.glb",
+     "sha256": "c0a1dbd9e7daca509b098f923f6830ec782fc8547762f8a63d048fce770317a9",
+     "bytes": 38780
+    },
+    {
+     "role": "walk",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/36d8c7d4-2f42-4672-8908-e9298fce9b69-anim-spear-walk-inplace.glb",
+     "sha256": "83f4c3b254726690455c6255ffba3e71cd8bc43e90c28ef444648b959bdfc4ef",
+     "bytes": 32512
+    }
+   ],
+   "sourceLicence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output.",
+   "library": "wp.glb",
+   "sha256": "971dd601a44f6e3949c927cc61e47170c3306b466fd6f421caddbd4aa87f2deb"
+  },
+  "wn": {
+   "figure": "Aethelgard Knight",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-rigged.glb",
+     "sha256": "c6f3e9c4482231818097e050fc94b0208e17767c0c790a156791bc9576a5ad29",
+     "bytes": 977324
+    },
+    {
+     "role": "idle",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-combat-stance.glb",
+     "sha256": "cec4f3f6c1a9dc7b8a8eb40dae53c65a61238213dc2b816f565b9b09d9bb9396",
+     "bytes": 38760
+    },
+    {
+     "role": "walk",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/43f08150-5463-4112-9949-2e1a9a9a6bd2-anim-confident-strut-inplace.glb",
+     "sha256": "efe9af665ba2980b7b12669faf884ce1b481c7f69fca7343d03b7675a8a946dc",
+     "bytes": 49824
+    }
+   ],
+   "sourceLicence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output.",
+   "library": "wn.glb",
+   "sha256": "1858baf3a536fa8b2eff111ad4945f8c57ff7a97c92637e0f3225c51632d74c6"
+  },
+  "wr": {
+   "figure": "Aethelgard Rook",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-rigged.glb",
+     "sha256": "7de1709310d9491e64ca06c5fb233e3ef755bcf493268eec5f803cb880ee8ba9",
+     "bytes": 976996
+    },
+    {
+     "role": "idle",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-combat-stance.glb",
+     "sha256": "8086f239c91af1ec6d130caf2acf37c536572dacdefee0d030ddf5411f7bb547",
+     "bytes": 38768
+    },
+    {
+     "role": "walk",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/211b0ba5-2c7f-44ff-8143-b625bca41df1-anim-casual-walk-inplace.glb",
+     "sha256": "d5c294839d2e070c82b59511d5a8ef11ff88075ee25fb4918e9f486c68047e3d",
+     "bytes": 68288
+    }
+   ],
+   "sourceLicence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output.",
+   "library": "wr.glb",
+   "sha256": "d1ad73daf29d3e7c4e23027107000eb951b7a5f8f27bec1c8c78dfa99fef5e77"
+  },
+  "wb": {
+   "figure": "Aethelgard Bishop",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/6c99342a-e9a5-4959-a59b-c207e15a5c72-rigged.glb",
+     "sha256": "d65dbedfde4e92f2466778ce5d903c1277b1a338a4ef0eca9560eaab1b5c0fc8",
+     "bytes": 909784
+    },
+    {
+     "role": "idle",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/6c99342a-e9a5-4959-a59b-c207e15a5c72-anim-combat-stance.glb",
+     "sha256": "28326e9ec45988d9df3e1d747be45c2fb2305f339ce95c8d07727695201b8d1a",
+     "bytes": 38772
+    },
+    {
+     "role": "walk",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/6c99342a-e9a5-4959-a59b-c207e15a5c72-anim-spear-walk-inplace.glb",
+     "sha256": "11efc84342d3d6c1efa02ef2c84e6910517ad983af5104609e87e0f2e9fb5e03",
+     "bytes": 32504
+    }
+   ],
+   "sourceLicence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output.",
+   "library": "wb.glb",
+   "sha256": "7a832990b2e797e8666a6d78b26a34c4c135d6dd8f1cb862ba83ad03f3a714ab"
+  },
+  "wq": {
+   "figure": "Aethelgard Queen",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/13928f19-23a3-46ba-9879-aacca58f2886-rigged.glb",
+     "sha256": "27631a934a5c79cd7f0d7c9a8347361e2fbb654e6680e5d338003db051dea9ce",
+     "bytes": 1177720
+    },
+    {
+     "role": "idle",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/13928f19-23a3-46ba-9879-aacca58f2886-anim-idle.glb",
+     "sha256": "a05f083a34c9861e7d86191c0a479d946613d7ea44bd629d2ce6874405dd2b04",
+     "bytes": 68364
+    },
+    {
+     "role": "walk",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/13928f19-23a3-46ba-9879-aacca58f2886-anim-casual-walk-inplace.glb",
+     "sha256": "b5094755dd0286da0875ea84277c3ebbcf14104afa11f9f0de24de3bc31633c6",
+     "bytes": 66768
+    }
+   ],
+   "sourceLicence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output.",
+   "library": "wq.glb",
+   "sha256": "c9e3e1e3f97707fe9b7c135d0e8b9e002226b3c7948b49f6d6e413273ca8bdbc"
+  },
+  "wk": {
+   "figure": "Aethelgard King",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-rigged.glb",
+     "sha256": "d0e09201d4ddc3a083279b9635605994dfae6a5afdca0085504d0c9aeec48ec7",
+     "bytes": 1177560
+    },
+    {
+     "role": "idle",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-idle.glb",
+     "sha256": "a16889503521c8e68e07c53b9b781e539b0b43d0100ec4c3b21bd68c64f1892b",
+     "bytes": 68376
+    },
+    {
+     "role": "walk",
+     "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-casual-walk-inplace.glb",
+     "sha256": "35fcf519ac12f34105c1d63758a7482a5a99332001ec748eee8e1362986eeeb5",
+     "bytes": 66784
+    }
+   ],
+   "sourceLicence": "Generated with the Crownfall creator's Rork account (rork.com); Rork's terms govern the output.",
+   "library": "wk.glb",
+   "sha256": "672c8ed3eca056c638a5375056ac12569d0ab13f0b5f014b3177e282d1c854b3"
+  },
+  "bp": {
+   "figure": "Solforiz Pawn",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/solforiz/p-rigged.glb",
+     "sha256": "e9b4c7d28a0e9cf36e9b25aaa878b6c140f3cd713dbce22c939cb5728d19f03a",
+     "bytes": 1147668
+    },
+    {
+     "role": "idle",
+     "url": "/models/solforiz/p-idle.glb",
+     "sha256": "061edc36b992827fc57d12a50f86224d0b63ed74bda453048f75c40cc2d02022",
+     "bytes": 39420
+    },
+    {
+     "role": "walk",
+     "url": "/models/solforiz/p-walk.glb",
+     "sha256": "36b2943e909fe28763a814d7fed2196be909e5947684f348ff706320fffc5de7",
+     "bytes": 34128
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "bp.glb",
+   "sha256": "708cc2cd43bf15210f7a75bb43d1d8dc27c88b41554278b0ca399a801bbba119"
+  },
+  "bn": {
+   "figure": "Solforiz Knight",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/solforiz/n-rigged.glb",
+     "sha256": "d27b72e6b0fbc52388ad62e11d6ba74b27dd56e9e25925befa64ba31b751a601",
+     "bytes": 1187152
+    },
+    {
+     "role": "idle",
+     "url": "/models/solforiz/n-idle.glb",
+     "sha256": "cfab1d1d74eee36ce82a34e954250a96c7c5187c5f4d4bdcb2088b00cf98d167",
+     "bytes": 39340
+    },
+    {
+     "role": "walk",
+     "url": "/models/solforiz/n-walk.glb",
+     "sha256": "a8aa5a167ec22f0ff8c1dbe0986b144bdbd1d368cd7a9d77ea013e02cffaa586",
+     "bytes": 34312
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "bn.glb",
+   "sha256": "82cb2a52e1d4f23aeb8f0b048e732dbe7031d97954b98c2b0203134b0e4c2a0a"
+  },
+  "br": {
+   "figure": "Solforiz Rook",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/solforiz/r-rigged.glb",
+     "sha256": "2cb3034df3eacc7af4dfcf85206a8657609673be7271c544058a9f8f08863533",
+     "bytes": 1155268
+    },
+    {
+     "role": "idle",
+     "url": "/models/solforiz/r-idle.glb",
+     "sha256": "941614a0f449ad513e98061c9f1f2d7ca4214e54f86d78f4f7f49e8c47af06c3",
+     "bytes": 39424
+    },
+    {
+     "role": "walk",
+     "url": "/models/solforiz/r-walk.glb",
+     "sha256": "0341b8174981040c7951a25a3556e8e0f50ca49b89a6590bb4657d4fc4e11b86",
+     "bytes": 34468
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "br.glb",
+   "sha256": "50cf8bcbd313419cfa728efeed1473e68144f8cc362712f85843849c42878e47"
+  },
+  "bb": {
+   "figure": "Solforiz Bishop",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/solforiz/b-rigged.glb",
+     "sha256": "32c7f10ea9bdcaf78fd379ee6f1fa28eca724c40e1d36a89eb7cae9913e07149",
+     "bytes": 1226404
+    },
+    {
+     "role": "idle",
+     "url": "/models/solforiz/b-idle.glb",
+     "sha256": "57bf929ef9bcac896099571690924a8230c28344fde78c75ff42fca830e99291",
+     "bytes": 60856
+    },
+    {
+     "role": "walk",
+     "url": "/models/solforiz/b-walk.glb",
+     "sha256": "913d18cf5d61fc3e3c9b199d980405fdf8f3e9ffa255c06ad9b954f6a41712f1",
+     "bytes": 34480
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "bb.glb",
+   "sha256": "56e538e6b36d0dde76c99bce7199c90dd3824045a3ac52c5d947bc20109a5b63"
+  },
+  "bq": {
+   "figure": "Solforiz Queen",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/solforiz/q-rigged.glb",
+     "sha256": "e288bc204aad3e0981e4e2b316f17e044288fc6221fbde3d6fe47622c582da6a",
+     "bytes": 1183996
+    },
+    {
+     "role": "idle",
+     "url": "/models/solforiz/q-idle.glb",
+     "sha256": "d21d7b898757f3cf9a2a7551575f28a8f26ec33e562afc3eddf5b1ed62482f31",
+     "bytes": 60448
+    },
+    {
+     "role": "walk",
+     "url": "/models/solforiz/q-walk.glb",
+     "sha256": "3b77152d97472de6fcb797180fe11ddc43b2441b6c5f686ca624e0ee9233adb6",
+     "bytes": 34596
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "bq.glb",
+   "sha256": "4d1a033a46f0c0946430df5f33f2143e340a57c8e3af2bad95344d8835014f63"
+  },
+  "bk": {
+   "figure": "Solforiz King",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/solforiz/k-rigged.glb",
+     "sha256": "2e50b8ecea60fc5f5f2d5062088356e28a18f87148f6201905e1dc7055f9dade",
+     "bytes": 1340580
+    },
+    {
+     "role": "idle",
+     "url": "/models/solforiz/k-idle.glb",
+     "sha256": "e6f02fe777bf687ae2d9f10e450a654e7b4575a962f9c45ae04e84c7f0dc7d02",
+     "bytes": 60612
+    },
+    {
+     "role": "walk",
+     "url": "/models/solforiz/k-walk.glb",
+     "sha256": "634bca289fbcc0536b4bf54e92f105b47d86e4a158c4afb736b4eaeca7787680",
+     "bytes": 34332
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "bk.glb",
+   "sha256": "656871fdb3c249a976b4f186cc1d073154eeec16218d4681a953e48841cd9a0e"
+  },
+  "ep": {
+   "figure": "Korvenia Pawn",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/korvenia/p-rigged.glb",
+     "sha256": "57a1d4ffef4780082e1751293c77c62007427293efd7c92b2da0e476c69718cc",
+     "bytes": 1086096
+    },
+    {
+     "role": "idle",
+     "url": "/models/korvenia/p-idle.glb",
+     "sha256": "34128664dcc575596bc1d5856c720928266e5cf3a3f92e627b239d551fc9a7f8",
+     "bytes": 38888
+    },
+    {
+     "role": "walk",
+     "url": "/models/korvenia/p-walk.glb",
+     "sha256": "64d8d0c2b756416180915c6e456ec16a55d808bf0b4942555f4c84325d18a896",
+     "bytes": 34608
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "ep.glb",
+   "sha256": "6e462d8ad95c1acef88f7b26aa29d8f8dddec7b68c55d89f88e9d30a913351f4"
+  },
+  "en": {
+   "figure": "Korvenia Knight",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/korvenia/n-rigged.glb",
+     "sha256": "3ef2ff7b777ae4063332031e69e3281643ff56cb83745044acdba174cea2583d",
+     "bytes": 1270000
+    },
+    {
+     "role": "idle",
+     "url": "/models/korvenia/n-idle.glb",
+     "sha256": "deeb6d5dca1128088bbf37d89f80a3a0c4a4aa8bc2f7d09a0f2a7bf9aa2703c2",
+     "bytes": 38716
+    },
+    {
+     "role": "walk",
+     "url": "/models/korvenia/n-walk.glb",
+     "sha256": "286b70283941ed7a6c4a24f1e91c4d88f934da9bc137f4a92f3d2bfae24d2e2d",
+     "bytes": 34648
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "en.glb",
+   "sha256": "d469530cd52045d8cc11aacc5d675cb8eb6ac15b49b2004fec6cdde649dea808"
+  },
+  "er": {
+   "figure": "Korvenia Rook",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/korvenia/r-rigged.glb",
+     "sha256": "3265b63340b09bb7aa6ca5cd192d99278a2909af2755609bb5cc20e8ad7cdbbe",
+     "bytes": 1281272
+    },
+    {
+     "role": "idle",
+     "url": "/models/korvenia/r-idle.glb",
+     "sha256": "1b791b5f272cd2e2da8ec4482bd8277b7a1b5c64afcba42926375ca647ec85d7",
+     "bytes": 60568
+    },
+    {
+     "role": "walk",
+     "url": "/models/korvenia/r-walk.glb",
+     "sha256": "b7a1b6b71fe1104f54e2f21b1e9654286ece39a5927d35740af1131e54cdc81c",
+     "bytes": 34304
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "er.glb",
+   "sha256": "3b9ffb3535cda3a5209bbc5a3051b038263f11e098c4916006aaa1ef0fba62b7"
+  },
+  "eb": {
+   "figure": "Korvenia Bishop",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/korvenia/b-rigged.glb",
+     "sha256": "0e16217b67f35fdbd16aa166e3a880efd41d9554ede600e76536289345f6e286",
+     "bytes": 1154440
+    },
+    {
+     "role": "idle",
+     "url": "/models/korvenia/b-idle.glb",
+     "sha256": "f4ed92d34fad872bfff03bf1cf0b448b5bdfc171b26645c94964992963a38ffd",
+     "bytes": 69124
+    },
+    {
+     "role": "walk",
+     "url": "/models/korvenia/b-walk.glb",
+     "sha256": "2ec4bd80b4a6a38ee172ac0d00f5465a4f47eb45b331ad9f2fe8b76d11e23ce2",
+     "bytes": 34444
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "eb.glb",
+   "sha256": "a5a932e0110f5502572e1cfb52f64c81d645a4fa2deffdb739ab94ce9f2bb9f0"
+  },
+  "eq": {
+   "figure": "Korvenia Queen",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/korvenia/q-rigged.glb",
+     "sha256": "57597bf6a12911130d0b3a94f0a71da5a4e23ab89b5feb5ab77e27edd51f22d1",
+     "bytes": 1183360
+    },
+    {
+     "role": "idle",
+     "url": "/models/korvenia/q-idle.glb",
+     "sha256": "3ddbbfcb9b07c0ea7302fe260493b506f488c3cb63b1fb7db5b66de45fb9c466",
+     "bytes": 61788
+    },
+    {
+     "role": "walk",
+     "url": "/models/korvenia/q-walk.glb",
+     "sha256": "47ff4d340f8cd0c1653be8ff1eda5e7a289757009cb3c64550f6723d0307fe22",
+     "bytes": 34472
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "eq.glb",
+   "sha256": "4e3b6d084aa57c446c07076aa0cddd9090aa4c459424f54ccdea2994f6d0cedb"
+  },
+  "ek": {
+   "figure": "Korvenia King",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/korvenia/k-rigged.glb",
+     "sha256": "526c14ad36491469ff35646dd091ddf7801527e66694536b08f208441044c6a0",
+     "bytes": 1322804
+    },
+    {
+     "role": "idle",
+     "url": "/models/korvenia/k-idle.glb",
+     "sha256": "91094ccb432623742c89316171e54c2f7310832a85e01c365ba131f366b24119",
+     "bytes": 60748
+    },
+    {
+     "role": "walk",
+     "url": "/models/korvenia/k-walk.glb",
+     "sha256": "a64d9bf92269737570698ceef1e629458c3f9cd0fe2e4769e4e0c7107b9d062c",
+     "bytes": 34600
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "ek.glb",
+   "sha256": "f3a8fe0e8e3f1adbdd04b14a1a747cd611798645b4cdc1101a998a6fa0dac695"
+  },
+  "kp": {
+   "figure": "Kwind-09 Pawn",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/kwind09/p-rigged.glb",
+     "sha256": "472ea5542df421790b045632f01fcf46aa4acc5a7ef373ea2f23dff4610470c2",
+     "bytes": 929232
+    },
+    {
+     "role": "idle",
+     "url": "/models/kwind09/p-idle.glb",
+     "sha256": "9fc23b39cc7e1541e781103d5cf1e1b97a0c9e5108b2dd0bd491b15b03b4ce38",
+     "bytes": 39656
+    },
+    {
+     "role": "walk",
+     "url": "/models/kwind09/p-walk.glb",
+     "sha256": "0e2346ab5cd18b5ed4d1c8363ddba260b7f317767140951567b07c567a043764",
+     "bytes": 34460
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "kp.glb",
+   "sha256": "ba0cc05aaf50e1276cfc1751a1c97ef845bdfa143abe097c8466cd63b0ba2d48"
+  },
+  "kn": {
+   "figure": "Kwind-09 Knight",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/kwind09/n-rigged.glb",
+     "sha256": "e6c0a190c5cdd811016d217868316a5ceb25ca4c6d62bdb65043f178cade1fb0",
+     "bytes": 1019512
+    },
+    {
+     "role": "idle",
+     "url": "/models/kwind09/n-idle.glb",
+     "sha256": "5757573f6667aa7b6c83fa021b27f0142fbff0efd74cb8f3a7134985de008ab9",
+     "bytes": 39528
+    },
+    {
+     "role": "walk",
+     "url": "/models/kwind09/n-walk.glb",
+     "sha256": "9942bbac6eb1327b11b17b54394e38962cebb7f7e51b8c1051cb1522dd6903a4",
+     "bytes": 34708
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "kn.glb",
+   "sha256": "9538de82b1c7a2f58597198ec935e4a4bc74f9d2a00c075e16f83411ef8f0f44"
+  },
+  "kr": {
+   "figure": "Kwind-09 Rook",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/kwind09/r-rigged.glb",
+     "sha256": "a979472a614d13a1eea9d533ccf2a8e1661216b8135fcfbee1823366d0ce9a56",
+     "bytes": 1020028
+    },
+    {
+     "role": "idle",
+     "url": "/models/kwind09/r-idle.glb",
+     "sha256": "68555f83895055f2d8ce9a69e02a7acbf8f413609ba2f0b218c981b4e3f1ab42",
+     "bytes": 39360
+    },
+    {
+     "role": "walk",
+     "url": "/models/kwind09/r-walk.glb",
+     "sha256": "5df592918d4300a2eb9f17c515eed40f4eb1a1a3a1441b7d3c95621b670fd1cf",
+     "bytes": 34436
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "kr.glb",
+   "sha256": "dc1f9844a2c3d34a1664a3f562cc2080072d81597fc0a0bc805b83c0f387fa30"
+  },
+  "kb": {
+   "figure": "Kwind-09 Bishop",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/kwind09/b-rigged.glb",
+     "sha256": "0d17320157c7be3f012bc1b7b3f4e5cfd981c3685dec34f4e60cb9d61dcd82a1",
+     "bytes": 1095104
+    },
+    {
+     "role": "idle",
+     "url": "/models/kwind09/b-idle.glb",
+     "sha256": "e08f05001b8cb6ce777a321402b443f275eeffe73b7d5279ccff4ec3b3e14388",
+     "bytes": 60728
+    },
+    {
+     "role": "walk",
+     "url": "/models/kwind09/b-walk.glb",
+     "sha256": "d26902b8031af84af88530681936d0b0795c008c6ddd1df31718ac3af4bd91a2",
+     "bytes": 34592
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "kb.glb",
+   "sha256": "2f974b2be6fe8384b688a90817690e8629fa8482db08636aafefd005e9985d6e"
+  },
+  "kq": {
+   "figure": "Kwind-09 Queen",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/kwind09/q-rigged.glb",
+     "sha256": "cec6a1c4a3dfb699846d81e6e902ade7fac0a5a8f740fcb855d8586c2d85a7ed",
+     "bytes": 1071944
+    },
+    {
+     "role": "idle",
+     "url": "/models/kwind09/q-idle.glb",
+     "sha256": "7fbf9e6e4d9fecdf910b2e8189446ba352e46e02c4add122446a43da52006daf",
+     "bytes": 60772
+    },
+    {
+     "role": "walk",
+     "url": "/models/kwind09/q-walk.glb",
+     "sha256": "7c613820652e57039307d8f6ae1dbcf57aedc6a36e2b92b92ebd5561d922ca40",
+     "bytes": 34328
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "kq.glb",
+   "sha256": "bc43179322e40fca73f0ed364a566ca47147f4ae3e0cae523eda68d98621831c"
+  },
+  "kk": {
+   "figure": "Kwind-09 King",
+   "sources": [
+    {
+     "role": "rigged",
+     "url": "/models/kwind09/k-rigged.glb",
+     "sha256": "de4ec4f974eb40705e2a5b0814f5743f6f90bc4798e529febf946988f3cec0aa",
+     "bytes": 1073464
+    },
+    {
+     "role": "idle",
+     "url": "/models/kwind09/k-idle.glb",
+     "sha256": "ee4fe6a342c777bd5196f05c16a50d96fc2c244346c8449fe556a6a3050b8fb7",
+     "bytes": 60704
+    },
+    {
+     "role": "walk",
+     "url": "/models/kwind09/k-walk.glb",
+     "sha256": "f9378e571bd2c64567362346db94aadb1d3d86162603e9b530733e3581552266",
+     "bytes": 34208
+    }
+   ],
+   "sourceLicence": "Served with the game under main game/public/models (see that folder's README for its sources and licences).",
+   "library": "kk.glb",
+   "sha256": "180d9a9366862dd354776d1734975bb749c5290a1650fc90c503ab68bee2e566"
+  }
+ }
+}

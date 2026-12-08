@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "b5ae062a3ab2a8ec54a6263abfbf4cc6e83c06ae",
+  "method": "Read-only private exports; actual runtime advance in memory, no save/world/profile write",
+  "rows": [
+    {
+      "inputFile": "/workspace/private-assets/crownfall/runtime-export-bound-fresh-2026-11-11-1794418478120/population-0.json",
+      "inputRawSha256": "6127961eb6daadd540289ec0783d5cc729bbd878e70a0dba65e81bb80ca9477a",
+      "oldProfile": "desktop",
+      "oldRevision": null,
+      "oldOtherProfile": null,
+      "sameProfileControlRevision": null,
+      "sameProfileControlReasons": [
+        "source-site-changed"
+      ],
+      "firstOtherProfileAdvance": {
+        "profile": "desktop",
+        "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "initialPlacements": 90
+      },
+      "after60NormalMinutes": {
+        "patrolResidentIds": [],
+        "firstActiveAbsoluteMinute": null
+      },
+      "rawSaveStillExact": true,
+      "existingInitialPlacementCountBefore": 90,
+      "newInitialPlacementsCreated": 0,
+      "newOtherProfileCreated": false
+    },
+    {
+      "inputFile": "/workspace/private-assets/crownfall/task-v4-readonly-export-2026-11-11/saved-v4.json",
+      "inputRawSha256": "1ab992ca5c3d45c0797d52478ac9316f46a2f04c305849bc8595562b2c47388f",
+      "oldProfile": "desktop",
+      "oldRevision": null,
+      "oldOtherProfile": null,
+      "sameProfileControlRevision": null,
+      "sameProfileControlReasons": [
+        "source-site-changed"
+      ],
+      "firstOtherProfileAdvance": {
+        "profile": "desktop",
+        "source": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+        "initialPlacements": 90
+      },
+      "after60NormalMinutes": {
+        "patrolResidentIds": [],
+        "firstActiveAbsoluteMinute": null
+      },
+      "rawSaveStillExact": true,
+      "existingInitialPlacementCountBefore": 90,
+      "newInitialPlacementsCreated": 0,
+      "newOtherProfileCreated": false
+    }
+  ]
+}

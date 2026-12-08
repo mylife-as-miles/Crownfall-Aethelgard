@@ -1,0 +1,208 @@
+{
+  "workspaceRoot": "/workspace/Crownfall/main-game-vr",
+  "runtimeUrls": {
+    "local": "https://localhost:8081/",
+    "network": [
+      "https://172.26.91.238:8081/",
+      "https://172.31.4.62:8081/"
+    ]
+  },
+  "state": {
+    "workspaceRoot": "/workspace/Crownfall/main-game-vr",
+    "running": true,
+    "starting": false,
+    "browserConnected": true,
+    "browserCommandReady": true,
+    "session": {
+      "schemaVersion": 2,
+      "sessionId": "ca6e0d33-b638-4d22-8124-0afc70bd46c7",
+      "workspaceRoot": "/workspace/Crownfall/main-game-vr",
+      "pid": 51764,
+      "processStart": "5d2216ae-bd0d-463f-b465-a6e58c495444:2128783",
+      "port": 8081,
+      "localUrl": "https://localhost:8081/",
+      "networkUrls": [
+        "https://172.26.91.238:8081/",
+        "https://172.31.4.62:8081/"
+      ],
+      "browser": {
+        "lifecycle": {
+          "state": "running",
+          "policy": "eager",
+          "sessionId": "ca6e0d33-b638-4d22-8124-0afc70bd46c7",
+          "browserEpoch": 1,
+          "revision": 8,
+          "stateEnteredAt": "2026-11-02T03:45:38.376Z",
+          "lastObservedAt": "2026-11-02T03:45:45.648Z",
+          "failures": 0,
+          "cleanupConfirmed": true,
+          "attemptLimit": 3,
+          "historyTruncated": false,
+          "retryEligible": false,
+          "nextAction": "Use runtime_list_targets to inspect endpoint readiness.",
+          "history": [
+            {
+              "revision": 1,
+              "state": "launching",
+              "at": "2026-11-02T03:45:37.729Z",
+              "reason": "launch"
+            },
+            {
+              "revision": 2,
+              "state": "launching",
+              "at": "2026-11-02T03:45:37.731Z",
+              "reason": "prepared"
+            },
+            {
+              "revision": 3,
+              "state": "running",
+              "at": "2026-11-02T03:45:38.376Z",
+              "reason": "running"
+            }
+          ],
+          "attemptId": "a7353636-29ad-4064-809d-97e77abf2de1"
+        },
+        "status": "connected",
+        "clients": [
+          {
+            "commandReady": true,
+            "sessionId": "ca6e0d33-b638-4d22-8124-0afc70bd46c7",
+            "browserEpoch": 1,
+            "deviceClass": "managed",
+            "pageId": "tab-mvyputry-1crp44",
+            "role": "app",
+            "tabGeneration": 1
+          },
+          {
+            "commandReady": true,
+            "sessionId": "ca6e0d33-b638-4d22-8124-0afc70bd46c7",
+            "browserEpoch": 1,
+            "deviceClass": "managed",
+            "pageId": "tab-mvypuryy-3zm03q",
+            "role": "editor",
+            "sceneSessionId": "scene-csuikctgbdv",
+            "tabGeneration": 1
+          }
+        ],
+        "lastBridgeConnectedAt": "2026-11-02T03:45:41.573Z",
+        "lastCommandReadyAt": "2026-11-02T03:45:45.648Z",
+        "connected": true,
+        "commandReady": true,
+        "connectedClientCount": 2,
+        "lastTransitionAt": "2026-11-02T03:45:38.376Z",
+        "audioMuted": false
+      },
+      "browserAutomation": {
+        "configured": true,
+        "enabled": true,
+        "endpoint": "http://127.0.0.1:40595",
+        "targetId": "C6BC3E0B6A2EBF055DC536723A00F760",
+        "protocol": "cdp"
+      },
+      "registeredAt": "2026-11-02T03:45:37.686Z",
+      "updatedAt": "2026-11-02T03:45:45.658Z"
+    },
+    "launch": {
+      "schemaVersion": 2,
+      "claimId": "9ba883b6-3fb0-435a-8db5-bf6b129fbf87",
+      "workspaceRoot": "/workspace/Crownfall/main-game-vr",
+      "pid": 51764,
+      "processStart": "5d2216ae-bd0d-463f-b465-a6e58c495444:2128783",
+      "launcherPid": 51752,
+      "processGroupId": 51752,
+      "command": "npm",
+      "args": [
+        "run",
+        "dev:runtime"
+      ],
+      "logPath": "/workspace/Crownfall/main-game-vr/.iwsdk/runtime/logs/dev-1793591135925.log",
+      "scriptName": "dev:runtime",
+      "port": 8081,
+      "openBrowser": true,
+      "createdAt": "2026-11-02T03:45:35.925Z"
+    }
+  },
+  "adapters": [
+    {
+      "tool": "claude",
+      "file": ".mcp.json",
+      "exists": false,
+      "status": "missing",
+      "support": {
+        "instruction": {
+          "file": "CLAUDE.md",
+          "status": "configured"
+        },
+        "permissions": {
+          "file": ".claude/settings.json",
+          "status": "configured"
+        }
+      }
+    },
+    {
+      "tool": "cursor",
+      "file": ".cursor/mcp.json",
+      "exists": false,
+      "status": "missing",
+      "support": {
+        "instruction": {
+          "file": "AGENTS.md",
+          "status": "configured"
+        },
+        "permissions": {
+          "file": ".cursor/permissions.json",
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "tool": "copilot",
+      "file": ".vscode/mcp.json",
+      "exists": false,
+      "status": "missing",
+      "support": {
+        "instruction": {
+          "file": "AGENTS.md",
+          "status": "configured"
+        },
+        "permissions": {
+          "file": null,
+          "status": "manual",
+          "note": "VS Code stores MCP tool approvals interactively; approve the IWSDK server once for the workspace."
+        }
+      }
+    },
+    {
+      "tool": "codex",
+      "file": ".codex/config.toml",
+      "exists": true,
+      "status": "stale",
+      "support": {
+        "instruction": {
+          "file": "AGENTS.md",
+          "status": "configured"
+        },
+        "permissions": {
+          "file": ".codex/config.toml",
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "tool": "opencode",
+      "file": "opencode.json",
+      "exists": false,
+      "status": "missing",
+      "support": {
+        "instruction": {
+          "file": "AGENTS.md",
+          "status": "configured"
+        },
+        "permissions": {
+          "file": "opencode.json",
+          "status": "missing"
+        }
+      }
+    }
+  ]
+}

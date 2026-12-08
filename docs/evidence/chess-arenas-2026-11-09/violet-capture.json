@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "source": "471ab1f plus uncommitted village-only changes",
+  "screenshots": [
+    {
+      "setting": "scene-02",
+      "file": "violet-night.png",
+      "legalPlies": 0
+    }
+  ],
+  "errors": [],
+  "assets": [
+    {
+      "path": "/gameport/scene-02/arena.glb",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/arena.exr",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/environment.glb",
+      "status": 200
+    },
+    {
+      "path": "/gameport/scene-02/environment.exr",
+      "status": 200
+    }
+  ],
+  "browserClosed": true,
+  "scope": "Real Desktop match renderer and original gameport-2026-11-03 assets; menu hero disabled via existing model=none flag. Software rendering; no FPS or physical Quest claim."
+}

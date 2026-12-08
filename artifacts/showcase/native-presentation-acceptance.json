@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "scope": "Presentation hand checks only; visual9target awaits independent review",
+  "defaultPacket": "native-presentation-verified/verification.json",
+  "defaultPassedGroups": [
+    "Default battle/replay/arena backing and transparent frame preserve actual Play/seek/save/archive/open/arena actions"
+  ],
+  "defaultPacketFailure": "Harness attempted Start at ply0; correctly disabled. Raw failure preserved.",
+  "continuationPacket": "native-presentation-continuation/verification.json",
+  "continuationPassedGroups": [
+    "125%backing/frame presentation, disabled endpoint and real enabled Next\u2192Start\u2192Next/seek input pass",
+    "150%near/standing backing/frame retains proven table pose and actual transport input"
+  ],
+  "continuationDisabledEndpointExplicitlyChecked": true,
+  "storageRestoredInBoth": true,
+  "actualTablePoseComparisons": [
+    {
+      "case": "default100",
+      "actualTablePoseUnchanged": true,
+      "presentation": {
+        "draws": 1,
+        "triangles": 2,
+        "depth": 2.2864839804902557,
+        "modelFarGap": 0.04999999999999982,
+        "projected": {
+          "left": 105,
+          "top": 188,
+          "right": 825,
+          "bottom": 484
+        },
+        "view": "battle"
+      },
+      "frameProperties": {
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "none"
+      }
+    },
+    {
+      "case": "comfort125",
+      "actualTablePoseUnchanged": true,
+      "presentation": {
+        "draws": 1,
+        "triangles": 2,
+        "depth": 2.4887092012385867,
+        "modelFarGap": 0.04999999999999982,
+        "projected": {
+          "left": 105,
+          "top": 188,
+          "right": 825,
+          "bottom": 484
+        },
+        "view": "battle"
+      },
+      "frameProperties": {
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "none"
+      }
+    },
+    {
+      "case": "comfort150",
+      "actualTablePoseUnchanged": true,
+      "presentation": {
+        "draws": 1,
+        "triangles": 2,
+        "depth": 2.3915037481260772,
+        "modelFarGap": 0.04999999999999982,
+        "projected": {
+          "left": 105,
+          "top": 188,
+          "right": 825,
+          "bottom": 484
+        },
+        "view": "battle"
+      },
+      "frameProperties": {
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "none"
+      }
+    }
+  ],
+  "contactSheet": "native-presentation-runtime-review.jpg",
+  "captureProfile": {
+    "actualFramebufferScale": 0.35,
+    "mono": true,
+    "physicalHeadset": false,
+    "defaultFovSetting": 60,
+    "largeFovSetting": 90
+  },
+  "images": [
+    {
+      "label": "BEFORE: fitted model without stage presentation",
+      "path": "../artifacts/showcase/native-fit-verified/quest-player100.png",
+      "rawSize": [
+        780,
+        493
+      ]
+    },
+    {
+      "label": "FINAL: framed stage /100% / FOV60",
+      "path": "../artifacts/showcase/native-presentation-verified/quest-player100.png",
+      "rawSize": [
+        780,
+        493
+      ]
+    },
+    {
+      "label": "FINAL: framed stage /125% / FOV90",
+      "path": "../artifacts/showcase/native-presentation-continuation/quest-player125.png",
+      "rawSize": [
+        780,
+        493
+      ]
+    },
+    {
+      "label": "FINAL: framed stage /150% near-standing / FOV90",
+      "path": "../artifacts/showcase/native-presentation-continuation/quest-player150.png",
+      "rawSize": [
+        780,
+        493
+      ]
+    }
+  ]
+}

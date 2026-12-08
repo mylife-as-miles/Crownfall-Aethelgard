@@ -1,0 +1,44 @@
+diff --git a/shared/legacy/aethelgard/characters/village-patrol-v4.test.ts b/shared/legacy/aethelgard/characters/village-patrol-v4.test.ts
+index 76fa356..c364cf8 100644
+--- a/shared/legacy/aethelgard/characters/village-patrol-v4.test.ts
++++ b/shared/legacy/aethelgard/characters/village-patrol-v4.test.ts
+@@ -1,5 +1,5 @@
+-/** Integration with the real private source candidates and unchanged measured
+- * rig envelopes. This is normal-clock CPU evidence, not an actual-scene capture. */
++/** Integration with the real private source candidates, original rig envelopes
++ * and separately measured compact watch addon. CPU evidence, not a scene capture. */
+ import assert from 'node:assert/strict';
+ import {createHash} from 'node:crypto';
+ import {existsSync,readFileSync} from 'node:fs';
+@@ -32,7 +32,7 @@ for(const profile of ['desktop','quest'] as const){
+    assert.ok(path&&path.lengthMetres>=minimum,'a source circuit retains its declared, measured length and existing body reservations');
+   }
+   let s=step(create(),239,site),ordinary=step(create(),239,legacy),restored=s;
+-  const moving=new Set<string>(),cycles=new Set<string>();
++  const moving=new Set<string>(),cycles=new Set<string>(),watching=new Set<string>();
+   for(let elapsed=240;elapsed<=300;elapsed++){
+    s=step(s,elapsed,site);ordinary=step(ordinary,elapsed,legacy);
+    const encoded=serializeVillagePopulationRuntime(restored);assert.ok(encoded.ok);
+@@ -48,13 +48,21 @@ for(const profile of ['desktop','quest'] as const){
+      assert.equal(row.arrivalEvidence,'none');assert.equal(row.workPoseQualified,false);assert.equal(row.waitingForResource,undefined);
+      assert.deepEqual(qualifyPopulationMotion(row,plan,site,evidence,profile),{presentable:true,reason:null});assert.equal(displayPopulationActivity(row),'Patrols the lane.');moving.add(id);
+     }else if(row.patrol?.phase==='dwelling'){
+-     assert.equal(resolvePopulationPresentation(row).presentable,false,'unsafe standing-watch transitions cannot borrow ordinary idle');
++     const plan=resolvePopulationPresentation(row);
++     if(id==='ealdholt-garrison-spearman'&&row.presentable&&row.status==='at-place'){
++      assert.equal(plan.presentable,true,'the published guard has its separately measured compact transitions');
++      assert.equal(plan.guardWatch,true);assert.equal(plan.activity.roleClip,'guard_stand_watch_d');
++      assert.ok(['workEnter','work','workExit'].includes(plan.motion!),'watching cannot borrow ordinary idle');
++      assert.equal(row.workPoseQualified,false,'a patrol pose creates no generic workplace permission');
++      assert.deepEqual(qualifyPopulationMotion(row,plan,site,evidence,profile),{presentable:true,reason:null});watching.add(id);
++     }else assert.equal(plan.presentable,false,'unpublished or source-held watch transitions remain held');
+      assert.equal(displayPopulationActivity(row),'Pauses on the lane.');assert.equal(row.arrivalEvidence,'certified-route-arrival');
+     }
+    }
+    assert.deepEqual(serializeVillagePopulationRuntime(s),before,'presentation and qualification cannot rewrite the save');
+   }
+   assert.deepEqual([...moving].sort(),[...GUARDS].sort());assert.deepEqual([...cycles].sort(),[...GUARDS].sort());
++  assert.deepEqual([...watching],['ealdholt-garrison-spearman'],'only the actual published guard gains watch presentation');
+   assert.equal(s.population.residents.length,100);assert.equal(s.population.households.length,25);assert.ok(s.navigation.residents.filter(r=>r.patrol).every(r=>GUARDS.includes(r.residentId)));
+   const observer=createVillagePopulationObserver().observe(s,s.clock.simulatedElapsedMilliseconds,{site,preferCanonical:true});
+   assert.deepEqual(sampleVillagePopulationRuntime(observer,site).residents,sampleVillagePopulationRuntime(s,site).residents);assert.equal(serializeVillagePopulationRuntime(observer).ok,false);

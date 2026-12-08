@@ -1,0 +1,84 @@
+{
+  "commit": "b104ffebf1b504bc8e0433837cb059d4b1eaf3ee",
+  "base": "0a4aac5c1477735813afe3377f72970f257d66fe",
+  "sourceFrozen": true,
+  "scope": "Isolated scheduling/source/CPU-mock tests only. Root High05/source0a4, actual browser/profile/saves/cache/assets unchanged; no browser, project build or full typecheck launched.",
+  "files": [
+    {
+      "path": "/workspace/Crownfall-shadow-preparation-publication/main game/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 31927,
+      "sha256": "90492db3cfc896fdc0277046c80b4dec28cfc7d3c2502fe90c36c04edd52531d"
+    },
+    {
+      "path": "/workspace/Crownfall-shadow-preparation-publication/main-game-vr/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 31581,
+      "sha256": "657f5c48f01fe250551aa89fda78630d13724e795efbdb3feadf3c603d7a52a1"
+    },
+    {
+      "path": "/workspace/Crownfall-shadow-preparation-publication/main game/src/legacy/aethelgard/world-environment-shadow-progress.test.ts",
+      "bytes": 14817,
+      "sha256": "c554805e6838082e56ee40a3218fe14ed3ec652669cc8f060ea4df3031fed31a"
+    },
+    {
+      "path": "/workspace/Crownfall-shadow-preparation-publication/main-game-vr/src/legacy/aethelgard/world-environment-shadow-progress.test.ts",
+      "bytes": 12625,
+      "sha256": "60a47cb475fa96999da59f0ddeff6c6133c9d7c29dc83f9b069c86c22f07049e"
+    },
+    {
+      "path": "/workspace/Crownfall-shadow-preparation-publication/docs/legacy/environment/PREPARATION_NOTIFICATIONS.md",
+      "bytes": 3989,
+      "sha256": "c8589f8be4f341994e41f1f5328462c3c5b18bc337eeade4cc1c3c88b7e028f1"
+    }
+  ],
+  "proof": {
+    "existingFocusedPass": 71,
+    "newFinalLifecyclePass": 15,
+    "overlapNote": "The15 include the earlier13; two lifecycle additions passed after the71-test run. Counts are not86unique tests.",
+    "oldSourceNegative": {
+      "failed": 11,
+      "passedErrorControls": 2,
+      "tests": 13
+    },
+    "globalGateNegative": {
+      "failed": 4,
+      "tests": 4
+    },
+    "logs": {
+      "focused-final": {
+        "path": "/tmp/crownfall-shadow-publication-focused-final.log",
+        "bytes": 10965,
+        "sha256": "7e29333663389d2f02e75341ccb23ffa1b26bce9f8ca6005e32c51e731230325"
+      },
+      "lifecycle-final": {
+        "path": "/tmp/crownfall-shadow-publication-lifecycle-final.log",
+        "bytes": 2779,
+        "sha256": "5bb92ea51f7080523d83b29a6359f3d452e7ce9621df441bc5249b9c6f5d8548"
+      },
+      "negative-old": {
+        "path": "/tmp/crownfall-shadow-publication-negative-old.log",
+        "bytes": 10951,
+        "sha256": "2127059abe30aea405385b1c80496094f9558e8231d5d3a7bacad3deeeaeb7e6"
+      },
+      "negative-global-gate": {
+        "path": "/tmp/crownfall-shadow-publication-negative-global-gate.log",
+        "bytes": 8574,
+        "sha256": "b20ad8c7d602fb24733fb82c3fb664d645f6943626bd342b17d850a82e2f61ea"
+      }
+    }
+  },
+  "invariants": [
+    "A successful private shadow compile notifies preparation only. A failing shadow program preserves its existing explicit visual/fallback notification.",
+    "Per-scan candidate pairs retain the previous depth/distance bindings until the admitted shadow counter drains. Only fully ready current pairs are assigned.",
+    "Colour budget/failure cannot starve a successful shadow cohort; failed/unadmitted shadow pairs preserve prior bindings. The global material graph still reports unresolved honestly.",
+    "Each actual pair publication sets renderer.shadowMap.needsUpdate and visual/ready dirty notification; repeated settled scans emit neither.",
+    "No persistent staged mesh reference list is introduced. Detach/re-enrol, disable/drain/re-enable, source alpha/map restoration, disposal and borrowed-resource ownership pass.",
+    "Actual village heavy-draw boolean expression is evaluated by the test, including all nine flags; queue.pending remains only the RAF continuation. Paused actual HLOD handoff remains on resident fallback without generic transitioning.",
+    "Queue limits/priorities, GPU-frame ownership, geometry-reader leases, producer/fence retirement, clocks, shader/cache/source identities, LODs and High quality remain unchanged."
+  ],
+  "limitations": [
+    "No measured actual-world time/frame/triangle savings, FPS or visual acceptance.",
+    "Tests do not submit a WebGL world render or shadow map; cached-shadow invalidation and real caller draw-gate contract are verified numerically in CPU owner tests. Actual High capture remains required.",
+    "Native runs the actual IWSDK Three classes in Node mocks, not physical Quest/XR.",
+    "Root owns full typechecks/builds/sync after current capture closure and independent review."
+  ]
+}

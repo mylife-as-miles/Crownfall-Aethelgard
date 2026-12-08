@@ -1,0 +1,128 @@
+{
+  "scope": "Focused shared observer/emergency/navigation/runtime, world presentation clock, paired building damage/collapse/VFX/presenters and actual source geometry. Not GPU or physical Quest verification.",
+  "totals": {
+    "tests": 404,
+    "pass": 403,
+    "fail": 0,
+    "skipped": 1,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "groups": {
+    "observer": {
+      "tests": 65,
+      "suites": 0,
+      "pass": 65,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit_code": 0,
+      "seconds": 12.201,
+      "log": "/workspace/scratch/crownfall-disaster-post-live-alias-2026-11-13/observer.log"
+    },
+    "residents": {
+      "tests": 131,
+      "suites": 0,
+      "pass": 130,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "exit_code": 0,
+      "seconds": 16.696,
+      "log": "/workspace/scratch/crownfall-disaster-post-live-alias-2026-11-13/residents.log"
+    },
+    "world-clock": {
+      "tests": 3,
+      "suites": 0,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit_code": 0,
+      "seconds": 0.529,
+      "log": "/workspace/scratch/crownfall-disaster-post-live-alias-2026-11-13/world-clock.log"
+    },
+    "desktop": {
+      "tests": 104,
+      "suites": 0,
+      "pass": 104,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit_code": 0,
+      "seconds": 30.397,
+      "log": "/workspace/scratch/crownfall-disaster-post-live-alias-2026-11-13/desktop-refresh.log"
+    },
+    "quest-source": {
+      "tests": 1,
+      "suites": 0,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit_code": 0,
+      "seconds": 3.809,
+      "log": "/workspace/scratch/crownfall-disaster-post-live-alias-2026-11-13/quest-source.log"
+    },
+    "native": {
+      "tests": 100,
+      "suites": 0,
+      "pass": 100,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit_code": 0,
+      "seconds": 18.078,
+      "log": "/workspace/scratch/crownfall-disaster-post-live-alias-2026-11-13/native.log"
+    }
+  },
+  "input_files": 778,
+  "changed_inputs": [],
+  "source_assets": [
+    {
+      "path": "/workspace/private-assets/crownfall/new-quest-tall-authoring-2026-11-11-01/motion-integration/quest-fresh-commute-sites.json",
+      "bytes": 1677351,
+      "sha256": "c265aafd69919c784d412767c0008d6f647c324fa61697892214712f8cc83e1c"
+    },
+    {
+      "path": "/workspace/private-assets/crownfall/quest-release-recovery-2026-11-11-717068771-01/elderbloom-village-quest-coastal-pond-foliage-candidate-v2-normal16.glb",
+      "bytes": 35577900,
+      "sha256": "71ed6b23e363e26369164aec387d68e6178850a861eadd8d9b5482f1e50f8e67"
+    },
+    {
+      "path": "/workspace/private-assets/crownfall/recovered-2026-11-11/ealdholt-population-desktop-fresh-exterior-v4-tall-commuting.json",
+      "bytes": 2093545,
+      "sha256": "fc60a1d43098bdb633b696fc92ea4751120f5741e671a699384bf39f7b676475"
+    },
+    {
+      "path": "/workspace/private-assets/crownfall/recovered-2026-11-11/elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "bytes": 174285136,
+      "sha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28"
+    }
+  ],
+  "skip_reason": "The exact older private ealdholt-population-desktop-public-destinations-v3.json artifact is unavailable; newer v3 geography was not substituted.",
+  "builds": "Desktop and Native production builds pass. Private Ealdholt preview inputs remain stripped from production.",
+  "sync": "pass",
+  "actual_ui_burn_to_rebuild": "pending; no completion, physical Quest or hardware frame-rate claim",
+  "route_proof": {
+    "profile": "desktop",
+    "water_anchor": "candidate-v1-well-0-320-6",
+    "fire_anchor": "candidate-v1-well-0-420-6",
+    "distance_metres": 1,
+    "segments": 10,
+    "cylinder_radius_metres": 0.85,
+    "cylinder_height_metres": 3.5,
+    "target_hazard_boxes": 128,
+    "village_hazard_boxes": 393,
+    "original_geometry_and_route_unchanged": true
+  },
+  "final_test_refresh_note": "Two test-only TypeScript assertion narrowing edits were followed by a stable final Desktop group refresh; runtime/helper inputs were unchanged. See post-live-alias logs.",
+  "actual_source_runtime_seam": "Both actual source GLBs: original canonical binding, full 25 Desktop / 21 Quest declared emergency targets outside permanent registry, strict checkpoint JSON reload and minute resume, fresh observer reopen, sample 100; canonical registry unchanged.",
+  "live_bootstrap": "Source allocation and unknown-target errors reproduced in fresh High client and corrected. Later noon/rain sample had 99 indoor activities, one unmapped destination, zero drawn; no visible evacuation/work sequence claim."
+}

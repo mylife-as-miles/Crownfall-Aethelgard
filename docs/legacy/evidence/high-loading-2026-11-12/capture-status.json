@@ -1,0 +1,60 @@
+{
+  "kind": "actual-existing-High100-current-compositor-loading-screen",
+  "passed": false,
+  "visualAcceptance": false,
+  "inProgress": true,
+  "originalOwnerUnchanged": true,
+  "noNewBrowserOrPageOrCDP": true,
+  "noRenderOrPoseOrClockOverride": true,
+  "png": {
+    "bytes": 977498,
+    "sha256": "ff57b1a2e9cca80b44a2d92d0d28ed3fc404b7b3f6991ad8c7e3e68fd0ccf3f6"
+  },
+  "before": {
+    "quality": "high",
+    "renderScale": 100,
+    "selectedView": "riverside",
+    "frame": "96",
+    "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+    "detailReady": 4,
+    "detailRequested": 8,
+    "treeCount": 56287,
+    "shrubCount": 8192,
+    "queue": {
+      "pending": 4,
+      "completed": 2973,
+      "cancelled": 0,
+      "failed": 0,
+      "bytesSubmitted": 125709544,
+      "lastCpuMilliseconds": 0.4000000059604645
+    },
+    "sourceCommit": "6bedcf6d6adb391fd72ed75bf02e10e93041da1b",
+    "storesSha256": "b8b3a65f491a289fcc74c50b642815a3c93056fd3dbfc64aff8a4ef9ce53f218"
+  },
+  "after": {
+    "quality": "high",
+    "renderScale": 100,
+    "selectedView": "riverside",
+    "frame": "96",
+    "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+    "detailReady": 4,
+    "detailRequested": 8,
+    "treeCount": 56287,
+    "shrubCount": 8192,
+    "queue": {
+      "pending": 5,
+      "completed": 2990,
+      "cancelled": 0,
+      "failed": 0,
+      "bytesSubmitted": 125938920,
+      "lastCpuMilliseconds": 0.19999998807907104
+    },
+    "sourceCommit": "6bedcf6d6adb391fd72ed75bf02e10e93041da1b",
+    "storesSha256": "b8b3a65f491a289fcc74c50b642815a3c93056fd3dbfc64aff8a4ef9ce53f218"
+  },
+  "limitations": [
+    "In-progress current compositor screenshot, not strict same-canvas-frame acceptance.",
+    "Some nearby foliage cells remain loading.",
+    "Static software rendering; no motion, hardware performance or9/10 claim."
+  ]
+}

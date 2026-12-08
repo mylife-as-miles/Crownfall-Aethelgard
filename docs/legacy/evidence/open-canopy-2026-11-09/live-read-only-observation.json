@@ -1,0 +1,40 @@
+{
+  "sourceRevision": "aadbba0485823fc8c8a0eff8e67c3ce7f6991fe7",
+  "method": "Two read-only main-page CDP observations during the dedicated normal-motion Low capture; no scene mutation.",
+  "view": "riverside",
+  "camera": [
+    89.60922059973018,
+    18.623721594503724,
+    164.5686170457435
+  ],
+  "fov": 64,
+  "prototypeProfile": "quest",
+  "prototypeSourceSha256": "118106d70aff3d4e8f77753342f93c821ad673eb2ec23df2d9e25cf50acfddfe",
+  "first": {
+    "submittedFrames": 24,
+    "completedFrames": 23,
+    "preparationPolls": 14,
+    "queueCompleted": 1119,
+    "queuePending": 12
+  },
+  "second": {
+    "submittedFrames": 26,
+    "completedFrames": 25,
+    "preparationPolls": 17,
+    "queueCompleted": 1123,
+    "queuePending": 11
+  },
+  "both": {
+    "gpuFailures": 0,
+    "detailCells": 2,
+    "renderedFarTrees": 1269,
+    "renderedGrass": 913,
+    "readyCanopies": 0
+  },
+  "limits": [
+    "These are submission/preparation counters, not an image, an FPS benchmark or proof of correct composition.",
+    "The capture exceeded its 20-minute deadline inside Page.captureScreenshot; no PNG was produced.",
+    "A separate 45-second fromSurface:false compositor read also timed out.",
+    "The capture browser closed."
+  ]
+}

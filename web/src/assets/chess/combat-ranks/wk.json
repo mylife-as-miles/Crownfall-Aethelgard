@@ -1,0 +1,144 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "wk",
+  "bytes": 94264,
+  "sha256": "17aee4768acd5162db5464dd0a282b48772023aac97ac1ddcbfa2b92c7721cf8",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Aethelgard King",
+  "kingdom": "ivory",
+  "kind": "k",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-rigged.glb",
+      "sha256": "d0e09201d4ddc3a083279b9635605994dfae6a5afdca0085504d0c9aeec48ec7",
+      "bytes": 1177560
+    },
+    {
+      "role": "attack",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-sword-judgment.glb",
+      "sha256": "a21b4e4f488bf9780960dbf71f12fc7a375398cffa42ca1386c09ecefb628697",
+      "bytes": 72260
+    },
+    {
+      "role": "death",
+      "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-dead.glb",
+      "sha256": "c3ef8ad1284d198b6eae93dc0dcf89523e69da7d566438f9ea0cb1869f5d4c98",
+      "bytes": 53084
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wk",
+      "tags": [
+        "attack",
+        "blade",
+        "overhead"
+      ],
+      "fps": 30,
+      "duration": 1.6666666666666667,
+      "markers": [
+        {
+          "name": "foot_left_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 14,
+          "time": 0.4666666666666667
+        },
+        {
+          "name": "contact",
+          "frame": 30,
+          "time": 1.0
+        },
+        {
+          "name": "impact",
+          "frame": 30,
+          "time": 1.0
+        },
+        {
+          "name": "recovery",
+          "frame": 37,
+          "time": 1.2333333333333334
+        },
+        {
+          "name": "end",
+          "frame": 50,
+          "time": 1.6666666666666667
+        }
+      ],
+      "source": {
+        "maker": "rork",
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-sword-judgment.glb",
+        "seconds": [
+          0.0,
+          1.6833
+        ],
+        "action": "Sword Judgment"
+      },
+      "contact": {
+        "driver": "RightHand",
+        "frame": 30,
+        "reachMetres": 0.6396
+      }
+    },
+    {
+      "id": "death.forward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "wk",
+      "tags": [
+        "death",
+        "forward"
+      ],
+      "fps": 30,
+      "duration": 3.0,
+      "markers": [
+        {
+          "name": "hit",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "land",
+          "frame": 64,
+          "time": 2.1333333333333333
+        },
+        {
+          "name": "end",
+          "frame": 90,
+          "time": 3.0
+        }
+      ],
+      "source": {
+        "maker": "rork",
+        "url": "https://r2-pub.rork.com/generated-3d-models/g9111r67kl6tq85g540sd/704a772c-4a50-4619-b5ad-6e2bbf9703b8-anim-dead.glb",
+        "seconds": [
+          0.0,
+          3.0
+        ],
+        "action": "Dead"
+      }
+    }
+  ]
+}

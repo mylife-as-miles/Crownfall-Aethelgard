@@ -1,0 +1,67 @@
+{
+  "status": "source-review-cleared-prepared-not-run",
+  "rootCommit": "e1f015490b24004f4f8c433cce32544d4bc2a5ef",
+  "manifest": {
+    "path": "/workspace/private-assets/crownfall/high-riverside-capture-preparation-2026-11-12-08/preparation.json",
+    "bytes": 25344,
+    "sha256": "3419d6d2b27e74de4aceede2baa3b44ae9455830fbeb18d7d630bab24d50700d"
+  },
+  "captureMain": {
+    "path": "/workspace/private-assets/crownfall/high-riverside-capture-preparation-2026-11-12-08/capture-high-riverside.mjs",
+    "bytes": 23743,
+    "sha256": "04bee9310950b2c777b2224e2ba4d6c886f1c0557fa457ee13b8046e20558286"
+  },
+  "browserPreservation": {
+    "path": "/workspace/private-assets/crownfall/high-riverside-capture-preparation-2026-11-12-08/browser-preservation.mjs",
+    "bytes": 6685,
+    "sha256": "20163c5a54dcf79309537395abc1eae88a119de2ae32b155be61764a1535004c"
+  },
+  "checksums": {
+    "path": "/workspace/private-assets/crownfall/high-riverside-capture-preparation-2026-11-12-08/SHA256SUMS",
+    "bytes": 2023,
+    "sha256": "a8b034f8d8a90ab5beb3902f48e49bdfc26f1ea139f900ee4749075a98962419"
+  },
+  "lineage": {
+    "path": "/workspace/private-assets/crownfall/high-riverside-capture-preparation-2026-11-12-08/preparation-lineage.json",
+    "bytes": 2578,
+    "sha256": "79bb5168439eaea92af5aef6b20fc2f8b961402c7247dc0f30922aab9b093b8c"
+  },
+  "sourceFilesVerified": 58,
+  "toolFilesVerified": 17,
+  "checksumMembersVerified": 23,
+  "worldReadinessAndCanvasBlockByteIdenticalTo07": true,
+  "unchangedPolicyAndHelpers": {
+    "policy.json": true,
+    "normal-launch-arguments.json": true,
+    "high-capture-gates.mjs": true,
+    "high-capture-gates.test.mjs": true,
+    "semantic-ui.mjs": true,
+    "semantic-ui.test.mjs": true
+  },
+  "nativeHookProbe": {
+    "path": "/workspace/scratch/high08-stepper-fullscreen-probe-2026-11-12-03/verification.json",
+    "bytes": 13604,
+    "sha256": "9f076866afab6ad27c2d65b0638655e610601889c9d6ea0e5cadb4d9297090a9"
+  },
+  "helperPinsMatchNativeProbe": true,
+  "goldenStoreFingerprint": "7d61a7ac93014afc1fbb9cf210628276779aa148b36f7afcf24900a054d448d0",
+  "durableNormalUiRepairReport": {
+    "path": "/workspace/private-assets/crownfall/high06-normal-ui-fullscreen-recovery-2026-11-12-01/verification.json",
+    "bytes": 4059,
+    "sha256": "f889d732bb72bbb3ac3e45e77c4f2df8632177cd4c9e17289be00e8ceee2265c"
+  },
+  "findings": [
+    "Prior Playwright activation gap is corrected: all app-phase DOM observations and semantic actions use direct CDP Runtime.evaluate(userGesture:false); no app locator/evaluate/keyboard/mouse path remains.",
+    "The03 fresh task-only UI uses actual production SettingsDetail/usePreferredFullscreen plus exact new read-only query and resolution helper; native activation stays false through High100\u2192Low50. Trusted Home control still reproduces fullscreen entry.",
+    "Restoration uses bounded real visible decrease buttons, exact five-point persistence/value checks and raw final preference equality. No setter, save import, source mutation or scene forcing was introduced.",
+    "Owned-page selection occurs before sweeping; page events before assignment are handled by the after-assignment identity sweep. Later unowned pages remain context-blocked and are closed by identity; duplicate URLs do not affect ownership.",
+    "Same actual High100 source/camera/GL/visibility/queue/GI/settings/same-frame-canvas conditions and strict after-audit byte equality remain. Policy75/105-minute bounds and captured normal args are unchanged."
+  ],
+  "limits": [
+    "The original profile was not opened/read by this reviewer; raw stored-string preservation remains a requirement of the actual capture.",
+    "Failing owned-tab settlement remains fail-closed: it closes the whole browser, rejects preservation and does not attempt an uncertain reopen. Parent explicitly accepted this limitation.",
+    "No High08 world/browser launch occurred. Root source changes require a new prepared manifest, not retargeting this immutablee1f helper.",
+    "Independent review reran hashes/read source only;32pure tests and13syntax checks are author logs inspected, not rerun here.",
+    "No visual/High-scene acceptance, performance, hardware, Quest or warm-cache claim."
+  ]
+}

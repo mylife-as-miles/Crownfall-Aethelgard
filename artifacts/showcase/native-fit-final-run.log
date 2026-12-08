@@ -1,0 +1,28 @@
+FAIL focused native fit: 0groups
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: {"code":"runtime_command_failed","message":"frame.evaluate: TypeError: Cannot read properties of undefined (reading 'split')\n    at eval (eval at evaluate (:370:30), <anonymous>:39:53)\n    at Array.map (<anonymous>)\n    at eval (eval at evaluate (:370:30), <anonymous>:37:28)\n    at async <anonymous>:396:30","details":{"code":"browser_run_failed","outcome":"outcome_unknown","browser":null}}
+    at run (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:39:60)
+    at Object.browserRun (file:///workspace/Crownfall/main-game-vr/scripts/legacy-driver.mjs:46:56)
+    at probe (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-fit.mjs:11:34)
+    at metrics (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-fit.mjs:16:22)
+    at collect (file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-fit.mjs:26:14)
+    at file:///workspace/Crownfall/main-game-vr/scripts/verify-showcase-fit.mjs:54:3 {
+  sdkError: {
+    code: 'runtime_command_failed',
+    message: "frame.evaluate: TypeError: Cannot read properties of undefined (reading 'split')\n" +
+      '    at eval (eval at evaluate (:370:30), <anonymous>:39:53)\n' +
+      '    at Array.map (<anonymous>)\n' +
+      '    at eval (eval at evaluate (:370:30), <anonymous>:37:28)\n' +
+      '    at async <anonymous>:396:30',
+    details: {
+      code: 'browser_run_failed',
+      outcome: 'outcome_unknown',
+      browser: null
+    }
+  }
+}
+
+Node.js v24.19.0

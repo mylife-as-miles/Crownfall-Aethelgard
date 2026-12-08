@@ -1,0 +1,56 @@
+{
+  "profile": "desktop",
+  "geometryProfile": "quest",
+  "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "sourceTriangles": 9883,
+  "rawBounds": [
+    [
+      -3.0149927139282227,
+      -0.006210578605532646,
+      -3.6734793186187744
+    ],
+    [
+      2.933614730834961,
+      11.079951286315918,
+      3.4243485927581787
+    ]
+  ],
+  "rawWoodRadius": 0.3008393419643206,
+  "normalizedBounds": [
+    [
+      -4.6818815736672885,
+      0,
+      -5.704423448068921
+    ],
+    [
+      4.555512419345139,
+      17.215330809354782,
+      5.317556657495029
+    ]
+  ],
+  "normalizedRootRadius": 0.46716337497937865,
+  "walkingTrunkRadius": 1.4026244853755285,
+  "rootPoints": 10,
+  "normalizedHeight": 17.215330809354782,
+  "trees": 56287,
+  "placementsUnchanged": true,
+  "placementsSha256": "5fcdab79eb7e5d474d29326dee0ee7b4d8740584a5f4465a6d1fbc48f239c133",
+  "sourceCohort": {
+    "eligible": 123,
+    "examined": 129,
+    "rejectedRoots": 6,
+    "firstIds": [
+      466,
+      8,
+      190,
+      282,
+      368,
+      1432,
+      1339,
+      1756
+    ]
+  },
+  "rawPbrRolesVerified": true,
+  "decodedImagePixels": 0,
+  "renderedVisualVerification": false
+}

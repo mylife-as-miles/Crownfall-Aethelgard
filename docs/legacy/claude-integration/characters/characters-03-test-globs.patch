@@ -1,0 +1,93 @@
+Ealdholt residents, integration patch 3 of 4: run the character tests and scan the shared resident contracts
+============================================================================================================
+
+Proposed by the Claude character workflow (6 November 2026, revised 7 November). NOT
+APPLIED. Base: commit 502057e; independent of patches 1, 2 and 4.
+
+On a clean checkout of 502057e, with PATCHES set to this folder, check and apply them in
+order (each applies on top of the ones before it):
+
+    for p in 01-actor-morph-support 02-actor-work-motion 03-test-globs 04-actor-transitions; do
+      git apply --check "$PATCHES/characters-$p.patch" && git apply "$PATCHES/characters-$p.patch" || break
+    done
+
+(One `git apply --check` naming all four files reports a failure on git 2.43, although one
+`git apply` naming the same four files applies them cleanly.)
+
+What it changes:
+  * the existing test scripts also run
+      shared/legacy/aethelgard/characters/*.test.ts (npm run test:legacy),
+      main game/src/legacy/aethelgard/characters/*.test.ts (npm run test:legacy:desktop),
+      main-game-vr/src/legacy/aethelgard/characters/*.test.ts (npm run test:quest);
+  * scripts/check-legacy-environment.ts (run by npm run check:sync) applies its shared-code
+    hygiene rules (no three/IWSDK/React import, no Math.random or clock, no DOM or storage,
+    no API missing from ES2020) to the shared resident modules as well; the environment
+    files it scanned before are still scanned exactly as before. Resident test files are
+    skipped because they list the banned patterns as strings to assert their absence.
+    Measured on the current working tree: PASS, 113 shared modules (110 before).
+
+Claude may not edit package.json or shared config; until this lands, run those test files
+directly with tsx.
+
+diff --git a/main-game-vr/package.json b/main-game-vr/package.json
+index 72c1017..b7683bf 100644
+--- a/main-game-vr/package.json
++++ b/main-game-vr/package.json
+@@ -13,7 +13,7 @@
+     "build": "npm run typecheck && vite build",
+     "preview": "vite preview",
+     "generate": "tsx ../scripts/generate-quest-ui.ts",
+-    "test": "tsx --test src/quest-state.test.ts src/hand-selection-window.test.ts src/now-playing.test.ts src/legacy/*.test.ts src/legacy/aethelgard/*.test.ts src/chronicles/*.test.ts ../shared/legacy/tests/*.test.ts ../shared/chronicles/*.test.ts",
++    "test": "tsx --test src/quest-state.test.ts src/hand-selection-window.test.ts src/now-playing.test.ts src/legacy/*.test.ts src/legacy/aethelgard/*.test.ts src/legacy/aethelgard/characters/*.test.ts src/chronicles/*.test.ts ../shared/legacy/tests/*.test.ts ../shared/chronicles/*.test.ts",
+     "check:sync": "tsx ../scripts/check-menu-sync.ts",
+     "dev:runtime": "vite"
+   },
+diff --git a/package.json b/package.json
+index fd5fddc..da3ae3d 100644
+--- a/package.json
++++ b/package.json
+@@ -14,8 +14,8 @@
+     "test:quest": "npm --prefix main-game-vr run test",
+     "test:settings": "main-game-vr/node_modules/.bin/tsx --test shared/menu/*.test.ts \"main game/src/settings-types.test.ts\" \"main game/src/now-playing-state.test.ts\"",
+     "test:showcase": "node main-game-vr/node_modules/tsx/dist/cli.mjs --test shared/showcase/*.test.ts main-game-vr/src/showcase/*.test.ts",
+-    "test:legacy": "main-game-vr/node_modules/.bin/tsx --test shared/legacy/tests/*.test.ts shared/legacy/aethelgard/*.test.ts shared/legacy/aethelgard/environment/*.test.ts",
+-    "test:legacy:desktop": "main-game-vr/node_modules/.bin/tsx --test \"main game/src/legacy/\"*.test.ts \"main game/src/legacy/aethelgard/\"*.test.ts",
++    "test:legacy": "main-game-vr/node_modules/.bin/tsx --test shared/legacy/tests/*.test.ts shared/legacy/aethelgard/*.test.ts shared/legacy/aethelgard/environment/*.test.ts shared/legacy/aethelgard/characters/*.test.ts",
++    "test:legacy:desktop": "main-game-vr/node_modules/.bin/tsx --test \"main game/src/legacy/\"*.test.ts \"main game/src/legacy/aethelgard/\"*.test.ts \"main game/src/legacy/aethelgard/characters/\"*.test.ts",
+     "test:legacy:engine": "cd web && npx vitest run src/legacy",
+     "check:sync": "npm --prefix main-game-vr run check:sync",
+     "check:legacy:lazy": "node scripts/check-legacy-lazy.mjs",
+diff --git a/scripts/check-legacy-environment.ts b/scripts/check-legacy-environment.ts
+index 2c9d781..4c79449 100644
+--- a/scripts/check-legacy-environment.ts
++++ b/scripts/check-legacy-environment.ts
+@@ -1,7 +1,7 @@
+ // Legacy environment check, run by `npm run check:sync` through scripts/check-menu-sync.ts:
+ // the baked texture manifest matches the files on disk, the Quest mirror is
+-// byte-identical to the canonical desktop assets, and shared environment code stays
+-// free of platform imports and nondeterminism.
++// byte-identical to the canonical desktop assets, and shared environment and resident code
++// stays free of platform imports and nondeterminism.
+ 
+ import assert from "node:assert/strict";
+ import { createHash } from "node:crypto";
+@@ -13,6 +13,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+ const desktop = join(root, "main game/public/assets/legacy/environment");
+ const quest = join(root, "main-game-vr/public/assets/legacy/environment");
+ const shared = join(root, "shared/legacy/environment");
++// shared resident contracts (face performance, household casting and art sets) follow the same hygiene rules
++const sharedCharacters = join(root, "shared/legacy/aethelgard/characters");
+ 
+ function walk(dir: string, out: string[] = []): string[] {
+   if (!existsSync(dir)) return out;
+@@ -62,7 +64,9 @@ export async function checkLegacyEnvironment(): Promise<void> {
+     [/\.at\(-?\d|\.findLast\(|Object\.hasOwn\(|\.replaceAll\(/, "API missing from the Quest ES2020 target"],
+   ];
+   let checked = 0;
+-  for (const file of walk(shared).filter((f) => f.endsWith(".ts"))) {
++  // resident tests are skipped: they list the banned patterns as strings to assert their absence
++  const characterModules = walk(sharedCharacters).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"));
++  for (const file of [...walk(shared).filter((f) => f.endsWith(".ts")), ...characterModules]) {
+     const text = readFileSync(file, "utf8");
+     for (const [re, what] of forbidden) assert.ok(!re.test(text), `${relative(root, file)} uses ${what}`);
+     checked++;

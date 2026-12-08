@@ -1,0 +1,28 @@
+{
+  "sourceRevision": "7f2618494fcd6a8e96c977e286842b3b6529f927",
+  "passed": true,
+  "browserClosed": true,
+  "placementVersion": "ealdholt-solstice-woodland-v5-measured-village-edge",
+  "detailCells": 2,
+  "sourceFallbackCells": 2,
+  "nearActorsByLevel": [
+    946,
+    0,
+    0,
+    2347
+  ],
+  "submittedFarTrees": 1036,
+  "submittedFarShrubs": 1311,
+  "renderTriangles": 15287528,
+  "gpuFrame": {
+    "pending": true,
+    "submitted": 14,
+    "completed": 13,
+    "deferred": 11,
+    "failures": 0
+  },
+  "worldWebglErrors": [],
+  "weather": "clear",
+  "hour": 16,
+  "overviewSha256": "4e01feaa09c8c05ff3db0cdb6e83bffd5ef576cac158b779ed37dd4c2aec018e"
+}

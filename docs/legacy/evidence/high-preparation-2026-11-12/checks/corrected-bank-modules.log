@@ -1,0 +1,34 @@
+✔ the selected set is frozen, distinct, ships only sampled maps and orders reflectance woodland < bank < meadow < path (3.17282ms)
+✔ committed layer folders: strict manifests, every file hash and byte count verified, held-back path absent (66.173771ms)
+✔ foreign sources, renamed or extra files, wrong sizes, malformed values and accessors fail before any texture work (4.574552ms)
+✔ LAAS weights map onto meadow, woodland, path, bank and rock without losing or inventing coverage (3.471888ms)
+✔ valley twin v5: rock follows slope and height only, steep faces are bank soil, the band follows the waterline and canopy splits the meadow (81.682357ms)
+✔ channel twin: on the real coastal valley no bank run is solid for more than 8 m, exposure ramps over at least 10 m, the inlet flare and channel ends carry none (1398.883161ms)
+✔ bank sections: outer bends of a meander score high, inner bends low, sampling matches the shader contract and bad input fails (1.315753ms)
+✔ displayed layer albedo keeps woodland < bank < meadow < path on every matched palette (CPU twin of the shader) (1.490031ms)
+✔ palette references are the real valley palettes: soil- and grass-band vertices of the shared builder are proportional to them (7.483858ms)
+✔ canopy field: a jittered 10 m belt is one connected floor with >= 90% interior cover >= 0.8, an edge of at most 8 m and depth only in its core (64.012844ms)
+✔ canopy field: a lone tree caps at 0.35..0.5 with no depth and leaves no litter more than 1 m beyond its drip line (1.529182ms)
+✔ canopy field: tier channels hold only the trees each tier draws, compute only the requested tiers identically, and frame on crowns outside the envelope (60.67989ms)
+✔ woodland floor: a green herb fringe at stand edges, about half herb cover inside, litter only in deep cover; unshadowed shade at full cover (4.613525ms)
+✔ meadow variation: lusher green near water and in hollows, drier straw-olive on sun-facing slopes, sedge on wet margins, about +/-5-8 degrees of hue (0.816473ms)
+✔ meadow variation sun matches the village daylight once that module is present (2.054377ms)
+✔ kit grades move measured kit onto the ground set; flower petals keep their colour while stems and leaves grade as foliage (1.534062ms)
+✔ bake palette: chromaticities match the committed manifests; the forest floor is the valley litter-and-herb composite (hue 55-60), not autumn tan (0.59789ms)
+✔ woodland valley shader: shared uniforms, no new samplers, explicit LODs in branches, ascending smoothstep edges, no neutral rock term, idempotent and fail-closed (7.148943ms)
+✔ photo RGB survives the material blend with aligned borrowed earth/rock PBR maps and no old cancellation (3.245057ms)
+✔ source palette classification separates earth, grass and exposed rock without interpreting dark RGB as weights (1.396488ms)
+✔ derivative filtering and macro structure use unchanged source metres under the Native root pose (0.537896ms)
+✔ legacy river wetness remains available and invalid material/shader inputs fail before mutation (1.380898ms)
+✔ optional actual grass maps affect only the grass contribution with aligned two-metre PBR sampling (2.703291ms)
+✔ verified grass physical scale stays independent of root presentation and invalid scale fails before shader mutation (0.84127ms)
+✔ explicit bank/meadow dispatch uses geometric dry meadow and waterline banks without a second canopy owner (8.289388ms)
+✔ explicit woodland contracts reject invalid layers and missing shore attributes before shader mutation (4.940843ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2159.55515

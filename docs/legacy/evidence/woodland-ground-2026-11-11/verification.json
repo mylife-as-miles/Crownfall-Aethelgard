@@ -1,0 +1,200 @@
+{
+  "schema": "crownfall-actual-ground-component-verification-v1",
+  "sourceCommit": "70b0de0e09fb653aec66bd467dde9779cd05eef3",
+  "sourceRun": "woodland-ground-actual-2026-11-11",
+  "startedAt": "2026-11-11T04:57:01.170Z",
+  "finishedAt": "2026-11-11T05:12:13.389Z",
+  "overallRunPassed": false,
+  "captureFailure": "morning reached through normal observer time timed out",
+  "browserClosed": true,
+  "normalSpeedRestored": true,
+  "quality": "low",
+  "renderScale": 50,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "groundComponent": {
+    "mode": "woodland",
+    "artVersion": "grounded-bank-earth-grass-rock-v4",
+    "layers": {
+      "meadow": "ready",
+      "bank": "ready",
+      "woodland": "skipped",
+      "leafy": "skipped"
+    },
+    "source": "forrest_ground_01",
+    "textureCount": 5,
+    "textureBytes": 3844772
+  },
+  "actualImage": {
+    "file": "riverside-ground-diagnostic.png",
+    "sourceFile": "riverside-before-validation.png",
+    "bytes": 318910,
+    "sha256": "27a0f5c7d0adf108640b1d8cc4a8c250d82ce94901cf27d9da85872724159599",
+    "frame": 12,
+    "width": 480,
+    "height": 300,
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 16,
+      "minute": 16,
+      "day": 3,
+      "weather": "rain",
+      "rain": 0.8420851471435677,
+      "wetness": 0.8420851471435677,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudBytes": 98304,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 21187.348,
+      "cloudOffset": [
+        5694.695299687184,
+        5312.52230137253
+      ],
+      "windStrength": 0.26877171370152825,
+      "windDirection": [
+        0.9076489734502978,
+        0.41973008111716337
+      ],
+      "windProgramsReady": 88,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 90,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 94,
+      "activeWindReadyMaterialSlots": 79,
+      "materials": 195,
+      "materialProgramsPending": 2,
+      "surfaceWeather": "compiling",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 21799484,
+        "entries": 57,
+        "warning": ""
+      }
+    },
+    "camera": {
+      "position": "[89.60922059973018,18.623721594503724,164.5686170457435]",
+      "target": "[-29.094247089171496,1.9328717235942023,139.36643475454036]"
+    },
+    "gpu": {
+      "pending": true,
+      "submitted": 12,
+      "completed": 11,
+      "deferred": 6,
+      "failures": 0,
+      "preparationPolls": 6
+    },
+    "daylightLevel": 1,
+    "windWasStillPreparing": true
+  },
+  "laterWindGate": {
+    "passedInActualRun": true,
+    "activeWindSlots": 91,
+    "assignedWindSlots": 91,
+    "environment": {
+      "status": "ready",
+      "error": "",
+      "clock": "existing-persisted-village-clock",
+      "hour": 17,
+      "minute": 10,
+      "day": 3,
+      "weather": "rain",
+      "rain": 0.9818583711561077,
+      "wetness": 0.9818583711561077,
+      "daylight": 1,
+      "cloudVolume": [
+        64,
+        24,
+        64
+      ],
+      "cloudBytes": 98304,
+      "cloudSteps": 12,
+      "cloudBackend": "persistent-density",
+      "cloudFallbackReason": "",
+      "cloudDensityBuilds": 0,
+      "cloudDensityRestores": 1,
+      "cloudUploadRetries": 0,
+      "cloudMotionSeconds": 21403.348,
+      "cloudOffset": [
+        371.2718201251264,
+        5553.181873382837
+      ],
+      "windStrength": 0.3825174959981814,
+      "windDirection": [
+        0.9103296077388192,
+        0.413884048102953
+      ],
+      "windProgramsReady": 98,
+      "windShadowProgramsReady": 0,
+      "ownedColourMaterials": 98,
+      "ownedShadowMaterials": 0,
+      "colourBudgetHeld": false,
+      "activeWindMaterialSlots": 91,
+      "activeWindReadyMaterialSlots": 91,
+      "materials": 214,
+      "materialProgramsPending": 0,
+      "surfaceWeather": "wind-only-lighting-fallback",
+      "surfaceWeatherError": "",
+      "nativeAmbientFallback": false,
+      "cache": {
+        "available": true,
+        "hits": 1,
+        "misses": 0,
+        "writes": 0,
+        "invalid": 0,
+        "evicted": 0,
+        "bytes": 21799484,
+        "entries": 57,
+        "warning": ""
+      }
+    }
+  },
+  "observationBacklog": {
+    "mode": "forward-projection",
+    "requestedMilliseconds": 23012974,
+    "completedMilliseconds": 19251348,
+    "pendingMilliseconds": 3761626,
+    "millisecondsPerWorldMinute": 4000
+  },
+  "errors": [],
+  "warnings": [],
+  "artReview": {
+    "acceptedAsAAA": false,
+    "score": null,
+    "findings": [
+      "The rainy Low/software frame demonstrates the wired material but does not establish the requested final art fidelity.",
+      "Dark canopy litter, sparse edge cover and cloud appearance remain visible limitations.",
+      "The raw image preceded full wind preparation; the later wind gate passed separately."
+    ]
+  },
+  "captureCorrection": {
+    "state": "implemented and unit-tested; full rerun not claimed",
+    "details": [
+      "Use actual daylight level rather than an arbitrary08:00\u201316:00 hour restriction.",
+      "Prefer the reported saved clock pace; do not accelerate a resident projection over one world hour behind.",
+      "Budget control dispatch and reads under an absolute cutoff preserving normal-speed cleanup."
+    ]
+  },
+  "newMegascansAcquired": 0,
+  "physicalDevicePerformanceMeasured": false
+}

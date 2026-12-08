@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-13",
+  "sourceFixCommit": "ed2b8f72",
+  "sourceModelSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+  "correction": {
+    "scope": "Presentation flame base heights; original source meshes and horizontal hearth anchors preserved.",
+    "cookingLogTopMetres": 1.189426914,
+    "cookingBaseBeforeMetres": 1.11,
+    "cookingBaseAfterMetres": 1.2,
+    "smithyLogTopMetres": 1.38645,
+    "smithyBaseBeforeMetres": 1.23,
+    "smithyBaseAfterMetres": 1.4
+  },
+  "gpuRegression": {
+    "scope": "Isolated production-adapter numerical test with conservative opaque source-sized fuel-bed box, not an actual-world screenshot or hardware benchmark.",
+    "beforeVisibleBrightnessRatio": 0.05894308943089431,
+    "after": [
+      {
+        "platform": "desktop",
+        "threeRevision": "185",
+        "visibleBrightnessRatio": 1,
+        "shaderErrors": []
+      },
+      {
+        "platform": "native-installed-renderer",
+        "threeRevision": "185",
+        "visibleBrightnessRatio": 1,
+        "shaderErrors": []
+      }
+    ]
+  },
+  "checks": {
+    "focusedTestsPassed": 15,
+    "desktopBuild": "pass",
+    "nativeBuild": "pass",
+    "desktopTypecheck": "pass",
+    "nativeTypecheck": "pass",
+    "sync": "pass"
+  },
+  "actualScene": {
+    "image": "/workspace/screenshots/crownfall-fire-fixed-2026-11-13/cooking-hearth-fire-high-normal.png",
+    "sha256": "ebc55ce13fcdfe96e93f37aa4a08289f80b656c39c9591676a0220c8512ac5f4",
+    "capture": "Actual application Chromium compositor; ordinary camera mouse inputs; HUD hidden during capture. Metadata is sampled before readback, not an atomic same-frame GL proof.",
+    "quality": "high",
+    "renderScale": 75,
+    "normalMotion": true,
+    "observerSpeed": "1",
+    "weather": {
+      "weather": "clear",
+      "rain": 0,
+      "hour": 18,
+      "minute": 40,
+      "daylight": 0
+    },
+    "fire": {
+      "backend": "cpu-combustion-3d",
+      "grid": [
+        16,
+        24,
+        16
+      ],
+      "cells": 6144,
+      "steps": 36,
+      "elapsedSeconds": 3.000000000000001,
+      "simulationHz": 12,
+      "maximumStepsPerUpdate": 1,
+      "chemistrySubsteps": 5,
+      "maximumChemistryStepSeconds": 0.016666666666666666,
+      "pressureIterations": 6,
+      "divergenceBefore": 2.9981227668719597,
+      "divergenceAfter": 1.7778314521589722,
+      "fuel": 3.4034867105860807,
+      "heat": 198.02829939338469,
+      "soot": 137.31150817582687,
+      "maxSpeed": 3.6347941218883637,
+      "skippedSeconds": 0.20000000000000007,
+      "disposed": false,
+      "representation": "slice-card-2.5d",
+      "occlusion": "depth-tested-card-plane",
+      "capability": "slice-atlas-rgba8",
+      "atlasWidth": 64,
+      "atlasHeight": 96,
+      "atlasBytes": 24576,
+      "prewarmSteps": 24,
+      "uploads": 13,
+      "contextHeld": false,
+      "materials": 4
+    },
+    "camera": {
+      "position": [
+        16.62192111395088,
+        1.4170379272023974,
+        25.649088864335305
+      ],
+      "target": [
+        13.817455920929548,
+        1.4170379272023972,
+        26.679171913652745
+      ],
+      "fov": 60
+    },
+    "inspection": {
+      "visibleFlameAboveLogs": true,
+      "appearanceFinished": false,
+      "remaining": "Visible coarse/blocky flame structure; further art refinement needed. Foreground stone partly occludes the hearth."
+    }
+  },
+  "limitations": [
+    "Bounded CPU combustion field rendered as depth-tested 2.5D cards; not full scene-depth volumetric raymarching.",
+    "Only the cooking hearth is visually captured here; no four-hearth visual acceptance, video motion proof, physical Quest or hardware performance claim.",
+    "The earlier Hold0 clear-weather image froze a rain-cooled field and does not establish normal clear-weather appearance.",
+    "No 9/10 or AAA acceptance is claimed."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "pin": "2a14e8533a20494931755bf6ee176c2c08a43ebd",
+  "base": "673c315358e6b95cee1d52bcd88f523361d0864f",
+  "createdAt": "2026-11-12T01:17:38.102680+00:00",
+  "scope": "Independent read-only shared cache diagnostic source review and small pure tests only.",
+  "result": "Clear: no source P1/P2 found.",
+  "independentTests": {
+    "files": [
+      "shared/legacy/aethelgard/environment/world-bake-diagnostics.test.ts",
+      "shared/legacy/aethelgard/environment/world-bake-idb.test.ts",
+      "shared/legacy/aethelgard/environment/world-bake-health.test.ts",
+      "shared/legacy/aethelgard/environment/world-bake-cache.test.ts"
+    ],
+    "pass": 40,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 913.357191
+  },
+  "reviewed": [
+    "At most8 detailed active operations and8 recent frozen snapshots per owner; excess detail drops while aggregate pending/completed/failed counters remain observable.",
+    "Opaque per-store-operation context objects and WeakMap trace binding pin exact failed get/usage/put/remove/clear timing under concurrency; digest/close have no invented IO trace.",
+    "Each transaction reuses callbacks by11 whitelisted request kinds; bulk deletes reuse metadata-delete/payload-delete handler pairs, not a new pair per row.",
+    "Only request acknowledgements and observed terminal/watchdog phases are recorded; elapsed time is finite, clamped and relative. Diagnostic clock failure cannot throw through storage.",
+    "Opening, transaction creation, setup failure, abort failure, close and late terminal callbacks clean up wrapper/owner/connection counters once.",
+    "No available IndexedDB returns null before ledger creation; absent stores report no IO ledger and allocate no operation contexts/timers.",
+    "New IO and lastFailureTiming fields contain no cache key/hash/payload/metadata/error string/wall-clock time. Existing warning string behavior remains unchanged.",
+    "Storage schema/version/key/payload and request order/count unchanged; existing LRU metadata write/usage scan,3-second open/transaction watchdogs,retries and fallback retained.",
+    "InvalidStateError after watchdog abort still waits for the actual native terminal event; valid delayed values remain valid; successful already-started reads cannot reopen failed cache health or replace failure timing."
+  ],
+  "interpretationLimits": [
+    "Missing request callbacks do not distinguish native lock waiting, backing IO or delayed JavaScript task dispatch.",
+    "Timer lateness is observational and does not identify render/main-thread stall causation.",
+    "Same-realm counters describe owner connections and unsettled wrapper transactions; no other tabs/workers or native lock ownership is observed.",
+    "Pure fake IndexedDB fixtures are not a live-storage/actual-world timeout diagnosis."
+  ],
+  "heldChecks": [
+    "Full application typechecks/builds/sync deliberately not run during parent paused-NPC capture.",
+    "No browser, GPU, new images, world/save/profile or application edits.",
+    "No visual score or measured performance claim."
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/cache-phase-independent-review-2026-11-12/focused.log",
+      "bytes": 4521,
+      "sha256": "da5bd584effe11477f2b6fc574418aacbfddeb47d96ea0841bf281bb8e62ac88"
+    },
+    {
+      "path": "/workspace/Crownfall-world-bake-phase-diagnostics/shared/legacy/aethelgard/environment/world-bake-diagnostics.ts",
+      "bytes": 7045,
+      "sha256": "0b0e205609763f96ccfe67008fd86c4bd051d9a4461d63cf7850d9ca2b486c97"
+    },
+    {
+      "path": "/workspace/Crownfall-world-bake-phase-diagnostics/shared/legacy/aethelgard/environment/world-bake-idb.ts",
+      "bytes": 10158,
+      "sha256": "37b881dfd142f4cb1a0be54b752719b2291fc1200ffc044b0287f512d1e64189"
+    },
+    {
+      "path": "/workspace/Crownfall-world-bake-phase-diagnostics/shared/legacy/aethelgard/environment/world-bake-cache.ts",
+      "bytes": 9040,
+      "sha256": "f3e2180d916f9b303d348ce1f66266485401fedc855ed7a0002211433f627c76"
+    }
+  ],
+  "worktreeClean": true
+}

@@ -1,0 +1,57 @@
+{
+  "sourceRevision": "e58d1d8",
+  "overviewCaptured": true,
+  "fullScriptedWorkflowPassed": false,
+  "failure": "locator.evaluate: Timeout 150000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ealdholt-preview[aria-hidden=\"false\"]').locator('[data-ealdholt-tool-drawer=\"views\"] [data-ealdholt-drawer-close]')\u001b[22m\n\u001b[2m    - locator resolved to visible <button type=\"button\" data-nav=\"true\" class=\"ealdholt-threeui-button\" aria-label=\"Back to the village\" data-ealdholt-drawer-close=\"true\">\u2026</button>\u001b[22m\n",
+  "browserClosed": true,
+  "grass": {
+    "status": "ready",
+    "error": "",
+    "placed": 8192,
+    "visible": 937,
+    "renderedGrass": 937,
+    "triangles": 119916,
+    "triangleBudget": 120000,
+    "drawCalls": 3,
+    "submittedRendererFrame": 64,
+    "sourceFamilies": [
+      "S_Grass_Clumps_rbojr_Var2_lod1_cell_1_3",
+      "S_Grass_Clumps_rbojr_Var3_lod1_cell_1_3",
+      "S_Grass_Clumps_rbojr_Var1_lod1_cell_1_3"
+    ]
+  },
+  "rocks": {
+    "status": "ready",
+    "error": "",
+    "placed": 4096,
+    "visible": 313,
+    "near": 0,
+    "far": 313,
+    "renderedRocks": 313,
+    "submittedRendererFrame": 64,
+    "drawCalls": 3,
+    "triangles": 196298
+  },
+  "farShrubsSubmitted": 754,
+  "nearDetailCells": 2,
+  "sourceFallbackCells": 2,
+  "detailFocus": [
+    25,
+    2.4603551626205444,
+    26.066551523262184
+  ],
+  "gpuFrame": {
+    "pending": true,
+    "submitted": 16,
+    "completed": 15,
+    "deferred": 9,
+    "failures": 0
+  },
+  "cloudPhase": 3499.907,
+  "densityBuilds": 0,
+  "densityRestores": 1,
+  "renderTriangles": 17211794,
+  "worldWebglErrors": [],
+  "populationDrawn": 0,
+  "overviewSha256": "8ff2bb9fc51483b7c90e6fcc4709c33d477e2be151c67e1ab08aa75bd0e7c1ef"
+}

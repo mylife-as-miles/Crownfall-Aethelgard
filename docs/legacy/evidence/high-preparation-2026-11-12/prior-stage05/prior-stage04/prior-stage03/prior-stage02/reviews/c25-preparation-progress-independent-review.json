@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "c25f49bc1d97ceb7b28c787a41ba15866d0564b1",
+  "baseCommit": "52cd224fb7c7d4b35ae548554fe8ee3a333494ae",
+  "verdict": "clear-source-and-pure-tests",
+  "findings": [],
+  "sourceClean": true,
+  "checkedAt": "2026-11-12T02:38:31.595289+00:00",
+  "scope": "Independent read-only source review and bounded CPU tests. No browser, GLB decode, source edits, types or builds. Actual next scene readiness remains unverified.",
+  "verification": {
+    "tests": 71,
+    "pass": 71,
+    "fail": 0,
+    "skip": 0,
+    "durationMilliseconds": 11572.085435,
+    "log": "focused.log",
+    "logSha256": "4179f9b31b2c0df890860e8324accd6c20fc9746825f744ccdcc84544d20afd6",
+    "worldUpdateTailByteIdenticalToBase": true,
+    "nativeWorldUpdateTailByteIdenticalToBase": true,
+    "sourceAssetSiteNavigationSaveFilesChanged": false
+  },
+  "reasoning": [
+    "Colour compile completion drops the pending count and sends preparation-only wake; ready material remains private until scan assignment.",
+    "Desktop performs clock-free prepare after GPU readiness and before observer completion-only gate, so active assignment and the final graph transition can explicitly dirty a held visit.",
+    "Visible sharing consumers are checked at publication time. Dormant programs do not independently dirty the world; the unresolved-to-settled transition emits one ready wake. Repeated settled scans do not spin.",
+    "Shadow completions retain visual wake. Cloud publication/fallback retain visual wake, upload pressure retains bounded retries and preparation service. Default/unspecified change reason remains visual.",
+    "Disposed owner suppresses all notifications; queue idle, GPU barrier, cancellation and original-material retirement logic are unchanged and independently retested.",
+    "Native implementation carries the same material-publication semantics. Its existing SDK-owned per-frame consumer intentionally ignores changed reason; no new Native frame owner is introduced.",
+    "The actual clock/weather/update tail is byte-identical on both platforms; only preparation/publication routing and diagnostics changed. No population binding, source mesh/transform, weather override, navigation, cursor or save mutation is added."
+  ],
+  "locations": [
+    "main game/src/legacy/aethelgard/village-view.ts:977",
+    "main game/src/legacy/aethelgard/world-environment.ts:93",
+    "main game/src/legacy/aethelgard/world-environment.ts:191",
+    "shared/legacy/aethelgard/environment/environment-change.ts:4"
+  ],
+  "negativeControl": {
+    "authorLog": "/tmp/crownfall-preparation-progress-negative.log",
+    "reviewed": true,
+    "oldOwnerTests": 9,
+    "oldOwnerFailures": 7,
+    "qualification": "Includes behavioural failures (dormant dirtiness and stale active assignment); no import/test-runner failure. Not re-run because frozen old code has no new diff."
+  },
+  "filePins": [
+    {
+      "file": "docs/legacy/environment/PREPARATION_NOTIFICATIONS.md",
+      "bytes": 3460,
+      "sha256": "e73f571cd904c0a5d65d2a8d8429e3e997673921cceb274e1756f5037f12d67b"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/village-view.ts",
+      "bytes": 152547,
+      "sha256": "2c0d8a875386161d98287f61eb4ae33f1f44ac3c062067933345dbae600f33a3"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/world-environment-progress.test.ts",
+      "bytes": 8996,
+      "sha256": "2581e6a0989c55d40213a794a75310dce7eb5cea8b242b898152aed94d943cb0"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/world-environment.test.ts",
+      "bytes": 53886,
+      "sha256": "00bf4a6c93dd074e05cbd7998272c19822718b5351bb8e3ae04f3536d987ad3a"
+    },
+    {
+      "file": "main game/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 30515,
+      "sha256": "19ca10cfaa660fa35878692820391c4937faf54d351ae3c824e8f86a949ab6f2"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/world-environment-progress.test.ts",
+      "bytes": 7022,
+      "sha256": "78d6ad4381432e1f5733ab5e80fabf82b8f6c4a82232ef43ee78d15fc5bf4427"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/world-environment.test.ts",
+      "bytes": 49413,
+      "sha256": "8619fe461a12fcf2651706293423e28a91fd40d1f594824c179e7dd99db2b0b4"
+    },
+    {
+      "file": "main-game-vr/src/legacy/aethelgard/world-environment.ts",
+      "bytes": 30169,
+      "sha256": "45482ce34e4ac8fb68d7f6193c652e8511ee7137422a5c01273beddea41a7942"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/environment-change.test.ts",
+      "bytes": 539,
+      "sha256": "f499feb87b1849e7f906e47948aa1ecf5f9072e62cf35dc7b33a4b8b0bb6fca3"
+    },
+    {
+      "file": "shared/legacy/aethelgard/environment/environment-change.ts",
+      "bytes": 473,
+      "sha256": "2732a34f35aaaaa1e5cefa631727e015b0f661bbb2dce355567b56cf4883596b"
+    }
+  ],
+  "limits": [
+    "No claim that the real paused source52 visit now settles: root must verify a matched completed actual frame.",
+    "No visual, performance, hardware or Quest hand-interaction claim."
+  ]
+}

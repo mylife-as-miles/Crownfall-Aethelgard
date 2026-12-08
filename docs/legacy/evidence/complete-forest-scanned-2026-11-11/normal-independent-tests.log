@@ -1,0 +1,114 @@
+✔ only current generated profile/family/UV/material maps can allocate; authored or modified inputs keep originals (120.52712ms)
+✔ all source-pattern-aligned mips share six maps and preserve source PBR/UV/geometry through GPU-fenced restoration (513.27349ms)
+✔ Native uses its actual source profile and128px normals without a Desktop complete-source transplant (267.058628ms)
+✔ a changed source pixel fails closed before upload; no fallback can inherit a mismatched normal map (24.13152ms)
+✔ cancellation of a pending worker cannot promote or leak a late normal chain (125.241533ms)
+✔ partial uploads and source mutation roll back atomically and remain fenced until no GPU user can observe them (168.505405ms)
+✔ foreign source changes during worker preparation cannot acquire stale mapped captures (257.833151ms)
+✔ actual preparation worker dispatches normal jobs, transports owned mip buffers and rejects unpinned map pixels (297.725523ms)
+✔ pending GPU readback restores live state and retires resources after the fence (11.924914ms)
+✔ a blank source capture rejects before a transparent LOD can publish (9.421619ms)
+✔ partial alpha stays rejected while finite source ranges and cumulative submission counters survive later world draws (10.514483ms)
+✔ target-pixel capture preserves the full tile and pending-frame restoration at half, normal and double renderer pixel ratios (15.295895ms)
+✔ persistent capture identity survives new runtime UUIDs and invalidates actual geometry, texture pixels and material inputs (31.735729ms)
+✔ generated-only normal generator identity invalidates captures independently of lighting and leaves untagged source records unchanged (3.59942ms)
+✔ near source trees remain drawable while derived geometry is pending, including a failed preparation (14.179102ms)
+✔ authored single/instanced cells keep exact transforms, PBR sources and independent shadows across all levels (16.671025ms)
+✔ source geometry preparation is shared, compacted and released without disposing borrowed attributes (41.18423ms)
+✔ MASK bark stays 3D at L2; a cutout flag alone never classifies the trunk as canopy (7.530123ms)
+✔ failed derived preparation retains real source actors and releases only owned rendering resources (18.299949ms)
+✔ an unprepared replacement stays outside the live render traversal (5.833959ms)
+✔ submitted shader work retains owned programs while source bindings restore immediately (9.49387ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ only current generated profile/family/UV/material maps can allocate; authored or modified inputs keep originals (214.537755ms)
+✔ all source-pattern-aligned mips share six maps and preserve source PBR/UV/geometry through GPU-fenced restoration (415.910948ms)
+✔ Native uses its actual source profile and128px normals without a Desktop complete-source transplant (303.593637ms)
+✔ a changed source pixel fails closed before upload; no fallback can inherit a mismatched normal map (16.598558ms)
+✔ cancellation of a pending worker cannot promote or leak a late normal chain (61.576374ms)
+✔ partial uploads and source mutation roll back atomically and remain fenced until no GPU user can observe them (104.354223ms)
+✔ foreign source changes during worker preparation cannot acquire stale mapped captures (323.041028ms)
+✔ actual preparation worker dispatches normal jobs, transports owned mip buffers and rejects unpinned map pixels (253.474764ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ pending GPU readback restores live state and retires resources after the fence (8.286571ms)
+✔ a blank source capture rejects before a transparent LOD can publish (2.277709ms)
+✔ partial alpha stays rejected while finite source ranges and cumulative submission counters survive later world draws (1.468181ms)
+✔ target-pixel capture preserves the full tile and pending-frame restoration at half, normal and double renderer pixel ratios (4.660049ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ persistent capture identity survives new runtime UUIDs and invalidates actual geometry, texture pixels and material inputs (24.787227ms)
+✔ generated-only normal generator identity invalidates captures independently of lighting and leaves untagged source records unchanged (4.558482ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ authored single/instanced cells keep exact transforms, PBR sources and independent shadows across all levels (16.505073ms)
+✔ source geometry preparation is shared, compacted and released without disposing borrowed attributes (63.790772ms)
+✔ MASK bark stays 3D at L2; a cutout flag alone never classifies the trunk as canopy (12.581776ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ failed derived preparation retains real source actors and releases only owned rendering resources (10.213681ms)
+✔ an unprepared replacement stays outside the live render traversal (3.581801ms)
+✔ submitted shader work retains owned programs while source bindings restore immediately (3.594642ms)
+✔ source UV gradients retain sign, leaf-space alignment and normalized mips, without changing colour/cutout bytes (3.148438ms)
+✔ hidden transparent RGB never creates raised leaf edges and alpha weights mip normals rather than darkening them (0.506651ms)
+✔ canonical visible source identity survives RGBA8 bitmap premultiply/unpremultiply round trips and rejects malformed input (7.982938ms)
+✔ six CPU+GPU chain sets stay inside the carved4/1MiB budgets with no complete-source or grass increase (0.306655ms)
+✔ all six actual existing PNGs pass the strict worker pixel gate; changed pixels or another map cannot promote (369.982737ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12817.16708

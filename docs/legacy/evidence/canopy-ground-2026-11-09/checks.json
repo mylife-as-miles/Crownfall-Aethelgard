@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "0fee8b57f4526d5ac70da56e24930bb342b5fe38",
+  "desktopBuild": "passed",
+  "questBuild": "passed",
+  "typechecks": "both passed",
+  "sync": "passed: 431 byte-identical Native assets and 128 platform-free shared modules",
+  "nativeTests": {
+    "passed": 995,
+    "failed": 0
+  },
+  "focusedPlacementRockTests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "desktopVoxelMaterialAndFallbackTests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "physicalQuest": "not tested",
+  "T1000": "not tested",
+  "nineOutOfTenVisualAcceptance": "not established"
+}

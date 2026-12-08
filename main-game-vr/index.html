@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#100d08"/><link rel="icon" href="data:,"/><title>Crownfall: Aethelgard</title><link rel="preload" as="image" href="./assets/launch/cinematic-v2/splash.webp" fetchpriority="high"/></head>
+<body data-boot="loading">
+  <div id="scene-container"></div>
+  <!-- The desktop key art (shared/menu/launch.ts LAUNCH_ARTWORK), shown until the visit enters VR. -->
+  <div class="quest-splash" aria-hidden="true"><img src="./assets/launch/cinematic-v2/splash.webp" alt="" fetchpriority="high"/></div>
+  <section class="quest-entry" aria-label="Crownfall: Aethelgard">
+    <h1>Crownfall: Aethelgard</h1>
+    <p id="quest-status" role="status">Preparing your visit...</p>
+    <button id="enter-vr" disabled>Enter VR</button>
+    <!-- [vr-mr] Mixed Reality: shown where the headset offers immersive-ar (crownfall-system.ts, play/mixed-reality.ts). -->
+    <button id="enter-mr" hidden disabled style="margin-left:10px">Mixed Reality</button>
+    <button id="retry-app" hidden>Try again</button>
+  </section>
+  <noscript>Enable JavaScript to open Crownfall.</noscript>
+  <script type="module" src="/src/index.ts"></script>
+</body></html>

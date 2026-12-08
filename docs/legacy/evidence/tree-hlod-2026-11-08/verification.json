@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-08T10:26:27.490Z",
+  "views": [
+    {
+      "id": "well",
+      "registered": 100,
+      "drawn": 0,
+      "ready": 0,
+      "selected": 0,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 0,
+        "unmapped": 100,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 100
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "c36284136bae4289341bdd0afa0ded7651c26c2520959b8f3d21cb12108c741a",
+      "renderFrames": "15",
+      "renderTriangles": 4451819,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-and-shadow",
+        "total": 200,
+        "qualityActors": 150,
+        "visibleActors": 15,
+        "culledActors": 135,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 18,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 32,
+        "visibleActors": 0,
+        "culledActors": 32,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 0,
+        "instanceUploads": 2,
+        "cpuMatrixSnapshotBytes": 9216
+      },
+      "treeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.23809814453125,
+          0.24847412109375,
+          0.25067138671875,
+          0.25531005859375,
+          0.25372314453125,
+          0.24774169921875,
+          0.23974609375,
+          0.23443603515625,
+          0.23809814453125,
+          0.248291015625,
+          0.2503662109375,
+          0.25537109375,
+          0.25390625,
+          0.248046875,
+          0.2392578125,
+          0.23406982421875,
+          0.2269287109375,
+          0.2369384765625,
+          0.24444580078125,
+          0.226318359375,
+          0.22711181640625,
+          0.2366943359375,
+          0.24456787109375,
+          0.22650146484375
+        ],
+        "levels": [
+          9,
+          9,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 4194304,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "farTreeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.23809814453125,
+          0.24847412109375,
+          0.25067138671875,
+          0.25531005859375,
+          0.25372314453125,
+          0.24774169921875,
+          0.23974609375,
+          0.23443603515625,
+          0.23809814453125,
+          0.248291015625,
+          0.2503662109375,
+          0.25537109375,
+          0.25390625,
+          0.248046875,
+          0.2392578125,
+          0.23406982421875,
+          0.2269287109375,
+          0.2369384765625,
+          0.24444580078125,
+          0.226318359375,
+          0.22711181640625,
+          0.2366943359375,
+          0.24456787109375,
+          0.22650146484375
+        ],
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 4194304,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "worldPreparation": {
+        "pending": 0,
+        "completed": 118,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 14680064,
+        "lastCpuMilliseconds": 1.5
+      },
+      "worldGpuFrame": {
+        "pending": true,
+        "submitted": 15,
+        "completed": 14,
+        "deferred": 1,
+        "failures": 0
+      }
+    }
+  ],
+  "errors": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "quality": "medium",
+  "bootContinuation": {
+    "state": "loading",
+    "status": "Still preparing the menu. You can continue while it finishes."
+  },
+  "finishedAt": "2026-11-08T10:40:03.488Z"
+}

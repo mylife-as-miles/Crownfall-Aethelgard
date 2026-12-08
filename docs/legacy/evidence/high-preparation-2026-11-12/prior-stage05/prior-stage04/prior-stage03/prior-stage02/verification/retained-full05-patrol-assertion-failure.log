@@ -1,0 +1,50 @@
+ℹ tests 499
+ℹ suites 0
+ℹ pass 496
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 80943.658179
+
+✖ failing tests:
+
+test at shared/legacy/aethelgard/characters/village-patrol-v4.test.ts:23:2
+✖ real desktop source patrols repeat certified lane legs, qualify genuine walking and preserve abstract lives and restoration (4941.131404ms)
+  AssertionError [ERR_ASSERTION]: unsafe standing-watch transitions cannot borrow ordinary idle
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-patrol-v4.test.ts:51:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at shared/legacy/aethelgard/characters/village-patrol-v4.test.ts:23:2
+✖ real quest source patrols repeat certified lane legs, qualify genuine walking and preserve abstract lives and restoration (4732.207807ms)
+  AssertionError [ERR_ASSERTION]: unsafe standing-watch transitions cannot borrow ordinary idle
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/Crownfall-resident-lives/shared/legacy/aethelgard/characters/village-patrol-v4.test.ts:51:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

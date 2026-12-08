@@ -1,0 +1,109 @@
+{
+  "reviewer": "forest_visual_critic",
+  "createdAt": "2026-11-12T01:04:04.510066+00:00",
+  "scope": "Independent visible Riverside forest/bank/water/sky comparison only; two matched actual-application static Low50 frames.",
+  "images": [
+    {
+      "label": "new",
+      "path": "/workspace/private-assets/crownfall/evidence-natural-bank-extra-tree-2026-11-12-03/riverside-combined.png",
+      "sourceCommit": "673c315358e6b95cee1d52bcd88f523361d0864f",
+      "bytes": 341048,
+      "sha256": "c7ed7f73911db93b8c1971c25b7c03d3bef958809120e594763a84c7c4892769",
+      "dimensions": [
+        480,
+        300
+      ]
+    },
+    {
+      "label": "baseline",
+      "path": "/workspace/private-assets/crownfall/evidence-forest-normals-flow-2026-11-11-01/riverside-combined.png",
+      "sourceCommit": "f2b8dc1f3efdd809d75269d5805f2747a87ddba6",
+      "bytes": 338644,
+      "sha256": "abd65f0d0dfc66267a82abd2609c47f3f86416bd77f7df65cd6bf16c8391ca6e",
+      "dimensions": [
+        480,
+        300
+      ]
+    }
+  ],
+  "verification": {
+    "path": "/workspace/private-assets/crownfall/evidence-natural-bank-extra-tree-2026-11-12-03/preview-verification.json",
+    "sha256": "b150272e6fe34c4f68040503694319b7dff3be4aca795ebdd41b00164a509a29",
+    "sourceCommit": "673c315358e6b95cee1d52bcd88f523361d0864f",
+    "passed": true,
+    "browserClosed": true,
+    "sameCameraAsBaseline": true,
+    "cleanupSavedVillageByteIdentical": true,
+    "cleanupPreferencesByteIdentical": true
+  },
+  "viewMethod": {
+    "previews": 2,
+    "format": "JPEG",
+    "quality": 70,
+    "maximumSide": 600,
+    "actualDimensions": [
+      480,
+      300
+    ],
+    "upscaled": false,
+    "eachViewedOnce": true,
+    "temporaryPreviewsDeleted": true,
+    "originalsRetained": true
+  },
+  "rubric": {
+    "weights": {
+      "foliageSilhouette": 0.3,
+      "bankGround": 0.25,
+      "waterIntegration": 0.2,
+      "depthAtmosphere": 0.15,
+      "coherence": 0.1
+    },
+    "baselineScores": {
+      "foliageSilhouette": 6.0,
+      "bankGround": 3.5,
+      "waterIntegration": 5.0,
+      "depthAtmosphere": 5.0,
+      "coherence": 5.5
+    },
+    "baselineWeighted": 4.975,
+    "newScores": {
+      "foliageSilhouette": 6.25,
+      "bankGround": 3.75,
+      "waterIntegration": 5.0,
+      "depthAtmosphere": 5.0,
+      "coherence": 5.5
+    },
+    "newWeighted": 5.1125,
+    "roundedNewScore": 5.1,
+    "delta": 0.13750000000000018
+  },
+  "visibleFindings": {
+    "improvements": [
+      "The central foreground/midground foliage forms a denser, more layered mass; the old isolated hanging leaf/card shapes against the river are less conspicuous.",
+      "There is slightly more small-scale vegetation/edge variation along parts of the channel, but this is a modest change at the supplied resolution."
+    ],
+    "remainingDefects": [
+      "A broad, smooth brown ribbon still dominates the exposed right bank and central channel margins; vegetation-to-ground contact and a convincing damp shoreline are weak.",
+      "Several large foreground and midground crown areas still resolve as broad flat green planes or repetitive leaf clumps, especially lower centre.",
+      "The visible water remains a simple blue strip with a comparatively abrupt bank transition; this still does not read as a rich natural river corridor.",
+      "Cloud shapes retain a repeated banded distribution, and the distant canopy/terrain has limited tonal separation."
+    ],
+    "tradeoff": [
+      "The new central foliage obscures more of the already narrow river view; added density alone does not improve river readability or overall composition."
+    ]
+  },
+  "strongestPracticalArtFix": {
+    "priority": 1,
+    "action": "Art-direct the exposed riverbank ribbon as one coherent riparian edge using the existing approved assets: a narrow irregular damp-soil strip, scattered small stones and low grass/river plants in broken natural-scale clusters, with grounded bases and deliberate bare gaps.",
+    "purpose": "Break the long uniform brown cutout and connect land, foliage and water at this actual camera. Retain authored watercourse and existing navigation/clearance constraints.",
+    "scope": "A visible material/scatter composition pass in the current Crownfall world, not more rendering infrastructure or a new environment."
+  },
+  "acceptance": "Incremental visible improvement to about5.1/10; not9/10 or AAA visual acceptance.",
+  "limits": [
+    "Low50 at480x300 limits assessment of leaf normals, individual textures and fine contact detail; no higher-quality extrapolation.",
+    "Large flat silhouettes, bare banks and repeated cloud shapes are nevertheless visible at this resolution.",
+    "No test/count/readiness result contributes to the art score.",
+    "No wind, river flow, weather motion, streaming, full warm-cache, NPC presence, hardware/Quest/FPS or full-game quality claim from these stills.",
+    "No additional images were opened and no source, assets, worlds, saves, profiles or original PNGs were edited."
+  ]
+}

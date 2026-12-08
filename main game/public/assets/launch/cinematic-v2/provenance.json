@@ -1,0 +1,22 @@
+{
+  "title": "Crownfall: Aethelgard cinematic launch v2 - four arms",
+  "created": "2026-11-09",
+  "method": "Built-in image_gen targeted edit correcting the sorcerer to four distinct arms",
+  "editTarget": "../cinematic-v1/splash.webp",
+  "editTargetSha256": "22c29198ab6f8c224ab3aa6a605814e7cbd416b7d35779723f6d4d454f787859",
+  "reference": "main game/public/assets/home/herald-board.webp",
+  "referenceSha256": "8d8492b3336e5a97cee62fa57e6b99ce7be6a650e774df18394b22ea1b8b6d70",
+  "supportingReference": "User-supplied in-game screenshot codex-clipboard-3e054326-08a6-4f6f-87b7-5cd8733cbd19.png",
+  "supportingReferenceSha256": "4a22ae86d498920f836011e93885ab1d248cca5c85559bbbeea983523885f2e3",
+  "originalGeneratedFile": "exec-2c48f764-5ac2-4270-9182-51b5a051b990.png",
+  "originalSha256": "d21cd7d69b64d1cfd6242295270fe512d2b0fc5cbd43c8c6955f9d66aa082566",
+  "prompt": "prompt.txt",
+  "texture": "splash.webp",
+  "textureSha256": "e504c5f72314381f43c03c5fbb85ac39722d9dfd718e5498cfad58370592b0b1",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "bytes": 249334,
+  "preparation": "WebP conversion only; no cropping, stretching, or compositing."
+}

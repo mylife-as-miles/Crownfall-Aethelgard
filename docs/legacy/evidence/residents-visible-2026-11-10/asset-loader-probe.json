@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scope": "Real resident asset loader only, no scene/renderer, no world or save mutation, not visual evidence.",
+  "assets": [
+    {
+      "path": "crowd-v1/residents/ealdholt-archer-daughter.glb",
+      "milliseconds": 69.5,
+      "animations": 0
+    },
+    {
+      "path": "crowd-v1/clips/crowd-clips-adolescent-v1.glb",
+      "milliseconds": 121.5,
+      "animations": 57
+    }
+  ]
+}

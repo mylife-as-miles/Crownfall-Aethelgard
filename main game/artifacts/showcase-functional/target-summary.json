@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": 9,
+  "layouts": 9,
+  "minTargetWidth": 24,
+  "minTargetHeight": 24,
+  "minPrimaryText": 11,
+  "timelineHeights": [
+    24,
+    32
+  ],
+  "landscapeTouchScrub": "Passed actual touchscreen tap; visible range value advanced",
+  "scope": "Desktop Chromium / SwiftShader only, no physical Quest or hardware performance claim"
+}

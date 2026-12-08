@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "2efc0db5d42369f5d5abef02b766645485cb5531",
+  "passed": false,
+  "failure": "Error: all requested detail, preserved primary trees plus source-qualified L1 extra, actual natural bank plants, packed floor and materials timed out",
+  "errors": [],
+  "startedAt": "2026-11-12T03:17:07.012Z",
+  "finishedAt": "2026-11-12T03:39:44.766Z",
+  "cleanupPreservation": {
+    "savedVillageByteIdentical": true,
+    "preferencesByteIdentical": true,
+    "blankStoredStringsUnchanged": true,
+    "gameOrAssetRequests": 0
+  },
+  "browserClosed": true,
+  "scope": "Exact final failed Lowv2 metadata only. Counts are reported diagnostics, not accepted PNG/readback proof. Raw observer/stored strings excluded.",
+  "originalPrivateReport": {
+    "path": "/workspace/private-assets/crownfall/evidence-local-stage-bank-composition-2026-11-12-02/preview-verification.json",
+    "bytes": 147476,
+    "sha256": "819164fba7ca99c079bba0553457d9c44758c82390e2856eb87f9d0948372279"
+  },
+  "readinessAtTimeout": {
+    "detailRequestedCells": 3,
+    "detailReadyCells": 0,
+    "detailPendingCells": 3,
+    "completeSourceDetailedTrees": 4,
+    "naturalVisible": 24,
+    "naturalRendered": 24,
+    "preparationPendingJobs": 7,
+    "preparationFailedJobs": 0,
+    "windReadySlots": 116,
+    "windActiveSlots": 116,
+    "surfaceWeather": "compiling",
+    "materialGraphPending": true
+  },
+  "pngAccepted": false
+}

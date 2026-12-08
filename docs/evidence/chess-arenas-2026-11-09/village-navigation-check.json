@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "Actual Desktop DOM controls with deliberate world GLB request failure; no stand-in scene, screenshot or full village rendering claim.",
+  "checks": [
+    "Views and Camera remain disabled while their real source scene is unavailable.",
+    "Play remains reachable after world failure, without auto-starting a match or creating a population save."
+  ],
+  "browserClosed": true
+}

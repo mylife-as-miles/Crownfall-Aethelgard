@@ -1,0 +1,27 @@
+{
+  "result": {
+    "error": 0,
+    "colour": 37673,
+    "stats": {
+      "status": "ready",
+      "error": "",
+      "triangles": 17152,
+      "bytes": 591924,
+      "drawCalls": 1,
+      "bounds": {
+        "min": [
+          980,
+          -1,
+          -6460
+        ],
+        "max": [
+          6280,
+          1534.06884765625,
+          5540
+        ]
+      }
+    }
+  },
+  "messages": [],
+  "scope": "GPU API regression only; not Crownfall scene or headset acceptance."
+}

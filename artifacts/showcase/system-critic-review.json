@@ -1,0 +1,151 @@
+{
+  "critic": "Independent Showcase system review",
+  "target": 9,
+  "scale": 10,
+  "weights": {
+    "rulesAndDataTruth": 0.25,
+    "playbackAndCancellation": 0.20,
+    "archiveSafetyAndValidation": 0.20,
+    "lifecycleLazyLoadingAndResources": 0.15,
+    "desktopQuestParity": 0.10,
+    "actualInputAndTestEvidence": 0.10
+  },
+  "reviewed": [
+    "shared/showcase domain, storage, session, stage graph and tests",
+    "Desktop lazy route, session hook, controls, recovery and test evidence",
+    "Quest lazy adapter, world-space controls, suspension and acceptance script",
+    "Root chess.js dependency isolation and distribution notice"
+  ],
+  "independentlyExecuted": {
+    "sharedTests": { "passed": 22, "failed": 0, "durationMs": 1371.0 },
+    "preFixCpuProbe": {
+      "scope": "Node CPU-only measurement; not headset performance",
+      "validArchiveEntries": 12,
+      "pliesPerEntry": 512,
+      "archiveBytes": 42327,
+      "synchronousArchiveMs": [479.4, 463.4, 432.3],
+      "activeRecordMs": 93.7
+    }
+  },
+  "findings": [
+    {
+      "issue": "Synchronous PGN archive validation and active replay construction monopolize the UI task.",
+      "status": "Closed. Owned browser Workers handle archive validation, active replay construction, imports and generation. Source and real Chromium Worker evidence confirm cancellation, immutable restoration and failure preservation."
+    },
+    {
+      "issue": "Desktop external-archive conflict had no in-menu reload recovery.",
+      "status": "Closed. Final Desktop run passes external conflict, visible archive reload, active-record retention and retry-save, plus all nine UI groups and nine layouts."
+    },
+    {
+      "issue": "New chess.js binary distribution needed its complete BSD-2-Clause notice.",
+      "status": "Closed. Exact notice SHA-256 verified in both public trees and both production dist outputs; shared credits identify the notice.",
+      "sha256": "0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186"
+    },
+    {
+      "issue": "Initial async hydration conflicted with visible Quest archive suspension.",
+      "status": "Closed. Fresh-document active-XR hand run confirms saved archive hydration, replay opening, reload and pagination."
+    },
+    {
+      "issue": "Explicit Quest Exit suspension can be undone by reentrant render while Exit acknowledgement is pending.",
+      "status": "Closed. Root exiting gate survives nested Pause/audio renders. Active-XR test confirms Exit ends the session and keeps the ply halted through a 1.5-second observation; Resume requires explicit Play."
+    }
+  ],
+  "desktopEvidenceInspected": {
+    "artifact": "main game/artifacts/showcase-functional/verification.json",
+    "passed": true,
+    "passedGroups": 9,
+    "measuredLayouts": 9,
+    "pageErrors": 0,
+    "minimumTargetWidthPx": 24,
+    "minimumTargetHeightPx": 24,
+    "minimumPrimaryTextPx": 11,
+    "timelineHeightsPx": [24, 32],
+    "landscapeTouchScrub": "Actual touchscreen tap advanced the visible range value.",
+    "limits": "Chromium SwiftShader, model disabled. No physical Quest or hardware performance claim."
+  },
+  "workerBrowserEvidenceInspected": {
+    "artifact": "artifacts/showcase/worker-browser-check.json",
+    "scope": "Real Chromium module Workers; no graphics or XR performance claim",
+    "archiveEntries": 12,
+    "pliesPerEntry": 512,
+    "constructorMs": 1.2,
+    "archiveTotalMs": 537.2,
+    "activeOpenTotalMs": 150.9,
+    "importTotalMs": 129.5,
+    "maxMainHeartbeatGapMs": 13.1,
+    "mainLongTasksAtLeast50Ms": 0,
+    "workersCreated": 7,
+    "workersTerminated": 7,
+    "pageErrors": 0
+  },
+  "domainAcceptance": {
+    "score": 9.2,
+    "scope": "Shared Showcase rules, replay validation, timeline, local persistence, worker ownership, cancellation and failure safety",
+    "confirmedBlockingFindings": 0,
+    "basis": "Current source read, independently executed 22 passing tests, and inspected real Chromium Worker evidence. This is not an overall UI, physical headset or competitive AI rating."
+  },
+  "nativeEvidenceInspected": {
+    "artifact": "artifacts/showcase/native-corrected-final/verification.json",
+    "passed": true,
+    "startedAt": "2026-11-02T02:56:21.601Z",
+    "finishedAt": "2026-11-02T03:05:29.384Z",
+    "functionalGroups": 8,
+    "loggedHandInteractions": 78,
+    "maximumInteractionAttempt": 1,
+    "cliRetries": 0,
+    "controllersConnected": false,
+    "workersTerminated": 13,
+    "workersCompleted": 12,
+    "workersCanceledBeforeResult": 1,
+    "workerAndJobErrors": 0,
+    "observedWorkerUrlHttpStatusInBothDocuments": 200,
+    "originalStorageRestored": true,
+    "consoleErrors": 0,
+    "pauseAndExitObservationSeconds": 1.5,
+    "textScales": [125, 150],
+    "qualities": ["low", "medium", "high"],
+    "exitAcknowledgement": "The successful hand-triggered Exit ends XR before the CLI select acknowledgement. The script records that expected error and independently confirms inactive XR and a halted timeline; this Exit is not included in the 78 logged interactions.",
+    "limits": "Active IWER emulation with hand rays/pinches, reduced framebuffer, mono rendering and named targets. No physical headset or hardware performance claim."
+  },
+  "systemIntegrationAcceptance": {
+    "score": 9.1,
+    "scope": "Verified Desktop and emulated active-XR state, rules, timeline, archive, Worker lifetime and input semantics",
+    "confirmedSourceBlockingFindings": 0,
+    "visibleControlFitVerified": true,
+    "remainingSystemGate": null,
+    "visualArtDirectionAssessment": "Separate independent UX critic owns the final visual/art score. This technical score does not establish physical headset comfort or hardware performance."
+  },
+  "correctedNativeFitEvidenceInspected": {
+    "artifact": "artifacts/showcase/native-fit-verified/verification.json",
+    "passed": true,
+    "startedAt": "2026-11-02T03:23:02.179Z",
+    "finishedAt": "2026-11-02T03:28:05.344Z",
+    "focusedGroups": 3,
+    "actualHandInteractions": 52,
+    "maximumInteractionAttempt": 1,
+    "cliRetries": 0,
+    "controllersConnected": false,
+    "workersCompletedAndTerminated": 7,
+    "workerAndJobErrors": 0,
+    "observedWorkerUrlHttpStatus": 200,
+    "originalStorageRestored": true,
+    "consoleErrors": 0,
+    "textScales": [100, 125, 150],
+    "liveEcsTransformsExactlyMatchReportedPlacement": true,
+    "allMeasuredLabelsFit": true,
+    "allInspectedControlsDisplayedVisibleAndUnclipped": true,
+    "nominalProjectionMinimumTopMarginPx": 14.878665796441766,
+    "nominalProjectionMinimumBottomMarginPx": 16.037317569736274,
+    "nominalProjectionNearPlaneGapMetres": 0.045,
+    "independentProjectionComfortCases": 54,
+    "scope": "Native-only derived stage fit. Full prior 8-group functional run is retained separately; session/controller behavior was unchanged. Real emulated hand controls were exercised after the fit at all three text scales."
+  },
+  "finalScore": 9.1,
+  "finalScoreScope": "Technical and functional system integration only. Visual art direction belongs to the independent UX critic; physical headset validation remains outside this software acceptance.",
+  "finalReviewPending": false,
+  "excludedFromSoftwareScore": [
+    "Physical Quest comfort, tracking, stereo reach and hardware performance",
+    "Competitive AI strength",
+    "Protected gameplay or player-history integration not implemented by Showcase"
+  ]
+}

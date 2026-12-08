@@ -1,0 +1,134 @@
+{
+  "navigationSourceSha256": "c66d3d46edb5c9f10abbb52f9abb03d015cd513ec87c8efb0f55d7e1126dd2b3",
+  "canonicalSha256": "63b432aabea31a6c9964fd9a0ca823c1f8a55f808748f8ae064f2f2f90ba71aa",
+  "siteSha256": "246616a1a26a0f07d7094b8268c14d8cfe1c141686c4d769ea20c87760504461",
+  "sourceOriginalUnchanged": true,
+  "fullWorldDayCompleted": true,
+  "steps": 1440,
+  "wallMilliseconds": 8491.075622,
+  "fromAbsoluteMinute": 2388.1085000000003,
+  "toAbsoluteMinute": 3828.1085,
+  "maximumCircuitLegs": {
+    "ealdholt-spearman-husband": 30,
+    "ealdholt-garrison-spearman": 21
+  },
+  "childrenUnmoved": [
+    {
+      "residentId": "ealdholt-church-ward",
+      "before": [
+        52.96176042271833,
+        1.0000000000000036,
+        15.42694182368215
+      ],
+      "after": [
+        52.96176042271833,
+        1.0000000000000036,
+        15.42694182368215
+      ],
+      "insideBefore": false,
+      "insideAfter": false
+    },
+    {
+      "residentId": "ealdholt-archer-daughter",
+      "before": [
+        52.96176042271833,
+        1.0000000000000036,
+        15.42694182368215
+      ],
+      "after": [
+        52.96176042271833,
+        1.0000000000000036,
+        15.42694182368215
+      ],
+      "insideBefore": false,
+      "insideAfter": false
+    },
+    {
+      "residentId": "ealdholt-tanner-son",
+      "before": [
+        13.684839930478216,
+        1,
+        37.32486508029929
+      ],
+      "after": [
+        13.684839930478216,
+        1,
+        37.32486508029929
+      ],
+      "insideBefore": false,
+      "insideAfter": false
+    },
+    {
+      "residentId": "ealdholt-east-daughter",
+      "before": [
+        13.684839930478216,
+        1,
+        37.32486508029929
+      ],
+      "after": [
+        13.684839930478216,
+        1,
+        37.32486508029929
+      ],
+      "insideBefore": false,
+      "insideAfter": false
+    }
+  ],
+  "guards": [
+    {
+      "residentId": "ealdholt-spearman-husband",
+      "totalWaitingSamples": 544,
+      "longestWaitMinutes": 329,
+      "longestWait": {
+        "key": "destination-unmapped\u0000proposed-watch-post\u0000proposed-home-spearman",
+        "reason": "destination-unmapped",
+        "target": "proposed-watch-post",
+        "anchor": "proposed-home-spearman",
+        "start": 3270.1085,
+        "ownerTrace": {
+          "targetAnchorId": null,
+          "pathLengthMetres": null,
+          "exactDestinationOwners": [],
+          "sweptCorridorOwners": [],
+          "stationaryBodyBlockers": []
+        },
+        "end": 3599.1085
+      },
+      "arrivals": 41,
+      "travelSamples": 82,
+      "indoorSamples": 1147
+    },
+    {
+      "residentId": "ealdholt-garrison-spearman",
+      "totalWaitingSamples": 446,
+      "longestWaitMinutes": 329,
+      "longestWait": {
+        "key": "destination-unmapped\u0000proposed-watch-post\u0000proposed-home-watch-house",
+        "reason": "destination-unmapped",
+        "target": "proposed-watch-post",
+        "anchor": "proposed-home-watch-house",
+        "start": 3270.1085,
+        "ownerTrace": {
+          "targetAnchorId": null,
+          "pathLengthMetres": null,
+          "exactDestinationOwners": [],
+          "sweptCorridorOwners": [],
+          "stationaryBodyBlockers": []
+        },
+        "end": 3599.1085
+      },
+      "arrivals": 23,
+      "travelSamples": 70,
+      "indoorSamples": 1348
+    }
+  ],
+  "limits": [
+    "This proves canonical continuation, not an exact reconstruction of the observed forecast.",
+    "Wait durations are observed lower bounds between sampled states. Owner traces use the same first-observed post-decision state; transient priority-stage reservations can differ within a minute.",
+    "Source/motion stand probes are candidate evidence, never permission to show an indoor body or perform work.",
+    "No advanced snapshot is written to storage or substituted into the profile."
+  ],
+  "fullReportSha256": "2d712800d5b196d2e71430baec501937e9e61a539819a69620ffe40b9d178f13",
+  "fullReportBytes": 632391,
+  "scope": "Immutable original-world CPU replay; not rendered movement or a saved-world import. Full task records remain private outside Git."
+}

@@ -1,0 +1,55 @@
+{
+  "pin": "2a14e8533a20494931755bf6ee176c2c08a43ebd",
+  "scope": "Supplement to functional/privacy clearance; repeated-read allocation source and CPU identity only",
+  "status": "Performance-specific clearance held for author follow-up; root will not integrate this pin alone.",
+  "sourceSeams": [
+    "shared/legacy/aethelgard/environment/world-bake-diagnostics.ts:44",
+    "shared/legacy/aethelgard/environment/world-bake-diagnostics.ts:62"
+  ],
+  "finding": "Unchanged diagnostic reads recreate frozen snapshots and collection wrappers, including the all-idle path.",
+  "identityProbe": {
+    "pin": "2a14e8533a20494931755bf6ee176c2c08a43ebd",
+    "active": {
+      "sameClock": 100,
+      "arraysReused": false,
+      "rowsReused": false,
+      "realmReused": false
+    },
+    "settled": {
+      "arraysReused": false,
+      "rowsReused": true,
+      "contextSnapshotsReused": false,
+      "activeEmptyArraysReused": false
+    },
+    "scope": "CPU identity only; no allocation profiler/device benchmark/browser/IDB or source mutations"
+  },
+  "staticAllocationReasoning": {
+    "idleCompleteRead": {
+      "objects": 4,
+      "components": [
+        "sameRealm frozen object",
+        "active spread intermediate array",
+        "active map frozen array",
+        "recent slice frozen array"
+      ]
+    },
+    "eightActiveCompleteRead": {
+      "minimumObjects": 12,
+      "maximumObjects": 20,
+      "additional": "one active trace copy each; one watchdog copy for each trace that has one"
+    },
+    "recentRows": "Settled row snapshots already reused; only array recreated.",
+    "forContext": "Settled row snapshot unnecessarily copied per call."
+  },
+  "recommendedNarrowFix": [
+    "Cache frozen settled/context snapshots once.",
+    "Cache recent array on mutation and realm snapshot when its counters change.",
+    "Cache active arrays by mutation revision and a bounded elapsed-time sampling interval; preserve precise event/watchdog timestamps without a new timer.",
+    "Add repeated-read identity, time progression and immutability regressions."
+  ],
+  "limits": [
+    "Allocation counts follow source construction sites, not heap byte/profiler or device performance measurements.",
+    "Original40/40 functional/privacy result unchanged.",
+    "No browser/types/builds/source edits or root changes."
+  ]
+}

@@ -1,0 +1,414 @@
+Ealdholt woodland ground, integration patch 2 of 2: both village callers and the asset registry
+==============================================================================================
+
+Proposed by the Claude environment workflow on 2026-11-06 (round 2, after the second critique). NOT APPLIED.
+Apply after ground-01-valley-blend.patch. Read ground-README.md in this folder first.
+
+Bases (git apply --check passes on both):
+  * origin/codex/play-baked-arenas at bff6ab9: village-view.ts blob a3e824f0, preview-experience.ts blob 532d2059;
+  * this branch ccr-4d3989a0-txe83y at 49be8e8: village-view.ts blob e713a4fc, preview-experience.ts blob f042ce8e.
+The hunks avoid every line that differs between the two, including Quest's one-line model-owner generic, its staged
+return object and its staged assignment line, which this patch does not touch.
+
+What it changes:
+  * village-view.ts (Desktop): one loadEaldholtValleyGroundSet request starts with the village albedo maps and both
+    settle together. Meadow and bank are one unit: if either fails, every woodland layer is released and the valley
+    keeps leafy_grass with the village earth (the earlier material). The canopy fills for the active tier between two
+    yielded tasks; setQuality selects the tier and the shadow state; the DEV pond authoring path selects High, records
+    the valley art version and restores; a probe for other valley art stays bound with a warning. Datasets:
+    valleyGrassStatus (ready | leafy | fallback), valleyGroundLayers, valleyGroundReasons, valleyArtVersion,
+    valleyWoodlandStatus / Reason, valleyCanopyTextureBytes, pondProbeValleyArt.
+  * preview-experience.ts (Quest): one new `groundLayers` class field (the ground set and its canopy fill, released by
+    own() before the clone); the old grassMaps slot stays null. Same unit fallback, canopy fill after the landform,
+    setComfort selects the tier (Native has no shadow maps, so the crowns' shade is approximated), probe warning,
+    diagnostics valleyGrass (with layers, reasons and art version) and valleyWoodland.
+  * asset-candidates.ts (+ its test) and docs/legacy/environment/ASSET_SOURCES_2026-11.md register forrest_ground_01,
+    forest_leaves_03 and brown_mud_rocks_01 as in use, leafy_grass as the fallback and rock_path as held back, so the
+    registry changes together with the switch.
+Revert: git apply -R (this patch first, then ground-01).
+
+diff --git a/docs/legacy/environment/ASSET_SOURCES_2026-11.md b/docs/legacy/environment/ASSET_SOURCES_2026-11.md
+index ec5497b..869c107 100644
+--- a/docs/legacy/environment/ASSET_SOURCES_2026-11.md
++++ b/docs/legacy/environment/ASSET_SOURCES_2026-11.md
+@@ -18,8 +18,11 @@ placement follows the creator's private map, never this page.
+   props, retail furniture, clinical anatomy, robots and retail packaging.
+ - **codepawl/spume is a tool, not assets.** An Apache-2.0 offline GPU liquid solver: at most an offline reference
+   bake, never a runtime dependency.
+-- **In use and unchanged:** `leafy_grass` (canonical grass), `stony_dirt_path` (earth) and `rock_surface` (rock).
+-  The handoff says the grass still reads too tan and flat. The repository does not record which Verdant Trail or
++- **In use:** the woodland ground set in the outer valley: `forrest_ground_01` (meadow sward), `forest_leaves_03`
++  (woodland-floor litter) and `brown_mud_rocks_01` (exposed bank soil), with `leafy_grass` kept as the fallback grass;
++  `stony_dirt_path` (village earth and fallback valley earth) and `rock_surface` (rock) are unchanged. `rock_path` (worn
++  path earth) is selected but held back, not committed. Sources, analysis and decision:
++  `docs/legacy/environment/EALDHOLT_GROUND_SOURCES.md`. The repository does not record which Verdant Trail or
+   Namaqualand files were downloaded privately earlier, so this page cannot say.
+ 
+ ## Intake rules
+@@ -57,7 +60,8 @@ in-scene costs.
+ 
+ ### Meadow grass cover
+ 
+-Keep `leafy_grass`. Neither collection lists a grass ground material.
++Neither collection lists a grass ground material: the meadow is the library `forrest_ground_01`, graded to the village
++atlas olive, with `leafy_grass` as the fallback (`EALDHOLT_GROUND_SOURCES.md`).
+ 
+ | Asset | Kind | Verdict | Plan |
+ | --- | --- | --- | --- |
+diff --git a/main game/src/legacy/aethelgard/village-view.ts b/main game/src/legacy/aethelgard/village-view.ts
+index a3e824f..a366871 100644
+--- a/main game/src/legacy/aethelgard/village-view.ts	
++++ b/main game/src/legacy/aethelgard/village-view.ts	
+@@ -10,7 +10,7 @@ import { EALDHOLT_VILLAGE_VIEWS, type EaldholtViewId } from "../../../../shared/
+ import { createEaldholtVillageFire, type EaldholtVillageFire } from "./village-fire";
+ import { alphaCoverage, preserveAlphaCoverage } from "./alpha-coverage";
+ import { createEaldholtAtmosphere, type EaldholtAtmosphere } from "./village-atmosphere";
+-import { createEaldholtRiverValley, type EaldholtRiverValley } from "./river-valley";
++import { createEaldholtRiverValley, EALDHOLT_BANK_ART_VERSION, fillEaldholtValleyCanopy, type EaldholtRiverValley } from "./river-valley";
+ import { createEaldholtRiverWoodland, type EaldholtRiverWoodland } from "./river-woodland";
+ import { createEaldholtBankLandform, type EaldholtBankLandform } from "./bank-landform";
+ import { createEaldholtCoastalContinuity, type EaldholtCoastalContinuity } from "./coastal-continuity";
+@@ -23,7 +23,8 @@ import { applyEaldholtPondShore, type EaldholtPondShore } from "./pond-shore";
+ import { applyEaldholtWaterLook, type EaldholtWaterLook } from "./water-look";
+ import { applyEaldholtGroundAo, type EaldholtGroundLook } from "./ground-look";
+ import { loadEaldholtGroundAlbedoDetail, type EaldholtGroundAlbedoDetail } from "./ground-albedo-detail";
+-import { loadEaldholtValleyGrassMaps, type EaldholtValleyGrassMaps } from "./grass-maps";
++import { loadEaldholtValleyGroundSet, type EaldholtValleyGroundSet } from "./woodland-ground";
++import { ealdholtPondProbeValleyArtStatus } from "../../../../shared/legacy/aethelgard/environment/woodland-ground";
+ import { applyEaldholtExportRepairs, type EaldholtExportRepairHandle } from "./export-repairs";
+ export type { EaldholtViewId } from "../../../../shared/legacy/aethelgard/village-views";
+ import type { DesktopEnvironmentQuality } from "../environment-contract";
+@@ -212,7 +213,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+   let waterLook: EaldholtWaterLook | null = null;
+   let groundLook: EaldholtGroundLook | null = null;
+   let groundAlbedo: EaldholtGroundAlbedoDetail | null = null;
+-  let grassMaps: EaldholtValleyGrassMaps | null = null;
++  let grassMaps: EaldholtValleyGroundSet | null = null;
+   let exportRepairs: EaldholtExportRepairHandle | null = null;
+   let fireTime = 0;
+   let lastFireTick = 0;
+@@ -681,6 +682,8 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+     const shadows = next.preset !== "low";
+     sun.castShadow = shadows;
+     renderer.shadowMap.enabled = shadows;
++    // The woodland floor follows the trees this tier draws; without shadow maps the crowns' shade is approximated.
++    if (foliageDensity) riverValley?.setCanopyQuality(foliageDensity.diagnostics.quality, { shadowMaps: shadows });
+     const size = next.preset === "high" ? 2048 : 1024;
+     if (sun.shadow.mapSize.x !== size) {
+       sun.shadow.mapSize.set(size, size);
+@@ -793,24 +796,29 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       groundLook = applyEaldholtGroundAo(model);
+       options.host.dataset.groundAoMaterials = String(groundLook.materialCount);
+       const textureDirectory = new URL("assets/legacy/environment/aethelgard/textures/", new URL(import.meta.env.BASE_URL, document.baseURI)).href;
+-      const albedo = await loadEaldholtGroundAlbedoDetail(model, textureDirectory, abort.signal);
+-      if (disposed) { albedo.dispose(); return; }
+-      groundAlbedo = albedo;
++      // Optional CC0 woodland ground (docs/legacy/environment/EALDHOLT_GROUND_SOURCES.md) starts with the village albedo
++      // maps and settles with them. Meadow and bank are one unit: if either fails, every woodland layer is released and
++      // the valley keeps leafy_grass with the village earth. None can blank a valid visit. The opt-in distant-coast study
++      // never builds the bank landform, so it would never fill a canopy: no floor maps there.
+       options.host.dataset.valleyGrassStatus = "loading";
+-      try {
+-        const loadedGrass = await loadEaldholtValleyGrassMaps(new URL("grass-leafy-v1/", textureDirectory).href,
+-          quality.preset === "low" ? "quest" : "desktop", abort.signal);
+-        if (disposed) { loadedGrass.dispose(); return; }
+-        grassMaps = loadedGrass;
+-        options.host.dataset.valleyGrassStatus = "ready";
+-      } catch (error) {
+-        if (abort.signal.aborted) throw error;
+-        // The optional new surface cannot make an otherwise valid visit blank.
+-        options.host.dataset.valleyGrassStatus = "fallback";
++      const groundRequest = loadEaldholtValleyGroundSet(textureDirectory, quality.preset === "low" ? "quest" : "desktop",
++        { woodlandFloor: !(import.meta.env.DEV && options.diagnosticDistantCoast === true), signal: abort.signal });
++      const [albedoResult, groundResult] = await Promise.allSettled([loadEaldholtGroundAlbedoDetail(model, textureDirectory, abort.signal), groundRequest]);
++      if (disposed || albedoResult.status === "rejected" || groundResult.status === "rejected") {
++        if (albedoResult.status === "fulfilled") albedoResult.value.dispose();
++        if (groundResult.status === "fulfilled") groundResult.value.dispose();
++        if (disposed) return;
++        throw albedoResult.status === "rejected" ? albedoResult.reason : (groundResult as PromiseRejectedResult).reason;
+       }
+-      options.host.dataset.valleyGrassTextureCount = String(grassMaps?.textureCount ?? 0);
+-      options.host.dataset.valleyGrassTextureBytesEstimate = String(grassMaps?.extraTextureBytesWithMipsEstimate ?? 0);
+-      riverValley = createEaldholtRiverValley(model, albedo.surfaceMaps.earth, { profile: quality.preset === "low" ? "quest" : "desktop", environment: scene.environment, rockMaps: albedo.surfaceMaps.rock, grassMaps: grassMaps?.surfaceMaps });
++      const albedo = albedoResult.value;
++      groundAlbedo = albedo; grassMaps = groundResult.value;
++      options.host.dataset.valleyGrassStatus = grassMaps.mode === "woodland" ? "ready" : grassMaps.grass ? "leafy" : "fallback";
++      options.host.dataset.valleyGroundLayers = JSON.stringify(grassMaps.layers);
++      options.host.dataset.valleyGroundReasons = grassMaps.reasons.join("; ");
++      options.host.dataset.valleyGrassTextureCount = String(grassMaps.textureCount);
++      options.host.dataset.valleyGrassTextureBytesEstimate = String(grassMaps.extraTextureBytesWithMipsEstimate);
++      riverValley = createEaldholtRiverValley(model, grassMaps.earth ?? albedo.surfaceMaps.earth, { profile: quality.preset === "low" ? "quest" : "desktop", environment: scene.environment, rockMaps: albedo.surfaceMaps.rock, grassMaps: grassMaps.grass, forestMaps: grassMaps.forest });
++      options.host.dataset.valleyArtVersion = riverValley.artVersion;
+       riverInspectionBounds = riverValley.bounds;
+       model.add(riverValley.object);
+       // Generated woodland and margin placements sample the final owned land.
+@@ -840,6 +848,16 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       if (!distantCoast) {
+         bankLandform = createEaldholtBankLandform(model, riverValley.object, woodland, { profile: quality.preset === "low" ? "quest" : "desktop" });
+         coastalContinuity = createEaldholtCoastalContinuity(model, riverValley.object, bankLandform, { profile: quality.preset === "low" ? "quest" : "desktop" });
++        // Woodland floor: the landform's complete HIGH footprints (instance order) and the woodland's tier prefixes fill the
++        // canopy for the active tier (other tiers fill when first selected). Yields keep the fill a separate task; any
++        // failure keeps zero cover (meadow under the trees) and the visit.
++        if (grassMaps.forest) {
++          await new Promise<void>(resolve => setTimeout(resolve, 0)); if (disposed) return; abort.signal.throwIfAborted();
++          const canopy = fillEaldholtValleyCanopy(riverValley, bankLandform.protectedFootprints, woodland.object.userData.crownfallFoliageDensity?.counts, quality.preset);
++          options.host.dataset.valleyWoodlandStatus = canopy.status; options.host.dataset.valleyWoodlandReason = canopy.reason ?? "";
++          options.host.dataset.valleyCanopyTextureBytes = String(riverValley.canopyTextureBytes);
++          await new Promise<void>(resolve => setTimeout(resolve, 0)); if (disposed) return; abort.signal.throwIfAborted();
++        } else options.host.dataset.valleyWoodlandStatus = grassMaps.mode === "woodland" ? "disabled" : "fallback";
+         outerContinuation = createEaldholtOuterContinuation(model, riverValley.object, { profile: quality.preset === "low" ? "quest" : "desktop" });
+         riverValley.object.add(outerContinuation.object);
+         riverInspectionBounds = {
+@@ -941,6 +959,11 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+           options.host.dataset.pondProbeProfile = loaded.identity.profile;
+           options.host.dataset.pondProbeModelSha256 = loaded.identity.modelSha256;
+           options.host.dataset.pondProbeLightingVersion = loaded.identity.lightingVersion;
++          // The probe reflects the outer valley. One authored for other valley art keeps its real trees and pond but
++          // shows that ground, so it stays bound with a warning until it is re-authored.
++          const valleyArt = ealdholtPondProbeValleyArtStatus(loaded.identity.valleyArtVersion, riverValley?.artVersion ?? EALDHOLT_BANK_ART_VERSION);
++          options.host.dataset.pondProbeValleyArt = valleyArt;
++          if (valleyArt !== "current") console.warn(`Ealdholt pond probe valley art is ${valleyArt} (${loaded.identity.valleyArtVersion ?? "not recorded"}); re-author it for ${riverValley?.artVersion ?? EALDHOLT_BANK_ART_VERSION}.`);
+           options.host.dataset.pondProbeWidth = String(image?.width ?? 0);
+           options.host.dataset.pondProbeHeight = String(image?.height ?? 0);
+           options.host.dataset.pondProbeFormat = String(loaded.texture.format);
+@@ -1042,6 +1065,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+         const previousDensity = foliageDensity.diagnostics.quality;
+         try {
+           foliageDensity.setQuality("high");
++          riverValley?.setCanopyQuality("high", { shadowMaps: true });
+           const inspection = inspectEaldholtPondProbeSurfaces(model);
+           const pond = inspection.sourcePosition.clone().applyMatrix4(model.matrixWorld);
+           controls.target.copy(pond); camera.position.copy(pond).add(new Vector3(10, 5, 8)
+@@ -1052,10 +1076,11 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+           updateShadows(true);
+           author.onCapture(captureEaldholtPondProbe(renderer, scene, { authoringOnly: true,
+             sourceModel: model, profile: author.profile, modelSha256: author.modelSha256,
+-            lightingVersion: author.lightingVersion }));
++            lightingVersion: author.lightingVersion, valleyArtVersion: riverValley?.artVersion }));
+         } catch (error) { author.onError(error); }
+         finally {
+           foliageDensity.setQuality(previousDensity);
++          riverValley?.setCanopyQuality(foliageDensity.diagnostics.quality, { shadowMaps: renderer.shadowMap.enabled });
+           for (let i = 0; i < plantCells.length; i++) plantCells[i].object.visible = visibility[i];
+           controls.target.copy(previousTarget); camera.position.copy(previousPosition);
+           shadowDirty = true; updateShadows(true);
+@@ -1104,7 +1129,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+         distantCoast?.dispose(); distantCoast = null;
+         riverValley?.dispose(); riverValley = null;
+         grassMaps?.dispose(); grassMaps = null;
+-        options.host.dataset.valleyGrassStatus = "rolled-back";
++        options.host.dataset.valleyGrassStatus = "rolled-back"; options.host.dataset.valleyWoodlandStatus = "rolled-back";
+         riverInspectionBounds = null;
+         if (options.host.dataset.distantCoastStatus !== "disabled") options.host.dataset.distantCoastStatus = "error";
+         groundAlbedo?.dispose(); groundAlbedo = null;
+@@ -1215,7 +1240,7 @@ export function createEaldholtVillageView(options: VillageViewOptions): Ealdholt
+       distantCoast?.dispose(); distantCoast = null;
+       riverValley?.dispose(); riverValley = null;
+       grassMaps?.dispose(); grassMaps = null;
+-      options.host.dataset.valleyGrassStatus = "disposed";
++      options.host.dataset.valleyGrassStatus = "disposed"; options.host.dataset.valleyWoodlandStatus = "disposed";
+       riverInspectionBounds = null;
+       options.host.dataset.distantCoastStatus = "disposed";
+       groundAlbedo?.dispose(); groundAlbedo = null;
+diff --git a/main-game-vr/src/legacy/aethelgard/preview-experience.ts b/main-game-vr/src/legacy/aethelgard/preview-experience.ts
+index 532d205..1ed7143 100644
+--- a/main-game-vr/src/legacy/aethelgard/preview-experience.ts
++++ b/main-game-vr/src/legacy/aethelgard/preview-experience.ts
+@@ -35,12 +35,14 @@ import { applyEaldholtGroundAo } from './ground-look.js';
+ import type { EaldholtGroundLook } from './ground-look.js';
+ import { loadEaldholtGroundAlbedoDetail } from './ground-albedo-detail.js';
+ import type { EaldholtGroundAlbedoDetail } from './ground-albedo-detail.js';
+-import { loadEaldholtValleyGrassMaps, type EaldholtValleyGrassMaps } from './grass-maps.js';
++import type { EaldholtValleyGrassMaps } from './grass-maps.js';
++import { loadEaldholtValleyGroundSet, type EaldholtValleyGroundSet } from './woodland-ground.js';
++import { ealdholtPondProbeValleyArtStatus } from '../../../../shared/legacy/aethelgard/environment/woodland-ground.js';
+ import { applyEaldholtExportRepairs } from './export-repairs.js';
+ import type { EaldholtExportRepairHandle } from './export-repairs.js';
+ import { EaldholtModelOwner } from './preview-model-owner.js';
+ import { createEaldholtAtmosphere, type EaldholtAtmosphere } from './village-atmosphere.js';
+-import { createEaldholtRiverValley, type EaldholtRiverValley } from './river-valley.js';
++import { createEaldholtRiverValley, fillEaldholtValleyCanopy, type EaldholtRiverValley } from './river-valley.js';
+ import { createEaldholtRiverWoodland, type EaldholtRiverWoodland } from './river-woodland.js';
+ import { createEaldholtBankLandform, type EaldholtBankLandform } from './bank-landform.js';
+ import { createEaldholtCoastalContinuity, type EaldholtCoastalContinuity } from './coastal-continuity.js';
+@@ -140,6 +142,8 @@ export class QuestEaldholtPreview {
+   private groundLook: EaldholtGroundLook | null = null;
+   private groundAlbedo: EaldholtGroundAlbedoDetail | null = null;
+   private grassMaps: EaldholtValleyGrassMaps | null = null;
++  /** Woodland ground set (meadow, bank, woodland floor or the leafy fallback) and its canopy fill; own()-registered. */
++  private groundLayers: { readonly set: EaldholtValleyGroundSet; canopy: { readonly status: 'ready' | 'fallback'; readonly reason: string | null } | null } | null = null;
+   private outerContinuation: EaldholtOuterContinuation | null = null;
+   private exportRepairs: EaldholtExportRepairHandle | null = null;
+   private modelAbort: AbortController | null = null;
+@@ -500,19 +504,35 @@ export class QuestEaldholtPreview {
+         const waterLook = applyEaldholtWaterLook(object, this.world.scene.environment, { metresPerWorldUnit: 1 / EALDHOLT_SOURCE_SCALE }); own(() => { waterLook.dispose(); });
+         const groundLook = applyEaldholtGroundAo(object); own(() => { groundLook.dispose(); });
+         const textureDirectory = new URL('assets/legacy/environment/aethelgard/textures/', new URL(import.meta.env.BASE_URL, document.baseURI)).href;
+-        const groundAlbedo = await loadEaldholtGroundAlbedoDetail(object, textureDirectory, abort.signal);
++        // Optional CC0 woodland ground (docs/legacy/environment/EALDHOLT_GROUND_SOURCES.md) starts with the village albedo
++        // maps and settles with them. Meadow and bank are one unit: if either fails, every woodland layer is released and the
++        // valley keeps leafy_grass with the village earth. Owners register before the valley borrower (LIFO release).
++        const groundRequest = loadEaldholtValleyGroundSet(textureDirectory, 'quest', { woodlandFloor: true, signal: abort.signal });
++        const [albedoResult, groundResult] = await Promise.allSettled([loadEaldholtGroundAlbedoDetail(object, textureDirectory, abort.signal), groundRequest]);
++        if (groundResult.status === 'fulfilled') {
++          const layers = { set: groundResult.value, canopy: null }; this.groundLayers = layers;
++          own(() => { layers.set.dispose(); if (this.groundLayers === layers) this.groundLayers = null; });
++        }
++        if (albedoResult.status === 'rejected') throw albedoResult.reason;
++        if (groundResult.status === 'rejected') throw groundResult.reason;
++        const groundAlbedo = albedoResult.value, ground = groundResult.value;
+         own(() => { groundAlbedo.dispose(); });
+-        let grassMaps: EaldholtValleyGrassMaps | null = null;
+-        try {
+-          grassMaps = await loadEaldholtValleyGrassMaps(new URL('grass-leafy-v1/', textureDirectory).href, 'quest', abort.signal);
+-          const ownedGrass = grassMaps; own(() => { ownedGrass.dispose(); });
+-        } catch (error) { if (abort.signal.aborted) throw error; }
+-        const riverValley = createEaldholtRiverValley(object, groundAlbedo.surfaceMaps.earth, { profile: 'quest', environment: this.world.scene.environment, rockMaps: groundAlbedo.surfaceMaps.rock, grassMaps: grassMaps?.surfaceMaps });
++        const grassMaps = null as EaldholtValleyGrassMaps | null; // superseded by groundLayers; keeps the staged shape
++        const riverValley = createEaldholtRiverValley(object, ground.earth ?? groundAlbedo.surfaceMaps.earth, { profile: 'quest', environment: this.world.scene.environment, rockMaps: groundAlbedo.surfaceMaps.rock, grassMaps: ground.grass, forestMaps: ground.forest });
+         own(() => { riverValley.dispose(); }); object.add(riverValley.object);
+         const woodland = createEaldholtRiverWoodland(object, riverValley.object, { profile: "quest" });
+         own(() => { woodland.dispose(); }); object.add(woodland.object);
+         const bankLandform = createEaldholtBankLandform(object, riverValley.object, woodland, { profile: 'quest' });
+         own(() => { bankLandform.dispose(); });
++        // Woodland floor: the landform's complete HIGH footprints (instance order) and the woodland's tier prefixes fill the
++        // canopy for the active tier (other tiers fill when first selected). Yields keep the fill a separate task; any
++        // failure keeps zero cover (meadow under the trees) and the visit.
++        if (ground.forest) {
++          await new Promise<void>(resolve => setTimeout(resolve, 0)); abort.signal.throwIfAborted();
++          const canopy = fillEaldholtValleyCanopy(riverValley, bankLandform.protectedFootprints, woodland.object.userData.crownfallFoliageDensity?.counts, this.comfort.quality);
++          if (this.groundLayers?.set === ground) this.groundLayers.canopy = canopy;
++          await new Promise<void>(resolve => setTimeout(resolve, 0)); abort.signal.throwIfAborted();
++        }
+         const coastalContinuity = createEaldholtCoastalContinuity(object, riverValley.object, bankLandform, { profile: 'quest' });
+         own(() => { coastalContinuity.dispose(); });
+         const outerContinuation = createEaldholtOuterContinuation(object, riverValley.object, { profile: 'quest' });
+@@ -531,6 +551,7 @@ export class QuestEaldholtPreview {
+         this.modelDepth = this.modelReferenceDepth;
+         this.pivot.position.z = -this.modelDepth;
+         foliageDensity.setQuality(this.comfort.quality);
++        riverValley.setCanopyQuality(foliageDensity.diagnostics.quality, { shadowMaps: false });
+         object.position.set(-this.focus.x, -this.focus.y, -this.focus.z);
+         abort.signal.throwIfAborted();
+         if (this.disposed || request !== this.requested || !isCurrentEntityOwner(this.pivotOwner) || !isCurrentEntityOwner(this.anchorOwner)) throw Error('Village setup owner is no longer available.');
+@@ -580,6 +601,10 @@ export class QuestEaldholtPreview {
+               lightingVersion: identity.lightingVersion, roughness: EALDHOLT_LOCAL_POND_ROUGHNESS, width: image?.width, height: image?.height,
+               normalScaleMultiplier: pondProbe.normalScaleMultiplier, normalScales: pondProbe.normalScales,
+               format: texture.format, type: texture.type, colorSpace: texture.colorSpace, mapping: texture.mapping, flipY: texture.flipY };
++            // The probe reflects the outer valley; one authored for other valley art stays bound with a warning.
++            const valleyArt = ealdholtPondProbeValleyArtStatus(identity.valleyArtVersion, riverValley.artVersion);
++            if (valleyArt !== 'current') console.warn(`Ealdholt pond probe valley art is ${valleyArt} (${identity.valleyArtVersion ?? 'not recorded'}); re-author it for ${riverValley.artVersion}.`);
++            pondProbeTexture.valleyArt = valleyArt;
+           } catch (error) {
+             this.pondProbeStatus = 'error'; this.pondProbeError = error instanceof Error ? error.message : 'Private pond reflection could not be loaded.';
+             throw error;
+@@ -870,6 +895,8 @@ export class QuestEaldholtPreview {
+   setPaused(paused: boolean): void { this.sync({ ...this.status, paused }); }
+   setComfort(comfort: LegacyComfort): void {
+     this.comfort = comfort; this.foliageDensity?.setQuality(comfort.quality); this.stagePanel(); this.applyView(true);
++    // The woodland floor follows the trees this tier draws; Native has no shadow maps, so the crowns' shade is approximated.
++    if (this.foliageDensity) this.riverValley?.setCanopyQuality(this.foliageDensity.diagnostics.quality, { shadowMaps: false });
+     if (this.status.active && !this.status.paused) this.fire?.update(this.fireElapsed, comfort.reducedMotion);
+     if (comfort.reducedMotion) { this.fadeElapsed = .18; this.fadeFrame = 12; this.fadeView?.setProperties(FADE[12]); }
+   }
+@@ -985,8 +1012,11 @@ export class QuestEaldholtPreview {
+       groundAoMaterialCount: this.groundLook?.materialCount ?? 0,
+       groundAlbedoMaterialCount: this.groundAlbedo?.materialCount ?? 0, groundAlbedoTextureCount: this.groundAlbedo?.textureCount ?? 0,
+       groundAlbedoExtraTextureBytesEstimate: this.groundAlbedo?.extraTextureBytesWithMipsEstimate ?? 0,
+-      valleyGrass: { status: this.disposed ? 'disposed' : this.grassMaps ? 'ready' : 'fallback', textureCount: this.grassMaps?.textureCount ?? 0,
+-        extraTextureBytesWithMipsEstimate: this.grassMaps?.extraTextureBytesWithMipsEstimate ?? 0 },
++      valleyGrass: { status: this.disposed ? 'disposed' : this.groundLayers?.set.mode === 'woodland' ? 'ready' : this.groundLayers?.set.grass ? 'leafy' : 'fallback',
++        textureCount: this.groundLayers?.set.textureCount ?? 0, extraTextureBytesWithMipsEstimate: this.groundLayers?.set.extraTextureBytesWithMipsEstimate ?? 0,
++        layers: this.groundLayers?.set.layers ?? null, reasons: this.groundLayers?.set.reasons ?? [], artVersion: this.riverValley?.artVersion ?? null },
++      valleyWoodland: { status: this.disposed ? 'disposed' : this.groundLayers?.canopy?.status ?? (this.groundLayers?.set.forest ? 'pending' : 'fallback'),
++        reason: this.groundLayers?.canopy?.reason ?? null, canopyTextureBytes: this.riverValley?.canopyTextureBytes ?? 0 },
+       exportRepairOwnedMaterialCount: this.exportRepairs?.ownedReplacementCount ?? 0,
+       sheenRoughnessFloorCount: this.exportRepairs?.sheenRoughnessFloorCount ?? 0,
+       modelRadiusMetres: this.modelRadius, modelDepthMetres: this.modelDepth,
+diff --git a/shared/legacy/aethelgard/environment/asset-candidates.test.ts b/shared/legacy/aethelgard/environment/asset-candidates.test.ts
+index 7bc82b2..5629d3d 100644
+--- a/shared/legacy/aethelgard/environment/asset-candidates.test.ts
++++ b/shared/legacy/aethelgard/environment/asset-candidates.test.ts
+@@ -198,10 +198,10 @@ test('nothing is marked integrated, and in-use assets stay reference points', ()
+   expectRefused(data => { data.candidates[0].status = 'integrated'; }, /nothing in this manifest is integrated/);
+   expectRefused(data => { data.status = 'approved'; }, /working-placeholder/);
+   const grass = MANIFEST.inUse.find(asset => asset.assetId === 'leafy_grass');
+-  assert.ok(grass, 'the canonical grass is recorded as in use');
++  assert.ok(grass, 'the fallback grass is recorded as in use');
+   assert.equal(grass.role, 'meadow-grass-cover');
+   assert.equal(grass.licence, 'CC0-1.0');
+-  assert.deepEqual(MANIFEST.inUse.map(asset => asset.assetId), ['leafy_grass', 'stony_dirt_path', 'rock_surface']);
++  assert.deepEqual(MANIFEST.inUse.map(asset => asset.assetId), ['forrest_ground_01', 'forest_leaves_03', 'brown_mud_rocks_01', 'leafy_grass', 'stony_dirt_path', 'rock_surface']);
+   assert.ok(!MANIFEST.candidates.some(candidate => MANIFEST.inUse.some(asset => asset.assetId === candidate.assetId)));
+   expectRefused(data => { data.inUse.push({ ...data.inUse[0], assetId: 'boulder_01' }); }, /boulder_01 is already in use/);
+   expectRefused(data => { data.inUse[0].provenance = '../outside/provenance.json'; }, /relative repository path/);
+diff --git a/shared/legacy/aethelgard/environment/asset-candidates.ts b/shared/legacy/aethelgard/environment/asset-candidates.ts
+index 6500237..106b576 100644
+--- a/shared/legacy/aethelgard/environment/asset-candidates.ts
++++ b/shared/legacy/aethelgard/environment/asset-candidates.ts
+@@ -794,7 +794,7 @@ const MANIFEST_DATA: EaldholtAssetCandidateManifest = {
+       thematicFit: 'partial',
+       recommendation: 'recommended',
+       reason: 'South African grassveld with green shrubs, deadwood and lichened rock: the closer of the two collections to a '
+-        + 'temperate meadow and woodland edge. Use per asset. It holds no grass ground material, so the canonical leafy_grass stays.',
++        + 'temperate meadow and woodland edge. Use per asset. It holds no grass ground material, so the meadow uses the library forrest_ground_01.',
+       verifiedOn: EALDHOLT_ASSET_VERIFIED_ON,
+     },
+     {
+@@ -976,13 +976,37 @@ const MANIFEST_DATA: EaldholtAssetCandidateManifest = {
+     },
+   ],
+   inUse: [
++    {
++      assetId: 'forrest_ground_01',
++      role: 'meadow-grass-cover',
++      sourceUrl: 'https://polyhaven.com/a/forrest_ground_01',
++      licence: 'CC0-1.0',
++      provenance: 'main game/public/assets/legacy/environment/aethelgard/textures/ground-meadow-v2/provenance.json',
++      note: 'Outer-valley meadow sward, graded to the village atlas olive: Desktop 1024 px; Quest 512 px colour, 256 px normal.',
++    },
++    {
++      assetId: 'forest_leaves_03',
++      role: 'trees-deadwood',
++      sourceUrl: 'https://polyhaven.com/a/forest_leaves_03',
++      licence: 'CC0-1.0',
++      provenance: 'main game/public/assets/legacy/environment/aethelgard/textures/ground-woodland-floor-v2/provenance.json',
++      note: 'Woodland-floor litter under the valley copses, mixed with tinted meadow herb cover: Desktop 1024 px, Quest 512 px.',
++    },
++    {
++      assetId: 'brown_mud_rocks_01',
++      role: 'riverbank-sand-gravel',
++      sourceUrl: 'https://polyhaven.com/a/brown_mud_rocks_01',
++      licence: 'CC0-1.0',
++      provenance: 'main game/public/assets/legacy/environment/aethelgard/textures/ground-bank-v2/provenance.json',
++      note: 'Exposed bank soil on the waterline band, cut banks and steep faces: Desktop 1024 px; Quest 512 px colour, 256 px data maps.',
++    },
+     {
+       assetId: 'leafy_grass',
+       role: 'meadow-grass-cover',
+       sourceUrl: 'https://polyhaven.com/a/leafy_grass',
+       licence: 'CC0-1.0',
+       provenance: 'main game/public/assets/legacy/environment/aethelgard/textures/grass-leafy-v1/provenance.json',
+-      note: 'Canonical outer-valley grass ground: Desktop 1024 px, Quest 512 px. The handoff notes it still reads too tan and flat.',
++      note: 'Fallback outer-valley grass when the woodland ground set cannot load: Desktop 1024 px, Quest 512 px. It reads tan and flat.',
+     },
+     {
+       assetId: 'stony_dirt_path',
+@@ -1013,7 +1037,7 @@ const MANIFEST_DATA: EaldholtAssetCandidateManifest = {
+         + 'flowering meadow-edge clump, not grass: one 156,012-triangle alpha-tested clump.',
+       recommendation: 'conditional',
+       reason: 'Alpha-tested leaf cards simplify poorly, so Quest needs re-authored cards or a billboard, and the clumps need '
+-        + 'a comparison capture over the canonical leafy_grass ground.',
++        + 'a comparison capture over the meadow ground.',
+     }),
+     polyHaven(VERDANT_TRAIL, {
+       assetId: 'coastal_cliff_02',
+@@ -1058,7 +1082,7 @@ const MANIFEST_DATA: EaldholtAssetCandidateManifest = {
+       facts: texture(15),
+       suitability: 'Damp brown sand with scattered pebbles and gravel. A 15 m aerial tile, so texel density is low up close.',
+       recommendation: 'recommended',
+-      reason: 'Suits bank and shore strips with the same 1k colour, OpenGL normal and ARM intake as leafy_grass. Keep it to '
++      reason: 'Suits bank and shore strips with the same 1k colour, OpenGL normal and ARM intake as the meadow. Keep it to '
+         + 'mid-distance banks or add a finer detail map for close views.',
+     }),
+     polyHaven(VERDANT_TRAIL, {

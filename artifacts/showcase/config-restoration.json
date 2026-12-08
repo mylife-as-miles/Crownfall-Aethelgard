@@ -1,0 +1,14 @@
+{
+  "productionConfigRestored": true,
+  "sha256": "adf6fa2226c377ecb32ce852e129a4ad6567482259e0b0ca305cd18b4372dd18",
+  "temporaryPreviewConfigs": [
+    {
+      "file": "production-config.before-preview.json",
+      "byteIdentical": true
+    },
+    {
+      "file": "production-config.before-final-preview.json",
+      "byteIdentical": true
+    }
+  ]
+}

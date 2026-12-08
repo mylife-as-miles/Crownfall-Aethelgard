@@ -1,0 +1,49 @@
+✔ actual Desktop shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (51.898353ms)
+✔ actual Native shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (27.896373ms)
+✔ source HLOD ownership uses4/2near leases and matching-source far fallback without changing actor data or disposing borrowed PBR (60.34921ms)
+✔ rejected source captures or mismatched measured contracts never claim original bramble IDs (6.562128ms)
+✔ optional import never gates ordinary ownership, catches synchronous/async errors and ignores late models after disposal (4.632584ms)
+✔ source captures wait for the existing active preparation gate and start once on normal owner service (3.025169ms)
+✔ immediate disposal or abort never starts the optional source import (1.16728ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ actual Desktop shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (49.138652ms)
+✔ actual Native shrub preserves source buffers/TRS/PBR and qualifies natural-height visual normalization (45.530429ms)
+                                                 
+▄▄▄▄▄▄  ▄▄      ▄▄   ▄▄▄▄    ▄▄▄▄▄     ▄▄   ▄▄▄ 
+▀▀██▀▀  ██      ██ ▄█▀▀▀▀█   ██▀▀▀██   ██  ██▀  
+  ██    ▀█▄ ██ ▄█▀ ██▄       ██    ██  ██▄██    
+  ██     ██ ██ ██   ▀████▄   ██    ██  █████    
+  ██     ███▀▀███       ▀██  ██    ██  ██  ██▄  
+▄▄██▄▄   ███  ███  █▄▄▄▄▄█▀  ██▄▄▄██   ██   ██▄ 
+▀▀▀▀▀▀   ▀▀▀  ▀▀▀   ▀▀▀▀▀    ▀▀▀▀▀     ▀▀    ▀▀                                                
+===============================================
+Immersive Web SDK v1.1.0-rc.2
+Three.js r185
+EliCS v3.4.2
+✔ source HLOD ownership uses4/2near leases and matching-source far fallback without changing actor data or disposing borrowed PBR (120.337392ms)
+✔ rejected source captures or mismatched measured contracts never claim original bramble IDs (2.491093ms)
+✔ optional import never gates ordinary ownership, catches synchronous/async errors and ignores late models after disposal (6.075972ms)
+✔ source captures wait for the existing active preparation gate and start once on normal owner service (5.272695ms)
+✔ immediate disposal or abort never starts the optional source import (1.390512ms)
+✔ canonical scan stays natural, soft and inside prior bramble envelopes with separately carved budgets (2.962083ms)
+✔ cohort reuses exact IDs/transforms inside unused Landscape margins and holds floating, buried, path and water contacts (4.3505ms)
+✔ complete contact disk rejects holes, boundaries, steep or conflicting support instead of trusting point probes (1.102268ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6828.030141

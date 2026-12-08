@@ -1,0 +1,16 @@
+{
+  "captures": [
+    "artifacts/showcase-functional/high/overview-1280.png",
+    "artifacts/showcase-functional/high/battles-1280.png",
+    "artifacts/showcase-functional/high/replays-1280.png",
+    "artifacts/showcase-functional/high/arena-1-1280.png",
+    "artifacts/showcase-functional/high/arena-2-1280.png",
+    "artifacts/showcase-functional/high/arena-3-1280.png",
+    "artifacts/showcase-functional/high/arena-4-1280.png",
+    "artifacts/showcase-functional/high/arenas-1920.png",
+    "artifacts/showcase-functional/high/arenas-844.png"
+  ],
+  "errors": [],
+  "renderer": "Desktop Chromium SwiftShader; actual original3Dstage, highquality, reducedmotion. No hardware performance claim.",
+  "model": "Overview GLB disabled for bounded Showcase-only capture"
+}

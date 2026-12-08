@@ -1,0 +1,11 @@
+✔ scripts/environment/natural-riparian-assets.test.mjs (100.876926ms)
+✔ cutout filtering keeps the source coverage without creating opaque final cards (1.209427ms)
+✔ source-weighted linear filtering excludes transparent black, leaves sources immutable and supplies every mip (143.329899ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 283.402777

@@ -1,0 +1,67 @@
+{
+  "scope": "independent code and lifecycle review; no scene/image/hardware acceptance",
+  "pin": "0bb58e89075ad86aeb994038245fd5bb294b8514",
+  "priorWiring": "71e87738af4f3d86fa037caebc99f20be4c90d4c",
+  "scopedReport": {
+    "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/source-pure-review-0bb.json",
+    "sha256": "f008d99a7519c02fe0b032af120d4395d991ad9f85ae4698b90922ede9ffa0fd"
+  },
+  "result": "No remaining source P1/P2 found; recommend integration of 71+0bb with central full-assets build/sync verification",
+  "finalChecks": {
+    "desktopNonIncrementalTypecheck": "pass",
+    "nativeNonIncrementalTypecheck": "pass",
+    "focused": {
+      "pass": 52,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 8775.699907
+    },
+    "desktopConfiguredBuild": "pass (source-only bundle; no asset visual acceptance)",
+    "nativeConfiguredBuild": {
+      "status": "blocked by absent baseline public scene",
+      "message": "[IWSDK] Project scene was not found: public/scenes/main.iwsdk.scene.json"
+    },
+    "sync": {
+      "status": "blocked by absent baseline public art",
+      "message": "ENOENT main game/public/assets/environments/card-new.webp"
+    }
+  },
+  "evidence": {
+    "desktop-types-final.log": {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/desktop-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-types-final.log": {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/native-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "desktop-build-final.log": {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/desktop-build-final.log",
+      "bytes": 31394,
+      "sha256": "f352dfa68c9fc68765818d4e9cb836b4771246037aaa64c809453c992e2d964f"
+    },
+    "native-build-final.log": {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/native-build-final.log",
+      "bytes": 1201,
+      "sha256": "0915932d23ea6734c4bac47a3cc9379dc43c97496dcdda3352bc92b3589a98f2"
+    },
+    "broader-focused-final.log": {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/broader-focused-final.log",
+      "bytes": 6446,
+      "sha256": "fab0bbd11d45962ead78f4070d2ad34188583b253210d639e16a2b882f436c48"
+    },
+    "sync-final.log": {
+      "path": "/workspace/scratch/forest01-owner-retirement-review-2026-11-12/fixed-0bb/sync-final.log",
+      "bytes": 927,
+      "sha256": "5ae44b1efab8f22e14912bb4a470fe74484f140b325fe45231697bca63614183"
+    }
+  },
+  "limits": [
+    "No original assets copied or changed to repair source-only verification.",
+    "No browser, images, world/save/profile or root source changes.",
+    "No claimed FPS/hardware/visual score improvement.",
+    "Separate idle-wake fix 76b6ac8 is not included in this clearance."
+  ]
+}

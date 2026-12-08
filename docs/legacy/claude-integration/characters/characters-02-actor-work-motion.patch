@@ -1,0 +1,175 @@
+Ealdholt residents, integration patch 2 of 4: an optional work motion
+=====================================================================
+
+Proposed by the Claude character workflow (6 November 2026, revised 7 November). NOT
+APPLIED. Base: commit 502057e plus patch 1.
+
+On a clean checkout of 502057e, with PATCHES set to this folder, check and apply them in
+order (each applies on top of the ones before it):
+
+    for p in 01-actor-morph-support 02-actor-work-motion 03-test-globs 04-actor-transitions; do
+      git apply --check "$PATCHES/characters-$p.patch" && git apply "$PATCHES/characters-$p.patch" || break
+    done
+
+(One `git apply --check` naming all four files reports a failure on git 2.43, although one
+`git apply` naming the same four files applies them cleanly.)
+
+What it changes (Desktop and Quest twins identically):
+  * EaldholtResidentMotion gains 'work'; EaldholtResidentClips gains an optional
+    `work` clip, qualified exactly like the others (transform tracks only, linear or
+    discrete, finite, bounded envelope). Unsupplied work falls back to idle and reports
+    'unavailable-motion', as for talk/walk/sit today. A clip still cannot stand in for
+    two motions, so idle or talk can never be passed as work.
+  * Pass the set's work clip (`art.actorMotions.work`: work_hammer, work_spindle,
+    work_bellows or work_carving) as `work`.
+  * adds resident-actors-work.test.ts to each app.
+
+Verified on 7 November 2026 against a clean export of commit 502057e (Codex's
+codex/play-baked-arenas): the loop above applies patches 1 to 4, and Codex's
+resident-actors tests plus the new tests pass in both apps (31/31 each, run with tsx).
+Not run inside the apps' own builds.
+
+diff --git a/main game/src/legacy/aethelgard/resident-actors-work.test.ts b/main game/src/legacy/aethelgard/resident-actors-work.test.ts
+new file mode 100644
+index 0000000..450de81
+--- /dev/null
++++ b/main game/src/legacy/aethelgard/resident-actors-work.test.ts	
+@@ -0,0 +1,35 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, QuaternionKeyframeTrack, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, VectorKeyframeTrack } from 'three';
++import { createEaldholtResidentActors, type EaldholtResidentFrame } from './resident-actors';
++
++function template() {
++  const scene = new Group(), root = new Bone(), arm = new Bone(); root.name = 'root'; arm.name = 'arm'; arm.position.y = 1; root.add(arm); scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1, 0, .1, 1, 0, 0, 1.5, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Body';
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root, arm]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const work = new AnimationClip('work_hammer', 2, [new QuaternionKeyframeTrack('arm.quaternion', [0, 1, 2], [0, 0, 0, 1, Math.sin(.2), 0, 0, Math.cos(.2), 0, 0, 0, 1])]);
++  return { scene, idle, work };
++}
++const frame = (motion: 'idle' | 'work'): EaldholtResidentFrame => ({ clockSeconds: 1, paused: false, reducedMotion: false, residents: [{ residentId: 'smith', motion }] });
++
++test('a qualified work clip plays as the work motion; without one, work falls back to idle', () => {
++  const { scene, idle, work } = template();
++  const actors = createEaldholtResidentActors({ scene, animations: [idle, work] }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle, work } });
++  actors.update(0.5, frame('work'));
++  assert.equal(actors.actors[0].activeMotion, 'work');
++  assert.equal(actors.actors[0].status, 'ready');
++  actors.dispose();
++  const plain = createEaldholtResidentActors({ scene, animations: [idle, work] }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle } });
++  plain.update(0.5, frame('work'));
++  assert.equal(plain.actors[0].activeMotion, 'idle');
++  assert.equal(plain.actors[0].status, 'unavailable-motion');
++  plain.dispose();
++  assert.throws(() => createEaldholtResidentActors({ scene, animations: [idle] }, [], { clips: { idle, work: idle } }), /stand in/);
++});
+diff --git a/main game/src/legacy/aethelgard/resident-actors.ts b/main game/src/legacy/aethelgard/resident-actors.ts
+index cc3c369..53df74e 100644
+--- a/main game/src/legacy/aethelgard/resident-actors.ts	
++++ b/main game/src/legacy/aethelgard/resident-actors.ts	
+@@ -2,7 +2,7 @@ import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, Lo
+   Mesh, PropertyBinding, Quaternion, Skeleton, SkinnedMesh, Vector3,
+   type AnimationAction, type AnimationClip, type Object3D } from 'three';
+ 
+-export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit';
++export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work';
+ export interface EaldholtResidentTemplate { readonly scene: Object3D; readonly animations: readonly AnimationClip[] }
+ export interface EaldholtResidentPlacement {
+   readonly residentId: string; readonly position: readonly [number, number, number]; readonly yawRadians: number;
+@@ -46,7 +46,7 @@ export interface EaldholtResidentActors {
+ type Clone = { model: Object3D; nodes: Object3D[]; meshes: Mesh[]; skeletons: Skeleton[] };
+ type Track = { node: number; property: 'position' | 'quaternion' | 'scale'; track: AnimationClip['tracks'][number] };
+ type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; samples: number; padding: number };
+-const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit'];
++const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work'];
+ const finite3 = (p: readonly number[]) => p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+ function finiteBounds(box: Box3): boolean { return !box.isEmpty() && finite3(box.min.toArray()) && finite3(box.max.toArray()); }
+ 
+@@ -229,6 +229,8 @@ type Actor = { residentId: string; placement: Group; model: Object3D; mixer: Ani
+   cadenceElapsed: number; interval: number | null };
+ export interface EaldholtResidentClips {
+   readonly idle: AnimationClip; readonly talk?: AnimationClip; readonly walk?: AnimationClip; readonly sit?: AnimationClip;
++  /** A qualified role work loop (for example the smith's work_hammer); never a talking or idle clip. */
++  readonly work?: AnimationClip;
+ }
+ 
+ /** NPC-only renderer owner. Authored appearance, identity, places and activities
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors-work.test.ts b/main-game-vr/src/legacy/aethelgard/resident-actors-work.test.ts
+new file mode 100644
+index 0000000..dbf65fc
+--- /dev/null
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors-work.test.ts
+@@ -0,0 +1,35 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { AnimationClip, Bone, BufferGeometry, Float32BufferAttribute, Group, Matrix4, MeshStandardMaterial, QuaternionKeyframeTrack, Skeleton, SkinnedMesh,
++  Uint16BufferAttribute, VectorKeyframeTrack } from '@iwsdk/core';
++import { createEaldholtResidentActors, type EaldholtResidentFrame } from './resident-actors';
++
++function template() {
++  const scene = new Group(), root = new Bone(), arm = new Bone(); root.name = 'root'; arm.name = 'arm'; arm.position.y = 1; root.add(arm); scene.add(root);
++  const g = new BufferGeometry();
++  g.setAttribute('position', new Float32BufferAttribute([-.1, 1, 0, .1, 1, 0, 0, 1.5, 0], 3));
++  g.setAttribute('skinIndex', new Uint16BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++  g.setIndex([0, 1, 2]);
++  const mesh = new SkinnedMesh(g, new MeshStandardMaterial()); mesh.name = 'Body';
++  scene.add(mesh); scene.updateMatrixWorld(true); mesh.bind(new Skeleton([root, arm]), new Matrix4());
++  const idle = new AnimationClip('idle', 1, [new VectorKeyframeTrack('root.position', [0, 1], [0, 0, 0, 0, 0, 0])]);
++  const work = new AnimationClip('work_hammer', 2, [new QuaternionKeyframeTrack('arm.quaternion', [0, 1, 2], [0, 0, 0, 1, Math.sin(.2), 0, 0, Math.cos(.2), 0, 0, 0, 1])]);
++  return { scene, idle, work };
++}
++const frame = (motion: 'idle' | 'work'): EaldholtResidentFrame => ({ clockSeconds: 1, paused: false, reducedMotion: false, residents: [{ residentId: 'smith', motion }] });
++
++test('a qualified work clip plays as the work motion; without one, work falls back to idle', () => {
++  const { scene, idle, work } = template();
++  const actors = createEaldholtResidentActors({ scene, animations: [idle, work] }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle, work } });
++  actors.update(0.5, frame('work'));
++  assert.equal(actors.actors[0].activeMotion, 'work');
++  assert.equal(actors.actors[0].status, 'ready');
++  actors.dispose();
++  const plain = createEaldholtResidentActors({ scene, animations: [idle, work] }, [{ residentId: 'smith', position: [0, 0, 0], yawRadians: 0 }], { clips: { idle } });
++  plain.update(0.5, frame('work'));
++  assert.equal(plain.actors[0].activeMotion, 'idle');
++  assert.equal(plain.actors[0].status, 'unavailable-motion');
++  plain.dispose();
++  assert.throws(() => createEaldholtResidentActors({ scene, animations: [idle] }, [], { clips: { idle, work: idle } }), /stand in/);
++});
+diff --git a/main-game-vr/src/legacy/aethelgard/resident-actors.ts b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+index 89b8492..873259f 100644
+--- a/main-game-vr/src/legacy/aethelgard/resident-actors.ts
++++ b/main-game-vr/src/legacy/aethelgard/resident-actors.ts
+@@ -2,7 +2,7 @@ import { AnimationMixer, Box3, Group, InterpolateDiscrete, InterpolateLinear, Lo
+   Mesh, PropertyBinding, Quaternion, Skeleton, SkinnedMesh, Vector3,
+   type AnimationAction, type AnimationClip, type Object3D } from '@iwsdk/core';
+ 
+-export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit';
++export type EaldholtResidentMotion = 'idle' | 'talk' | 'walk' | 'sit' | 'work';
+ export interface EaldholtResidentTemplate { readonly scene: Object3D; readonly animations: readonly AnimationClip[] }
+ export interface EaldholtResidentPlacement {
+   readonly residentId: string; readonly position: readonly [number, number, number]; readonly yawRadians: number;
+@@ -46,7 +46,7 @@ export interface EaldholtResidentActors {
+ type Clone = { model: Object3D; nodes: Object3D[]; meshes: Mesh[]; skeletons: Skeleton[] };
+ type Track = { node: number; property: 'position' | 'quaternion' | 'scale'; track: AnimationClip['tracks'][number] };
+ type QualifiedClip = { clip: AnimationClip; tracks: Track[]; bounds: Box3; samples: number; padding: number };
+-const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit'];
++const motions: readonly EaldholtResidentMotion[] = ['idle', 'talk', 'walk', 'sit', 'work'];
+ const finite3 = (p: readonly number[]) => p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+ function finiteBounds(box: Box3): boolean { return !box.isEmpty() && finite3(box.min.toArray()) && finite3(box.max.toArray()); }
+ 
+@@ -229,6 +229,8 @@ type Actor = { residentId: string; placement: Group; model: Object3D; mixer: Ani
+   cadenceElapsed: number; interval: number | null };
+ export interface EaldholtResidentClips {
+   readonly idle: AnimationClip; readonly talk?: AnimationClip; readonly walk?: AnimationClip; readonly sit?: AnimationClip;
++  /** A qualified role work loop (for example the smith's work_hammer); never a talking or idle clip. */
++  readonly work?: AnimationClip;
+ }
+ 
+ /** NPC-only renderer owner. Authored appearance, identity, places and activities

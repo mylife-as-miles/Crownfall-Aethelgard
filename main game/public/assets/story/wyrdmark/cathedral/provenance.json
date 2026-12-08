@@ -1,0 +1,226 @@
+{
+ "assets": {
+  "Marble012": {
+   "authors": "Lennart Demes (ambientCG)",
+   "changes": "extracted Color/NormalGL/Roughness from the 2K-JPG zip, renamed diff/nor/rough.jpg Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 5139092,
+     "path": "tex/Marble012/diff.jpg",
+     "sha256": "1e1ef2d556dcda237181590b4a7543a66ea49223ccf2d455000e05f37e8a8ec5",
+     "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip#Marble012_2K-JPG_Color.jpg"
+    },
+    {
+     "bytes": 1418258,
+     "path": "tex/Marble012/nor.jpg",
+     "sha256": "0e295859c9e55ba2dd147aed37a674aba90decaf91d3622d5aa8386441020649",
+     "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip#Marble012_2K-JPG_NormalGL.jpg"
+    },
+    {
+     "bytes": 2166701,
+     "path": "tex/Marble012/rough.jpg",
+     "sha256": "d4a906a9739f30f386914a8b8393e64100f340851dc50328e5b91e24fa95ce7a",
+     "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip#Marble012_2K-JPG_Roughness.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://ambientcg.com/view?id=Marble012",
+   "shipped": [
+    {
+     "bytes": 793676,
+     "madeFrom": "tex/Marble012/diff.jpg",
+     "path": "tex/Marble012/diff.ktx2",
+     "sha256": "b0b3968cd1581a9dc6efbf6f7815e3ec02202c2eb219be078acf4ee8437fa416"
+    },
+    {
+     "bytes": 2156326,
+     "madeFrom": "tex/Marble012/nor.jpg",
+     "path": "tex/Marble012/nor.ktx2",
+     "sha256": "af731e1f2628343e02543c7a5fb1e9c7075ecd0b3b0be902dfb61568bedce4b3"
+    },
+    {
+     "bytes": 182353,
+     "madeFrom": "tex/Marble012/rough.jpg",
+     "path": "tex/Marble012/rough.ktx2",
+     "sha256": "a4aece9f193d6d0aceb296795eee134e3ca2558c100e920edbfd2f2b6131d800"
+    }
+   ],
+   "source": "ambientCG",
+   "use": "ivory board slabs"
+  },
+  "Marble016": {
+   "authors": "Lennart Demes (ambientCG)",
+   "changes": "extracted Color/NormalGL/Roughness from the 2K-JPG zip, renamed diff/nor/rough.jpg Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 3984090,
+     "path": "tex/Marble016/diff.jpg",
+     "sha256": "a594356a7ea9af7a6e1045432a081cd2ff311fc09805f82ed68251a64e678612",
+     "url": "https://ambientcg.com/get?file=Marble016_2K-JPG.zip#Marble016_2K-JPG_Color.jpg"
+    },
+    {
+     "bytes": 1320243,
+     "path": "tex/Marble016/nor.jpg",
+     "sha256": "12349685955ad2abba962efe7677fdbe3b84fde762a666e51cf9b07277891bcf",
+     "url": "https://ambientcg.com/get?file=Marble016_2K-JPG.zip#Marble016_2K-JPG_NormalGL.jpg"
+    },
+    {
+     "bytes": 1220798,
+     "path": "tex/Marble016/rough.jpg",
+     "sha256": "0842c83481e0c30978b7e4d21638193eb53dc572ebc54d5dcba7f69f0bc1b7cc",
+     "url": "https://ambientcg.com/get?file=Marble016_2K-JPG.zip#Marble016_2K-JPG_Roughness.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://ambientcg.com/view?id=Marble016",
+   "shipped": [
+    {
+     "bytes": 798177,
+     "madeFrom": "tex/Marble016/diff.jpg",
+     "path": "tex/Marble016/diff.ktx2",
+     "sha256": "cda0cd19dcbd61a8143309684a46ab4a2a3a16bd642e61d83d335c8e37308c49"
+    },
+    {
+     "bytes": 2077414,
+     "madeFrom": "tex/Marble016/nor.jpg",
+     "path": "tex/Marble016/nor.ktx2",
+     "sha256": "6ed5a3afa5565d780ce9a4d7b495070e390882846827c85f42c55ed43e0c53a8"
+    },
+    {
+     "bytes": 120387,
+     "madeFrom": "tex/Marble016/rough.jpg",
+     "path": "tex/Marble016/rough.ktx2",
+     "sha256": "019e4080475820eb0fc26a8fb98da12a7855a0b36686eee4e8ff83caf675d168"
+    }
+   ],
+   "source": "ambientCG",
+   "use": "black board slabs, altar"
+  },
+  "gothic_statue": {
+   "authors": "Benny Weimer",
+   "changes": "Mesh merged and simplified from 27,739 to 7,000 triangles with meshoptimizer and written as a Wyrdmark model pack (tools/model_pack.mjs); uv v flipped to three.js convention; its three 1K textures copied to tex/gothic_statue as diff/nor/arm. The downloaded glTF, bin and textures listed under files are sources and are not shipped. Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2900,
+     "path": "models/gothic_statue/gothic_statue.gltf",
+     "sha256": "eecbc67793a1e1efa1359d57fa497cb267fc7a4039823d3feecb6d0fcd2ad2db",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/gothic_statue/gothic_statue_1k.gltf"
+    },
+    {
+     "bytes": 1064867,
+     "path": "models/gothic_statue/textures/gothic_statue_nor_gl_1k.jpg",
+     "sha256": "f0d1de09cb49f38ea5de9fb3b0af80834837616188d0504f07ee0cfc39a1ca91",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/gothic_statue/gothic_statue_nor_gl_1k.jpg"
+    },
+    {
+     "bytes": 1037433,
+     "path": "models/gothic_statue/textures/gothic_statue_diff_1k.jpg",
+     "sha256": "7c74e5a4e5af689d5c7556bb8b0bd60c8cc6c0cac9d8445fbd9f153abd1eddf1",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/gothic_statue/gothic_statue_diff_1k.jpg"
+    },
+    {
+     "bytes": 960949,
+     "path": "models/gothic_statue/textures/gothic_statue_arm_1k.jpg",
+     "sha256": "fbe7cec4c4745fb796c98a03209b6d664fca81b8b20d155e39509f85daa61fbb",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/gothic_statue/gothic_statue_arm_1k.jpg"
+    },
+    {
+     "bytes": 912484,
+     "path": "models/gothic_statue/gothic_statue.bin",
+     "sha256": "8608701ecff6b56e9fd9cddd130541f831ff8131a7758d54e7964af3d0152b9c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/gothic_statue/gothic_statue.bin"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/gothic_statue",
+   "shipped": [
+    {
+     "bytes": 264342,
+     "madeFrom": "tex/gothic_statue/diff.jpg",
+     "path": "tex/gothic_statue/diff.ktx2",
+     "sha256": "e86a83edae0594896fe5ce4a199b64df060f26a756c929293bdb29e3e79e2305"
+    },
+    {
+     "bytes": 1280161,
+     "madeFrom": "tex/gothic_statue/nor.jpg",
+     "path": "tex/gothic_statue/nor.ktx2",
+     "sha256": "343b44db01f1e3bf3a7db30f3511d55e45fa3d6a3976b1ab59fb07a1e98a2b65"
+    },
+    {
+     "bytes": 249621,
+     "madeFrom": "tex/gothic_statue/arm.jpg",
+     "path": "tex/gothic_statue/arm.ktx2",
+     "sha256": "391400c2745e434f99705989948ed5c2e4054b9e48ee95ac1de69c724542d97b"
+    },
+    {
+     "bytes": 376928,
+     "madeFrom": "models/gothic_statue/gothic_statue.gltf",
+     "path": "models/gothic_statue.wygm",
+     "sha256": "d0632542dc8a48b302750a68f3ce5030cc18aa6f1471c0e95a34ba0719d564e6"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "statue stand-in tests; candidate for pier-foot statues"
+  },
+  "granite_tile": {
+   "authors": "Charlotte Baglioni",
+   "changes": "none (renamed: diff/nor/arm/disp.jpg; normal map is the OpenGL variant; arm = AO/roughness/metal packed by Poly Haven) Shipped as KTX2 (toktx 4.4.2): colour ETC1S, normal UASTC, AO/roughness/metal ETC1S at 1K, all with mips; the downloaded JPEGs listed under files are the sources and are not shipped.",
+   "fetched": "2026-11-16",
+   "files": [
+    {
+     "bytes": 2938829,
+     "path": "tex/granite_tile/diff.jpg",
+     "sha256": "758f9b1cdce11bc6f6a805cdea18fb789639befe40608020ab6087c5c1cba1e5",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_diff_2k.jpg"
+    },
+    {
+     "bytes": 2486724,
+     "path": "tex/granite_tile/nor.jpg",
+     "sha256": "53a80f10b8a8b38ac6551e4a838d1ef77602e74858dfb2364f96be5450c3bc11",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_nor_gl_2k.jpg"
+    },
+    {
+     "bytes": 3017037,
+     "path": "tex/granite_tile/arm.jpg",
+     "sha256": "d3f326fdddbc57341c15bb7f3dbb93a851d5625709b9aecf70f490c66618f23b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_arm_2k.jpg"
+    },
+    {
+     "bytes": 409126,
+     "path": "tex/granite_tile/disp.jpg",
+     "sha256": "6f37b903963de2bd3eaa28ac18f5f42735087ef26c5ba9e8cba7a50e9e7d557e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_disp_1k.jpg"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "page": "https://polyhaven.com/a/granite_tile",
+   "shipped": [
+    {
+     "bytes": 727521,
+     "madeFrom": "tex/granite_tile/diff.jpg",
+     "path": "tex/granite_tile/diff.ktx2",
+     "sha256": "365c6be2157b40b530518931d7a09f0aa5a7544455c1d25e430403ae6df84600"
+    },
+    {
+     "bytes": 3945071,
+     "madeFrom": "tex/granite_tile/nor.jpg",
+     "path": "tex/granite_tile/nor.ktx2",
+     "sha256": "ef21db2a03e4311800d4f340f076121540dc81b2c62fc838be42e2baccfcd7a0"
+    },
+    {
+     "bytes": 173544,
+     "madeFrom": "tex/granite_tile/arm.jpg",
+     "path": "tex/granite_tile/arm.ktx2",
+     "sha256": "a748810fbc1221c69d1136a6f83a34d2b6d976e26ff25895dcc01551404e7b6b"
+    }
+   ],
+   "source": "Poly Haven",
+   "use": "nave and aisle floor flags"
+  }
+ },
+ "note": "Every file here is CC0. See SOURCES.md.",
+ "schema": 1
+}

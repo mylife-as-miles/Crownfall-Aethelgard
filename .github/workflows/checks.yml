@@ -1,0 +1,65 @@
+# Typechecks, every unit suite and the menu/Legacy sync checks, on each pull request and on pushes to main.
+# Browser, headset and build checks stay manual (see AGENTS.md and docs/GAME_AUDIT_FIX_PLAN.md).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            main game/package-lock.json
+            main-game-vr/package-lock.json
+            web/package-lock.json
+
+      - name: Install the three packages
+        run: npm run setup
+
+      # The Quest app's copies of the desktop assets are generated and git-ignored; the Quest build makes them,
+      # and the sync check reads them.
+      - name: Generate the Quest asset copies
+        run: |
+          node --input-type=module -e "const m = await import('./scripts/sync-menu-assets.mjs'); await m.syncMenuAssets();"
+          node scripts/sync-legacy-environment-assets.mjs
+
+      - name: Typecheck desktop and Quest
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test:all
+
+      # web/ (the match engine and fight scenes) keeps its own dependencies and vitest setup; test:all does not
+      # reach it. Its browser suite (vitest.browser.config.ts) stays manual like the other browser checks.
+      - name: Install web/ dependencies
+        run: npm --prefix web ci --no-audit --no-fund
+
+      - name: web/ unit tests (vitest)
+        working-directory: web
+        run: npx vitest run
+
+      - name: Sync checks
+        run: |
+          npm run check:sync
+          npm run check:legacy:lazy

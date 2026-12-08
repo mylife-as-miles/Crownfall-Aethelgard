@@ -1,0 +1,115 @@
+Ealdholt instance-cell streaming, integration patch 2 of 2: Quest preview experience
+=====================================================================================
+
+Proposed by the Claude environment workflow (streaming module, round 1 fixes) on
+2026-11-06. NOT APPLIED. Read streaming-README.md in this folder first. Check with:
+
+    git apply --check docs/legacy/claude-integration/environment/streaming-02-quest-preview-experience.patch
+
+What it changes (main-game-vr/src/legacy/aethelgard/preview-experience.ts only):
+  * A type-only import; the view is loaded with await import() inside the
+    `instanceCellLayers.length` branch, so the empty default adds no bundle code.
+  * Inside the staged model setup, after foliage density, BEFORE neutral fill and
+    BEFORE the complete placement bounds are measured, creates one 'quest' view
+    (stepwise, abortable). Its release is registered with own(); the handle is
+    published only after the setup commits.
+  * update(): observeFrame() with the previous frame's whole-scene counts (the
+    share stays zero while the Native scene exceeds 250k triangles), then
+    selection with the XR union camera while presenting, refreshed to this
+    frame's viewer pose with xr.updateCamera() first, and the eye buffer's
+    focal length. The comfort tier is forwarded each frame (a no-op when
+    unchanged), so setComfort is untouched; diagnostics expose the counters.
+  * The modelSetup type line, setComfort and the staged return object are left untouched.
+Revert: git apply -R.
+
+diff --git a/main-game-vr/src/legacy/aethelgard/preview-experience.ts b/main-game-vr/src/legacy/aethelgard/preview-experience.ts
+index f042ce8..74196fa 100644
+--- a/main-game-vr/src/legacy/aethelgard/preview-experience.ts
++++ b/main-game-vr/src/legacy/aethelgard/preview-experience.ts
+@@ -47,6 +47,8 @@ import { createEaldholtCoastalContinuity, type EaldholtCoastalContinuity } from
+ import { createEaldholtOuterContinuation, type EaldholtOuterContinuation } from './outer-continuation.js';
+ import { createEaldholtRiverMargin, type EaldholtRiverMargin } from './river-margin.js';
+ import { createEaldholtFoliageDensity, type EaldholtFoliageDensity } from './foliage-density.js';
++// Type-only: the view itself loads with await import() only when layers exist.
++import type { EaldholtInstanceCellLayer, EaldholtInstanceCells } from './instance-cells-view.js';
+ import { applyEaldholtFoliageCoverageMips, type EaldholtFoliageCoverageMips } from './foliage-coverage-mips.js';
+ import { applyEaldholtNeutralFill, type EaldholtNeutralFill } from './neutral-fill.js';
+ import { applyEaldholtPondShore, type EaldholtPondShore } from './pond-shore.js';
+@@ -111,6 +113,7 @@ export class QuestEaldholtPreview {
+   private coastalContinuity: EaldholtCoastalContinuity | null = null;
+   private riverMargin: EaldholtRiverMargin | null = null;
+   private foliageDensity: EaldholtFoliageDensity | null = null;
++  private instanceCells: EaldholtInstanceCells | null = null;
+   private readonly coverageMipsRequested = import.meta.env.DEV && new URLSearchParams(location.search).get('ealdholtCoverageMips') === '1';
+   private coverageMips: EaldholtFoliageCoverageMips | null = null;
+   private coverageMipsStatus = this.coverageMipsRequested ? 'pending' : 'disabled';
+@@ -454,6 +457,7 @@ export class QuestEaldholtPreview {
+       // Snap the pending view before staging resources. Nothing below publishes
+       // a model owner until water, fire and both ECS entities are fully ready.
+       this.applyView(true);
++      let stagedCells: EaldholtInstanceCells | null = null;
+       const staged = await this.modelSetup.createAsync(async own => {
+         const object = gltf.scene.clone(true); object.name = 'House Ealdholt Model';
+         own(() => {
+@@ -492,6 +496,16 @@ export class QuestEaldholtPreview {
+         own(() => { riverMargin.dispose(); }); object.add(riverMargin.object);
+         const foliageDensity = createEaldholtFoliageDensity(object, 'high');
+         own(() => { foliageDensity.dispose(); });
++        // Cell-streamed groundcover, understory, rock and debris layers (instance-cells-view.ts)
++        // join the complete placement bounds measured below. Placement modules append their
++        // layers here; with none, nothing is loaded or created. The share follows measured
++        // headroom, so it stays zero while the Native scene exceeds its 250k-triangle budget.
++        const instanceCellLayers: EaldholtInstanceCellLayer[] = [];
++        if (instanceCellLayers.length) {
++          const { createEaldholtInstanceCellsAsync } = await import('./instance-cells-view.js');
++          const cells = await createEaldholtInstanceCellsAsync(instanceCellLayers, { profile: 'quest', quality: this.comfort.quality }, { signal: abort.signal });
++          own(() => { cells.dispose(); }); object.add(cells.object); stagedCells = cells;
++        }
+         // Measure the complete HIGH pool before selecting a density. Installed
+         // exact HIGH boxes keep all later quality changes within this envelope.
+         // Include the entire real river and canopy in conservative placement.
+@@ -594,6 +608,7 @@ export class QuestEaldholtPreview {
+       this.coastalContinuity = staged.coastalContinuity;
+       this.pondProbe = staged.pondProbe; this.pondProbeTexture = staged.pondProbeTexture;
+       this.pondProbeStatus = staged.pondProbe ? 'bound' : 'unconfigured';
++      this.instanceCells = stagedCells;
+       if (this.flow.inspectionView === 'riverside') {
+         const target = staged.riverValley.viewpoint.target;
+         this.focusTarget.x = target[0] * EALDHOLT_SOURCE_SCALE;
+@@ -831,6 +846,18 @@ export class QuestEaldholtPreview {
+   update(delta: number, _time?: number): void {
+     if (this.disposed || !this.status.active || this.status.paused) return;
+     this.applyView(this.comfort.reducedMotion, delta);
++    if (this.instanceCells) {
++      const renderer = this.world.renderer, xr = renderer.xr;
++      // The comfort tier is forwarded here (a no-op when unchanged), keeping setComfort untouched.
++      this.instanceCells.setQuality(this.comfort.quality);
++      // Headroom from the previous frame's whole-scene counts (two eye submissions while presenting).
++      this.instanceCells.observeFrame(renderer.info.render.calls, renderer.info.render.triangles, xr.isPresenting ? 2 : 1);
++      // While presenting, first bring the XR camera to this frame's viewer pose and stereo union
++      // frustum (three's public updateCamera, which render() repeats), so selection is not a frame
++      // stale. Band distances follow the eye buffer's focal length (the canvas is the eye buffer).
++      if (xr.isPresenting) xr.updateCamera(this.world.camera);
++      this.instanceCells.update(xr.isPresenting ? xr.getCamera() : this.world.camera, renderer.domElement.height);
++    }
+     // The local clock excludes inactive and paused time; all flames are static
+     // under reduced motion and own no dynamic lights or model resources.
+     if (!this.comfort.reducedMotion) this.fireElapsed += Math.min(.1, Math.max(0, delta));
+@@ -891,6 +918,9 @@ export class QuestEaldholtPreview {
+       riverMarginGrassInstances: this.riverMargin?.grassInstanceCount ?? 0, riverMarginStoneInstances: this.riverMargin?.stoneInstanceCount ?? 0,
+       riverMarginStoneFormsPerGroup: this.riverMargin?.stoneFormsPerGroup ?? 0, riverMarginOwnedGeometryBytes: this.riverMargin?.ownedGeometryBytes ?? 0,
+       foliageDensity: this.foliageDensity?.diagnostics ?? null,
++      instanceCells: this.instanceCells ? { cellCount: this.instanceCells.cellCount, meshCount: this.instanceCells.meshCount, instanceCount: this.instanceCells.instanceCount,
++        ownedInstanceBytes: this.instanceCells.ownedInstanceBytes, buildMilliseconds: this.instanceCells.buildMilliseconds,
++        longestBuildStepMilliseconds: this.instanceCells.longestBuildStepMilliseconds, ...this.instanceCells.diagnostics } : null,
+       foliageCoverageMips: {
+         requested: this.coverageMipsRequested, status: this.coverageMipsStatus, error: this.coverageMipsError,
+         target: 'Forest05 leaf material 33 only', appearanceDiagnostic: this.coverageMipsRequested,
+@@ -930,6 +960,7 @@ export class QuestEaldholtPreview {
+   }
+   dispose(): void {
+     if (this.disposed) return; this.disposed = true; ++this.requested;
++    this.instanceCells = null; // released with the model setup below
+     this.stopHouseholdActivity();
+     this.visit.dispose(); this.followupOpen = false;
+     this.modelAbort?.abort(); this.modelAbort = null;

@@ -1,0 +1,163 @@
+{
+  "version": "crownfall-rank-combat-1",
+  "archetype": "br",
+  "bytes": 89000,
+  "sha256": "b9f9963181debb98bc4866d446c29718f61049ff7aa3f015ff433dffdc3845bd",
+  "generatorSha256": "e0e8eb488ff443e34edde3383b8215be51ff12996ccac32a7f5e10c935827695",
+  "provenance": "provenance.json",
+  "provenanceSha256": "aa7c9b250cb705fd20d79e2c8fd0c85787a6dc707229a0f8e72ee09c57de2c07",
+  "figure": "Solforiz Rook, the Furnace Bastion",
+  "kingdom": "sun",
+  "kind": "r",
+  "sources": [
+    {
+      "role": "rigged",
+      "url": "/models/solforiz/r-rigged.glb",
+      "sha256": "2cb3034df3eacc7af4dfcf85206a8657609673be7271c544058a9f8f08863533",
+      "bytes": 1155268
+    },
+    {
+      "role": "attack",
+      "url": "/models/solforiz/r-attack.glb",
+      "sha256": "1ce791654a62f6247a69f7ecafe08d3315f1ed991f73aa7bb7d81af233aa726d",
+      "bytes": 40152
+    },
+    {
+      "role": "death",
+      "url": "/models/solforiz/r-death.glb",
+      "sha256": "ebf22cd55ede461bb609f686a08b14227ca4fd4d3bfa9a93a3a710f11e750878",
+      "bytes": 52848
+    }
+  ],
+  "clips": [
+    {
+      "id": "attack.strike",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "br",
+      "tags": [
+        "attack",
+        "hammer",
+        "overhead"
+      ],
+      "fps": 30,
+      "duration": 1.8333333333333333,
+      "markers": [
+        {
+          "name": "foot_left_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "ready",
+          "frame": 4,
+          "time": 0.13333333333333333
+        },
+        {
+          "name": "foot_left_lift",
+          "frame": 23,
+          "time": 0.7666666666666667
+        },
+        {
+          "name": "foot_right_lift",
+          "frame": 35,
+          "time": 1.1666666666666667
+        },
+        {
+          "name": "foot_left_plant",
+          "frame": 36,
+          "time": 1.2
+        },
+        {
+          "name": "contact",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "impact",
+          "frame": 45,
+          "time": 1.5
+        },
+        {
+          "name": "foot_right_plant",
+          "frame": 47,
+          "time": 1.5666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 55,
+          "time": 1.8333333333333333
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/solforiz/r-attack.glb",
+        "seconds": [
+          0.0,
+          1.8333
+        ],
+        "task": "01a1c653-4e84-706f-aa2a-09d549cc0b57",
+        "action": "Heavy Hammer Swing",
+        "actionId": 128
+      },
+      "contact": {
+        "driver": "RightHand",
+        "frame": 45,
+        "reachMetres": 0.8789
+      }
+    },
+    {
+      "id": "death.backward",
+      "version": "crownfall-rank-combat-1",
+      "archetype": "br",
+      "tags": [
+        "death",
+        "backward"
+      ],
+      "fps": 30,
+      "duration": 2.5,
+      "markers": [
+        {
+          "name": "start",
+          "frame": 0,
+          "time": 0.0
+        },
+        {
+          "name": "hit",
+          "frame": 3,
+          "time": 0.1
+        },
+        {
+          "name": "land",
+          "frame": 29,
+          "time": 0.9666666666666667
+        },
+        {
+          "name": "end",
+          "frame": 75,
+          "time": 2.5
+        }
+      ],
+      "source": {
+        "maker": "meshy",
+        "url": "/models/solforiz/r-death.glb",
+        "seconds": [
+          0.0,
+          2.5
+        ],
+        "task": "01a1c653-4e84-706f-aa2a-09d549cc0b57",
+        "action": "Knock Down",
+        "actionId": 187
+      }
+    }
+  ]
+}

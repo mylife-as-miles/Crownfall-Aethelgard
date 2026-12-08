@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Composed native settings acceptance with original runs preserved",
+  "physicalHeadset": false,
+  "checks": [
+    "Master/music/effects control actual running Web Audio gains and playback; Test Sound unlocks playback",
+    "Reset Cancel preserves exact preferences; confirmed audio reset leaves video/comfort settings intact",
+    "Storage failure leaves controls working with visible session-only feedback; retry saves the live preferences",
+    "Input and credits remain honest information pages with no fake adjustment/reset controls",
+    "Controls actions pause/resume audio and recenter the existing menu without leaving Settings",
+    "Video reset restores its geometry and quality defaults while retaining audio/general preferences",
+    "Every editable preference persists across a fresh document, including independent audio channels",
+    "Settings Exit VR hand action ended XR, stopped audio and returned the browser without a false failure message"
+  ],
+  "priorGeneralVideo": "cached-gain-first-run.json",
+  "rendererProof": "idle-gain-node-run.json",
+  "inputRun": "session-ended-ack-run.json",
+  "exitPostcondition": "exit-postcondition.json",
+  "observationLimit": "Native inactive GainNode AudioParam values retain their previous reading after voices stop. Mute uses playback/preference state; shared-engine DSP silence is independently measured by the desktop analyser.",
+  "captures": [
+    {
+      "file": "artifacts/settings-functional/quest-audio.png",
+      "metadata": {
+        "generation": 3,
+        "id": "tab-mvye7rtf-7b4mxw",
+        "outerUrl": "https://localhost:8081/",
+        "url": "https://localhost:8081/?__iwsdk_preview_reload=mvye9mje",
+        "workspaceFramed": true,
+        "downscaled": false,
+        "height": 493,
+        "mimeType": "image/png",
+        "width": 780
+      },
+      "activeXR": true
+    }
+  ],
+  "originalPreferencesRestored": true,
+  "acknowledgement": "The final SDK hand-command acknowledgement rejected after its Exit action ended XR; verified postconditions close that assertion. This is not an independent clean-start replay."
+}

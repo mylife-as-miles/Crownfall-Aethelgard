@@ -1,0 +1,31 @@
+{
+  "reviewer": "Independent Showcase UI/UX/art critic",
+  "round": 3,
+  "status": "Desktop verified-scope acceptance; native overall pending",
+  "visualEvidence": "main game/artifacts/showcase-functional/round3/round3-contact.jpg (580x473; exactly one sheet this round)",
+  "captureEvidence": "main game/artifacts/showcase-functional/round3/capture.json: actual desktop+landscape high quality/100%renderScale;3contexts healthy; no shader/console/context errors; reduced motion true",
+  "functionalEvidence": "Previous round9groups/9layouts + target-summary remain unchanged; no interaction/layout source changes in this art-only pass.",
+  "scores": {
+    "artDirectionAndHierarchy": 8.8,
+    "taskFlowAndFeedback": 9.1,
+    "readabilityAndInteraction": 9.0,
+    "honestyAccessibilityAndRecovery": 9.2
+  },
+  "weightedDesktopScore": 9.005,
+  "displayDesktopScore": 9.0,
+  "desktopTargetMet": true,
+  "evidenceForImprovement": [
+    "Receding arena floor and far architectural silhouettes resolve the isolated black-diorama effect and establish depth across aperture.",
+    "Controlled reflected/contact lighting grounds the plinth and separates ivory/dark material families without indiscriminate bloom.",
+    "Board remains the primary focal plane; architecture and teal accents stay restrained. Whole plinth and clear control/sidebar hierarchy retain landscape fit."
+  ],
+  "criticalDesktopBlockers": [],
+  "nativeScore": null,
+  "nativePending": "Actual active-XR hand-input packet and125/150%text/control bounds.",
+  "claimBoundary": "9.0 is the rubric score for verified desktop software UX/art scope. It is not an industry AAA/ArtStation certification or physical headset acceptance.",
+  "unassessed": [
+    "Unresolved fine piece/text detail beyond compact-sheet evidence",
+    "Physical Quest comfort, reach, tracking, stereo",
+    "Physical hardware FPS, coldstart, GPU"
+  ]
+}

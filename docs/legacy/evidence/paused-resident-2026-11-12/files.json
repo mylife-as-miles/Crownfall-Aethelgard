@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sourceCommit": "5fff39a7aa42e16cb7e6d55b4784541fe75321ae",
+  "scope": "Paused waiting resident presence only; no raw saved-world strings",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 1908,
+      "sha256": "fb90f8fb9fcfd1a5f837773e647e082928cb5b6ee7ceee9a60b3535c8f5247aa"
+    },
+    {
+      "file": "attempt-1-PAUSED-waiting-frame-a.png",
+      "bytes": 361416,
+      "sha256": "18665a69d2e0007b00bc592f8be12e905b9d3268799894052a329371ba00846e"
+    },
+    {
+      "file": "attempt-1-PAUSED-waiting-frame-b.png",
+      "bytes": 361416,
+      "sha256": "18665a69d2e0007b00bc592f8be12e905b9d3268799894052a329371ba00846e"
+    },
+    {
+      "file": "independent-pixel-review.json",
+      "bytes": 3346,
+      "sha256": "4767e63fc2c77a9fe3d95902d467a071dfc858043bf9cdda45c95720f3f7e9a6"
+    },
+    {
+      "file": "verification-summary.json",
+      "bytes": 107364,
+      "sha256": "94d6c6abd9baf884a87b702cd43e8547676aba759a10cfafe74a7c423c9d20b2"
+    }
+  ]
+}

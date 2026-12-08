@@ -1,0 +1,693 @@
+{
+  "passed": true,
+  "startedAt": "2026-11-08T23:20:24.871Z",
+  "views": [
+    {
+      "id": "well",
+      "registered": 100,
+      "drawn": 2,
+      "ready": 11,
+      "selected": 2,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 29,
+        "unmapped": 71,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 80,
+        "motion-resident-evidence-missing": 1,
+        "motion-floor-unqualified:crowd:sit": 7,
+        "motion-floor-unqualified:crowd:play_toss": 1
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "d6ae977f6bb5431a731737cf225a302225bd153e00b1b7782c9fcdef67d9c354",
+      "renderFrames": "6",
+      "renderTriangles": 2813820,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 200,
+        "qualityActors": 100,
+        "visibleActors": 11,
+        "culledActors": 89,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 12,
+        "viewerHeldActors": 0,
+        "instanceUploads": 3,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 16,
+        "visibleActors": 0,
+        "culledActors": 16,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 0,
+        "viewerHeldActors": 0,
+        "instanceUploads": 2,
+        "cpuMatrixSnapshotBytes": 9216
+      },
+      "treeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          11,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "farTreeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "sourceVegetationHlod": {
+        "cells": 1035,
+        "ready": 1035,
+        "errors": [],
+        "levels": [
+          925,
+          15,
+          95,
+          0
+        ]
+      },
+      "grassGroundField": {
+        "status": "ready",
+        "error": "",
+        "patches": 45935,
+        "texturesBytes": 3844780,
+        "materials": 4
+      },
+      "vegetationResources": {
+        "entries": 139,
+        "bytes": 42437612,
+        "reservedBytes": 0,
+        "hits": 10347,
+        "builds": 139,
+        "evictions": 0,
+        "cancelled": 0,
+        "failed": 0
+      },
+      "worldPreparation": {
+        "pending": 0,
+        "completed": 1240,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 51303712,
+        "lastCpuMilliseconds": 2.100000001490116
+      },
+      "worldGpuFrame": {
+        "pending": false,
+        "submitted": 6,
+        "completed": 6,
+        "deferred": 3,
+        "failures": 0
+      },
+      "terrainStreaming": {
+        "status": "indexing",
+        "sources": 191,
+        "tiles": 38,
+        "protectedTiles": 9,
+        "protectedAreas": 1842,
+        "publishedSources": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "workerBytes": 9224876,
+        "activeTriangles": 0,
+        "errors": [],
+        "bytes": 0,
+        "reservedBytes": 0,
+        "pages": 0,
+        "pending": 0,
+        "cancelled": 0,
+        "stale": 0,
+        "evictions": 0,
+        "rejected": 0
+      },
+      "worldWebglErrors": [],
+      "voxelGI": {
+        "status": "waiting-foundations",
+        "error": "",
+        "sourceBytes": 20581080,
+        "sourceProxies": 53811,
+        "sourceTerrain": 191,
+        "staticBuilds": 0,
+        "relights": 0,
+        "obsolete": 0,
+        "gpuBytes": 0,
+        "materials": 0,
+        "materialProgramsPending": 0,
+        "materialBudgetFallbacks": 0,
+        "pending": false,
+        "sourceMaterialFallbacks": 2,
+        "nativeAmbientFallback": false
+      },
+      "regionalWoodland": {
+        "sourceFamily": "SM_BlackAlder_Field_02_cell_4_4",
+        "canopyRadius": 7.8992784803053,
+        "placementVersion": "interlocking-canopies-v2",
+        "status": "ready",
+        "error": "",
+        "actors": 1024,
+        "activeActors": 0,
+        "counts": {
+          "low": 512,
+          "medium": 768,
+          "high": 1024
+        },
+        "levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readyMask": 15,
+        "geometryBytes": 73386564,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 224484,
+        "simplifiedTriangles": 184276,
+        "instanceBytes": 196608,
+        "groves": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "rejected": {
+          "water": 117,
+          "footprint": 49,
+          "crown": 634,
+          "support": 5
+        },
+        "bounds": {
+          "min": [
+            -38.41299385122669,
+            2.366322591234269,
+            -551.8676079650027
+          ],
+          "max": [
+            874.0994119079226,
+            30.764168334382394,
+            649.6003953776435
+          ]
+        },
+        "support": "actual-terrain-triangles",
+        "collision": "unchanged; scenery is not navigation authority"
+      },
+      "regionalHorizon": {
+        "status": "ready",
+        "error": "",
+        "triangles": 17152,
+        "bytes": 591924,
+        "drawCalls": 1,
+        "bounds": {
+          "min": [
+            1001.783935546875,
+            -0.6876552104949951,
+            -6474.30810546875
+          ],
+          "max": [
+            6301.78369140625,
+            1522.2327880859375,
+            5525.69189453125
+          ]
+        }
+      },
+      "camera": {
+        "position": [
+          22.327999999999996,
+          1.9500000000000002,
+          29.231
+        ],
+        "target": [
+          15.654999999999996,
+          1.9499999999999997,
+          31.682
+        ],
+        "yaw": 1.9228,
+        "pitch": 1.570796
+      }
+    },
+    {
+      "id": "riverside",
+      "registered": 100,
+      "drawn": 0,
+      "ready": 0,
+      "selected": 0,
+      "counts": {
+        "total": 100,
+        "households": 25,
+        "major": 20,
+        "scheduled": 80,
+        "mapped": 29,
+        "unmapped": 71,
+        "moving": 0,
+        "blocked": 0
+      },
+      "held": {
+        "motion-presentation-held": 80,
+        "motion-resident-evidence-missing": 1,
+        "motion-floor-unqualified:crowd:sit": 7,
+        "motion-floor-unqualified:crowd:play_toss": 1
+      },
+      "model": "elderbloom-village-desktop-coastal-full-woodland-candidate-v5.glb",
+      "sourceSha256": "3b02834505642a5a9e7535e92812df8e565b99005e9921d41be83be4f5da3b28",
+      "siteSha256": "d6ae977f6bb5431a731737cf225a302225bd153e00b1b7782c9fcdef67d9c354",
+      "renderFrames": "10",
+      "renderTriangles": 6437263,
+      "woodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 200,
+        "qualityActors": 100,
+        "visibleActors": 85,
+        "culledActors": 15,
+        "cells": 52,
+        "testedCells": 52,
+        "testedActors": 86,
+        "viewerHeldActors": 0,
+        "instanceUploads": 6,
+        "cpuMatrixSnapshotBytes": 38400
+      },
+      "farWoodlandSpatialVisibility": {
+        "coverage": "camera-only",
+        "total": 48,
+        "qualityActors": 16,
+        "visibleActors": 9,
+        "culledActors": 7,
+        "cells": 26,
+        "testedCells": 26,
+        "testedActors": 11,
+        "viewerHeldActors": 0,
+        "instanceUploads": 5,
+        "cpuMatrixSnapshotBytes": 9216
+      },
+      "treeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          8,
+          68,
+          41
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "farTreeHlod": {
+        "status": "ready",
+        "error": "",
+        "readyMask": 15,
+        "atlasCoverage": [
+          0.049072265625,
+          0.046630859375,
+          0.053466796875,
+          0.056884765625,
+          0.052978515625,
+          0.056640625,
+          0.05224609375,
+          0.048095703125,
+          0.049072265625,
+          0.046630859375,
+          0.05419921875,
+          0.056884765625,
+          0.05322265625,
+          0.056396484375,
+          0.052490234375,
+          0.04833984375,
+          0.04931640625,
+          0.05322265625,
+          0.051025390625,
+          0.048095703125,
+          0.048583984375,
+          0.052490234375,
+          0.04931640625,
+          0.049560546875
+        ],
+        "levels": [
+          0,
+          0,
+          4,
+          5
+        ],
+        "transitioning": 0,
+        "geometryBytes": 3777950,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 9883,
+        "simplifiedTriangles": 8869
+      },
+      "sourceVegetationHlod": {
+        "cells": 1035,
+        "ready": 1035,
+        "errors": [],
+        "levels": [
+          0,
+          0,
+          415,
+          2
+        ]
+      },
+      "grassGroundField": {
+        "status": "ready",
+        "error": "",
+        "patches": 45935,
+        "texturesBytes": 3844780,
+        "materials": 4
+      },
+      "vegetationResources": {
+        "entries": 139,
+        "bytes": 42437612,
+        "reservedBytes": 0,
+        "hits": 10347,
+        "builds": 139,
+        "evictions": 0,
+        "cancelled": 0,
+        "failed": 0
+      },
+      "worldPreparation": {
+        "pending": 0,
+        "completed": 1240,
+        "cancelled": 0,
+        "failed": 0,
+        "bytesSubmitted": 51303712,
+        "lastCpuMilliseconds": 2.100000001490116
+      },
+      "worldGpuFrame": {
+        "pending": false,
+        "submitted": 10,
+        "completed": 10,
+        "deferred": 4,
+        "failures": 0
+      },
+      "terrainStreaming": {
+        "status": "indexing",
+        "sources": 191,
+        "tiles": 135,
+        "protectedTiles": 52,
+        "protectedAreas": 1842,
+        "publishedSources": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "workerBytes": 35652220,
+        "activeTriangles": 0,
+        "errors": [],
+        "bytes": 0,
+        "reservedBytes": 0,
+        "pages": 0,
+        "pending": 0,
+        "cancelled": 0,
+        "stale": 0,
+        "evictions": 0,
+        "rejected": 0
+      },
+      "worldWebglErrors": [],
+      "voxelGI": {
+        "status": "waiting-foundations",
+        "error": "",
+        "sourceBytes": 20581080,
+        "sourceProxies": 53811,
+        "sourceTerrain": 191,
+        "staticBuilds": 0,
+        "relights": 0,
+        "obsolete": 0,
+        "gpuBytes": 0,
+        "materials": 0,
+        "materialProgramsPending": 0,
+        "materialBudgetFallbacks": 0,
+        "pending": false,
+        "sourceMaterialFallbacks": 2,
+        "nativeAmbientFallback": false
+      },
+      "regionalWoodland": {
+        "sourceFamily": "SM_BlackAlder_Field_02_cell_4_4",
+        "canopyRadius": 7.8992784803053,
+        "placementVersion": "interlocking-canopies-v2",
+        "status": "ready",
+        "error": "",
+        "actors": 1024,
+        "activeActors": 376,
+        "counts": {
+          "low": 512,
+          "medium": 768,
+          "high": 1024
+        },
+        "levels": [
+          0,
+          0,
+          0,
+          376
+        ],
+        "readyMask": 15,
+        "geometryBytes": 73386564,
+        "atlasBytes": 1048576,
+        "sourceTriangles": 224484,
+        "simplifiedTriangles": 184276,
+        "instanceBytes": 196608,
+        "groves": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "rejected": {
+          "water": 117,
+          "footprint": 49,
+          "crown": 634,
+          "support": 5
+        },
+        "bounds": {
+          "min": [
+            -38.41299385122669,
+            2.366322591234269,
+            -551.8676079650027
+          ],
+          "max": [
+            874.0994119079226,
+            30.764168334382394,
+            649.6003953776435
+          ]
+        },
+        "support": "actual-terrain-triangles",
+        "collision": "unchanged; scenery is not navigation authority"
+      },
+      "regionalHorizon": {
+        "status": "ready",
+        "error": "",
+        "triangles": 17152,
+        "bytes": 591924,
+        "drawCalls": 1,
+        "bounds": {
+          "min": [
+            1001.783935546875,
+            -0.6876552104949951,
+            -6474.30810546875
+          ],
+          "max": [
+            6301.78369140625,
+            1522.2327880859375,
+            5525.69189453125
+          ]
+        }
+      },
+      "camera": {
+        "position": [
+          -150.97413081830598,
+          14.16159386421812,
+          139.36638502999344
+        ],
+        "target": [
+          -29.094247089171496,
+          1.9328717235942023,
+          139.36643475454036
+        ],
+        "yaw": -1.570797,
+        "pitch": 1.470797
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "browserClosed": true,
+  "limits": "Real Desktop application, reduced-motion capture on software rendering; not physical Quest or completed 100-resident behavior evidence.",
+  "quality": "low",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "renderScale": 50,
+  "environmentOnly": true,
+  "graphicsMessages": [
+    "[.WebGL-0x172c001ec200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x172c00999c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x172c00999c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
+    "[.WebGL-0x172c00999c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "lastRegionalWoodland": {
+    "sourceFamily": "SM_BlackAlder_Field_02_cell_4_4",
+    "canopyRadius": 7.8992784803053,
+    "placementVersion": "interlocking-canopies-v2",
+    "status": "ready",
+    "error": "",
+    "actors": 1024,
+    "activeActors": 376,
+    "counts": {
+      "low": 512,
+      "medium": 768,
+      "high": 1024
+    },
+    "levels": [
+      0,
+      0,
+      0,
+      376
+    ],
+    "readyMask": 15,
+    "geometryBytes": 73386564,
+    "atlasBytes": 1048576,
+    "sourceTriangles": 224484,
+    "simplifiedTriangles": 184276,
+    "instanceBytes": 196608,
+    "groves": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "rejected": {
+      "water": 117,
+      "footprint": 49,
+      "crown": 634,
+      "support": 5
+    },
+    "bounds": {
+      "min": [
+        -38.41299385122669,
+        2.366322591234269,
+        -551.8676079650027
+      ],
+      "max": [
+        874.0994119079226,
+        30.764168334382394,
+        649.6003953776435
+      ]
+    },
+    "support": "actual-terrain-triangles",
+    "collision": "unchanged; scenery is not navigation authority"
+  },
+  "finishedAt": "2026-11-08T23:25:37.117Z"
+}
