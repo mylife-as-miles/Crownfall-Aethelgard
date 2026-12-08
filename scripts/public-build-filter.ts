@@ -26,7 +26,7 @@ const VILLAGE_FILES: readonly PublicBuildRule[] = [
 export function publicBuildRules(context: PublicBuildContext): readonly PublicBuildRule[] {
   const village = context.shipsVillage ? [] : VILLAGE_FILES;
   return [
-    { prefix: 'assets/chronicles/', reason: 'art and scenery for the retired Chronicles screen' },
+    { pattern: /^assets\/chronicles\/(?!book-cover-v1(?:\/book-quest\.webp)?$)/u, reason: 'retired Chronicles scenery; multiplayer uses the compact leather atlas' },
     { prefix: 'derived-assets.json', reason: 'build-time record of the generated copies (read by check:sync only)' },
     ...(context.shipsRorkMirror ? [] : [{ prefix: 'rork/', reason: 'same-origin asset mirror for the Devvit WebView' }]),
     ...village,

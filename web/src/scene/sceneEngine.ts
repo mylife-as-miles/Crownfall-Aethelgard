@@ -145,6 +145,7 @@ import { storyRenown, writeChronicle, type Chronicle } from "../../../shared/pla
 import { capturesBefore, checkRunAt, encodeVoiceLine, lastSpellBefore, pawnOrigins, showRandom, showSeed, takenThrough, voiceLinesFromComment, withSeededRandom, type SpellHistoryRules } from "../../../shared/play/replay-show";
 import { Ease, type Easing, TweenManager, holdWaits, wait } from "./tween";
 import {
+  BOARD_REACH,
   HALL_INNER_RADIUS,
   frameShot,
   lensCeiling,
@@ -9910,10 +9911,13 @@ export class SceneEngine {
       }
       promotion = answer;
     }
+    const ply = this.controller.getSnapshot().moves.length;
     const ok = await this.controller.tryMove(from, to, promotion);
     // The move's own sequence carries the picker's shot on and lets it go; one still holding here was never taken up.
     if (promotion) this.releasePromotionShot();
     if (!ok) void this.rejectMove(from);
+    // A council proposal was accepted without moving the figure.
+    else if (ply === this.controller.getSnapshot().moves.length) this.clearSelection();
   }
 
   private select(square: SquareId): void {
@@ -9970,6 +9974,7 @@ export class SceneEngine {
     this.legalTargets.clear();
     this.passingVictims.clear();
     this.previewing = false;
+    if (this.councilArrow) this.councilArrow.visible = false;
     this.board.setShroud(null);
     this.restoreBaseHighlights();
   }
@@ -10001,6 +10006,7 @@ export class SceneEngine {
    */
   previewMove(move: { from: SquareId; to: SquareId } | null): void {
     if (this.selected) return;
+    if (this.councilArrow) this.councilArrow.visible = false;
     if (!move) {
       if (!this.previewing) return;
       this.previewing = false;
@@ -10011,6 +10017,35 @@ export class SceneEngine {
     this.board.setHighlight(move.from, "hint", true);
     this.board.setHighlight(move.to, "hint", true);
     this.previewing = true;
+  }
+
+  private councilArrow: THREE.Mesh<THREE.ShapeGeometry, THREE.MeshBasicMaterial> | null = null;
+
+  /** Shows a private Royal Council proposal above its two highlighted squares. */
+  previewCouncilMove(move: { from: SquareId; to: SquareId } | null): void {
+    if (this.disposed) return;
+    if (!move) {
+      if (this.councilArrow?.visible) this.previewMove(null);
+      return;
+    }
+    this.cancelKeyboardSelection();
+    this.previewMove(move);
+    if (!this.councilArrow) {
+      const shape = new THREE.Shape();
+      shape.moveTo(0, -.055).lineTo(.73, -.055).lineTo(.73, -.16).lineTo(1, 0)
+        .lineTo(.73, .16).lineTo(.73, .055).lineTo(0, .055).closePath();
+      this.councilArrow = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({
+        color: 0x8fbcff, opacity: .9, transparent: true, depthWrite: false, toneMapped: false,
+      }));
+      this.scene.add(this.councilArrow);
+    }
+    const from = squareToWorld(move.from, BOARD_TOP + .07);
+    const direction = squareToWorld(move.to, from.y).sub(from);
+    const distance = direction.length();
+    this.councilArrow.position.copy(from).addScaledVector(direction, .16);
+    this.councilArrow.rotation.set(-Math.PI / 2, 0, -Math.atan2(direction.z, direction.x));
+    this.councilArrow.scale.set(distance * .72, 1, 1);
+    this.councilArrow.visible = true;
   }
 
   private applyCheckHighlight(snapshot: GameSnapshot): void {
@@ -10951,9 +10986,14 @@ export class SceneEngine {
   /** Solves an authored shot for the live viewport. */
   private framingFor(shot: CameraShot): Framing {
     const base = this.tactical ? TACTICAL_FOV : DEFAULT_FOV;
-    return frameShot(shot.position, shot.target, this.view, {
+    const compactBoard = this.view.handheld && this.view.aspect < 1.1
+      && (shot === CAMERA_SHOTS.white || shot === CAMERA_SHOTS.black);
+    const view = compactBoard ? { ...this.view, portrait: true } : this.view;
+    return frameShot(shot.position, shot.target, view, {
       fov: base,
-      maxFov: lensCeiling(this.view, base),
+      maxFov: lensCeiling(view, base),
+      // Perspective makes the near rank wider than the middle of the board.
+      reach: compactBoard ? BOARD_REACH * 1.28 : undefined,
       // The map is read from straight above, so it may climb much further out.
       maxDistance: this.tactical ? 30 : 19,
     });
@@ -11060,6 +11100,10 @@ export class SceneEngine {
   dispose(): void {
     this.releaseVoiceTrace();
     this.disposed = true;
+    this.councilArrow?.removeFromParent();
+    this.councilArrow?.geometry.dispose();
+    this.councilArrow?.material.dispose();
+    this.councilArrow = null;
     // 3D sound: the halls go back to the synthetic ones with the arena, and nobody is listening from here any more.
     if (this.bakedWorld) audio.setRoom(null);
     if (listening === this) { listening = null; audio.clearListener(); }

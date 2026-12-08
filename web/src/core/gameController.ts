@@ -169,7 +169,7 @@ export class GameController extends Emitter<ControllerEvents> {
   // through play(), the same path as every other move, never by the computer; no Undo; its end by time, resignation,
   // agreement or forfeit is decided online and handed in with concludeOnline.
   private remote = false;
-  private authorizeRemoteMove: ((move: { from: SquareId; to: SquareId; promotion?: PieceKind; ply: number }) => Promise<boolean>) | null = null;
+  private authorizeRemoteMove: ((move: { from: SquareId; to: SquareId; promotion?: PieceKind; ply: number }) => Promise<boolean | "suggested">) | null = null;
   private awaitingRemoteMove = false;
   private snapshot: GameSnapshot = this.buildSnapshot();
 
@@ -177,9 +177,9 @@ export class GameController extends Emitter<ControllerEvents> {
   setRemoteOpponent(remote: boolean): void { this.remote = remote; }
   setRemoteMoveAuthorizer(authorize: typeof this.authorizeRemoteMove): void { this.authorizeRemoteMove = authorize; }
   get isAwaitingRemoteMove(): boolean { return this.awaitingRemoteMove; }
-  /** The opponent's move, played as any move is (its duel included); false when it cannot be played now. */
-  async playRemote(from: SquareId, to: SquareId, promotion?: PieceKind): Promise<boolean> {
-    if (!this.remote || this.replay || this.chess.turn() === this.options.playerColor) return false;
+  /** A synced opponent or teammate move, including its normal combat animation. */
+  async playRemote(from: SquareId, to: SquareId, promotion?: PieceKind, includeTeammate = false): Promise<boolean> {
+    if (!this.remote || this.replay || this.awaitingRemoteMove || (!includeTeammate && this.chess.turn() === this.options.playerColor)) return false;
     return this.play(from, to, promotion);
   }
   /** Puts the board at exactly these moves without playing them (a desync repaired, a refused move rolled back). */
@@ -607,7 +607,8 @@ export class GameController extends Emitter<ControllerEvents> {
     this.awaitingRemoteMove = true;
     try {
       const accepted = await authorize({ from, to, promotion, ply: this.snapshot.moves.length });
-      return accepted && generation === this.generation && this.remote && await this.play(from, to, promotion);
+      if (!accepted || generation !== this.generation || !this.remote) return false;
+      return accepted === "suggested" || await this.play(from, to, promotion);
     } finally {
       this.awaitingRemoteMove = false;
       if (!this.disposed) this.publish();

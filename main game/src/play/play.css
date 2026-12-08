@@ -7,7 +7,8 @@
 .match-eyebrow { font-size: .8rem; }
 .play-route .match-primary { background: #76551e; color: #fff0cf; }
 .match-experience { position: absolute; inset: 0; }
-.match-experience > canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.match-board { position: absolute; inset: 0; }
+.match-board > canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 .match-experience .match-overlay { position: absolute; inset: 0; pointer-events: none; }
 .match-experience .match-overlay :is(button, input) { pointer-events: auto; }
 .match-loading { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 2rem; background: #100f0d; text-align: center; }

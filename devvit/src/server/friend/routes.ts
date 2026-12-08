@@ -30,12 +30,37 @@ export function friendRoutes(service: FriendDuels, identity: () => FriendRequest
     const post = identity().postId;
     if (!post || !/^t3_[a-z0-9]+$/i.test(post)) throw new FriendError(400, 'Open a Crownfall Reddit post to create an invite.');
     const body = await objectBody(c.req);
-    return c.json(await service.create(body.id, post, user));
+    return c.json(await service.create(body.id, post, user, body.mode, body.clockMinutes));
   });
   app.post('/join', async c => {
     const user = player();
     const body = await objectBody(c.req);
     return c.json(await service.join(body.invite, user));
+  });
+  app.post('/matches/:id/seat', async c => {
+    const user = player();
+    const body = await objectBody(c.req);
+    return c.json(await service.selectSeat(validId(c.req.param('id')), user.id, body.seat));
+  });
+  app.post('/matches/:id/lead', async c => {
+    const user = player();
+    const body = await objectBody(c.req);
+    return c.json(await service.selectLead(validId(c.req.param('id')), user.id, body.seat));
+  });
+  app.post('/matches/:id/ready', async c => {
+    const user = player();
+    const body = await objectBody(c.req);
+    return c.json(await service.ready(validId(c.req.param('id')), user.id, body.seat, body.ready));
+  });
+  app.post('/matches/:id/suggest', async c => {
+    const user = player();
+    const body = await objectBody(c.req);
+    return c.json(await service.suggest(validId(c.req.param('id')), user.id, body.ply, body.uci));
+  });
+  app.post('/matches/:id/council', async c => {
+    const user = player();
+    const body = await objectBody(c.req);
+    return c.json(await service.approve(validId(c.req.param('id')), user.id, body.ply, body.uci, body.tieBreak));
   });
   app.post('/matches/:id/move', async c => {
     const user = player();

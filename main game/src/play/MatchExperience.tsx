@@ -1,9 +1,9 @@
 import { graphicsRecovery, type GraphicsRecovery, type MatchGraphicsSettings } from "../../../shared/play/graphics-recovery";
 import { useMenuLocale } from "../MenuLocale";
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { ARMY_KINGDOMS, matchArmies, matchOptions, type MatchConfig } from "../../../shared/play/match";
 import type { GameController } from "../../../web/src/core/gameController";
-import { PIECE_LABEL, type GameSnapshot, type PieceKind } from "../../../web/src/core/types";
+import { PIECE_LABEL, type GameSnapshot, type PieceKind, type SquareId } from "../../../web/src/core/types";
 import type { SceneEngine } from "../../../web/src/scene/sceneEngine";
 import { DEFAULT_PROMOTION_FOCUS, promotionKeyAction, type PromotionChoice } from "../../../web/src/scene/promotion/promotionChoice";
 import { audio } from "../../../web/src/audio/audioManager";
@@ -32,12 +32,14 @@ const lessonStorage = (): Storage | null => { try { return window.localStorage; 
 // [vr-online] An online duel's link (moves to and from the opponent) and its part of the HUD.
 import type { OnlineMatchLink } from "./online/online-link";
 import type { FriendMatchLink } from "./friend/friend-match-link";
+import "./MatchPortrait.css";
 const OnlineMatchPanel = lazy(() => import("./online/OnlineMatchPanel"));
 const FriendMatchPanel = lazy(() => import("./friend/FriendMatchPanel"));
 
 /** One press of a view key: a twenty-fourth of a turn round the board, a few degrees of height, a tenth of the distance. */
 const VIEW_KEY_TURN = Math.PI / 12, VIEW_KEY_TILT = 0.07, VIEW_KEY_PULL = 0.1;
-const time = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
+const emptySubscribe = () => () => {};
+const emptyFriendView = () => null;
 
 /** The opening to play before this match, or null: none was asked for, motion is reduced, or a script is driving
  * the browser (the game's checks start their matches at once; `?opening=match` plays it regardless). */
@@ -95,6 +97,15 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
     writeLessonMemory(lessonStorage(), outcome, new Date(), lessonMemoryKey(config.lesson));
   };
   const onlineLink = useRef(online ?? friend); onlineLink.current = online ?? friend;
+  const friendView = useSyncExternalStore(friend?.subscribe ?? emptySubscribe, friend?.getView ?? emptyFriendView);
+  const royal = friendView?.duel.royal;
+  const timedRoyalTurn = !!royal?.clock && royal.clock.turnSince !== null && !friendView?.duel.result;
+  const [, setClockTick] = useState(0);
+  useEffect(() => {
+    if (!timedRoyalTurn) return;
+    const timer = window.setInterval(() => setClockTick(tick => tick + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [timedRoyalTurn]);
   // Each side is called by the kingdom whose army it fields (Classic: you are always Aethelgard).
   const armies = matchArmies(config);
   const nameOf = (side: "w" | "b") => ARMY_KINGDOMS[armies[side]];
@@ -106,6 +117,7 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   const canvas = useRef<HTMLCanvasElement>(null);
   const controller = useRef<GameController | null>(null);
   const engine = useRef<SceneEngine | null>(null);
+  const previewCouncilMove = useCallback((move: { from: SquareId; to: SquareId } | null) => engine.current?.previewCouncilMove(move), []);
   const motion = useRef(reducedMotion);
   const violence = useRef<ViolenceIntensity>(DEFAULT_VIOLENCE_INTENSITY);
   useEffect(() => { motion.current = reducedMotion; engine.current?.setReducedMotion(reducedMotion); }, [reducedMotion]);
@@ -534,7 +546,12 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
       else openPause();
       return;
     }
-    const pieceAt = (square: string) => { const piece = game.pieceAt(square); return piece ? `${nameOf(piece.color)} ${PIECE_LABEL[piece.kind]}` : null; };
+    const pieceAt = (square: string) => {
+      const piece = game.pieceAt(square);
+      if (!piece) return null;
+      const ownership = royal && piece.color === config.playerColor ? `, ${t(royal.ownedSquares.includes(square) ? 'Your piece' : 'Teammate’s piece')}` : '';
+      return `${nameOf(piece.color)} ${PIECE_LABEL[piece.kind]}${ownership}`;
+    };
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       // The board says what the press did (a piece picked up, a move, a refusal, a piece held until the move on
@@ -591,22 +608,35 @@ export default function MatchExperience({ config, quality, automaticGraphics = f
   };
   useEffect(() => { if (ready) lessonRef.current?.run(); }, [ready, lesson !== null]);
 
-  return <section className="match-experience" aria-label={config.friend ? t('Play a Friend') : config.daily ? t('Today’s Gambit') : `${config.mode === "ai-battle" ? "AI Battle" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel"} match`} data-gambit-day={config.daily?.day} data-friend-duel={config.friend || undefined} data-match-mode={snapshot?.mode} data-match-setting={config.setting} data-match-ready={ready} data-match-opening={opening?.beat ?? "none"} data-match-plies={snapshot?.sanList.length ?? 0} data-match-busy={snapshot?.busy ?? false} data-match-conclusion={conclusion} data-match-paused={pauseOpen} onPointerDown={() => void audio.unlock()}>
-    <canvas ref={canvas} tabIndex={ready ? 0 : -1} onKeyDown={keyDown} role="application" aria-label="Crownfall chessboard" aria-describedby="match-keys" />
-    <p id="match-keys" className="match-sr">{t('Use arrow keys to explore squares. Enter or Space selects a piece and a destination. Escape clears selection. For promotion press Q, R, B or N, or Escape to take the Pawn back in hand.')} {t('While a move is being played or the computer is thinking, Enter on one of your pieces and then on a square queues that move for when the board is free, and Enter anywhere else hurries a piece that is walking.')} {t('U takes a move back, F flips the board, M turns the sound on or off.')} {t('Shift with the arrow keys turns and tilts the view, plus and minus bring it closer and farther, and R puts it back.')} {t('With nothing selected, Escape opens the pause menu.')}</p>
+  let clocks = snapshot?.clock.enabled ? { w: snapshot.clock.whiteMs, b: snapshot.clock.blackMs } : null;
+  if (royal?.clock && friendView) {
+    const turn = friendView.duel.moves.length % 2 ? 'b' : 'w';
+    const elapsed = timedRoyalTurn ? Math.max(0, Date.now() - friendView.receivedAt) : 0;
+    clocks = { ...royal.clock.remainingMs, [turn]: Math.max(0, royal.clock.remainingMs[turn] - elapsed) };
+  }
+  const showCouncil = royal && !pauseOpen && !confirm && !promotion && !fighting && !conclusion;
+  const royalCanResign = !!royal?.council && royal.lead[config.playerColor] === royal.seat;
+  const boardUpdating = !!snapshot?.busy || snapshot?.moves.length !== friendView?.duel.moves.length;
+
+  return <section className="match-experience" aria-label={config.royalCommand ? t('Royal Command') : config.friend ? t('Play a Friend') : config.daily ? t('Today’s Gambit') : `${config.mode === "ai-battle" ? "AI Battle" : config.mode === "classic" ? "Classic" : config.mode === "online-duel" ? "Online Duel" : "Local Duel"} match`} data-royal-command={config.royalCommand || undefined} data-gambit-day={config.daily?.day} data-friend-duel={config.friend || undefined} data-online-match={!!online || undefined} data-match-mode={snapshot?.mode} data-match-setting={config.setting} data-match-ready={ready} data-match-opening={opening?.beat ?? "none"} data-match-plies={snapshot?.sanList.length ?? 0} data-match-busy={snapshot?.busy ?? false} data-match-conclusion={conclusion} data-match-paused={pauseOpen} onPointerDown={() => void audio.unlock()}>
+    <div className="match-board">
+      <canvas ref={canvas} tabIndex={ready ? 0 : -1} onKeyDown={keyDown} role="application" aria-label="Crownfall chessboard" aria-describedby="match-keys" />
+    </div>
+    <p id="match-keys" className="match-sr">{t('Use arrow keys to explore squares. Enter or Space selects a piece and a destination. Escape clears selection. For promotion press Q, R, B or N, or Escape to take the Pawn back in hand.')} {config.royalCommand ? t('On your team’s turn, choose a piece and destination to propose a move to the Royal Council.') : t('While a move is being played or the computer is thinking, Enter on one of your pieces and then on a square queues that move for when the board is free, and Enter anywhere else hurries a piece that is walking.')} {t('U takes a move back, F flips the board, M turns the sound on or off.')} {t('Shift with the arrow keys turns and tilts the view, plus and minus bring it closer and farther, and R puts it back.')} {t('With nothing selected, Escape opens the pause menu.')}</p>
     <div aria-live="polite" className="match-sr">{announcement}</div>
     {!staged || error ? <LoadingScreen progress={error ? null : progress} status={error ?? loading} ready={false} leaving={false} reducedMotion={reducedMotion} degraded={!!error} onRetry={error ? onRetry : undefined} onLowerGraphics={error && recovery?.next && onLowerGraphics ? () => onLowerGraphics(recovery.next!) : undefined} lowerGraphicsLabel={recovery?.action ?? undefined} onBack={onSetup} progressLabel="Preparing battlefield" /> : opening ? <><MatchOpening plan={opening.plan} beat={opening.beat} onSkip={() => engine.current?.skipMatchOpening()} />{subtitleLog}</> : !ready ? null : <div className="match-overlay">
-      <MatchHud key={gameNumber} config={config} armies={armies} snapshot={snapshot} clocks={snapshot?.clock.enabled ? { w: time(snapshot.clock.whiteMs), b: time(snapshot.clock.blackMs) } : null}
+      <MatchHud key={gameNumber} config={config} armies={armies} snapshot={snapshot} clocks={clocks} royalCanResign={royalCanResign}
         reducedMotion={reducedMotion} conclusion={conclusion} fighting={fighting} promotion={promotion} promotionFocus={promotionFocus} muted={muted} brightness={brightness}
         chronicle={chronicle} actions={hudActions} pauseOpen={pauseOpen} queued={queued} viewFound={viewFound}
         objective={config.daily && !dailyResult ? <DailyObjective gambit={config.daily} used={Math.floor((snapshot?.sanList.length ?? 0) / 2)} /> : undefined}
         dailyOutcome={config.daily && dailyResult ? <DailyResult gambit={config.daily} result={dailyResult} onBack={onBack} onRetry={rematch} /> : undefined}
+        council={showCouncil && friend && friendView && <Suspense fallback={null}><FriendMatchPanel link={friend} view={friendView} busy={boardUpdating} previewMove={previewCouncilMove} /></Suspense>}
         confirm={confirm} onConfirmCancel={() => setConfirm(null)} onConfirmAccept={() => { const action = confirm; setConfirm(null); if (action === "leave") onBack(); else if (action === "restart") { if (online) online.offerRematch(); else rematch(); } else if (online || friend) (online ?? friend)?.resign(); else controller.current?.resign(); }}>
         <small hidden aria-hidden="true" data-battlefield-stats data-board-model={graphicsStats.board === true ? "baked" : "procedural"} data-gpu={String(graphicsStats.gpu ?? "")} data-quality={automaticGraphics ? 'auto' : quality} data-fps={String(graphicsStats.fps ?? '')} data-render-scale={String(graphicsStats.renderScale ?? '')}>{String(graphicsStats.features ?? '')} {String(graphicsStats.pixels ?? '')}</small>
       </MatchHud>
       {/* [vr-online] the opponent, whose move it is, offers */}
       {online && <Suspense fallback={null}><OnlineMatchPanel link={online} armies={armies} busy={!!snapshot?.busy} /></Suspense>}
-      {friend && <Suspense fallback={null}><FriendMatchPanel link={friend} /></Suspense>}
+      {!royal && friend && friendView && <Suspense fallback={null}><FriendMatchPanel link={friend} view={friendView} /></Suspense>}
       {subtitleLog}
       {lesson && <LessonOverlay lesson={lesson} actions={{ skipStep: () => lessonRef.current?.skipStep(), skipLesson: () => lessonRef.current?.skipLesson(), begin: () => lessonRef.current?.begin(), repeat: () => lessonRef.current?.repeat() }} /> /* [vr-tutorial] */}
     </div>}

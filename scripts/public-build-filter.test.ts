@@ -17,6 +17,8 @@ test('desktop builds keep runtime assets and omit developer records', () => {
     'assets/environments/card-new-1600.webp', 'assets/environments/card-new.webp', 'assets/play/kingdoms/korvenia.webp', 'assets/legacy/environment/textures/stone.png',
     CREDITS_FILM.src, ...Object.values(OPENING_FILMS).filter((film) => film !== OPENING_FILMS.ealdholt).map((film) => film.src), 'gameport/scene-01/arena.glb']) assert.ok(kept(desktop, path), path);
   assert.ok(!kept(desktop, 'assets/chronicles/chronicles-map.webp'));
+  assert.ok(kept(desktop, 'assets/chronicles/book-cover-v1/book-quest.webp'));
+  assert.ok(!kept(desktop, 'assets/chronicles/book-cover-v1/book-normal.webp'));
   assert.ok(!kept(desktop, 'assets/legacy/ealdholt-loading.webp'));
   assert.ok(!kept(desktop, OPENING_FILMS.ealdholt.src));
 });
@@ -33,7 +35,7 @@ test('the village files ship only with the release village', () => {
 test('prefix rules match whole path segments only', () => {
   assert.ok(kept(desktop, 'derived-assets.json.bak'));
   assert.ok(kept(desktop, 'assets/chronicles-backup/map.webp'));
-  assert.ok(!kept(desktop, 'assets/chronicles'));
+  assert.ok(!kept(desktop, 'assets/chronicles/library'));
 });
 
 test('no app source names a file its build leaves out', async () => {
@@ -67,7 +69,8 @@ test('the build copies the public folder through the filter', async () => {
   const folder = await mkdtemp(join(tmpdir(), 'crownfall-public-filter-'));
   try {
     const publicDir = join(folder, 'public'), outDir = join(folder, 'dist');
-    for (const path of ['derived-assets.json', 'models/crownfall-sorcerer.glb', 'fonts/a.woff2', 'assets/home/c.webp']) {
+    const leather = 'assets/chronicles/book-cover-v1/book-quest.webp';
+    for (const path of ['derived-assets.json', 'models/crownfall-sorcerer.glb', 'fonts/a.woff2', 'assets/home/c.webp', leather, 'assets/chronicles/chronicles-map.webp']) {
       await mkdir(join(publicDir, path, '..'), { recursive: true });
       await writeFile(join(publicDir, path), path);
     }
@@ -80,8 +83,8 @@ test('the build copies the public folder through the filter', async () => {
     await plugin.writeBundle({ dir: outDir });
     const files = (await readdir(outDir, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile())
       .map((entry) => relative(outDir, join((entry as unknown as { parentPath: string }).parentPath, entry.name))).sort();
-    assert.deepEqual(files, ['assets/home/c.webp', 'fonts/a.woff2', 'index.html', 'models/crownfall-sorcerer.glb']);
-    assert.equal(lines.length, 1);
+    assert.deepEqual(files, [leather, 'assets/home/c.webp', 'fonts/a.woff2', 'index.html', 'models/crownfall-sorcerer.glb']);
+    assert.equal(lines.length, 2);
     assert.match(lines.join('\n'), /left out derived-assets\.json .*\(1 files/u);
   } finally { await rm(folder, { recursive: true, force: true }); }
 });

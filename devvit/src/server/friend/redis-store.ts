@@ -1,5 +1,5 @@
 import type { RedisClient } from '@devvit/web/server';
-import { FriendError, type FriendStore, type SavedFriendDuel } from './service';
+import { friendMemberIds, FriendError, type FriendStore, type SavedFriendDuel } from './service';
 
 const duelKey = (id: string) => `friend:v1:duel:${id}`;
 const userKey = (id: string) => `friend:v1:user:${id}`;
@@ -7,7 +7,7 @@ const userKey = (id: string) => `friend:v1:user:${id}`;
 function decode(raw: string | undefined | null): SavedFriendDuel | null {
   if (!raw) return null;
   const duel = JSON.parse(raw) as SavedFriendDuel;
-  if (duel.version !== 1) throw new Error('Unsupported friend duel version.');
+  if (duel.version !== 1 && duel.version !== 2) throw new Error('Unsupported friend duel version.');
   return duel;
 }
 
@@ -38,8 +38,7 @@ export function createFriendRedisStore(redis: FriendRedis): FriendStore {
           await txn.multi();
           await txn.set(key, JSON.stringify(duel));
           const member = { member: id, score: duel.updatedAt };
-          await txn.zAdd(userKey(duel.players.w.id), member);
-          if (duel.players.b) await txn.zAdd(userKey(duel.players.b.id), member);
+          for (const playerId of friendMemberIds(duel)) await txn.zAdd(userKey(playerId), member);
           const committed = await txn.exec();
           completed = true;
           if (committed.length > 0 && committed[0] !== null) return { duel, changed: true };

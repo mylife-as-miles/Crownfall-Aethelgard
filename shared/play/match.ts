@@ -18,8 +18,10 @@ export interface MatchConfig {
    * Scripted rival, no opening. */
   lesson?: "first" | "knights";
   daily?: DailyGambit;
-  /** A saved Reddit duel uses the same two-player controller and the Reddit match lobby. */
+  /** A saved Reddit match uses the Reddit multiplayer lobby. */
   friend?: boolean;
+  /** Two commanders per army share a board and a council. */
+  royalCommand?: boolean;
   /** [vr-online] An online duel's two players, by side (their replay is saved under these names). */
   players?: Record<"w" | "b", string>;
 }

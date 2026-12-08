@@ -1,0 +1,69 @@
+.match-experience .hud .royal-council {
+  width: min(23rem, 43%);
+  max-height: 54%;
+  overflow: auto;
+  padding: 10px;
+  background: #100d08e6;
+}
+.match-experience .match-overlay:has(.royal-council) > .match-subtitles {
+  left: clamp(12px, 1.1cqw, 18px);
+  bottom: 1rem;
+  width: min(42rem, calc(100% - min(23rem, 43%) - 3rem));
+  transform: none;
+}
+.royal-council-header { display: grid; gap: .18rem; }
+.royal-council-header h2, .royal-council-header p { margin: 0; }
+.royal-council-header h2 {
+  color: #efe6cf;
+  font: 600 1.35rem/1.05 var(--om-condensed);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.royal-council-header p { font-size: .82rem; overflow-wrap: anywhere; }
+.royal-council-header b { color: #efe6cf; font-weight: 600; }
+.royal-proposals { display: grid; gap: .25rem; padding: 0; margin: 0; list-style: none; }
+.royal-council-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .35rem;
+  align-items: center;
+  background: #ffffff0a;
+}
+.royal-row-details { display: grid; gap: .12rem; font-size: .8rem; }
+.royal-row-details :is(strong, small) { overflow-wrap: anywhere; }
+.royal-row-details small { color: #d2b88f; }
+.match-experience .hud .royal-council button {
+  min-height: 44px;
+  padding: .3rem .5rem;
+  font-size: .82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.match-experience .hud .royal-council .royal-notation[aria-pressed="true"] {
+  color: #cfe1ff;
+  background: #203854;
+  box-shadow: inset 0 0 0 1px #8fbcff;
+}
+.match-experience .hud .royal-council .royal-action {
+  background: #e29c55;
+  color: #1a0f04;
+  font-weight: 700;
+}
+.match-experience .hud .royal-council .royal-action:hover:not(:disabled) { background: #ffbc79; color: #1a0f04; }
+
+@container (max-width: 600px) {
+  .match-experience .hud .royal-council {
+    width: min(16rem, 58%);
+    max-height: 45%;
+    gap: 4px;
+    padding: 7px;
+  }
+  .royal-council-header h2 { font-size: 1.1rem; }
+  .match-experience .match-overlay:has(.royal-council) > .match-subtitles {
+    width: calc(100% - min(16rem, 58%) - 2rem);
+  }
+  .royal-council-header p, .royal-council .online-match-line { font-size: .75rem; }
+  .royal-council-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .royal-row-details { grid-column: 1 / -1; grid-row: 2; padding: 0 .35rem .35rem; }
+}

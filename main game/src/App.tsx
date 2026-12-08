@@ -836,9 +836,9 @@ export default function App() {
               <span className="card-shade" aria-hidden="true" />
               <span className="card-heading">
                 <span className="card-title">{t(redditBuild && card.id === 'online-duel' ? 'Play a Friend' : card.title)}</span>
-                <span className="card-subtitle">{t(card.id === "online-duel" && redditBuild ? 'Reddit duel' : card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.subtitle : card.subtitle)}</span>
+                <span className="card-subtitle">{t(card.id === "online-duel" && redditBuild ? 'Reddit multiplayer' : card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.subtitle : card.subtitle)}</span>
               </span>
-              <span className="card-description">{t(card.id === "online-duel" && redditBuild ? 'Invite a friend or resume a saved match.' : card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.description : card.description)}</span>
+              <span className="card-description">{t(card.id === "online-duel" && redditBuild ? 'Play Duel or Royal Command with friends.' : card.id === "online-duel" && ONLINE_CARD ? ONLINE_CARD.description : card.description)}</span>
             </button>
           ))}
         </section></>

@@ -1,4 +1,4 @@
-import type { FriendDuel, FriendDuelSummary } from '../../../../shared/play/friend/duel';
+import type { FriendDuel, FriendDuelSummary, FriendMode, RoyalSeat } from '../../../../shared/play/friend/duel';
 
 async function request<T>(path: string, data?: object): Promise<T> {
   const response = await fetch(`/api/friend${path}`, {
@@ -15,8 +15,15 @@ async function request<T>(path: string, data?: object): Promise<T> {
 export const friendApi = {
   list: (offset = 0) => request<{ matches: FriendDuelSummary[]; next: number | null }>(`/matches?offset=${offset}`),
   read: (id: string) => request<FriendDuel>(`/matches/${id}`),
-  create: (id: string) => request<FriendDuel>('/matches', { id }),
+  create: (id: string, mode: FriendMode = 'duel', clockMinutes: 30 | null = null) =>
+    request<FriendDuel>('/matches', { id, mode, clockMinutes }),
   join: (invite: string) => request<FriendDuel>('/join', { invite }),
+  selectSeat: (id: string, seat: RoyalSeat | null) => request<FriendDuel>(`/matches/${id}/seat`, { seat }),
+  lead: (id: string, seat: RoyalSeat) => request<FriendDuel>(`/matches/${id}/lead`, { seat }),
+  ready: (id: string, seat: RoyalSeat, ready: boolean) => request<FriendDuel>(`/matches/${id}/ready`, { seat, ready }),
+  suggest: (id: string, ply: number, uci: string) => request<FriendDuel>(`/matches/${id}/suggest`, { ply, uci }),
+  council: (id: string, ply: number, uci: string, tieBreak: boolean) =>
+    request<FriendDuel>(`/matches/${id}/council`, { ply, uci, tieBreak }),
   move: (id: string, ply: number, uci: string) => request<FriendDuel>(`/matches/${id}/move`, { ply, uci }),
   resign: (id: string) => request<FriendDuel>(`/matches/${id}/resign`, {}),
 };

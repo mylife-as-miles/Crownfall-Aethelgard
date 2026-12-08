@@ -26,6 +26,23 @@ describe("controller ownership and takeback lifecycle", () => {
     await game.tryMove("e2", "e4"); expect(animate).toHaveBeenCalledOnce(); current(); game.dispose();
   });
 
+  it("handles a council proposal without moving and animates the team’s committed move", async () => {
+    const game = new GameController(), animate = vi.fn(async () => {});
+    game.setRemoteOpponent(true);
+    game.start({ ...options, mode: "ai" });
+    game.setAnimator(animate);
+    game.setRemoteMoveAuthorizer(async () => "suggested");
+    try {
+      expect(await game.tryMove("e2", "e4")).toBe(true);
+      expect(game.getSnapshot().sanList).toEqual([]);
+      expect(animate).not.toHaveBeenCalled();
+      expect(await game.playRemote("e2", "e4")).toBe(false);
+      expect(await game.playRemote("e2", "e4", undefined, true)).toBe(true);
+      expect(game.getSnapshot().sanList).toEqual(["e4"]);
+      expect(animate).toHaveBeenCalledOnce();
+    } finally { game.dispose(); }
+  });
+
   it("invalidates an in-flight move on disposal and cannot resurrect a disposed controller", async () => {
     const game = new GameController(); game.start(options);
     let release!: () => void; game.setAnimator(() => new Promise<void>(resolve => { release = resolve; }));
