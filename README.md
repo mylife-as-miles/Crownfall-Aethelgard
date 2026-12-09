@@ -2,9 +2,11 @@
 
 Crownfall: Aethelgard is a 3D chess game for desktop browsers and Reddit. Play standard chess on animated battlefields, solve a daily checkmate puzzle, or share command of an army with a teammate in Royal Command.
 
+**Reddit Developers app** · <https://developers.reddit.com/apps/crownfall-aethel>
+
 ![Crownfall Aethelgard title screen with a golden wordmark beneath a violet eclipse](docs/play/evidence/readme/title-screen.jpg)
 
-[Watch the Play and Settings walkthrough](docs/play/evidence/ui-walkthrough/Crownfall-Aethelgard-Play-and-Settings.mp4) · [Open the Reddit Developers app](https://developers.reddit.com/apps/crownfall-aethel)
+[Watch the Play and Settings walkthrough](docs/play/evidence/ui-walkthrough/Crownfall-Aethelgard-Play-and-Settings.mp4)
 
 ## Play
 
