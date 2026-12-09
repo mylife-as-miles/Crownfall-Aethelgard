@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "crownfall-aethelgard",
+  "name": "crownfall-aethel",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
